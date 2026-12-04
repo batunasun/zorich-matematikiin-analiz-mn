@@ -1028,12 +1028,14 @@ D(f^{-1})(y)=[Df(x)]^{-1},\qquad y=f(x).
 \]</span> <strong>Баталгаа.</strong> <span class="math inline">\(F(x,y)=f(x)-y\)</span> гэж тавибал <span class="math inline">\(F(x_0,y_0)=0\)</span> ба <span class="math inline">\(F_x(x_0,y_0)=Df(x_0)\)</span> урвуу. Далд функцийн теоремоор ойр орчимд <span class="math inline">\(f(x)-y=0\)</span> нь цор ганц <span class="math inline">\(x=g(y)\)</span> шийдтэй эквивалент бөгөөд <span class="math display">\[
 Dg(y)=-[F_x(x,y)]^{-1}F_y(x,y)=[Df(x)]^{-1}.
 \]</span> <span class="math inline">\(V\)</span>-г <span class="math inline">\(y_0\)</span>-ийн жижиг орчин, <span class="math inline">\(U=g(V)\)</span> гэж авбал <span class="math inline">\(f:U\to V\)</span> ба <span class="math inline">\(g:V\to U\)</span> харилцан урвуу. <span class="math inline">\(Dg(y)\)</span> хаа сайгүй урвуу тул урвуу дүрслэлийн теоремыг <span class="math inline">\(g\)</span>-д хэрэглэж, <span class="math inline">\(U\)</span> нээлттэй болохыг тогтооно. Иймд <span class="math inline">\(f\)</span> нь <span class="math inline">\(C^{(p)}\)</span> диффеоморфизм бөгөөд дээрх дифференциалын томьёо биелнэ. Энэ теорем нь урвуу матрицын оршин байх нөхцөлийн гөлгөр дүрслэлийн орон нутгийн хувилбар юм.</p>
-<p>Поляр координат <span class="math inline">\(x=\rho\cos\varphi\)</span>, <span class="math inline">\(y=\rho\sin\varphi\)</span>-ийн Якобиан <span class="math inline">\(\rho\)</span>; <span class="math inline">\(\rho&gt;0\)</span> үед локал диффеоморфизм боловч <span class="math inline">\(\varphi\)</span>-ийн үечлэлээс бүхэлдээ нэг утгатай биш, тиймээс аргументын муж сонгоно. <span class="math inline">\(\mathbb R^3\)</span>-ийн сфер координат <span class="math display">\[
-z=\rho\cos\psi,\qquad y=\rho\sin\psi\sin\varphi,\qquad x=\rho\sin\psi\cos\varphi
-\]</span> ба Якобиан <span class="math inline">\(\rho^2\sin\psi\)</span>; <span class="math inline">\(\rho&gt;0\)</span>, <span class="math inline">\(\sin\psi\ne0\)</span> үед локал урвуутай. Ерөнхий <span class="math inline">\(\mathbb R^m\)</span>-д <span class="math display">\[
-x_1=\rho\cos\varphi_1,\quad x_2=\rho\sin\varphi_1\cos\varphi_2,\quad\ldots,\quad x_m=\rho\sin\varphi_1\cdots\sin\varphi_{m-2}\sin\varphi_{m-1},
-\]</span> бөгөөд Якобиан <span class="math display">\[
-\rho^{m-1}\sin^{m-2}\varphi_1\sin^{m-3}\varphi_2\cdots\sin\varphi_{m-2}.
+<p>Поляр координат <span class="math display">\[
+x=\rho\cos\varphi,\qquad y=\rho\sin\varphi.\tag{4}
+\]</span> гэж авъя. Якобиан нь <span class="math inline">\(\rho\)</span> тул <span class="math inline">\(\rho&gt;0\)</span> үед локал диффеоморфизм боловч <span class="math inline">\(\varphi\)</span>-ийн үечлэлээс бүхэлдээ нэг утгатай биш; иймээс аргументын муж сонгоно. <span class="math inline">\(\mathbb R^3\)</span>-ийн сфер координат <span class="math display">\[
+z=\rho\cos\psi,\qquad y=\rho\sin\psi\sin\varphi,\qquad x=\rho\sin\psi\cos\varphi.\tag{5}
+\]</span> Энэ хувиргалтын Якобиан <span class="math inline">\(\rho^2\sin\psi\)</span>; <span class="math inline">\(\rho&gt;0\)</span>, <span class="math inline">\(\sin\psi\ne0\)</span> үед локал урвуутай. Ерөнхий <span class="math inline">\(\mathbb R^m\)</span>-ийн сфер координат <span class="math display">\[
+x_1=\rho\cos\varphi_1,\quad x_2=\rho\sin\varphi_1\cos\varphi_2,\quad\ldots,\quad x_m=\rho\sin\varphi_1\cdots\sin\varphi_{m-2}\sin\varphi_{m-1}.\tag{5'}
+\]</span> бөгөөд Якобиан нь <span class="math display">\[
+\rho^{m-1}\sin^{m-2}\varphi_1\sin^{m-3}\varphi_2\cdots\sin\varphi_{m-2}.\tag{6}
 \]</span> Тэг биш байх муждаа эдгээр координат локал урвуутай. Тогтмол радиус, өнцгийн олонлогууд сфер, хагас хавтгай, конусын гадаргууг локалд координатын хавтгай болгон дүрсэлнэ.</p>
 </section>
 <section id="муруйг-локал-шулуун-болгох" class="level3" data-number="10.6.2">
@@ -1042,16 +1044,26 @@ x_1=\rho\cos\varphi_1,\quad x_2=\rho\sin\varphi_1\cos\varphi_2,\quad\ldots,\quad
 </section>
 <section id="тогтмол-рангийн-теорем" class="level3" data-number="10.6.3">
 <h3 data-number="10.6.3" class="anchored" data-anchor-id="тогтмол-рангийн-теорем"><span class="header-section-number">10.6.3</span> 3. Тогтмол рангийн теорем</h3>
-<p><span class="math inline">\(f:U\subset\mathbb R^m\to\mathbb R^n\)</span>-ийн ранг <span class="math inline">\(U\)</span> орчимд тогтмол <span class="math inline">\(k\)</span> байг. Координат, бүрэлдэхүүний дугаарыг сольж Якобийн матрицын зүүн дээд <span class="math inline">\(k\times k\)</span> минор хаа сайгүй тэг биш гэж үзэж болно. Эхний <span class="math inline">\(k\)</span> дүрийн координат ба үлдсэн эх координатыг <span class="math display">\[
-u^i=f^i(x)\quad(i\le k),\qquad u^i=x_i\quad(i&gt;k)
-\]</span> гэж тодорхойлъё. Эдгээрийн Якобианы детерминант сонгосон минор тул урвуу дүрслэлийн теоремоор <span class="math inline">\(u=\phi(x)\)</span> локал координатын систем болно. <span class="math inline">\(g=f\circ\phi^{-1}\)</span> гэж тавибал <span class="math display">\[
-y^i=u^i\quad(i\le k),\qquad y^j=g^j(u)\quad(j&gt;k).
-\]</span> <span class="math inline">\(Dg\)</span>-ийн ранг мөн <span class="math inline">\(k\)</span>. Харин эхний <span class="math inline">\(k\)</span> мөрөнд эхний <span class="math inline">\(k\)</span> багана нэгж матриц, бусад багана тэг тул ранг <span class="math inline">\(k\)</span> хэвээр байхын тулд <span class="math inline">\(j&gt;k\)</span>, <span class="math inline">\(i&gt;k\)</span> үед <span class="math inline">\(\partial g^j/\partial u^i=0\)</span>. Координатын орчмыг гүдгэр бөмбөлөг болгон багасгахад интегралчлан <span class="math inline">\(g^j\)</span> нь <span class="math inline">\(u^{k+1},\ldots,u^m\)</span>-ээс хамаарахгүйг авна. Тэгэхээр <span class="math inline">\(y^j=g^j(u^1,\ldots,u^k)\)</span>.</p>
-<p>Одоо дүрийн координатыг <span class="math display">\[
-v^i=y^i\quad(i\le k),\qquad v^j=y^j-g^j(y^1,\ldots,y^k)\quad(j&gt;k)
-\]</span> гэж сольё. Энэ хувиргалт урвуу дүрслэлтэй (блок гурвалжин Якобиан, диагональ нь нэгж матриц). Иймд эх ба дүрийн координатыг тохируулсны дараа <span class="math inline">\(f\)</span>-ийн локал каноник хэлбэр <span class="math display">\[
-(u^1,\ldots,u^m)\longmapsto(u^1,\ldots,u^k,0,\ldots,0)
-\]</span> болно. Түүний дүр локалд <span class="math inline">\(k\)</span> хэмжээст гадаргуу; <span class="math inline">\(k=m=n\)</span> үед энэ нь урвуу дүрслэлийн теорем.</p>
+<p>Гөлгөр <span class="math inline">\(f:U\subset\mathbb R^m\to\mathbb R^n\)</span> дүрслэлийн <span class="math inline">\(x\)</span> цэг дэх ранг гэдэг нь уламжлалын шугаман дүрслэл <span class="math inline">\(Df(x)\)</span>-ийн ранг; үүнийг <span class="math inline">\(\operatorname{rang}f(x)\)</span> гэж тэмдэглэнэ.</p>
+<p><strong>Теорем (рангийн теорем).</strong> <span class="math inline">\(f\in C^{(p)}(U;\mathbb R^n)\)</span> (<span class="math inline">\(p\geq1\)</span>) бөгөөд <span class="math inline">\(U\)</span>-ийн бүх цэгт ранг нь ижил <span class="math inline">\(k\)</span> байг. <span class="math inline">\(x_0\)</span> ба <span class="math inline">\(y_0=f(x_0)\)</span>-ийн орчимд <span class="math inline">\(C^{(p)}\)</span> диффеоморфизм болох координатын хувиргалтууд <span class="math inline">\(u=\varphi(x)\)</span>, <span class="math inline">\(v=\psi(y)\)</span> олдож, шинэ координатад дүрслэл <span class="math display">\[
+(u^1,\ldots,u^m)\longmapsto(v^1,\ldots,v^n)=(u^1,\ldots,u^k,0,\ldots,0)\tag{7}
+\]</span> каноник хэлбэртэй болно. Өөрөөр хэлбэл эх ба дүрийн координатыг тохируулбал тогтмол рангтай дүрслэл нь ранг <span class="math inline">\(k\)</span> шугаман дүрслэлийн хэлбэрт орно.</p>
+<p><strong>Баталгаа.</strong> Координат болон бүрэлдэхүүний дугаарыг сольж, <span class="math inline">\(Df(x_0)\)</span>-ийн зүүн дээд <span class="math inline">\(k\times k\)</span> минорыг тэг биш гэж үзэж болно. Эхлээд <span class="math inline">\(f\)</span>-ийг координатаар бичье: <span class="math display">\[
+y^1=f^1(x^1,\ldots,x^m),\quad\ldots,\quad y^n=f^n(x^1,\ldots,x^m).\tag{8}
+\]</span> Тэрхүү минор <span class="math inline">\(U\)</span>-д тасралтгүй чанараар тэг биш байхаар орчныг багасгана. Дараах хувиргалтыг тодорхойлъё: <span class="math display">\[
+u^i=f^i(x^1,\ldots,x^m)\ (i\le k),\qquad u^i=x^i\ (i&gt;k).\tag{9}
+\]</span> Түүний Якобианы детерминант сонгосон минортой тэнцүү тул урвуу дүрслэлийн теоремоор <span class="math inline">\(u=\varphi(x)\)</span> нь локал <span class="math inline">\(C^{(p)}\)</span> диффеоморфизм. <span class="math inline">\(g=f\circ\varphi^{-1}\)</span> гэвэл (8), (9)-өөс <span class="math display">\[
+y^i=u^i\ (i\le k),\qquad y^j=g^j(u^1,\ldots,u^m)\ (j&gt;k).\tag{10}
+\]</span> <span class="math inline">\(Dg\)</span>-ийн ранг <span class="math inline">\(k\)</span>. Якобиан нь эхний <span class="math inline">\(k\)</span> мөрөнд эхний <span class="math inline">\(k\)</span> багана нэгж матриц, бусад багана тэгтэй. Иймээс үлдсэн мөрүүдийн сүүлийн <span class="math inline">\(m-k\)</span> баганын элементүүд заавал тэг: <span class="math display">\[
+\frac{\partial g^j}{\partial u^i}(u)=0\qquad(i&gt;k,\ j&gt;k).
+\]</span> Орчныг гүдгэр бөмбөлөг болгон багасгавал үүнээс <span class="math inline">\(g^j\)</span> нь <span class="math inline">\(u^{k+1},\ldots,u^m\)</span>-ээс үл хамаарах нь гарна. Тиймээс <span class="math display">\[
+y^i=u^i\ (i\le k),\qquad y^j=g^j(u^1,\ldots,u^k)\ (j&gt;k).\tag{11}
+\]</span> Одоо дүрийн координатыг <span class="math display">\[
+v^i=y^i\ (i\le k),\qquad v^j=y^j-g^j(y^1,\ldots,y^k)\ (j&gt;k)\tag{12}
+\]</span> гэж сольё. Энэ хувиргалтын Якобиан блок гурвалжин, диагональ нь нэгж матриц тул детерминант нь <span class="math inline">\(1\)</span>; иймээс энэ нь мөн локал диффеоморфизм. (11), (12)-ыг харьцуулбал шинэ координатад <span class="math display">\[
+v^i=u^i\ (i\le k),\qquad v^j=0\ (j&gt;k).\tag{13}
+\]</span> Энэ нь (7) болохыг баталлаа. <span class="math inline">\(\square\)</span></p>
+<p><strong>Тэмдэглэл 1.</strong> Хэрэв <span class="math inline">\(f:U\to\mathbb R^n\)</span> дүрслэлийн ранг <span class="math inline">\(U\)</span>-ийн бүх цэгт <span class="math inline">\(n\)</span> байвал <span class="math inline">\(y_0=f(x_0)\)</span> нь <span class="math inline">\(f(U)\)</span>-ийн дотоод цэг. Үнэхээр, каноник координатад <span class="math inline">\(\psi\circ f\circ\varphi^{-1}\)</span> нь <span class="math inline">\((u^1,\ldots,u^m)\mapsto(u^1,\ldots,u^n)\)</span> болно. Иймээс <span class="math inline">\(u_0\)</span>-ийн орчны дүр <span class="math inline">\(v_0\)</span>-ийн орчинг агуулна; координатын диффеоморфизмээр буцаахад <span class="math inline">\(f(U)\)</span> нь <span class="math inline">\(y_0\)</span>-ийн орчинг агуулж байна.</p>
 </section>
 <section id="функцүүдийн-функциональ-хамаарал" class="level3" data-number="10.6.4">
 <h3 data-number="10.6.4" class="anchored" data-anchor-id="функцүүдийн-функциональ-хамаарал"><span class="header-section-number">10.6.4</span> 4. Функцүүдийн функциональ хамаарал</h3>
