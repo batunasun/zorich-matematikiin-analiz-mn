@@ -333,21 +333,25 @@ M=\int_Ddm,\qquad r_M=\frac1M\int_Dr\,dm
 <p>Хевисайдын шаталсан функцийг <span class="math display">\[
 H(x)=\begin{cases}0,&amp;x&lt;0,\\1,&amp;x\geq0\end{cases}
 \]</span> гэж өгье. Риман–Стилтьесийн нийлбэрээс, <span class="math inline">\(f\)</span> нь <span class="math inline">\(0\)</span> дээр тасралтгүй үед <span class="math display">\[
-\int_a^bf(x)\,dH(x)=\begin{cases}f(0),&amp;a&lt;0\leq b,\\0,&amp;0\notin(a,b]\end{cases}
+\int_a^bf(x)\,dH(x)=\begin{cases}f(0),&amp;a&lt;0\leq b,\\0,&amp;0\notin(a,b]\end{cases}.\tag{2}
 \]</span> гарна. Тасралтын цэг <span class="math inline">\(f\)</span> ба <span class="math inline">\(H\)</span>-д давхцахад нийлбэр хязгааргүй утгын сонголтоос хамаарч болох тул интеграл оршихгүй тохиолдол гарна. Хязгаарлагдмал мужийн гадна тэг болдог, тасралтгүй <span class="math inline">\(\varphi\)</span>-ийн хувьд <span class="math display">\[
-\int_{\mathbb R}\varphi(x)\,dH(x)=\varphi(0).
+\int_{\mathbb R}\varphi(x)\,dH(x)=\varphi(0).\tag{3}
 \]</span></p>
 <p>Диракийн <span class="math inline">\(\delta\)</span>-функцийг эвристик байдлаар эх цэгээс бусад газар тэг, <span class="math inline">\(0\)</span> дээр хязгааргүй нягттай боловч <span class="math display">\[
 \int_\alpha^\beta\delta(x)\,dx=1\quad(\alpha&lt;0&lt;\beta),
 \qquad \int_\alpha^\beta\delta(x)\,dx=0\quad(0\notin[\alpha,\beta])
 \]</span> гэж дүрсэлдэг. <span class="math inline">\(\varphi\)</span> нь <span class="math inline">\(0\)</span> дээр тасралтгүй бол жижиг орчинд бараг тогтмол байдаг тул <span class="math display">\[
-\int_{\mathbb R}\varphi(x)\delta(x)\,dx=\varphi(0).
-\]</span> Иймээс эвристик утгаар <span class="math inline">\(H'=\delta\)</span>. Гэвч <span class="math inline">\(\delta\)</span> нь уламжлалт утгаар Риманаар интегралчлагдах функц биш.</p>
+\int_{\mathbb R}\varphi(x)\delta(x)\,dx=\varphi(0).\tag{4}
+\]</span> Иймээс эвристик утгаар <span class="math display">\[
+H'(x)=\delta(x).\tag{5}
+\]</span> Гэвч <span class="math inline">\(\delta\)</span> нь уламжлалт утгаар Риманаар интегралчлагдах функц биш; эвристик байдлаар <span class="math inline">\(H'(x)\)</span> нь <span class="math inline">\(x\ne0\)</span> үед <span class="math inline">\(0\)</span>, <span class="math inline">\(x=0\)</span> дээр хязгааргүй гэж тайлбарлаж болно.</p>
 <p>Үүнийг зөв тодорхойлох нэг арга нь функцийг бусад функцэд үйлчлэх шугаман функционалаар нь авч үзэх явдал. Интегралчлагдах <span class="math inline">\(f\)</span> функцэд <span class="math display">\[
-A_f(\varphi)=\int_{\mathbb R}f(x)\varphi(x)\,dx
-\]</span> гэж функционал харгалзуулъя. Энд <span class="math inline">\(\varphi\)</span> нь гөлгөр, хязгаарлагдмал мужийн гадна тэг болдог туршилтын функц. Ийм функционал <span class="math inline">\(f\)</span>-ийн утгыг бүх тасралтгүй цэг дээр сэргээхэд хангалттай. Функцээс үүссэн функционалыг регуляр, харин интегралчлагдах ердийн функцээр ингэж илэрхийлэх боломжгүйг сингуляр функционал гэнэ.</p>
+A_f(\varphi)=\int_a^bf(x)\varphi(x)\,dx.\tag{6}
+\]</span> гэж функционал харгалзуулъя. Энд <span class="math inline">\(\varphi\)</span> нь гөлгөр, завсрын төгсгөлийн орчимд тэг болдог туршилтын функц. Ийм функционал <span class="math inline">\(f\)</span>-ийн утгыг бүх тасралтгүй цэг дээр сэргээхэд хангалттай. Функцээс үүссэн функционалыг регуляр, харин интегралчлагдах ердийн функцээр ингэж илэрхийлэх боломжгүйг сингуляр функционал гэнэ. <span class="math inline">\(f\)</span>, <span class="math inline">\(\varphi\)</span>-г <span class="math inline">\([a,b]\)</span>-ээс гадна тэгээр үргэлжлүүлбэл <span class="math display">\[
+A_f(\varphi)=\int_{\mathbb R}f(x)\varphi(x)\,dx.\tag{7}
+\]</span> болно.</p>
 <p>Хевисайдын функцийн интегралаас үүссэн функционал нь <span class="math display">\[
-A_\delta(\varphi)=\int_{\mathbb R}\varphi(x)\,dH(x)=\varphi(0)
+A_\delta(\varphi)=\int_{\mathbb R}\varphi(x)\,dH(x)=\varphi(0).\tag{3}
 \]</span> байна. Ийм төрлийн шугаман функционалуудыг ерөнхий функц гэж үзэхэд дельта-функц ердийн функц биш гэдэг зөрчил арилна.</p>
 <p>Интегралын дундаж <span class="math display">\[
 \frac1{2\varepsilon}\int_{x-\varepsilon}^{x+\varepsilon}f(t)\,dt
@@ -361,10 +365,12 @@ A_\delta(\varphi)=\int_{\mathbb R}\varphi(x)\,dH(x)=\varphi(0)
 M_n=\int_a^b x^n\,dm(x)
 \]</span> нь <span class="math inline">\(n\)</span>-р эрэмбийн момент. <span class="math inline">\(M_0\)</span> нийт масс; <span class="math inline">\(M_1/M_0\)</span> массын төвийн координат. Магадлалын онолд <span class="math inline">\(M_1\)</span> нь санамсаргүй хэмжигдэхүүний математик дундаж, <span class="math inline">\(M_2\)</span> (дундаж тэг үед) дисперс; механикт хоёрдугаар момент инерцийн момент болно. Моментоор тархалтыг сэргээх нь моментын онолын нэг бодлого.</p>
 <p>Ерөнхий функционал <span class="math inline">\(A\)</span>-ийн уламжлалыг туршилтын функцээр тодорхойлъё: <span class="math display">\[
-A'(\varphi):=-A(\varphi').
+A'(\varphi):=-A(\varphi').\tag{9}
+\]</span> Функционалын <span class="math inline">\(\varphi\)</span>-д үйлчлэхийг заримдаа <span class="math inline">\(A(\varphi)\)</span>-ийн оронд хосын тэмдэглэгээгээр <span class="math inline">\(\langle A,\varphi\rangle\)</span> гэж бичнэ. Энэ нь хос хувьсагчийн аль алинд шугаман чанарыг илтгэнэ. (9)-ийн дагуу ерөнхий функцийн уламжлал <span class="math display">\[
+\langle A',\varphi\rangle:=-\langle A,\varphi'\rangle.\tag{10}
 \]</span> Хэрэв <span class="math inline">\(A=A_f\)</span> нь гөлгөр <span class="math inline">\(f\)</span>-ээс үүссэн регуляр функционал бол хэсэгчлэн интегралчилж, <span class="math display">\[
 A_f'(\varphi)=\int_{\mathbb R}f'(x)\varphi(x)\,dx
-=-\int_{\mathbb R}f(x)\varphi'(x)\,dx
+=-\int_{\mathbb R}f(x)\varphi'(x)\,dx.\tag{8}
 \]</span> гэж гарна. Энд туршилтын функц төгсгөлийн орчимд тэг тул хилийн гишүүн арилна. Иймд энэ тодорхойлолт уламжлалт уламжлалтай нийцнэ.</p>
 <p>Дельтагийн функционал <span class="math inline">\(\delta(\varphi)=\varphi(0)\)</span> учраас <span class="math display">\[
 \delta'(\varphi)=-\varphi'(0),\qquad
@@ -372,8 +378,8 @@ A_f'(\varphi)=\int_{\mathbb R}f'(x)\varphi(x)\,dx
 \delta^{(n)}(\varphi)=(-1)^n\varphi^{(n)}(0).
 \]</span> Хевисайдын хувьд <span class="math display">\[
 H'(\varphi)=-\int_0^{\infty}\varphi'(x)\,dx=\varphi(0)=\delta(\varphi),
-\]</span> тэгэхээр ерөнхий функцийн утгаар <span class="math inline">\(H'=\delta\)</span>. Энэ аргаар сингуляр объектуудыг уламжлах боломжтой.</p>
-<p>Эцэст нь <span class="math inline">\(X\)</span> шугаман орон зай, <span class="math inline">\(X^*\)</span> түүний хос орон зай байг. <span class="math inline">\(x\in X\)</span> бүр <span class="math inline">\(X^*\)</span> дээрх <span class="math inline">\(x^*(x)\)</span> шугаман үйлчлэлээр дамжин <span class="math inline">\(X^{**}\)</span>-ийн элемент болно. Төгсгөлөг хэмжээст үед <span class="math inline">\(X\cong X^{**}\)</span>; ерөнхий тохиолдолд дүрслэл бүх <span class="math inline">\(X^{**}\)</span>-ийг дүүргэхгүй. Ердийн функцүүдээс үүсэх регуляр функционалууд ерөнхий функцийн зөвхөн нэг хэсэг байдгийн хийсвэр шалтгаан энэ юм.</p>
+\]</span> тэгэхээр ерөнхий функцийн утгаар <span class="math inline">\(H'=\delta\)</span>. Ерөнхий функц бүр хязгааргүй олон удаа уламжлагдана. Энэ аргаар ердийн функцэд хийх боломжгүй сингуляр объектуудыг ч уламжлах боломжтой.</p>
+<p>Эцэст нь <span class="math inline">\(X\)</span> шугаман орон зай, <span class="math inline">\(X^*\)</span> түүний хос орон зай байг. <span class="math inline">\(x\in X\)</span> бүр <span class="math inline">\(X^*\)</span> дээрх <span class="math inline">\(x^*(x)\)</span> шугаман үйлчлэлээр дамжин <span class="math inline">\(X^{**}\)</span>-ийн элемент болно. Төгсгөлөг хэмжээст үед <span class="math inline">\(X\cong X^{**}\)</span>; ерөнхий тохиолдолд дүрслэл бүх <span class="math inline">\(X^{**}\)</span>-ийг дүүргэхгүй. Ердийн функцүүдээс үүсэх регуляр функционалууд ерөнхий функцийн зөвхөн нэг хэсэг байдгийн хийсвэр шалтгаан энэ юм. Мөн <span class="math inline">\(C[a,b]\)</span> тасралтгүй функцийн орон зай дээрх дурын тасралтгүй шугаман функционалыг тохирох <span class="math inline">\(g\)</span> функцээр <span class="math inline">\(\int_a^b\varphi(x)\,dg(x)\)</span> Стилтьесийн интеграл хэлбэрээр илэрхийлж болно.</p>
 
 
 </section>
