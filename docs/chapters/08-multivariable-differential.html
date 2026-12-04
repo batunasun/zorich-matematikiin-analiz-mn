@@ -279,8 +279,7 @@ window.Quarto = {
   <li><a href="#шугаман-дүрслэл-ба-матриц" id="toc-шугаман-дүрслэл-ба-матриц" class="nav-link" data-scroll-target="#шугаман-дүрслэл-ба-матриц"><span class="header-section-number">10.1.2</span> 2. Шугаман дүрслэл ба матриц</a></li>
   <li><a href="#норм-ба-евклидийн-бүтэц" id="toc-норм-ба-евклидийн-бүтэц" class="nav-link" data-scroll-target="#норм-ба-евклидийн-бүтэц"><span class="header-section-number">10.1.3</span> 3. Норм ба Евклидийн бүтэц</a></li>
   <li><a href="#цэг-дэх-дифференциалчлагдах-чанар" id="toc-цэг-дэх-дифференциалчлагдах-чанар" class="nav-link" data-scroll-target="#цэг-дэх-дифференциалчлагдах-чанар"><span class="header-section-number">10.1.4</span> 1. Цэг дэх дифференциалчлагдах чанар</a></li>
-  <li><a href="#якобийн-матриц" id="toc-якобийн-матриц" class="nav-link" data-scroll-target="#якобийн-матриц"><span class="header-section-number">10.1.5</span> 3. Якобийн матриц</a></li>
-  <li><a href="#дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" id="toc-дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="nav-link" data-scroll-target="#дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.1.6</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</a></li>
+  <li><a href="#дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" id="toc-дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="nav-link" data-scroll-target="#дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.1.5</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</a></li>
   </ul></li>
   <li><a href="#дифференциалчлах-үндсэн-дүрмүүд" id="toc-дифференциалчлах-үндсэн-дүрмүүд" class="nav-link" data-scroll-target="#дифференциалчлах-үндсэн-дүрмүүд"><span class="header-section-number">10.2</span> §3. Дифференциалчлах үндсэн дүрмүүд</a>
   <ul class="collapse">
@@ -452,32 +451,61 @@ df(x)=f'(x):T_x\mathbb R^m\longrightarrow T_{f(x)}\mathbb R^n.
 <blockquote class="blockquote">
 <p>Эшлэлийн зүүлт: Нэг хувьсагчийн тохиолдолтой адил <span class="math inline">\(L(x)(h)\)</span>-ийн оронд <span class="math inline">\(L(x)h\)</span> гэж бичнэ. Мөн энэ тодорхойлолтод <span class="math inline">\(\mathbb R^m\)</span>, <span class="math inline">\(\mathbb R^n\)</span>-д §1-д өгсөн нормыг авсан гэж үзнэ. ### 2. Хэсэгчилсэн уламжлал ба дифференциал</p>
 </blockquote>
-<p><span class="math inline">\(x=(x^1,\ldots,x^m)\)</span> дотоод цэг байг. Дифференциалчлагдах чанараас <span class="math display">\[
-f(x+h)-f(x)=a_i(x)h^i+o(h)
-\]</span> гарна. Зөвхөн <span class="math inline">\(i\)</span>-р координатыг өөрчилсөн <span class="math inline">\(h=h^ie_i\)</span> үед энэ нь тухайн координатын дагуух нэг хувьсагчийн уламжлалыг өгнө: <span class="math display">\[
-\frac{\partial f}{\partial x^i}(x)=\lim_{h^i\to0}\frac{f(x+h^ie_i)-f(x)}{h^i}=a_i(x).
-\]</span> Үүнийг <span class="math inline">\(i\)</span>-р хувьсагчаар авсан хэсэгчилсэн уламжлал гэнэ. Тэгэхээр дифференциал <span class="math display">\[
-df(x)h=\sum_{i=1}^m\frac{\partial f}{\partial x^i}(x)h^i,
-\qquad
-df(x)=\sum_{i=1}^m\frac{\partial f}{\partial x^i}(x)\,dx^i.
-\]</span> Жишээ нь <span class="math inline">\(f(u,v)=u^3+v^2\sin u\)</span> үед <span class="math display">\[
-\frac{\partial f}{\partial u}=3u^2+v^2\cos u,\qquad \frac{\partial f}{\partial v}=2v\sin u.
-\]</span> Жишээлбэл, <span class="math inline">\(f(x,y,z)=\arctan(xy^2)+e^z\)</span> үед <span class="math display">\[
-f_x=\frac{y^2}{1+x^2y^4},\qquad f_y=\frac{2xy}{1+x^2y^4},\qquad f_z=e^z.
+<p><span class="math inline">\(f(x)=(f^1(x),\ldots,f^n(x))\)</span>, <span class="math inline">\(L(x)h=(L^1(x)h,\ldots,L^n(x)h)\)</span> гэж координатаар бичвэл дифференциалчлагдах чанарын тодорхойлолт нь <span class="math display">\[
+f^i(x+h)-f^i(x)=L^i(x)h+\alpha^i(x;h),\qquad i=1,\ldots,n,\tag{2}
+\]</span> гэсэн <span class="math inline">\(n\)</span> скаляр тэнцэтгэлтэй адил. Энд <span class="math inline">\(L^i(x):\mathbb R^m\to\mathbb R\)</span> нь шугаман, <span class="math inline">\(\alpha^i(x;h)=o(h)\)</span> байна.</p>
+<p><strong>Теорем 1.</strong> <span class="math inline">\(f:E\to\mathbb R^n\)</span>, <span class="math inline">\(E\subset\mathbb R^m\)</span> дүрслэл <span class="math inline">\(x\in E\)</span> цэгт дифференциалчлагдана гэдэг нь координатын бүх <span class="math inline">\(f^i:E\to\mathbb R\)</span> функц тухайн цэгт дифференциалчлагдахтай адил. Үнэхээр, вектор тэнцэтгэл нь координатын (2) тэнцэтгэлүүдтэй эквивалент. Иймээс вектор дүрслэлийн дифференциалыг олохын тулд координатын функц бүрийн дифференциалыг олоход хангалттай.</p>
+<p>Одоо <span class="math inline">\(f:E\to\mathbb R\)</span> скаляр функц, <span class="math inline">\(x\in E\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг байг. Дараах хэсэгт голдуу <span class="math inline">\(E\)</span>-г <span class="math inline">\(\mathbb R^m\)</span>-ийн муж гэж үзнэ. <span class="math inline">\(x\)</span> дотоод цэг учир хангалттай бага <span class="math inline">\(h\)</span> бүрд <span class="math inline">\(x+h\in E\)</span>. Шугаман <span class="math inline">\(L(x)h\)</span>-ийг координатаар <span class="math inline">\(a_1(x)h^1+\cdots+a_m(x)h^m\)</span> гэж бичвэл дифференциалчлагдах чанар <span class="math display">\[
+f(x+h)-f(x)=a_1(x)h^1+\cdots+a_m(x)h^m+o(h)\quad(h\to0)\tag{3}
+\]</span> болно. Өөрөөр хэлбэл, <span class="math display">\[
+\begin{aligned}
+f(x^1+h^1,\ldots,x^m+h^m)-f(x^1,\ldots,x^m)
+={}&amp;a_1(x)h^1+\cdots+a_m(x)h^m+o(h),\\
+&amp;h\to0.
+\end{aligned}\tag{4}
+\]</span> Энд <span class="math inline">\(a_1(x),\ldots,a_m(x)\)</span> нь <span class="math inline">\(x\)</span> цэгээс хамаарах бодит тоонууд. Тэдгээрийг олохын тулд ерөнхий <span class="math inline">\(h\)</span>-ийн оронд <span class="math inline">\(h=h^ie_i\)</span> буюу зөвхөн <span class="math inline">\(i\)</span>-р координатыг өөрчилсөн шилжилт авъя. Евклидийн нормд <span class="math inline">\(\|h^ie_i\|=|h^i|\)</span>, тэгэхээр (4)-өөс <span class="math display">\[
+\begin{aligned}
+&amp;f(x^1,\ldots,x^{i-1},x^i+h^i,x^{i+1},\ldots,x^m)-f(x^1,\ldots,x^m)\\
+&amp;\hspace{38mm}=a_i(x)h^i+o(h^i),\qquad h^i\to0.
+\end{aligned}\tag{5}
+\]</span> Иймээс бусад хувьсагчийг тогтмол байлгахад <span class="math inline">\(i\)</span>-р хувьсагчийн функц <span class="math inline">\(x^i\)</span> дээр уламжлалтай бөгөөд <span class="math display">\[
+a_i(x)=\lim_{h^i\to0}\frac{f(x^1,\ldots,x^{i-1},x^i+h^i,x^{i+1},\ldots,x^m)-f(x^1,\ldots,x^m)}{h^i}.\tag{6}
+\]</span> Энэ хязгаарыг <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(x=(x^1,\ldots,x^m)\)</span> цэг дэх <span class="math inline">\(x^i\)</span> хувьсагчаар авсан <strong>хэсэгчилсэн уламжлал</strong> гэнэ. Түүнийг <span class="math inline">\(\partial f(x)/\partial x^i\)</span>, <span class="math inline">\(\partial_i f(x)\)</span>, <span class="math inline">\(D_i f(x)\)</span>, эсвэл <span class="math inline">\(f'_{x^i}(x)\)</span> гэж тэмдэглэнэ.</p>
+<p><strong>Жишээ 1.</strong> <span class="math inline">\(f(u,v)=u^3+v^2\sin u\)</span> бол <span class="math display">\[
+\frac{\partial f}{\partial u}(u,v)=3u^2+v^2\cos u,\qquad
+\frac{\partial f}{\partial v}(u,v)=2v\sin u.
 \]</span></p>
-</section>
-<section id="якобийн-матриц" class="level3" data-number="10.1.5">
-<h3 data-number="10.1.5" class="anchored" data-anchor-id="якобийн-матриц"><span class="header-section-number">10.1.5</span> 3. Якобийн матриц</h3>
+<p><strong>Жишээ 2.</strong> <span class="math inline">\(f(x,y,z)=\arctan(xy^2)+e^z\)</span> бол <span class="math display">\[
+\frac{\partial f}{\partial x}=\frac{y^2}{1+x^2y^4},\qquad
+\frac{\partial f}{\partial y}=\frac{2xy}{1+x^2y^4},\qquad
+\frac{\partial f}{\partial z}=e^z.
+\]</span></p>
+<p><strong>Теорем 2.</strong> Дифференциалчлагдах скаляр функцийн бүх хэсэгчилсэн уламжлал оршин бөгөөд дифференциал нь тэдгээрээр нэг утгатай тодорхойлогдоно: <span class="math display">\[
+df(x)h=\frac{\partial f}{\partial x^1}(x)h^1+\cdots+\frac{\partial f}{\partial x^m}(x)h^m.\tag{7}
+\]</span> Давтагдсан доод ба дээд индексээр нийлбэр авах дүрмээр үүнийг <span class="math display">\[
+df(x)h=\partial_i f(x)h^i\tag{8}
+\]</span> гэж товчилж болно.</p>
+<p><strong>Жишээ 3.</strong> Жишээ 2-ын <span class="math inline">\(f\)</span> функц <span class="math inline">\((0,1,0)\)</span> цэгт дифференциалчлагдана гэж үзвэл тухайн цэгт <span class="math inline">\(f_x=1\)</span>, <span class="math inline">\(f_y=0\)</span>, <span class="math inline">\(f_z=1\)</span>. Тэгэхээр <span class="math display">\[
+df(0,1,0)h=h^1+h^3,
+\]</span> мөн дифференциалчлагдах чанараар <span class="math display">\[
+\arctan\!\bigl(h^1(1+h^2)^2\bigr)+e^{h^3}=1+h^1+h^3+o(h),\qquad h\to0.
+\]</span> Энэ жишээнд дифференциалчлагдахыг одоохондоо таамагласан; түүнийг дараа нь мэдэж болохыг эхэд тэмдэглэсэн.</p>
+<p><strong>Жишээ 4.</strong> <span class="math inline">\(\pi_i(x)=x^i\)</span> буюу цэгийг <span class="math inline">\(i\)</span>-р координатад нь буулгах координатын функцийг авч үзье. Тэгвэл <span class="math display">\[
+\Delta\pi_i(x;h)=(x^i+h^i)-x^i=h^i,
+\]</span> иймээс нэмэгдэл өөрөө <span class="math inline">\(h\)</span>-ийн шугаман функц бөгөөд <span class="math inline">\(d\pi_i(x)h=h^i\)</span>. Энэ шугаман дүрслэл <span class="math inline">\(x\)</span>-ээс хамаарахгүй. Координатын функцийг <span class="math inline">\(x^i(x)\)</span> гэж бичвэл <span class="math inline">\(dx^i(x)h=dx^i h=h^i\)</span>. Үүнийг (8)-тай нэгтгэвэл дурын скаляр функцийн дифференциалыг аргументийн координатуудын дифференциалын шугаман хослолоор <span class="math display">\[
+df(x)=\partial_i f(x)\,dx^i
+=\frac{\partial f}{\partial x^1}(x)\,dx^1+\cdots+\frac{\partial f}{\partial x^m}(x)\,dx^m\tag{9}
+\]</span> гэж бичиж болно. Үнэхээр, <span class="math inline">\(h\in T_x\mathbb R^m\)</span> бүрд <span class="math inline">\(df(x)h=\partial_i f(x)h^i=\partial_i f(x)dx^i h\)</span> байна. ### 3. Якобийн матриц</p>
 <p><span class="math inline">\(f=(f^1,\ldots,f^n):E\to\mathbb R^n\)</span> дифференциалчлагдах үед координатын дифференциалууд нийлж <span class="math display">\[
 df(x)h=\begin{pmatrix}
 \partial f^1/\partial x^1&amp;\cdots&amp;\partial f^1/\partial x^m\\
 \vdots&amp;&amp;\vdots\\
 \partial f^n/\partial x^1&amp;\cdots&amp;\partial f^n/\partial x^m
-\end{pmatrix}h
+\end{pmatrix}h\tag{10}
 \]</span> болно. Хэсэгчилсэн уламжлалуудын энэ хүснэгтийг Якобийн матриц гэдэг; квадрат тохиолдолд түүний тодорхойлогчийг Якобиан гэж нэрлэх нь бий. Энэ матриц нь дифференциал шугаман дүрслэлийн координатын бичлэг.</p>
 </section>
-<section id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="level3" data-number="10.1.6">
-<h3 data-number="10.1.6" class="anchored" data-anchor-id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.1.6</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</h3>
+<section id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="level3" data-number="10.1.5">
+<h3 data-number="10.1.5" class="anchored" data-anchor-id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.1.5</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</h3>
 <p>Дифференциалчлагдах функц тасралтгүй: <span class="math inline">\(L(x)h=O(h)\)</span> тул нэмэгдлийн шугаман хэсэг болон үлдэгдэл хоёулаа тэг рүү очно. Эсрэг нь үнэн биш. Мөн хэсэгчилсэн уламжлалууд оршин байх нь дифференциалчлагдахыг батлахгүй.</p>
 <p>Жишээлбэл, <span class="math inline">\(f(x,y)=xy/(x^2+y^2)\)</span> <span class="math inline">\((x,y)\ne(0,0)\)</span>, <span class="math inline">\(f(0,0)=0\)</span> функцийн хоёр хэсэгчилсэн уламжлал эх цэгт оршин, хоёулаа тэг боловч <span class="math inline">\(y=x\)</span> чиглэлд <span class="math inline">\(f=1/2\)</span> тул функц тасралтгүй ч биш, дифференциалчлагдахгүй. Харин тасралтгүй хэсэгчилсэн уламжлалын хангалттай нөхцөлийг дараагийн хэсгүүдэд батална.</p>
 <p>Эхэд өгсөн өөр жишээ нь <span class="math display">\[
