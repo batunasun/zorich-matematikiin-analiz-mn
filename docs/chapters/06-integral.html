@@ -895,7 +895,23 @@ xy\leq\frac{x^p}{p}+\frac{y^q}{q}
 \int_A^bf(x)\,dx:=\lim_{a\to A+0}\int_a^bf(x)\,dx,
 \qquad
 \int_{-\infty}^bf(x)\,dx:=\lim_{a\to-\infty}\int_a^bf(x)\,dx.
-\]</span> Эдгээр тодорхойлолт нь интегралын төгсгөлд функц хязгааргүй болох эсвэл завсар өөрөө хязгааргүй үргэлжлэх тохиолдлыг хамарна. —</p>
+\]</span> Эдгээр тодорхойлолт нь интегралын төгсгөлд функц хязгааргүй болох эсвэл завсар өөрөө хязгааргүй үргэлжлэх тохиолдлыг хамарна.</p>
+<p>Хоёр загвар жишээ нь <span class="math display">\[
+\int_0^1\frac{dx}{x^\alpha}=\frac1{1-\alpha}\quad(\alpha&lt;1),\qquad
+\int_{-\infty}^0e^x\,dx=1.
+\]</span> Эхнийхэд <span class="math inline">\(\int_a^1x^{-\alpha}dx\)</span>-г <span class="math inline">\(a\downarrow0\)</span>, хоёр дахьд <span class="math inline">\(\int_a^0e^xdx\)</span>-г <span class="math inline">\(a\to-\infty\)</span> гэж хязгаар авсан. Эдгээр хоёр онцгой тохиолдлыг нэгтгэхийн тулд <span class="math inline">\([a,\omega[\)</span>, энд <span class="math inline">\(\omega\)</span> төгсгөлөг эсвэл <span class="math inline">\(+\infty\)</span>, завсарт локал интегралчлагдах <span class="math inline">\(f\)</span>-д <span class="math display">\[
+\int_a^\omega f(x)\,dx:=\lim_{b\to\omega-}\int_a^bf(x)\,dx
+\]</span> гэж авна; зөвхөн энэ хязгаар орших үед интеграл тодорхойлогдоно.</p>
+<p><strong>Үндсэн үйлдлүүд.</strong> Төгсгөлөг онцгой зааг дээр функц хязгаарлагдмал бөгөөд Риман интегралчлагдвал ердийн интеграл ба хязгаарын аргаар тодорхойлсон интеграл ижил. Хэрэв <span class="math inline">\(\lambda_1,\lambda_2\)</span> тогтмол бол нийлэлт байгаа тохиолдолд <span class="math display">\[
+\int_a^\omega(\lambda_1f+\lambda_2g)=\lambda_1\int_a^\omega f+\lambda_2\int_a^\omega g.
+\]</span> Мөн дотоод <span class="math inline">\(c&lt;\omega\)</span> цэгт <span class="math display">\[
+\int_a^\omega f=\int_a^cf+\int_c^\omega f.
+\]</span> Иймээс эхний төгсгөлөг хэсгийг хасахад нийлэлт өөрчлөгдөхгүй. Хатуу монотон гөлгөр <span class="math inline">\(x=\varphi(t)\)</span> солилтод эхлээд төгсгөлөг тасархай завсарт ердийн солилтын томьёо хэрэглээд, онцгой хил рүү хязгаар авснаар <span class="math display">\[
+\int_a^\omega f(x)\,dx=\int_\alpha^\gamma f(\varphi(t))\varphi'(t)\,dt
+\]</span> гарна, энд <span class="math inline">\(\varphi(\alpha)=a\)</span>, <span class="math inline">\(\varphi(t)\to\omega\)</span> үед <span class="math inline">\(t\to\gamma-\)</span>.</p>
+<p>Хэсэгчлэн интегралчлахад <span class="math inline">\(f,g\in C^1[a,\omega[\)</span> ба <span class="math inline">\(\lim_{x\to\omega-}f(x)g(x)\)</span> оршвол <span class="math inline">\(fg'\)</span> ба <span class="math inline">\(f'g\)</span> нь зэрэг нийлнэ эсвэл зэрэг сарнина. Нийлсэн үед <span class="math display">\[
+\int_a^\omega fg'=\lim_{x\to\omega-}f(x)g(x)-f(a)g(a)-\int_a^\omega f'g.
+\]</span> Энэ нь тасархай <span class="math inline">\([a,b]\)</span> завсарт ердийн хэсэгчлэн интегралчлах томьёо хэрэглээд <span class="math inline">\(b\to\omega-\)</span> гэж авахад гарна. —</p>
 </section>
 <section id="хязгаар-төгсгөлд-хязгааргүй-болох-жишээ" class="level3" data-number="8.6.2">
 <h3 data-number="8.6.2" class="anchored" data-anchor-id="хязгаар-төгсгөлд-хязгааргүй-болох-жишээ"><span class="header-section-number">8.6.2</span> 2. Хязгаар төгсгөлд хязгааргүй болох жишээ</h3>
@@ -911,6 +927,9 @@ F(b)=\int_a^bf(x)\,dx
 \]</span> функц хилд төгсгөлөг хязгаартай байх нь завсарлагатай интеграл нийлэхтэй адил. Иймээс Кошигийн шалгуур: <span class="math display">\[
 \forall\varepsilon&gt;0\;\exists B&lt;\omega:\quad b_1,b_2&gt;B\Longrightarrow\left|\int_{b_1}^{b_2}f(x)\,dx\right|&lt;\varepsilon.
 \]</span> Энэ нь <span class="math inline">\(F(b)\)</span> функцийн хязгаар орших Кошигийн шалгуурыг интегралын аддитив чанараар бичсэн хэлбэр юм.</p>
+<p>Учир нь <span class="math inline">\(F(b)=\int_a^bf\)</span> гэвэл аддитив чанараас <span class="math inline">\(\int_{b_1}^{b_2}f=F(b_2)-F(b_1)\)</span>. Иймээс сүүлчийн нөхцөл нь яг <span class="math inline">\(F(b)\)</span> функц <span class="math inline">\(b\to\omega-\)</span> үед хязгаартай байх Кошийн шалгуур мөн. Бас <span class="math display">\[
+\left|\int_{b_1}^{b_2}f(x)\,dx\right|\leq\int_{b_1}^{b_2}|f(x)|\,dx
+\]</span> тул <span class="math inline">\(\int|f|\)</span> нийлбэл <span class="math inline">\(\int f\)</span> нийлнэ.</p>
 </section>
 </section>
 <section id="завсарлагатай-интеграл-int_aomega-f-абсолют-нийлнэ-гэдэг-нь-int_aomegaf-нийлнэ-гэсэн-үг.-интегралын-абсолют-үнэлгээнээс-абсолют-нийлэлт-нь-нийлэлтийг-дагуулна." class="level2" data-number="8.7">
@@ -920,6 +939,9 @@ F(b)=\int_a^bf(x)\,dx
 <p><span class="math inline">\(f\geq0\)</span> байхад <span class="math inline">\(F(b)=\int_a^bf\)</span> монотон өснө. Тэгэхээр эерэг функцийн завсарлагатай интеграл нийлэх нь <span class="math inline">\(F\)</span> хязгаарлагдмал байхтай адил. Үүнээс интегралын шалгуур гарна: <span class="math inline">\(f\)</span> үл сөрөг, буурах бол <span class="math inline">\(\sum_{n=1}^\infty f(n)\)</span> ба <span class="math inline">\(\int_1^\infty f(x)\,dx\)</span> зэрэг нийлнэ эсвэл зэрэг сарнина. Учир нь <span class="math display">\[
 f(n+1)\leq\int_n^{n+1}f(x)\,dx\leq f(n).
 \]</span> Ингэснээр <span class="math inline">\(\sum n^{-\alpha}\)</span> зөвхөн <span class="math inline">\(\alpha&gt;1\)</span> үед нийлдэг нь интегралын шалгууртай нэг утгатай болно.</p>
+<p>Интегралын шалгуурын нийлбэр үнэлгээг ил тод бичвэл <span class="math display">\[
+\sum_{n=1}^{k}f(n+1)\leq\int_1^{k+1}f(x)\,dx\leq\sum_{n=1}^{k}f(n).
+\]</span> Энэ хоёр цувааны хэсэгчилсэн нийлбэр нэг гишүүнээр л зөрүүтэй, интегралын хэсэгчилсэн утгууд өснө. Иймээс тэдгээрийн аль нэг хязгаарлагдмал байх нь нөгөөгийнх нь хязгаарлагдмал байдалтай адил; улмаар цуваа, интеграл зэрэг нийлнэ эсвэл зэрэг сарнина.</p>
 <p>Харьцуулалтын шалгуур: <span class="math inline">\(0\leq f(x)\leq g(x)\)</span> үед <span class="math inline">\(\int_a^\omega g\)</span> нийлбэл <span class="math inline">\(\int_a^\omega f\)</span> нийлнэ; <span class="math inline">\(\int_a^\omega f\)</span> сарнивал <span class="math inline">\(\int_a^\omega g\)</span> сарнина. Хэрэв хоёр үл сөрөг функц хангалттай ойр утгын харьцаатай, тухайлбал <span class="math inline">\(c_1f\leq g\leq c_2f\)</span> (<span class="math inline">\(c_1,c_2&gt;0\)</span>) бол интегралууд зэрэг нийлж эсвэл зэрэг сарнина.</p>
 <p>Жишээ болгон <span class="math inline">\(\int_1^\infty\sqrt{x}/(1+x^2)\,dx\)</span> нь <span class="math inline">\(x^{-3/2}\)</span>-тай адил эрэмбэтэй тул нийлнэ; <span class="math inline">\(\int_1^\infty\cos x/x^2\,dx\)</span> абсолют нийлнэ; <span class="math inline">\(\int_1^\infty e^{-x^2}\,dx\)</span> нь экспоненциалтай харьцуулснаар нийлнэ; <span class="math inline">\(\int_1^\infty dx/\ln x\)</span> сарнина. <span class="math inline">\(\int_0^{\pi/2}\ln(\sin x)\,dx\)</span>, эллипсийн канон интеграл, дүүжингийн хугацааны интеграл зэрэг нь төгсгөлдөө язгуур эсвэл логарифмын өсөлттэй байсан ч нийлж болохыг локал асимптотикоор шалгана.</p>
 </section>
