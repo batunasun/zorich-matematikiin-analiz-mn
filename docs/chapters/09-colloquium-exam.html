@@ -335,7 +335,7 @@ window.Quarto = {
 \lim_{x\to\infty}\left(e\left(1+\frac1x\right)^{-x}\right)^x.
 \]</span></p></li>
 <li><p>Дараах функцүүдийн графикийн бүдүүвч зур: <span class="math display">\[
-\log_{\cos x}(\sin x),\qquad \arctan\!\left(\frac{x^3(1-x)}{(1+x)^2}\right).
+\log_{\cos x}(\sin x),\qquad \arctan\!\left(\frac{x^3}{(1-x)(1+x)^2}\right).
 \]</span></p></li>
 </ol>
 </section>
@@ -376,7 +376,7 @@ s_\alpha=\left(\frac{x_1^\alpha+\cdots+x_n^\alpha}{n}\right)^{1/\alpha}
 <li><p><span class="math inline">\(\int_0^1e^{-x^2}\,dx\)</span>-ийг харьцангуй алдаа <span class="math inline">\(10\%\)</span>-иас ихгүйгээр тооц.</p></li>
 <li><p>Алдааны магадлалын функц <span class="math display">\[
 \operatorname{erf}(x)=\frac1{\sqrt\pi}\int_{-x}^{x}e^{-t^2}\,dt
-\]</span> нь <span class="math inline">\(x\to+\infty\)</span> үед <span class="math inline">\(1\)</span> рүү дөхнө. График ба уламжлалыг олж, асимптотик дэлгэмлийг хэд хэдэн гишүүнээр гарга. Үүнийг цуваа болгон үргэлжлүүлбэл аль нэг бодит <span class="math inline">\(x\)</span>-д нийлэх эсэхийг шинжил.</p></li>
+\]</span> нь <span class="math inline">\(x\to+\infty\)</span> үед <span class="math inline">\(1\)</span> рүү дөхнө. График ба уламжлалыг олж, дараах асимптотик дэлгэмлийг батал: <span class="math inline">\(\operatorname{erf}(x)=1-\frac{2}{\sqrt\pi}e^{-x^2}\left(\frac1{2x}-\frac1{2^2x^3}+\frac{1\cdot3}{2^3x^5}-\frac{1\cdot3\cdot5}{2^4x^7}+o\!\left(\frac1{x^7}\right)\right)\)</span>. Энэ томьёог цуваа болгон үргэлжлүүлбэл аль нэг бодит <span class="math inline">\(x\)</span>-д нийлэх эсэхийг шинжил.</p></li>
 <li><p>Муруйн урт хөдөлгөөний параметрчлэлээс хамаарах уу?</p></li>
 <li><p>Нэг үзүүрийг нь бэхэлсэн <span class="math inline">\(1\)</span> км урт резинэн утасны нөгөө үзүүрээс цох хорхой <span class="math inline">\(1\)</span> см/с хурдтай мөлхөнө. Хорхой <span class="math inline">\(1\)</span> см ахих бүрд утсыг <span class="math inline">\(1\)</span> км-ээр сунгадаг бол хорхой гар хүрэх үү? Хүрвэл ойролцоогоор хэр хугацаа шаардагдах вэ?</p></li>
 <li><p>Дэлхийн таталцлын оронд массыг шилжүүлэх ажлыг тооцож, ажил зөвхөн эхлэл ба төгсгөлийн өндрийн түвшнээс хамаарахыг батал. Дэлхийн таталцлын орноос гарах ажил болон харгалзах хоёрдугаар сансрын хурдыг ол.</p></li>
