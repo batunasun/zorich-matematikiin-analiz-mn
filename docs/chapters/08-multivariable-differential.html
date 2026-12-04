@@ -496,30 +496,39 @@ df(0,1,0)h=h^1+h^3,
 df(x)=\partial_i f(x)\,dx^i
 =\frac{\partial f}{\partial x^1}(x)\,dx^1+\cdots+\frac{\partial f}{\partial x^m}(x)\,dx^m\tag{9}
 \]</span> гэж бичиж болно. Үнэхээр, <span class="math inline">\(h\in T_x\mathbb R^m\)</span> бүрд <span class="math inline">\(df(x)h=\partial_i f(x)h^i=\partial_i f(x)dx^i h\)</span> байна. ### 3. Якобийн матриц</p>
-<p><span class="math inline">\(f=(f^1,\ldots,f^n):E\to\mathbb R^n\)</span> дифференциалчлагдах үед координатын дифференциалууд нийлж <span class="math display">\[
+<p><span class="math inline">\(f=(f^1,\ldots,f^n):E\to\mathbb R^n\)</span> дифференциалчлагдах үед координатын дифференциалуудаар <span class="math display">\[
 df(x)h=\begin{pmatrix}
 \partial f^1/\partial x^1&amp;\cdots&amp;\partial f^1/\partial x^m\\
 \vdots&amp;&amp;\vdots\\
 \partial f^n/\partial x^1&amp;\cdots&amp;\partial f^n/\partial x^m
 \end{pmatrix}h\tag{10}
-\]</span> болно. Хэсэгчилсэн уламжлалуудын энэ хүснэгтийг Якобийн матриц гэдэг; квадрат тохиолдолд түүний тодорхойлогчийг Якобиан гэж нэрлэх нь бий. Энэ матриц нь дифференциал шугаман дүрслэлийн координатын бичлэг.</p>
+\]</span> гэж бичнэ. <strong>Тодорхойлолт 3.</strong> <span class="math inline">\(x\in E\)</span> цэг дээрх <span class="math inline">\(f\)</span>-ийн координатын функцүүдийн хэсэгчилсэн уламжлалын матрицыг Якобийн матриц<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> буюу тухайн цэг дэх дүрслэлийн Якобиан гэнэ. Матриц квадрат үед түүний тодорхойлогчийг ихэвчлэн Якобиан гэж нэрлэдэг. <span class="math inline">\(n=1\)</span> үед (7)-ын скаляр томьёо, <span class="math inline">\(n=m=1\)</span> үед нэг хувьсагчийн бодит утгатай функцийн дифференциалд шилжинэ.</p>
+<p><strong>Теорем 3.</strong> <span class="math inline">\(E\subset\mathbb R^m\)</span>-ийн дотоод <span class="math inline">\(x\)</span> цэгт дифференциалчлагдах <span class="math inline">\(f:E\to\mathbb R^n\)</span> дүрслэл цорын ганц <span class="math inline">\(df(x)\)</span> дифференциалтай. <span class="math inline">\(df(x):T_x\mathbb R^m\to T_{f(x)}\mathbb R^n\)</span>-ийн координатын бичлэг нь (10) байна. Энэ нь координатын функцүүдийн дифференциалчлагдах чанарын эквивалент болон скаляр функцийн дифференциал (7) цор ганц байдгаас дагана.</p>
 </section>
 <section id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="level3" data-number="10.1.5">
 <h3 data-number="10.1.5" class="anchored" data-anchor-id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.1.5</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</h3>
-<p>Дифференциалчлагдах функц тасралтгүй: <span class="math inline">\(L(x)h=O(h)\)</span> тул нэмэгдлийн шугаман хэсэг болон үлдэгдэл хоёулаа тэг рүү очно. Эсрэг нь үнэн биш. Мөн хэсэгчилсэн уламжлалууд оршин байх нь дифференциалчлагдахыг батлахгүй.</p>
-<p>Жишээлбэл, <span class="math inline">\(f(x,y)=xy/(x^2+y^2)\)</span> <span class="math inline">\((x,y)\ne(0,0)\)</span>, <span class="math inline">\(f(0,0)=0\)</span> функцийн хоёр хэсэгчилсэн уламжлал эх цэгт оршин, хоёулаа тэг боловч <span class="math inline">\(y=x\)</span> чиглэлд <span class="math inline">\(f=1/2\)</span> тул функц тасралтгүй ч биш, дифференциалчлагдахгүй. Харин тасралтгүй хэсэгчилсэн уламжлалын хангалттай нөхцөлийг дараагийн хэсгүүдэд батална.</p>
-<p>Эхэд өгсөн өөр жишээ нь <span class="math display">\[
-f(x,y)=\begin{cases}0,&amp;xy=0,\\1,&amp;xy\ne0.\end{cases}
-\]</span> Координатын тэнхлэгүүд дээрх утга нь тэг тул эх цэг дэх хоёр хэсэгчилсэн уламжлал тэг боловч функц эх цэгт тасралттай биш. <span class="math inline">\(xy/(x^2+y^2)\)</span>-ийн жишээнд хэсэгчилсэн уламжлалууд бүх цэгт оршдог ч функц эх цэгт тасралтгүй биш. —</p>
+<p>§1-ийн (17), (18)-оор шугаман <span class="math inline">\(L(x):\mathbb R^m\to\mathbb R^n\)</span> дүрслэлд <span class="math inline">\(L(x)h\to0\)</span> үед <span class="math inline">\(h\to0\)</span>. Тиймээс дифференциалчлагдах функц <span class="math inline">\(x\)</span> дээр тасралтгүй: тодорхойлолтоор <span class="math display">\[
+f(x+h)-f(x)=L(x)h+o(h)\longrightarrow0
+\]</span> (<span class="math inline">\(h\to0\)</span>, <span class="math inline">\(x+h\in E\)</span>). Буцах дүгнэлт ерөнхийдөө худал; нэг хувьсагчийн тохиолдолд ч тасралтгүй байдал дифференциалчлагдахыг дангаараа батлахгүй. Иймд олон хувьсагчийн хувьд тасралтгүй байдал ба дифференциалчлагдах чанарын хамаарал нэг хувьсагчийнхтай адил.</p>
+<p>Харин хэсэгчилсэн уламжлал ба дифференциалын холбоо өөр. Нэг хувьсагчид уламжлал орших ба дифференциал орших нь адил; олон хувьсагчид дифференциалчлагдах нь хэсэгчилсэн уламжлал бүр оршихыг шаарддаг боловч эсрэг нь үнэн биш.</p>
+<p><strong>Жишээ 5.</strong> <span class="math display">\[
+f(x^1,x^2)=\begin{cases}0,&amp;x^1x^2=0,\\1,&amp;x^1x^2\ne0.\end{cases}
+\]</span> Функц координатын тэнхлэгүүд дээр тэг тул эх цэг дэх хоёр хэсэгчилсэн уламжлалын хязгаар <span class="math display">\[
+\frac{f(h^1,0)-f(0,0)}{h^1}=0,\qquad
+\frac{f(0,h^2)-f(0,0)}{h^2}=0
+\]</span> байна. Гэвч <span class="math inline">\(x^1=x^2=t\ne0\)</span> гэж эх цэгт дөхөхөд <span class="math inline">\(f(t,t)=1\)</span>, харин <span class="math inline">\(f(0,0)=0\)</span>; функц тасралтгүй ч биш, тиймээс дифференциалчлагдахгүй.</p>
+<p>Өмнөх бүлэгт гарсан <span class="math display">\[
+f(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2},&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0)\end{cases}
+\]</span> функцийн хоёр хэсэгчилсэн уламжлал хавтгайн бүх цэгт оршдог ч <span class="math inline">\(y=x\)</span> дагуу эх цэгт дөхөхөд <span class="math inline">\(f=1/2\)</span> тул эх цэгт тасралтгүй биш, дифференциалчлагдахгүй. Иймээс хэсэгчилсэн уламжлалуудын утгаар (7), (8)-ын баруун талыг бичиж болох нь дангаараа тэдгээр нь <span class="math inline">\(f\)</span>-ийн дифференциал мөн гэдгийг батлахгүй. Харин хэсэгчилсэн уламжлалууд тухайн цэгт тасралтгүй байх нь дифференциалчлагдахад хангалттай бөгөөд үүнийг хожим батална. —</p>
 </section>
 </section>
 <section id="дифференциалчлах-үндсэн-дүрмүүд" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="дифференциалчлах-үндсэн-дүрмүүд"><span class="header-section-number">10.2</span> §3. Дифференциалчлах үндсэн дүрмүүд</h2>
 <section id="шугаман-чанар-үржвэр-ба-ноогдвор" class="level3" data-number="10.2.1">
 <h3 data-number="10.2.1" class="anchored" data-anchor-id="шугаман-чанар-үржвэр-ба-ноогдвор"><span class="header-section-number">10.2.1</span> 1. Шугаман чанар, үржвэр ба ноогдвор</h3>
-<p><span class="math inline">\(f_1,f_2:E\to\mathbb R^n\)</span> дифференциалчлагдах бол дурын <span class="math inline">\(\lambda_1,\lambda_2\)</span>-д <span class="math display">\[
-d(\lambda_1f_1+\lambda_2f_2)(x)=\lambda_1df_1(x)+\lambda_2df_2(x).
-\]</span> Бодит утгатай <span class="math inline">\(f,g\)</span>-ийн хувьд <span class="math display">\[
+<p><strong>Теорем 1.</strong> <span class="math inline">\(E\subset\mathbb R^m\)</span> дээр тодорхойлогдсон <span class="math inline">\(f_1,f_2:E\to\mathbb R^n\)</span> дүрслэлүүд <span class="math inline">\(x\in E\)</span> дээр дифференциалчлагдах бол тэдгээрийн дурын <span class="math inline">\(\lambda_1,\lambda_2\in\mathbb R\)</span> шугаман хослол тухайн цэгт дифференциалчлагдаж, <span class="math display">\[
+(\lambda_1f_1+\lambda_2f_2)'(x)=(\lambda_1f_1'+\lambda_2f_2')(x).\tag{1}
+\]</span> Дифференциалчлах нь тогтмол <span class="math inline">\(x\)</span> дээр дифференциалчлагдах дүрслэлүүдийн вектор орон зайд шугаман үйлдэл юм. Зүүн тал нь тодорхойлолтоор шугаман дүрслэл; баруун тал нь §1-д үзсэнээр шугаман дүрслэлүүдийн шугаман хослол тул мөн шугаман. Теорем эдгээр хоёр дүрслэл тэнцүүг хэлнэ. Бодит утгатай <span class="math inline">\(f,g\)</span>-ийн хувьд <span class="math display">\[
 d(fg)(x)=g(x)\,df(x)+f(x)\,dg(x),
 \]</span> <span class="math inline">\(g(x)\ne0\)</span> үед <span class="math display">\[
 d\left(\frac fg\right)(x)=\frac{g(x)\,df(x)-f(x)\,dg(x)}{g(x)^2}.
@@ -979,6 +988,7 @@ F(x,y)=\begin{cases}x^2-y+e^{-1/x^2}\sin(1/x),&amp;x\ne0,\\x^2-y,&amp;x=0\end{ca
 <hr>
 <ol>
 <li id="fn1"><p>Альберт Эйнштейн (1879–1955) нь квантын онол, ялангуяа харьцангуйн онолын ажлаараа орчин үеийн физикт хувьсгалт нөлөө үзүүлсэн XX зууны суут физикч.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Карл Густав Якоб Якоби (1804–1851) нь Германы математикч байв.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
