@@ -807,7 +807,13 @@ F(x)=\begin{cases}0,&amp;x&lt;1/2,\\1,&amp;x\geq1/2.\end{cases}
 S(a,b)=\int_a^bf(x)\,dx.
 \]</span> Эллипсийн эхний квадрантын талбайг <span class="math inline">\(x=a\sin t\)</span> орлуулгаар олж, симметрээр дөрөв дахин үржүүлэхэд нийт талбай <span class="math display">\[
 S=4\int_0^a b\sqrt{1-\frac{x^2}{a^2}}\,dx=\pi ab
-\]</span> гарна. Тусгай тохиолдол <span class="math inline">\(a=b=R\)</span> нь тойргийн <span class="math inline">\(\pi R^2\)</span> талбай. —</p>
+\]</span> гарна. Тусгай тохиолдол <span class="math inline">\(a=b=R\)</span> нь тойргийн <span class="math inline">\(\pi R^2\)</span> талбай.</p>
+<p>Талбайн томьёо нь <span class="math inline">\(S(\alpha,\beta)\)</span>-ийн завсрын аддитив чанар болон багтаасан, багтаагүй тэгш өнцөгтүүдийн <span class="math display">\[
+\inf_{[\alpha,\beta]}f\,(\beta-\alpha)\leq S(\alpha,\beta)\leq\sup_{[\alpha,\beta]}f\,(\beta-\alpha)
+\]</span> үнэлгээнээс аддитив интегралын теоремоор гарна. Энд <span class="math inline">\(f\geq0\)</span> байх шаардлагатай. <span class="math inline">\(f\)</span> тэмдэг солих үед <span class="math inline">\(\int_a^bf\)</span> нь муруйн дээрх талбайг нэмэх, доорх талбайг хасах алгебр нийлбэр болно.</p>
+<p>Эллипсийн талбайг эхний квадрантын талбайг дөрөв дахин аван бодвол <span class="math display">\[
+4\int_0^a b\sqrt{1-x^2/a^2}\,dx=4ab\int_0^{\pi/2}\cos^2t\,dt=2ab\int_0^{\pi/2}(1+\cos2t)\,dt=\pi ab,
+\]</span> энд <span class="math inline">\(x=a\sin t\)</span> гэж сольсон. —</p>
 </section>
 <section id="эргүүлэлтийн-биеийн-эзлэхүүн" class="level3" data-number="8.5.4">
 <h3 data-number="8.5.4" class="anchored" data-anchor-id="эргүүлэлтийн-биеийн-эзлэхүүн"><span class="header-section-number">8.5.4</span> 4. Эргүүлэлтийн биеийн эзлэхүүн</h3>
@@ -816,6 +822,9 @@ V=\pi\int_a^bf(x)^2\,dx
 \]</span> болно. Радиус <span class="math inline">\(R\)</span> бөмбөрцгийг <span class="math inline">\(y=\sqrt{R^2-x^2}\)</span> хагас тойргоор үүсгэвэл <span class="math display">\[
 V=\pi\int_{-R}^R(R^2-x^2)\,dx=\frac43\pi R^3.
 \]</span></p>
+<p>Үнэхээр, <span class="math inline">\(V(\alpha,\beta)\)</span>-г тухайн муруйт трапецийг <span class="math inline">\(x\)</span> тэнхлэгээр эргүүлэхэд гарах эзлэхүүн гэж тэмдэглэвэл эзлэхүүн завсрын дагуу аддитив. <span class="math inline">\([\alpha,\beta]\)</span> хэсэгт дотор, гадна цилиндрээр хавчихад <span class="math display">\[
+\pi\bigl(\inf_{[\alpha,\beta]}f\bigr)^2(\beta-\alpha)\leq V(\alpha,\beta)\leq\pi\bigl(\sup_{[\alpha,\beta]}f\bigr)^2(\beta-\alpha)
+\]</span> болно. Иймээс аддитив интегралын теоремыг <span class="math inline">\(f^2\)</span>-д хэрэглэж эзлэхүүний томьёог гаргана.</p>
 </section>
 <section id="ажил-ба-энерги" class="level3" data-number="8.5.5">
 <h3 data-number="8.5.5" class="anchored" data-anchor-id="ажил-ба-энерги"><span class="header-section-number">8.5.5</span> 5. Ажил ба энерги</h3>
@@ -831,7 +840,8 @@ t=C\pm\int\frac{ds}{\sqrt{2(E-U(s))}}
 \]</span> гэж хугацааг байрлалаас илэрхийлнэ. Гөлгөр, үрэлтгүй муруйгаар таталцлын дор гулсаж буй биетэд <span class="math inline">\(s\)</span> нь муруйн дагуух урт, <span class="math inline">\(h(s)\)</span> нь өндөр байг. Эхний хурд тэг, эхний өндөр <span class="math inline">\(h_0\)</span> бол <span class="math display">\[
 \dot s^2=2g(h_0-h(s)),\qquad
 t=\int_{s_0}^s\frac{d\sigma}{\sqrt{2g(h_0-h(\sigma))}}.
-\]</span> Дүүжингийн хувьд <span class="math inline">\(s=R\varphi\)</span>, <span class="math inline">\(h=R(1-\cos\varphi)\)</span>, эхний хазайлт <span class="math inline">\(\varphi_0\)</span> тул <span class="math display">\[
+\]</span> Энэ загварт муруйн дагуух <span class="math inline">\(s\)</span> нь натурал параметр буюу туулсан урт; таталцлын хүчний тангенциал бүрэлдэхүүн зөвхөн муруйн цэгээс, өөрөөр хэлбэл <span class="math inline">\(s\)</span>-ээс хамаарна. Эхэндээ амарсан нөхцөлөөс <span class="math inline">\(\dot s^2=2g(h_0-h(s))\)</span> гарч, эндээс хугацааг <span class="math inline">\(s\)</span>-ийн функц болгон илэрхийлсэн.</p>
+<p>Ойролцоох таталцлыг тогтмол гэж үзсэн үед <span class="math inline">\(h_1\)</span>-ээс <span class="math inline">\(h_2\)</span> хүртэл өргөх ажил <span class="math inline">\(mg(h_2-h_1)\)</span>. Пүршний эсрэг ажил <span class="math inline">\(A(a,b)=\int_a^bkx\,dx\)</span> тул <span class="math inline">\(U(x)=kx^2/2\)</span> потенциал энерги; пүрш өөрөө хийх ажил эсрэг тэмдэгтэй. <span class="math inline">\(m\ddot x=-kx\)</span> хөдөлгөөнд <span class="math inline">\(m\dot x^2/2+kx^2/2\)</span> тогтмол байна. Дүүжингийн хувьд <span class="math inline">\(s=R\varphi\)</span>, <span class="math inline">\(h=R(1-\cos\varphi)\)</span>, эхний хазайлт <span class="math inline">\(\varphi_0\)</span> тул <span class="math display">\[
 t=\frac12\sqrt{\frac Rg}\int_{-\varphi_0}^{\varphi}
 \frac{d\psi}{\sqrt{\sin^2(\varphi_0/2)-\sin^2(\psi/2)}}.
 \]</span> Хагас үеийг тооцоод <span class="math inline">\(\sin(\psi/2)/\sin(\varphi_0/2)=\sin\theta\)</span> гэж солиход <span class="math display">\[
