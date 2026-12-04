@@ -722,15 +722,21 @@ F(h_1,h_2)=\partial_{12}f(x_1+\widetilde\theta_1h_1,x_2+\widetilde\theta_2h_2)h_
 </section>
 <section id="олон-хувьсагчийн-тейлорын-томьёо" class="level3" data-number="10.3.4">
 <h3 data-number="10.3.4" class="anchored" data-anchor-id="олон-хувьсагчийн-тейлорын-томьёо"><span class="header-section-number">10.3.4</span> 4. Олон хувьсагчийн Тейлорын томьёо</h3>
-<p><span class="math inline">\(f\)</span> нь <span class="math inline">\(x\)</span> ба <span class="math inline">\(x+h\)</span>-ийг холбосон хэрчимд <span class="math inline">\(n\)</span> удаа тасралтгүй дифференциалчлагдах үед нэг хувьсагчийн <span class="math inline">\(t\mapsto f(x+th)\)</span>-д Тейлорын томьёо хэрэглэж <span class="math display">\[
-f(x+h)=f(x)+df(x)h+\frac1{2!}d^2f(x)[h,h]+\cdots+\frac1{(n-1)!}d^{n-1}f(x)[h^{n-1}]+r_{n-1}(x;h)
-\]</span> гаргана. Интеграл үлдэгдэл нь <span class="math display">\[
-r_{n-1}(x;h)=\frac1{(n-1)!}\int_0^1(1-t)^{n-1}d^nf(x+th)[h^n] \,dt,
-\]</span> харин Лагранжийн хэлбэрт зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math display">\[
-r_{n-1}(x;h)=\frac1{n!}d^nf(x+\theta h)[h^n].
-\]</span> Координатын хэлбэрээр уг томьёоны гол хэсэг нь <span class="math display">\[
-\sum_{k=1}^{n-1}\frac{1}{k!}(h^1\partial_1+\cdots+h^m\partial_m)^k f(x)
-\]</span> байна. Лагранжийн үлдэгдэлд зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math inline">\(r_{n-1}(x;h)=\frac1{n!}d^nf(x+\theta h)[h^n]\)</span>. Харин Пеаногийн хэлбэрт <span class="math inline">\(n\)</span>-р зэрэг хүртэлх нийлбэрийн алдаа <span class="math inline">\(o(\|h\|^n)\)</span> байна. Эдгээр нь <span class="math inline">\(t\mapsto f(x+th)\)</span> нэг хувьсагчийн функцэд Тейлорын томьёо хэрэглэснээс гарна.</p>
+<p><strong>Теорем 4 (Тейлорын томьёо).</strong> <span class="math inline">\(f:U(x)\to\mathbb R\)</span> нь <span class="math inline">\(x\in\mathbb R^m\)</span>-ийн орчимд <span class="math inline">\(C^{(n)}\)</span> ангилалд харьяалагдаж, <span class="math inline">\([x,x+h]\subset U(x)\)</span> байг. Тэгвэл <span class="math display">\[
+f(x+h)-f(x)=\sum_{k=1}^{n-1}\frac1{k!}(h^1\partial_1+\cdots+h^m\partial_m)^kf(x)+r_{n-1}(x;h),\tag{7}
+\]</span> интеграл үлдэгдэлтэй <span class="math display">\[
+r_{n-1}(x;h)=\frac1{(n-1)!}\int_0^1(1-t)^{n-1}(h^1\partial_1+\cdots+h^m\partial_m)^nf(x+th)\,dt.\tag{8}
+\]</span> <strong>Баталгаа.</strong> <span class="math inline">\(\varphi(t)=f(x+th)\)</span> гэж тавивал өмнөх жишээгээр <span class="math inline">\(\varphi\in C^{(n)}[0,1]\)</span>. Нэг хувьсагчийн интеграл үлдэгдэлтэй Тейлорын томьёогоор <span class="math display">\[
+\varphi(1)=\varphi(0)+\varphi'(0)+\cdots+\frac1{(n-1)!}\varphi^{(n-1)}(0)
++\frac1{(n-1)!}\int_0^1(1-t)^{n-1}\varphi^{(n)}(t)\,dt.\tag{9}
+\]</span> Өмнөх (5)–(6)-аар <span class="math inline">\(\varphi^{(k)}(0)=(h^1\partial_1+\cdots+h^m\partial_m)^kf(x)\)</span>, харин <span class="math inline">\(\varphi^{(n)}(t)=(h^1\partial_1+\cdots+h^m\partial_m)^nf(x+th)\)</span>. Эдгээрийг (9)-д орлуулбал (7), (8) гарна. <span class="math inline">\(\square\)</span></p>
+<p>Үлдэгдлийг нэг хувьсагчийн Лагранжийн хэлбэрээр бичихэд зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math display">\[
+r_{n-1}(x;h)=\frac1{n!}(h^1\partial_1+\cdots+h^m\partial_m)^nf(x+\theta h).\tag{10}
+\]</span> гэж гарна; үүнийг Тейлорын томьёоны үлдэгдлийн Лагранжийн хэлбэр гэнэ. <span class="math inline">\(f\in C^{(n)}\)</span> тул <span class="math display">\[
+r_{n-1}(x;h)=\frac1{n!}(h^1\partial_1+\cdots+h^m\partial_m)^nf(x)+o(\|h\|^n),
+\]</span> иймээс <span class="math display">\[
+f(x+h)-f(x)=\sum_{k=1}^{n}\frac1{k!}(h^1\partial_1+\cdots+h^m\partial_m)^kf(x)+o(\|h\|^n).\tag{11}
+\]</span> Үүнийг Тейлорын томьёоны Пеаногийн үлдэгдлийн хэлбэр гэдэг.</p>
 </section>
 <section id="локал-экстремумын-шалгуур" class="level3" data-number="10.3.5">
 <h3 data-number="10.3.5" class="anchored" data-anchor-id="локал-экстремумын-шалгуур"><span class="header-section-number">10.3.5</span> 5. Локал экстремумын шалгуур</h3>
