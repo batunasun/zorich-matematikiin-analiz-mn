@@ -1096,7 +1096,14 @@ e^x=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+O(x^{n+1}),
 (\ln\cos)'''(0)=0,\quad (\ln\cos)^{(4)}(0)=-2,\quad
 (\ln\cos)^{(5)}(0)=0,\quad (\ln\cos)^{(6)}(0)=-16.
 \]</span> Ингэснээр уламжлалуудын ерөнхий илэрхийллийг гаргалгүйгээр цэг дээрх эхний зургаан утгыг оллоо.</p>
-<p><strong>Жишээ 18 (арксинусын дэлгэмэл).</strong> <span class="math inline">\(|x|&lt;1\)</span> үед <span class="math inline">\((1-x^2)^{-1/2}\)</span>-ийн биномын цувааг гишүүнчлэн интегралчилж <span class="math display">\[
+<p><strong>Жишээ 16 (уламжлалаас функцийн дэлгэмэл гаргах).</strong> Хэрэв <span class="math display">\[
+f^{\prime}(x)=c^{\prime}_0+c^{\prime}_1x+\cdots+c^{\prime}_nx^n+O(x^{n+1})
+\]</span> бол гишүүнчлэн интегралчилж <span class="math display">\[
+f(x)=f(0)+\sum_{k=0}^{n}\frac{c^{\prime}_k}{k+1}x^{k+1}+O(x^{n+2})
+\]</span> гэж олно.</p>
+<p><strong>Жишээ 17 (арк тангенс).</strong> <span class="math inline">\(f(x)=\arctan x\)</span> үед <span class="math inline">\(f^{\prime}(x)=1/(1+x^2)=1-x^2+x^4-\cdots+(-1)^n x^{2n}+O(x^{2n+2})\)</span>. Үүнийг интегралчилбал <span class="math display">\[
+\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots+(-1)^n\frac{x^{2n+1}}{2n+1}+O(x^{2n+3}).
+\]</span> <strong>Жишээ 18 (арксинусын дэлгэмэл).</strong> <span class="math inline">\(|x|&lt;1\)</span> үед <span class="math inline">\((1-x^2)^{-1/2}\)</span>-ийн биномын цувааг гишүүнчлэн интегралчилж <span class="math display">\[
 \arcsin x=\sum_{k=0}^{n}\frac{\binom{2k}{k}}{4^k(2k+1)}x^{2k+1}+O(x^{2n+3})
 \]</span> гаргана. Коэффициентийг <span class="math inline">\(\frac{(2k-1)!!}{(2k)!!(2k+1)}\)</span> гэж мөн бичиж болно.</p>
 <p><strong>Жишээ 19 (хязгаар).</strong> Дээрх <span class="math inline">\(\arctan\)</span>, <span class="math inline">\(\sin\)</span>, <span class="math inline">\(\tan\)</span>, <span class="math inline">\(\arcsin\)</span>-ын дэлгэмлүүдээс <span class="math display">\[
@@ -2176,7 +2183,7 @@ dx=\frac{2\,dt}{1+t^2}.
 <p><strong>Жишээ 16.</strong> <span class="math inline">\(t=\tan x\)</span> гэвэл <span class="math display">\[
 \int\frac{dx}{(\sin x+\cos x)^2}=-\frac1{1+\tan x}+C.
 \]</span></p>
-<p><strong>Жишээ 17.</strong> <span class="math inline">\(t=\tan3x\)</span> орлуулгаар <span class="math display">\[
+<p><strong>Жишээ 17 (арк тангенс).</strong> <span class="math inline">\(f(x)=\arctan x\)</span> үед <span class="math inline">\(f^{\prime}(x)=1/(1+x^2)=1-x^2+x^4-\cdots+(-1)^n x^{2n}+O(x^{2n+2})\)</span>. Үүнийг интегралчилбал <span class="math display">\[
 \int\frac{dx}{2\sin^2 3x-3\cos^2 3x+1}
 =\frac1{6\sqrt6}\ln\left|\frac{\sqrt{3/2}\tan3x-1}{\sqrt{3/2}\tan3x+1}\right|+C.
 \]</span></p>
