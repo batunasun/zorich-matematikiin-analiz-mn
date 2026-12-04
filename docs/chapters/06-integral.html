@@ -774,6 +774,32 @@ F(x)=\begin{cases}0,&amp;x&lt;1/2,\\1,&amp;x\geq1/2.\end{cases}
 <p><span class="math inline">\(x^2/a^2+y^2/b^2=1\)</span> (<span class="math inline">\(a\geq b&gt;0\)</span>) эллипсийг <span class="math inline">\(x=a\sin\psi\)</span>, <span class="math inline">\(y=b\cos\psi\)</span> гэж параметрчлэвэл периметр нь <span class="math display">\[
 \ell=4a\int_0^{\pi/2}\sqrt{1-k^2\sin^2\psi}\,d\psi=4aE(k),\qquad k^2=1-\frac{b^2}{a^2}.
 \]</span> Энд <span class="math inline">\(E(k)\)</span> нь бүрэн эллипсийн интеграл, ерөнхийдөө элементар функцээр илэрхийлэгдэхгүй.</p>
+<p><strong>Замын уртын томьёоны үндэслэл.</strong> Гөлгөр <span class="math inline">\(\Gamma:[a,b]\to\mathbb R^3\)</span> замын <span class="math inline">\([\alpha,\beta]\)</span> хэсгийн урт <span class="math inline">\(\ell[\alpha,\beta]\)</span> аддитив байх ёстой бөгөөд хурдны вектор <span class="math inline">\(v(t)=\Gamma'(t)\)</span>-ийн хувьд <span class="math display">\[
+\inf_{[\alpha,\beta]}|v|\,(\beta-\alpha)\leq\ell[\alpha,\beta]\leq\sup_{[\alpha,\beta]}|v|\,(\beta-\alpha)
+\]</span> байна. Дээрх аддитив интегралын теоремыг хэрэглэвэл цорын ганц боломжит тодорхойлолт <span class="math display">\[
+\ell[a,b]=\int_a^b|v(t)|\,dt=\int_a^b\sqrt{\dot x(t)^2+\dot y(t)^2+\dot z(t)^2}\,dt
+\]</span> болно. Хавтгай дахь замд <span class="math inline">\(z\equiv0\)</span> гэж тавьж квадрат координатын системийн томьёог авна.</p>
+<p>Тойргийг <span class="math inline">\(x=R\cos(2\pi t)\)</span>, <span class="math inline">\(y=R\sin(2\pi t)\)</span> (<span class="math inline">\(0\leq t\leq1\)</span>) гэж өгвөл хурдны норм тогтмол <span class="math inline">\(2\pi R\)</span>, тэгэхээр нэг бүтэн эргэлтийн урт <span class="math inline">\(2\pi R\)</span>. Гэвч сургуулийн тодорхойлолтоор синус, косинусын өнцөг тойргийн нумын уртаар хэмжигддэг тул энэ жишээ дангаараа тойргийн уртыг шинээр байгуулах үндэслэл болж чадахгүй. Тригонометрийн функцэд тулгуурладаггүй параметрчлал сонгож, эсвэл уртын тодорхойлолтыг геометрээс тусад нь байгуулах ёстой.</p>
+<p>График <span class="math inline">\(y=f(x)\)</span>-ийн хувьд <span class="math inline">\(x=t\)</span>, <span class="math inline">\(y=f(t)\)</span> гэж тавихад <span class="math inline">\(\Gamma\)</span> нэг-нэг утгатай тул график муруй болж, <span class="math display">\[
+\ell[a,b]=\int_a^b\sqrt{1+[f'(x)]^2}\,dx.
+\]</span> Нэгж тойргийн дээд хагас <span class="math inline">\(y=\sqrt{1-x^2}\)</span>-д энэ томьёо формаль байдлаар <span class="math display">\[
+\ell=\int_{-1}^{1}\frac{dx}{\sqrt{1-x^2}}
+\]</span> гэж гарна. Интегралын функц төгсгөлүүдэд хязгааргүй тул энэ нь тухайн үед үзсэн энгийн Риманы интеграл биш. <span class="math inline">\(\delta&gt;0\)</span> авч <span class="math inline">\([-1+\delta,1-\delta]\)</span> дээр томьёог хэрэглэхэд <span class="math display">\[
+\ell_{\delta}=\int_{-1+\delta}^{1-\delta}\frac{dx}{\sqrt{1-x^2}}
+=2\int_{-1+\delta}^{1-\delta}\sqrt{1-x^2}\,dx-\left.x\sqrt{1-x^2}\right|_{-1+\delta}^{1-\delta}.
+\]</span> Хязгаар авахад хоёр дахь гишүүн тэг болж, <span class="math display">\[
+\ell=2\int_{-1}^{1}\sqrt{1-x^2}\,dx=\pi.
+\]</span> Иймд завсарлагатай интегралын өргөтгөл нь энд байгалийн утга өгнө. Мөн <span class="math inline">\(\arccos x\)</span>-ийг <span class="math inline">\(x\)</span>-ээс <span class="math inline">\(1\)</span> хүртэлх нумын урт гэж тодорхойлбол <span class="math display">\[
+\arccos x=\int_x^1\frac{dt}{\sqrt{1-t^2}}
+=x\sqrt{1-x^2}+2\int_x^1\sqrt{1-t^2}\,dt.
+\]</span> Уртыг анхдагч ойлголт болгож, <span class="math inline">\(\arccos\)</span>, <span class="math inline">\(\arcsin\)</span>-ийг нумаар тодорхойлсны дараа синус, косинусыг тохирох завсар дахь урвуу функцээр гаргаж болно.</p>
+<p><strong>Параметрчлал солиход урт хадгалагдах нь.</strong> Нэг муруйн эхлэл, төгсгөлийг ижил чиглэлээр харгалзуулсан хоёр гөлгөр параметрчлалын параметрүүдийн хооронд <span class="math inline">\(t=T(\tau)\)</span> биектив шилжилт байг. <span class="math inline">\(T'(\tau)&gt;0\)</span>, <span class="math inline">\(T(\alpha)=a\)</span>, <span class="math inline">\(T(\beta)=b\)</span> гэж үзвэл гинжин дүрэм болон интегралд хувьсагч солих томьёогоор <span class="math display">\[
+\begin{aligned}
+\int_a^b\sqrt{\dot x(t)^2+\dot y(t)^2+\dot z(t)^2}\,dt
+&amp;=\int_\alpha^\beta\sqrt{\dot x(T(\tau))^2+\dot y(T(\tau))^2+\dot z(T(\tau))^2}\,T'(\tau)\,d\tau\\
+&amp;=\int_\alpha^\beta\sqrt{\dot{\tilde x}(\tau)^2+\dot{\tilde y}(\tau)^2+\dot{\tilde z}(\tau)^2}\,d\tau.
+\end{aligned}
+\]</span> Иймд зөвшөөрөгдөх гөлгөр параметрчлал солиход муруйн урт өөрчлөгдөхгүй. Хэсэгчлэн гөлгөр замын уртыг түүний гөлгөр хэсгүүдийн уртын нийлбэрээр тодорхойлдог тул энэ чанар тэр тохиолдолд ч хүчинтэй.</p>
 </section>
 <section id="муруйт-трапецийн-талбай" class="level3" data-number="8.5.3">
 <h3 data-number="8.5.3" class="anchored" data-anchor-id="муруйт-трапецийн-талбай"><span class="header-section-number">8.5.3</span> 3. Муруйт трапецийн талбай</h3>
