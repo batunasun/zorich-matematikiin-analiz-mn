@@ -780,11 +780,18 @@ f_{xy}&amp;=\ln(x^2+y^2)+2-\frac{4x^2y^2}{(x^2+y^2)^2},\\
 f_{yy}&amp;=\frac{6xy}{x^2+y^2}-\frac{4xy^3}{(x^2+y^2)^2}.
 \end{aligned}
 \]</span> <span class="math inline">\((1/\sqrt{2e},1/\sqrt{2e})\)</span> дээр Гессианы квадратиг хэлбэрийн матриц <span class="math inline">\(\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}\)</span> тул хатуу локал минимум бөгөөд <span class="math inline">\(f=-1/(2e)\)</span>. Иймээс сөрөг хос <span class="math inline">\(( -1/\sqrt{2e},-1/\sqrt{2e})\)</span> дээр мөн <span class="math inline">\(-1/(2e)\)</span> утгатай локал минимум. Эсрэг тэмдэгтэй хоёр цэг дээр матриц <span class="math inline">\(\begin{pmatrix}-2&amp;0\\0&amp;-2\end{pmatrix}\)</span>, тэгэхээр хатуу локал максимум ба <span class="math inline">\(f=1/(2e)\)</span>. Абсолют экстремум хайхад тодорхойлогдох мужийн хилийг дотоод критик цэгүүдтэй хамт судлах хэрэгтэй.</p>
-<p><strong>Гюйгенсийн мөргөлдөөний жишээ.</strong> Масс <span class="math inline">\(M\)</span> хурд <span class="math inline">\(V\)</span>-тэй явж буй бөмбөлөг хөдөлгөөнгүй <span class="math inline">\(m\)</span> бөмбөлөгтэй төвийн уян мөргөлдөхөд сүүлийнх нь <span class="math inline">\(2M V/(m+M)\)</span> хурд авна. Завсрын <span class="math inline">\(m_1,\ldots,m_n\)</span> масстай хөдөлгөөнгүй бөмбөлгүүдийг оруулбал эцсийн хурд <span class="math display">\[
-v=2^{n+1}V\frac{m_1}{m+m_1}\frac{m_2}{m_1+m_2}\cdots\frac{m_n}{m_{n-1}+m_n}\frac{M}{m_n+M}.
-\]</span> Үүнийг максимум болгох критик цэгийн тэгшитгэлүүдээс <span class="math inline">\(m,m_1,\ldots,m_n,M\)</span> нь геометр прогресс болж, <span class="math inline">\(q=(M/m)^{1/(n+1)}\)</span> үед <span class="math display">\[
-v_{\max}=\left(\frac{2q}{1+q}\right)^{n+1}V.
-\]</span> Завсрын бөмбөлгийн тоо ихсэхэд хөнгөн бөмбөлөгт дамжих хурд өснө; <span class="math inline">\(m\to0\)</span> үед дээрх хурд <span class="math inline">\(2^{n+1}V\)</span>-д тэмүүлнэ.</p>
+<p><strong>Жишээ 5. Гюйгенсийн бодлого.</strong> Хаалттай системийн импульс ба энергийг хадгалах хуулиас <span class="math inline">\(m_1,m_2\)</span> масстай хоёр бөмбөлөг төвийн уян мөргөлдөхөд хурд нь <span class="math display">\[
+\widetilde v_1=\frac{(m_1-m_2)v_1+2m_2v_2}{m_1+m_2},\qquad
+\widetilde v_2=\frac{(m_2-m_1)v_2+2m_1v_1}{m_1+m_2}.
+\]</span> Иймээс хурд <span class="math inline">\(V\)</span>-тэй хөдөлж буй <span class="math inline">\(M\)</span> масстай бөмбөлөг хөдөлгөөнгүй <span class="math inline">\(m\)</span> масстай бөмбөлөгтэй мөргөлдөхөд сүүлийнх нь <span class="math display">\[
+v=\frac{2MV}{m+M}.\tag{17}
+\]</span> Хэрэв <span class="math inline">\(0\leq m\leq M\)</span> бол <span class="math inline">\(V\leq v\leq2V\)</span>. Хөнгөн биед хүнд биеийн кинетик энергийн ихээхэн хэсгийг дамжуулахын тулд эхнийх ба сүүлийнх хоёрын хооронд <span class="math inline">\(m&lt;m_1&lt;\cdots&lt;m_n&lt;M\)</span> масстай завсрын бөмбөлгүүдийг байрлуулъя. Дараалсан мөргөлдөөний хурдны томьёог үржүүлбэл хөнгөн <span class="math inline">\(m\)</span> бөмбөлгийн эцсийн хурд <span class="math display">\[
+v=2^{n+1}V\frac{m_1}{m+m_1}\frac{m_2}{m_1+m_2}\cdots\frac{m_n}{m_{n-1}+m_n}\frac{M}{m_n+M}.\tag{18}
+\]</span> Энд <span class="math inline">\(m_1,\ldots,m_n\)</span>-ээс хамаарах үржвэрийг максимум болгоё. Критик цэгийн тэгшитгэлүүд <span class="math display">\[
+mm_2-m_1^2=0,\quad m_1m_3-m_2^2=0,\quad\ldots,\quad m_{n-1}M-m_n^2=0
+\]</span> болно. Иймээс <span class="math inline">\(m,m_1,\ldots,m_n,M\)</span> нь ерөнхий харьцаа <span class="math inline">\(q=(M/m)^{1/(n+1)}\)</span>-тай геометр прогресс. Үүнийг (18)-д орлуулбал <span class="math display">\[
+v_{\max}=\left(\frac{2q}{1+q}\right)^{n+1}V.\tag{19}
+\]</span> Энэ нь <span class="math inline">\(n=0\)</span> үед (17)-той нийцнэ. Физикийн утгаараа (19) максимумыг зааж байгаа боловч үүнийг хоёрдугаар эрэмбийн уламжлалыг уртаар шалгалгүй, параграфын төгсгөлийн 9-р бодлогыг ашиглан ч баталж болно. Завсрын бөмбөлгийн тоо нэмэгдэхэд хөнгөн бөмбөлөгт дамжих хурд нэмэгдэнэ; <span class="math inline">\(m\to0\)</span> үед <span class="math inline">\(v_{\max}\to2^{n+1}V\)</span>.</p>
 </section>
 <section id="олон-хувьсагчийн-функцийн-геометр-дүрслэл" class="level3" data-number="10.3.6">
 <h3 data-number="10.3.6" class="anchored" data-anchor-id="олон-хувьсагчийн-функцийн-геометр-дүрслэл"><span class="header-section-number">10.3.6</span> 6. Олон хувьсагчийн функцийн геометр дүрслэл</h3>
