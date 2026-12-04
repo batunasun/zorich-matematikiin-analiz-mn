@@ -562,7 +562,7 @@ A\Rightarrow C_1\Rightarrow\cdots\Rightarrow C_n\Rightarrow B
 </section>
 <section id="оруулалтын-харьцаа" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="оруулалтын-харьцаа"><span class="header-section-number">3.2.2</span> 2. Оруулалтын харьцаа</h3>
-<p>Множество бүрдүүлэгч объектуудыг түүний элемент гэдэг. Олонлогийг латин цагаан толгойн том үсгээр, элементийг жижиг үсгээр тэмдэглэнэ. “<span class="math inline">\(x\)</span> нь <span class="math inline">\(X\)</span> олонлогийн элемент” гэдгийг <span class="math inline">\(x ∈ X\)</span> (эсвэл <span class="math inline">\(X ∋ x\)</span>), үгүйсгэлийг <span class="math inline">\(x ∉ X\)</span> гэж бичнэ.</p>
+<p>Олонлог бүрдүүлэгч объектуудыг түүний элемент гэдэг. Олонлогийг латин цагаан толгойн том үсгээр, элементийг жижиг үсгээр тэмдэглэнэ. “<span class="math inline">\(x\)</span> нь <span class="math inline">\(X\)</span> олонлогийн элемент” гэдгийг <span class="math inline">\(x ∈ X\)</span> (эсвэл <span class="math inline">\(X ∋ x\)</span>), үгүйсгэлийг <span class="math inline">\(x ∉ X\)</span> гэж бичнэ.</p>
 <p>Олонлогийн тухай өгүүлбэрт <span class="math inline">\(∃\)</span> (“оршин байна”, “олдоно”) болон <span class="math inline">\(∀\)</span> (“дурын”, “бүх”) кванторыг хэрэглэнэ. Жишээ нь,</p>
 <p><span class="math display">\[
 \forall x\ ((x\in A)\Longleftrightarrow(x\in B))
@@ -738,7 +738,7 @@ h\circ(g\circ f)=(h\circ g)\circ f.
 <p><span class="math display">\[
 x_{n+1}=\frac12\left(x_n+\frac{a}{x_n}\right),\qquad x_0&gt;0
 \]</span></p>
-<p>давталтаар тооцож болно. Энэ нь <span class="math inline">\(f(x)=\frac12(x+a/x)\)</span> функцийг <span class="math inline">\(x₀\)</span> дээр дараалан хэрэглэх, өөрөөр хэлбэл <span class="math inline">\(fⁿ(x₀)\)</span>-г бодохтой адил. Өмнөх алхамд гарсан функцийн утгыг дараагийн алхамд аргумент болгодог ийм аргыг итерацийн процесс гэнэ; матемatikт өргөн хэрэглэнэ.</p>
+<p>давталтаар тооцож болно. Энэ нь <span class="math inline">\(f(x)=\frac12(x+a/x)\)</span> функцийг <span class="math inline">\(x₀\)</span> дээр дараалан хэрэглэх, өөрөөр хэлбэл <span class="math inline">\(fⁿ(x₀)\)</span>-г бодохтой адил. Өмнөх алхамд гарсан функцийн утгыг дараагийн алхамд аргумент болгодог ийм аргыг итерацийн процесс гэнэ; математикт өргөн хэрэглэнэ.</p>
 <p>Хоёр чиглэлд композици тодорхой байсан ч ерөнхийдөө <span class="math inline">\(g ∘ f ≠ f ∘ g\)</span>. Жишээ нь <span class="math inline">\({a,b}\)</span> олонлог дээр <span class="math inline">\(f : {a,b} → a\)</span>, <span class="math inline">\(g : {a,b} → b\)</span> гэж тогтмол функц авбал <span class="math inline">\(g ∘ f\)</span> бүх элементийг <span class="math inline">\(b\)</span>-д, харин <span class="math inline">\(f ∘ g\)</span> бүх элементийг <span class="math inline">\(a\)</span>-д дүрсэлнэ.</p>
 <p><span class="math inline">\(X\)</span>-ийн элемент бүрийг өөрт нь харгалзуулдаг <span class="math inline">\(e_X : X → X\)</span>, <span class="math inline">\(x ↦ x\)</span> дүрслэлийг <span class="math inline">\(X\)</span>-ийн тождеств дүрслэл гэнэ.</p>
 <p><strong>Лемм.</strong> <span class="math inline">\(f : X → Y\)</span>, <span class="math inline">\(g : Y → X\)</span> бөгөөд <span class="math inline">\(g ∘ f = e_X\)</span> бол <span class="math inline">\(g\)</span> сюръектив, <span class="math inline">\(f\)</span> инъектив.</p>
@@ -904,12 +904,40 @@ x\in\bigcup M\quad\Longleftrightarrow\quad\exists X\ ((X\in M)\wedge(x\in X)).
 <section id="дасгал-3" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="дасгал-3"><span class="header-section-number">3.4.4</span> Дасгал</h3>
 <ol type="1">
-<li><span class="math inline">\([0,1]\)</span> хэрчим, <span class="math inline">\((0,1)\)</span> завсар, <span class="math inline">\(ℝ\)</span> бодит шулууны ижил чадалтайг Шрёдер–Бернштейний теорем ашиглан болон биекцийг шууд байгуулж харуул. Мөн Шрёдер–Бернштейний теоремын өгөгдсөн баталгааг судал: <span class="math inline">\(X ⊃ Y ⊃ Z\)</span>, <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Z\)</span> рүү биекц <span class="math inline">\(f\)</span> байхад <span class="math inline">\(f\)</span>-ийн итерацуудын тусламжтай <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүү биекц байгуулж, <span class="math inline">\(card X = card Y\)</span> гаргах аргыг шалга.</li>
+<li><ol type="a">
+<li><span class="math inline">\(\{x\in\mathbb R\mid 0\leq x\leq1\}\)</span> хэрчим, <span class="math inline">\(\{x\in\mathbb R\mid 0&lt;x&lt;1\}\)</span> завсар, бодит шулуун <span class="math inline">\(\mathbb R\)</span> гурвыг Шрёдер–Бернштейний теорем ашиглан, мөн тохирох биекцийг шууд байгуулж тус тус ижил чадалтайг тогтоо. (b) Шрёдер–Бернштейний теоремын дараах баталгааг судал. <span class="math inline">\(X\supset Y\supset Z\)</span>, <span class="math inline">\(f:X\to Z\)</span> биекц байг. Тэгвэл <span class="math inline">\(X\to Y\)</span> биекцийг <span class="math display">\[
+g(x)=\begin{cases}
+f(x),&amp;x\in f^n(X)\setminus f^n(Y)\text{ байх }n\in\mathbb N\text{ олдвол},\\
+x,&amp;\text{бусад тохиолдолд}
+\end{cases}
+\]</span> гэж байгуулж болохыг үз. Энд <span class="math inline">\(f^n\)</span> нь <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(n\)</span> удаагийн итераци.</li>
+</ol></li>
 <li>Хосын тодорхойлолтоос <span class="math inline">\(P(P(X) ∪ P(Y))\)</span> дотор <span class="math inline">\(x ∈ X\)</span>, <span class="math inline">\(y ∈ Y\)</span> нөхцөлтэй бүх <span class="math inline">\((x,y)\)</span> хос багтахыг шалга. <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> тогтмол олонлог байхад бүх <span class="math inline">\(f : X → Y\)</span> дүрслэл өөрсдөө <span class="math inline">\(M(X,Y)\)</span> олонлог үүсгэдгийг харуул. Мөн <span class="math inline">\(R\)</span> эрэмбэлэгдсэн хосуудын олонлог бол тэдгээрийн эхний гишүүдийн (мөн хоёр дахь гишүүдийн) олонлог оршихыг батал.</li>
 <li>Фон Нейманы <span class="math inline">\(N₀\)</span> загварт: (a) <span class="math inline">\(x=y ⇒ x⁺=y⁺\)</span>, <span class="math inline">\(x⁺≠∅\)</span>, <span class="math inline">\(x⁺=y⁺ ⇒ x=y\)</span>, <span class="math inline">\(x≠∅ ⇒ x=y⁺\)</span> байх <span class="math inline">\(y∈N₀\)</span> олдохыг; (b) натурал тоонуудын олонлог дээр <span class="math inline">\(card x ≤ card x⁺\)</span>, <span class="math inline">\(card ∅ &lt; card x⁺\)</span>, <span class="math inline">\(card x &lt; card y ⇔ card x⁺ &lt; card y⁺\)</span>, <span class="math inline">\(card x &lt; card x⁺\)</span>, <span class="math inline">\(card x &lt; card y ⇒ card x⁺ ≤ card y\)</span>, <span class="math inline">\(x=y ⇔ card x=card y\)</span>, мөн <span class="math inline">\(x ⊂ y\)</span> эсвэл <span class="math inline">\(x ⊃ y\)</span> гэдгийг харуул; (c) <span class="math inline">\(N₀\)</span>-ийн хоосон биш дэд олонлог бүр хамгийн бага элементтэйг шалга.</li>
-<li><ol type="a">
-<li>Өгөгдсөн кванторын томьёо олонлогуудын нэгдлийн аксиомыг илэрхийлж байгааг тайлбарла. (b) Өгөгдсөн дөрвөн формулын аль нь эзлэхүүний, хосын, зэрэгт олонлогийн, хязгааргүй олонлогийн аксиом болохыг тогтоо. (c) Дүрслэлийн өгөгдсөн формаль томьёо <span class="math inline">\(f ⊂ X × Y\)</span>, <span class="math inline">\(X\)</span>-ийн проекц нь <span class="math inline">\(X\)</span>, мөн <span class="math inline">\(X\)</span>-ийн элемент бүрд яг нэг <span class="math inline">\(Y\)</span>-ийн элемент харгалзах гурван нөхцөлийг дараалан илэрхийлж байгааг тайлбарла.</li>
-</ol></li>
+<li>Энэ бодлогод зөвхөн олонлог авч үзнэ; олонлог өөрөө өөр олонлогийн элемент байж болох тул жижиг латин үсгээр тэмдэглэе. (a) Дараах томьёо <span class="math inline">\(x\)</span> олонлогийн нэгдэл болох <span class="math inline">\(y\)</span> оршихыг илэрхийлж байгааг тайлбарла: <span class="math display">\[
+\forall x\ \exists y\ \forall z\bigl(z\in y\Longleftrightarrow\exists w\ (z\in w\wedge w\in x)\bigr).
+\]</span></li>
+</ol>
+<ol start="2" type="a">
+<li>Дараах томьёонууд тус бүр олонлогийн аль аксиом болохыг тогтоо: <span class="math display">\[
+\begin{aligned}
+&amp;\forall x\forall y\forall z\bigl((z\in x\Longleftrightarrow z\in y)\Longleftrightarrow x=y\bigr),\\
+&amp;\forall x\forall y\exists z\forall v\bigl(v\in z\Longleftrightarrow(v=x\vee v=y)\bigr),\\
+&amp;\forall x\exists y\forall z\bigl(z\in y\Longleftrightarrow\forall u(u\in z\Rightarrow u\in x)\bigr),\\
+&amp;\exists x\Bigl((\forall y(\neg\exists z(z\in y)\Rightarrow y\in x))\wedge\\
+&amp;\qquad\forall w\bigl(w\in x\Rightarrow\forall u(\forall v(v\in u\Longleftrightarrow(v=w\vee v\in w))\Rightarrow u\in x)\bigr)\Bigr).
+\end{aligned}
+\]</span></li>
+<li>Дараах томьёоны гурван үржигдэхүүн нь <span class="math inline">\(f\)</span>-г эхлээд <span class="math inline">\(x\times y\)</span>-ийн дэд олонлог, дараа нь <span class="math inline">\(x\)</span>-тэй давхцах <span class="math inline">\(x\)</span>-ийн проекцтой, эцэст нь <span class="math inline">\(x\)</span>-ийн элемент бүрд яг нэг <span class="math inline">\(y\)</span>-ийн элемент харгалзах харьцаа болгон дараалан хязгаарлаж байгааг тайлбарла. Иймээс энэ нь <span class="math inline">\(f:x\to y\)</span> дүрслэлийн тодорхойлолт болно: <span class="math display">\[
+\begin{aligned}
+&amp;\forall z\bigl(z\in f\Rightarrow\exists x_1\exists y_1(x_1\in x\wedge y_1\in y\wedge z=(x_1,y_1))\bigr)\\
+{}\wedge\;&amp;\forall x_1\bigl(x_1\in x\Rightarrow\exists y_1\exists z_1(y_1\in y\wedge z_1=(x_1,y_1)\wedge z_1\in f)\bigr)\\
+{}\wedge\;&amp;\forall x_1\forall y_1\forall y_2\Bigl(\exists z_1\exists z_2(z_1\in f\wedge z_2\in f\wedge z_1=(x_1,y_1)\wedge z_2=(x_1,y_2))\\
+&amp;\hspace{8em}\Rightarrow y_1=y_2\Bigr).
+\end{aligned}
+\]</span></li>
+</ol>
+<ol start="5" type="1">
 <li><span class="math inline">\(f : X → Y\)</span> байхад дараах өгүүлбэр тус бүрийн логик үгүйсгэлийг бич: (a) <span class="math inline">\(f\)</span> сюръектив; (b) <span class="math inline">\(f\)</span> инъектив; (c) <span class="math inline">\(f\)</span> биектив.</li>
 <li><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлог ба <span class="math inline">\(f ⊂ X × Y\)</span> байг. <span class="math inline">\(f\)</span> функц биш гэдэг нь ямар утгатайг бич.</li>
 </ol>
