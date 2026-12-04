@@ -1,0 +1,12 @@
+.quarto/
+_site/
+*.html
+!docs/*.html
+!docs/chapters/*.html
+*.pdf
+*.log
+*.aux
+*.toc
+
+/.quarto/
+**/*.quarto_ipynb

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/02-real-numbers.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-general-concepts.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#логик-тэмдэглэгээ" id="toc-логик-тэмдэглэгээ" class="nav-link active" data-scroll-target="#логик-тэмдэглэгээ"><span class="header-section-number">3.1</span> §1. Логик тэмдэглэгээ</a>
+  <ul class="collapse">
+  <li><a href="#холбоос-тэмдэг-ба-хаалт" id="toc-холбоос-тэмдэг-ба-хаалт" class="nav-link" data-scroll-target="#холбоос-тэмдэг-ба-хаалт"><span class="header-section-number">3.1.1</span> 1. Холбоос тэмдэг ба хаалт</a></li>
+  <li><a href="#баталгааны-тухай-тэмдэглэл" id="toc-баталгааны-тухай-тэмдэглэл" class="nav-link" data-scroll-target="#баталгааны-тухай-тэмдэглэл"><span class="header-section-number">3.1.2</span> 2. Баталгааны тухай тэмдэглэл</a></li>
+  <li><a href="#зарим-тусгай-тэмдэглэгээ" id="toc-зарим-тусгай-тэмдэглэгээ" class="nav-link" data-scroll-target="#зарим-тусгай-тэмдэглэгээ"><span class="header-section-number">3.1.3</span> 3. Зарим тусгай тэмдэглэгээ</a></li>
+  <li><a href="#төгсгөлийн-тайлбар" id="toc-төгсгөлийн-тайлбар" class="nav-link" data-scroll-target="#төгсгөлийн-тайлбар"><span class="header-section-number">3.1.4</span> 4. Төгсгөлийн тайлбар</a></li>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">3.1.5</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#олонлог-ба-олонлог-дээрх-энгийн-үйлдлүүд" id="toc-олонлог-ба-олонлог-дээрх-энгийн-үйлдлүүд" class="nav-link" data-scroll-target="#олонлог-ба-олонлог-дээрх-энгийн-үйлдлүүд"><span class="header-section-number">3.2</span> §2. Олонлог ба олонлог дээрх энгийн үйлдлүүд</a>
+  <ul class="collapse">
+  <li><a href="#олонлогийн-тухай-ойлголт" id="toc-олонлогийн-тухай-ойлголт" class="nav-link" data-scroll-target="#олонлогийн-тухай-ойлголт"><span class="header-section-number">3.2.1</span> 1. Олонлогийн тухай ойлголт</a></li>
+  <li><a href="#оруулалтын-харьцаа" id="toc-оруулалтын-харьцаа" class="nav-link" data-scroll-target="#оруулалтын-харьцаа"><span class="header-section-number">3.2.2</span> 2. Оруулалтын харьцаа</a></li>
+  <li><a href="#олонлог-дээрх-энгийн-үйлдлүүд" id="toc-олонлог-дээрх-энгийн-үйлдлүүд" class="nav-link" data-scroll-target="#олонлог-дээрх-энгийн-үйлдлүүд"><span class="header-section-number">3.2.3</span> 3. Олонлог дээрх энгийн үйлдлүүд</a></li>
+  <li><a href="#дасгал-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#дасгал-1"><span class="header-section-number">3.2.4</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#функц" id="toc-функц" class="nav-link" data-scroll-target="#функц"><span class="header-section-number">3.3</span> §3. Функц</a>
+  <ul class="collapse">
+  <li><a href="#функц-буюу-дүрслэлийн-тухай-ойлголт" id="toc-функц-буюу-дүрслэлийн-тухай-ойлголт" class="nav-link" data-scroll-target="#функц-буюу-дүрслэлийн-тухай-ойлголт"><span class="header-section-number">3.3.1</span> 1. Функц буюу дүрслэлийн тухай ойлголт</a></li>
+  <li><a href="#дүрслэлийн-энгийн-ангилал" id="toc-дүрслэлийн-энгийн-ангилал" class="nav-link" data-scroll-target="#дүрслэлийн-энгийн-ангилал"><span class="header-section-number">3.3.2</span> 2. Дүрслэлийн энгийн ангилал</a></li>
+  <li><a href="#функцийн-композици-ба-харилцан-урвуу-дүрслэл" id="toc-функцийн-композици-ба-харилцан-урвуу-дүрслэл" class="nav-link" data-scroll-target="#функцийн-композици-ба-харилцан-урвуу-дүрслэл"><span class="header-section-number">3.3.3</span> 3. Функцийн композици ба харилцан урвуу дүрслэл</a></li>
+  <li><a href="#функцийг-харьцаа-ба-графикаар-илэрхийлэх-нь" id="toc-функцийг-харьцаа-ба-графикаар-илэрхийлэх-нь" class="nav-link" data-scroll-target="#функцийг-харьцаа-ба-графикаар-илэрхийлэх-нь"><span class="header-section-number">3.3.4</span> 4. Функцийг харьцаа ба графикаар илэрхийлэх нь</a></li>
+  <li><a href="#дасгал-2" id="toc-дасгал-2" class="nav-link" data-scroll-target="#дасгал-2"><span class="header-section-number">3.3.5</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#зарим-нэмэлт-ойлголт" id="toc-зарим-нэмэлт-ойлголт" class="nav-link" data-scroll-target="#зарим-нэмэлт-ойлголт"><span class="header-section-number">3.4</span> §4. Зарим нэмэлт ойлголт</a>
+  <ul class="collapse">
+  <li><a href="#олонлогийн-чадал-кардинал-тоо" id="toc-олонлогийн-чадал-кардинал-тоо" class="nav-link" data-scroll-target="#олонлогийн-чадал-кардинал-тоо"><span class="header-section-number">3.4.1</span> 1. Олонлогийн чадал (кардинал тоо)</a></li>
+  <li><a href="#олонлогийн-онолын-аксиомын-тухай" id="toc-олонлогийн-онолын-аксиомын-тухай" class="nav-link" data-scroll-target="#олонлогийн-онолын-аксиомын-тухай"><span class="header-section-number">3.4.2</span> 2. Олонлогийн онолын аксиомын тухай</a></li>
+  <li><a href="#математик-өгүүлбэрийн-бүтэц-ба-олонлогийн-онолын-хэлээр-бичих-нь" id="toc-математик-өгүүлбэрийн-бүтэц-ба-олонлогийн-онолын-хэлээр-бичих-нь" class="nav-link" data-scroll-target="#математик-өгүүлбэрийн-бүтэц-ба-олонлогийн-онолын-хэлээр-бичих-нь"><span class="header-section-number">3.4.3</span> 3. Математик өгүүлбэрийн бүтэц ба олонлогийн онолын хэлээр бичих нь</a></li>
+  <li><a href="#дасгал-3" id="toc-дасгал-3" class="nav-link" data-scroll-target="#дасгал-3"><span class="header-section-number">3.4.4</span> Дасгал</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="логик-тэмдэглэгээ" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="логик-тэмдэглэгээ"><span class="header-section-number">3.1</span> §1. Логик тэмдэглэгээ</h2>
+<section id="холбоос-тэмдэг-ба-хаалт" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="холбоос-тэмдэг-ба-хаалт"><span class="header-section-number">3.1.1</span> 1. Холбоос тэмдэг ба хаалт</h3>
+<p>Энэ номын хэл нь математикийн олон бичвэрийн адил ердийн хэл болон тухайн онолд хэрэглэдэг тусгай тэмдэгтүүдээс бүрдэнэ. Шаардлагатай үед нэмж танилцуулах тэмдэглэгээнээс гадна математик логикийн түгээмэл тэмдэгтүүдийг хэрэглэнэ:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Тэмдэг</th>
+<th>Утга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(¬A\)</span></td>
+<td><span class="math inline">\(A\)</span> биш (үгүйсгэл)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A ∧ B\)</span></td>
+<td><span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> (нийлэмж)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A ∨ B\)</span></td>
+<td><span class="math inline">\(A\)</span> эсвэл <span class="math inline">\(B\)</span> (салгал)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A ⇒ B\)</span></td>
+<td><span class="math inline">\(A\)</span>-гаас <span class="math inline">\(B\)</span> гарна (импликац)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A ⇔ B\)</span></td>
+<td><span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> адил утгатай (эквивалент)</td>
+</tr>
+</tbody>
+</table>
+<p>Тэмдэглэгээ эвтэйхэн байх нь шинэ санаа олоход тусалж, бодлын ажлыг гайхалтай хөнгөвчилдөг хэмээн Лейбниц хэлжээ. Үүнийг логик тэмдэглэгээгээр жишээлэн үзье. Дараах өгүүлбэрүүдийг тэмдэглэе:</p>
+<ul>
+<li><span class="math inline">\(L\)</span>: “Тэмдэглэгээ нээлт хийхэд эвтэйхэн байвал бодлын ажил гайхалтай багасна” (Г. Лейбниц<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>).</li>
+<li><span class="math inline">\(P\)</span>: “Математик бол өөр өөр зүйлд ижил нэр өгөх урлаг” (А. Пуанкаре<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>).</li>
+<li><span class="math inline">\(G\)</span>: “Байгалийн агуу ном математикийн хэлээр бичигдсэн” (Г. Галилей<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>).</li>
+</ul>
+<p>Тэгвэл <span class="math inline">\(L ⇒ P\)</span> нь “<span class="math inline">\(L\)</span>-ээс <span class="math inline">\(P\)</span> гарна”, <span class="math inline">\(L ⇔ P\)</span> нь “<span class="math inline">\(L\)</span> ба <span class="math inline">\(P\)</span> адил утгатай” гэсэн үг. Харин</p>
+<p><span class="math display">\[
+((L\Rightarrow P)\wedge(\neg P))\Rightarrow(\neg L)
+\]</span></p>
+<p>гэдэг нь “<span class="math inline">\(L\)</span>-ээс <span class="math inline">\(P\)</span> гардаг бөгөөд <span class="math inline">\(P\)</span> худал бол <span class="math inline">\(L\)</span> мөн худал” гэж уншигдана. Мөн <span class="math inline">\(¬((L ⇔ G) ∨ (P ⇔ G))\)</span> нь <span class="math inline">\(G\)</span> нь <span class="math inline">\(L\)</span>, <span class="math inline">\(P\)</span> хоёрын алинаар ч илэрхийлэгдэхгүй гэсэн утгатай.</p>
+<p>Логикт <span class="math inline">\(∧\)</span>-ийн оронд <span class="math inline">\(&amp;\)</span>, импликацийн <span class="math inline">\(⇒\)</span>-ийн оронд <span class="math inline">\(→\)</span>, эквивалентийн <span class="math inline">\(⇔\)</span>-ийн оронд <span class="math inline">\(←→\)</span> эсвэл <span class="math inline">\(↔\)</span> тэмдэг хэрэглэх нь түгээмэл. Энд анализад хязгаарын үйлдлийг тэмдэглэхэд <span class="math inline">\(→\)</span>-г үлдээхийн тулд дээрх тэмдэглэгээг баримтална.</p>
+<p>Зөвхөн формаль тэмдэг хэрэглэж, ердийн хэлээс зайлсхийх нь үргэлж оновчтой биш. Харин нийлмэл өгүүлбэрийн бүтцийг хаалтаар тодруулна. Алгебрын адил хаалтыг цөөлөхийн тулд тэмдэгтүүдийн үйлдлийн дарааллыг тохирч болно. Энэ номд давуу эрхийн дарааллыг</p>
+<p><span class="math display">\[
+\neg,\quad \wedge,\quad \vee,\quad \Rightarrow,\quad \Leftrightarrow
+\]</span></p>
+<p>гэж авна. Тэгэхээр <span class="math inline">\(¬A ∧ B ∨ C ⇒ D\)</span> гэдгийг</p>
+<p><span class="math display">\[
+(((\neg A)\wedge B)\vee C)\Rightarrow D
+\]</span></p>
+<p>гэж ойлгоно. Мөн <span class="math inline">\(A ∨ B ⇒ C\)</span> нь <span class="math inline">\((A ∨ B) ⇒ C\)</span> гэсэн утгатай; <span class="math inline">\(A ∨ (B ⇒ C)\)</span> биш.</p>
+<p><span class="math inline">\(A ⇒ B\)</span> гэдэг нь <span class="math inline">\(A\)</span>-гаас <span class="math inline">\(B\)</span> гарна, эсвэл <span class="math inline">\(B\)</span> нь <span class="math inline">\(A\)</span>-гийн үр дагавар гэсэн үг. Үүнийг нөхцөлийн хэлээр <span class="math inline">\(B\)</span> нь <span class="math inline">\(A\)</span>-гийн зайлшгүй нөхцөл, харин <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-гийн хүрэлцээтэй нөхцөл гэж хэлж болно. <span class="math inline">\(A ⇔ B\)</span>-г дараах байдлаар уншина:</p>
+<ul>
+<li><span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-гийн зайлшгүй бөгөөд хүрэлцээтэй нөхцөл;</li>
+<li><span class="math inline">\(A\)</span> зөвхөн бөгөөд зөвхөн <span class="math inline">\(B\)</span> үед;</li>
+<li><span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> эквивалент.</li>
+</ul>
+<p>Өөрөөр хэлбэл <span class="math inline">\(A ⇔ B\)</span> нь <span class="math inline">\(A ⇒ B\)</span> болон <span class="math inline">\(B ⇒ A\)</span> хоёул биелнэ гэсэн үг.</p>
+<p><span class="math inline">\(A ∧ B\)</span> дэх “ба” нь ердийн утгаараа. Харин <span class="math inline">\(A ∨ B\)</span> дэх “эсвэл” нь зааглаагүй утгатай: <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> хоёрын ядаж нэг нь үнэн байхад <span class="math inline">\(A ∨ B\)</span> үнэн байна. Жишээ нь, <span class="math inline">\(x² − 3x + 2 = 0\)</span> бол</p>
+<p><span class="math display">\[
+(x^2-3x+2=0)\quad\Longleftrightarrow\quad(x=1)\vee(x=2).
+\]</span></p>
+<p>Энэ квадрат тэгшитгэлийн шийдүүд нь <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> тул баруун талд хоёуланг нь “эсвэл” тэмдгээр холбож бичив.</p>
+<p>Логик үйлдлүүдийн утгыг үнэн болон худал утгаар тодорхойлж болно. Үнэн өгүүлбэрийг <span class="math inline">\(1\)</span>, худал өгүүлбэрийг <span class="math inline">\(0\)</span> гэж тэмдэглэвэл үгүйсгэлийн хүснэгт:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(A\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(¬A\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Импликацийн хүснэгтээс <span class="math inline">\(A\)</span> худал үед <span class="math inline">\(A ⇒ B\)</span> нь <span class="math inline">\(B\)</span> ямар байхаас үл хамааран үнэн болохыг анзаараарай. Давхар үгүйсгэл анхны өгүүлбэртэйгээ адил:</p>
+<p><span class="math display">\[
+\neg(\neg A)\Longleftrightarrow A.
+\]</span></p>
+</section>
+<section id="баталгааны-тухай-тэмдэглэл" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="баталгааны-тухай-тэмдэглэл"><span class="header-section-number">3.1.2</span> 2. Баталгааны тухай тэмдэглэл</h3>
+<p>Математикийн түгээмэл өгүүлбэр <span class="math inline">\(A ⇒ B\)</span> хэлбэртэй: <span class="math inline">\(A\)</span> нь нөхцөл, <span class="math inline">\(B\)</span> нь дүгнэлт. Ийм өгүүлбэрийн баталгаа нь</p>
+<p><span class="math display">\[
+A\Rightarrow C_1\Rightarrow\cdots\Rightarrow C_n\Rightarrow B
+\]</span></p>
+<p>гэсэн үр дагавруудын гинжийг байгуулахаас бүрдэнэ. Гинжин дэх алхам бүр аксиом эсвэл өмнө нь батлагдсан өгүүлбэр байна. Батлахдаа сонгодог дүгнэлтийн дүрмийг хэрэглэнэ: <span class="math inline">\(A\)</span> үнэн бөгөөд <span class="math inline">\(A ⇒ B\)</span> бол <span class="math inline">\(B\)</span> мөн үнэн. Эсрэгээс батлахад гуравдагч боломж үгүйсгэх зарчмыг хэрэглэнэ: <span class="math inline">\(A ∨ ¬A\)</span> өгүүлбэр нь <span class="math inline">\(A\)</span>-гийн агуулгаас үл хамааран үнэн. Тиймээс давхар үгүйсгэл эх өгүүлбэртэйгээ эквивалент:</p>
+<p><span class="math display">\[
+\neg(\neg A)\Longleftrightarrow A.
+\]</span></p>
+<p><span class="math inline">\(A ⇒ B ⇒ C\)</span> гэж бичвэл үүнийг <span class="math inline">\((A ⇒ B) ∧ (B ⇒ C)\)</span> гэсэн товчлол гэж ойлгоно.</p>
+</section>
+<section id="зарим-тусгай-тэмдэглэгээ" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="зарим-тусгай-тэмдэглэгээ"><span class="header-section-number">3.1.3</span> 3. Зарим тусгай тэмдэглэгээ</h3>
+<p>Баталгааны эхлэл, төгсгөлийг <span class="math inline">\(◀\)</span>, <span class="math inline">\(▶\)</span> тэмдгээр тэмдэглэнэ. Тодорхойлолт оруулахдаа <span class="math inline">\(:=\)</span> тэмдгийг хэрэглэж болно. Хоёр цэг нь тодорхойлж буй зүйлийн талд байрлана. Жишээлбэл, интегралын тэмдэглэгээг Риманы нийлбэрийн хязгаараар тодорхойлж болно:</p>
+<p><span class="math display">\[
+\int_a^b f(x)\,dx := \lim_{\lambda(P)\to 0}\sigma(f;P,\xi).
+\]</span></p>
+<p>Мөн аль хэдийн бичсэн илэрхийлэлд товч нэр өгч болно. Жишээ нь,</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} f(\xi_i)\Delta x_i =: \sigma(f;P,\xi).
+\]</span></p>
+<p>Энэ тохиолдолд <span class="math inline">\(σ(f; P, ξ)\)</span> нь зүүн талын тусгай нийлбэрийн товч тэмдэглэгээ бөгөөд хоёр цэг нь шинээр нэр өгч буй тэмдэглэгээний талд байна.</p>
+</section>
+<section id="төгсгөлийн-тайлбар" class="level3" data-number="3.1.4">
+<h3 data-number="3.1.4" class="anchored" data-anchor-id="төгсгөлийн-тайлбар"><span class="header-section-number">3.1.4</span> 4. Төгсгөлийн тайлбар</h3>
+<p>Энд логик дүгнэлтийн формаль бүтцийг задлан шинжлэх, үнэн, батлагдах чанар, гаргалгааны гүнзгий асуудлыг авч үзээгүй; эдгээр нь математик логикийн судлах зүйл юм.</p>
+<p>Логикийг бүрэн формальчлаагүй байхад математик анализыг хэрхэн байгуулах вэ? Хүн тухайн үедээ бүрэн формаль хэлбэрээр илэрхийлж чадахаасаа илүүг мэдэж, чаддаг гэдгийг санах нь тайвшруулна. Үүнийг олон хөлт амьтны тухай ёгт үлгэрээр тайлбарладаг: хөлөө яаж ээлжлэн хөдөлгөдгөө тайлбарлахыг хүсэхэд тэр алхаж чадахаа больжээ.</p>
+<p>Шинжлэх ухааны туршлагаас харахад өчигдөр энгийн, ойлгомжтой гэж үзсэн зүйл өнөөдөр дахин нягтлах эсвэл тодруулах шаардлагатай болж болно. XVII–XVIII зуунд нээгдсэн анализын гол теорем, аргууд XIX зуунд хязгаарын онол болон бодит тооны логикийн хувьд бүрэн боловсруулсан онол бий болсны дараа л орчин үеийн нарийн, нэг утгаар тайлбарлагдах хэлбэрээ олжээ.</p>
+<p>Энэ сурах бичигт анализын онолын барилгыг бодит тооны онолоос эхлэн II бүлэгт байгуулна. Харин дифференциал, интеграл тооллын үндсэн ойлголт, үр ашигтай аргуудтай түргэн танилцахыг хүсвэл III бүлгээс эхлээд, шаардлагатай үед эхний хоёр бүлгийн холбогдох хэсэгт буцаж болно.</p>
+</section>
+<section id="дасгал" class="level3" data-number="3.1.5">
+<h3 data-number="3.1.5" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">3.1.5</span> Дасгал</h3>
+<p>Үнэн өгүүлбэрийг <span class="math inline">\(1\)</span>, худал өгүүлбэрийг <span class="math inline">\(0\)</span> гэж тэмдэглэе. <span class="math inline">\(¬A\)</span>, <span class="math inline">\(A ∧ B\)</span>, <span class="math inline">\(A ∨ B\)</span>, <span class="math inline">\(A ⇒ B\)</span> үйлдлийн үнэн эсэхийг <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>-ийн үнэн утгаар өгдөг хүснэгтийг үнэн хүснэгт гэнэ. Эдгээр нь логик үйлдлийн формаль тодорхойлолт болно.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(A\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(¬A\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(A ∧ B\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B=1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A=0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A=1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(A ∨ B\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B=1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A=0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A=1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(A ⇒ B\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B=1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A=0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A=1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Эдгээр хүснэгт таны логик үйлдлүүдийн талаарх ойлголттой нийцэж байгаа эсэхийг шалга. Ялангуяа <span class="math inline">\(A\)</span> худал үед <span class="math inline">\(A ⇒ B\)</span> үргэлж үнэн байдгийг анзаараарай.</li>
+<li>Дараах харьцаанууд биелэхийг харуул:
+<ul>
+<li><span class="math inline">\(¬(A ∧ B) ⇔ (¬A ∨ ¬B)\)</span>;</li>
+<li><span class="math inline">\(¬(A ∨ B) ⇔ (¬A ∧ ¬B)\)</span>;</li>
+<li><span class="math inline">\((A ⇒ B) ⇔ (¬B ⇒ ¬A)\)</span>;</li>
+<li><span class="math inline">\((A ⇒ B) ⇔ (¬A ∨ B)\)</span>;</li>
+<li><span class="math inline">\(¬(A ⇒ B) ⇔ (A ∧ ¬B)\)</span>.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="олонлог-ба-олонлог-дээрх-энгийн-үйлдлүүд" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="олонлог-ба-олонлог-дээрх-энгийн-үйлдлүүд"><span class="header-section-number">3.2</span> §2. Олонлог ба олонлог дээрх энгийн үйлдлүүд</h2>
+<section id="олонлогийн-тухай-ойлголт" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="олонлогийн-тухай-ойлголт"><span class="header-section-number">3.2.1</span> 1. Олонлогийн тухай ойлголт</h3>
+<p>XIX зууны төгсгөлөөс XX зууны эхэн үеэс олонлогийн онол математикийн хамгийн ерөнхий хэлний нэг болжээ. Математикийг олонлог дээрх янз бүрийн бүтэц, харьцааг судалдаг шинжлэх ухаан гэж тодорхойлох нь үүний нэг илрэл юм. Олонлогийн онолыг үндэслэгч Георг Кантор<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> “Олонлог гэдэг нь бидний зөн совин, бодолд ялгагдахуйц тодорхой объектуудыг нэг бүхэл болгон авч үзсэн зүйл” хэмээн тайлбарласан.</p>
+<p>Энэ тайлбар нь жинхэнэ тодорхойлолт биш: олонлогийн ойлголтоос ч илүү төвөгтэй, эсвэл өмнө нь тодорхойлоогүй ойлголтуудад тулгуурлаж болно. Зорилго нь олонлогийн санааг бусад ойлголттой холбон тайлбарлах юм. Канторын буюу “наив” олонлогийн онолын үндсэн таамаглалыг дараах байдлаар хэлж болно:</p>
+<ol type="1">
+<li>Олонлог дурын ялгаж таньж болох объектуудаас бүрдэж болно.</li>
+<li>Олонлог нь түүнийг бүрдүүлэгч объектуудын цуглуулгаар нэг утгатай тодорхойлогдоно.</li>
+<li>Дурын шинж чанар тухайн шинжийг агуулсан объектуудын олонлогийг тодорхойлно.</li>
+</ol>
+<p><span class="math inline">\(x\)</span> нь объект, <span class="math inline">\(P\)</span> нь шинж чанар, <span class="math inline">\(P(x)\)</span> нь <span class="math inline">\(x\)</span> тэр шинжийг агуулна гэдгийг тэмдэглэвэл, <span class="math inline">\(P\)</span> шинжтэй бүх объектын ангийг <span class="math inline">\({x | P(x)}\)</span> гэж бичнэ. Ангийн буюу олонлогийн объектуудыг түүний элементүүд гэнэ. <span class="math inline">\(x₁, …, xₙ\)</span> элементтэй олонлогийг <span class="math inline">\({x₁, …, xₙ}\)</span> гэж тэмдэглэнэ. Төөрөгдөл үүсгэхгүй үед нэг элементтэй <span class="math inline">\({a}\)</span> олонлогийг товчоор <span class="math inline">\(a\)</span> гэж бичиж болно. Наив онолд “анги”, “бүл”, “цуглуулга”, “багц” гэдэг үгийг “олонлог”-ийн ойролцоо утгаар хэрэглэнэ.</p>
+<p>Жишээлбэл, үг доторх үсгүүдийн олонлог, Адамын эхнэрүүдийн олонлог, арван цифрийн багц, буурцагтны овгийн бүл, дэлхийн элсний ширхэгүүдийн олонлог, хавтгайн өгөгдсөн хоёр цэгээс ижил зайтай цэгүүдийн цуглуулга, олонлогуудын олонлог зэргийг авч үзэж болно. Харин “бүх олонлогийн олонлог” гэсэн ойлголт зөрчилд хүргэнэ.</p>
+<p>Үүнийг харуулахын тулд <span class="math inline">\(P(M)\)</span> гэдгийг <span class="math inline">\(M\)</span> өөрийгөө элементээ болгон агуулаагүй гэсэн шинж гэж авъя. <span class="math inline">\(P\)</span> шинжтэй бүх <span class="math inline">\(M\)</span>-ийн ангийг <span class="math inline">\(K = {M | P(M)}\)</span> гэе. Хэрэв <span class="math inline">\(K\)</span> өөрөө олонлог бол <span class="math inline">\(P(K)\)</span> эсвэл <span class="math inline">\(¬P(K)\)</span>-ийн аль нэг нь үнэн байх ёстой. Гэвч <span class="math inline">\(P(K)\)</span> үнэн байвал <span class="math inline">\(K\)</span> өөрийгөө элементээ болгон агуулна, тэгэхээр <span class="math inline">\(¬P(K)\)</span> үнэн болно. Харин <span class="math inline">\(¬P(K)\)</span> үнэн байвал <span class="math inline">\(K\)</span> өөрийгөө агуулна гэсэн үг бөгөөд энэ нь <span class="math inline">\(K\)</span>-ийн тодорхойлолттой зөрчилдөнө. Иймээс <span class="math inline">\(K\)</span> олонлог байж болохгүй. Энэ бол наив олонлогийн ойлголтоос үүддэг Расселийн парадокс<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> юм.</p>
+<p>Орчин үеийн математик логик олонлогийн тухай ойлголтыг нарийн шинжилдэг. Энд тэр шинжилгээг дэлгэрүүлэхгүй; орчин үеийн аксиомын онолд олонлогийг тодорхой шинжүүдтэй математик объект гэж үздэгийг тэмдэглэе. Тэдгээр шинжийн жагсаалт нь онолын аксиомыг бүрдүүлнэ. Олонлогийн онолын аксиомын гол хэсэг нь өгөгдсөн олонлогуудаас шинэ олонлог үүсгэх дүрмүүд юм. Эдгээр аксиом нь нэг талаас наив онолын мэдэгдэж буй зөрчлөөс сэргийлж, нөгөө талаас анализ зэрэг математикийн салбарт хэрэгтэй тодорхой олонлогуудтай чөлөөтэй ажиллах боломж олгодог. Энэ сэдвийг дэлгэрүүлж үзэхийг хүсвэл тус бүлгийн §4-ийн 2-р хэсэг эсвэл олонлогийн онолын ном зохиолыг үзэж болно.</p>
+</section>
+<section id="оруулалтын-харьцаа" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="оруулалтын-харьцаа"><span class="header-section-number">3.2.2</span> 2. Оруулалтын харьцаа</h3>
+<p>Множество бүрдүүлэгч объектуудыг түүний элемент гэдэг. Олонлогийг латин цагаан толгойн том үсгээр, элементийг жижиг үсгээр тэмдэглэнэ. “<span class="math inline">\(x\)</span> нь <span class="math inline">\(X\)</span> олонлогийн элемент” гэдгийг <span class="math inline">\(x ∈ X\)</span> (эсвэл <span class="math inline">\(X ∋ x\)</span>), үгүйсгэлийг <span class="math inline">\(x ∉ X\)</span> гэж бичнэ.</p>
+<p>Олонлогийн тухай өгүүлбэрт <span class="math inline">\(∃\)</span> (“оршин байна”, “олдоно”) болон <span class="math inline">\(∀\)</span> (“дурын”, “бүх”) кванторыг хэрэглэнэ. Жишээ нь,</p>
+<p><span class="math display">\[
+\forall x\ ((x\in A)\Longleftrightarrow(x\in B))
+\]</span></p>
+<p>гэдэг нь дурын <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(x ∈ A\)</span> ба <span class="math inline">\(x ∈ B\)</span> хоёр нэгэн зэрэг үнэн эсвэл нэгэн зэрэг худал гэсэн утгатай. Олонлог нь элементүүдээрээ бүрэн тодорхойлогддог тул үүнийг <span class="math inline">\(A = B\)</span> гэж товч бичнэ. Иймээс хоёр олонлог ижил элементүүдээс бүрдсэн үедээ тэнцүү. Тэнцүү бишийг <span class="math inline">\(A ≠ B\)</span> гэж тэмдэглэнэ.</p>
+<p><span class="math inline">\(A\)</span>-гийн элемент бүр <span class="math inline">\(B\)</span>-д багтаж байвал <span class="math inline">\(A ⊂ B\)</span> буюу <span class="math inline">\(B ⊃ A\)</span> гэж бичиж, <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-ийн дэд олонлог, эсвэл <span class="math inline">\(B\)</span> нь <span class="math inline">\(A\)</span>-г агуулна гэнэ. Тэгэхээр оруулалтын харьцааны тодорхойлолт:</p>
+<p><span class="math display">\[
+(A\subset B) := \forall x\ ((x\in A)\Rightarrow(x\in B)).
+\]</span></p>
+<p>Хэрэв <span class="math inline">\(A ⊂ B\)</span> бөгөөд <span class="math inline">\(A ≠ B\)</span> бол уг оруулалтыг хатуу гэнэ; <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-ийн жинхэнэ дэд олонлог юм. Тодорхойлолтоос</p>
+<p><span class="math display">\[
+(A=B)\Longleftrightarrow(A\subset B)\wedge(B\subset A)
+\]</span></p>
+<p>гэж гарна.</p>
+<p><span class="math inline">\(M\)</span> олонлог дээрх <span class="math inline">\(P\)</span> дурын шинж чанар нь уг шинжтэй элементүүдийн дэд олонлогийг</p>
+<p><span class="math display">\[
+\{x\in M\mid P(x)\}
+\]</span></p>
+<p>гэж тодорхойлно. Жишээлбэл, <span class="math inline">\(M = {x ∈ M | x ∈ M}\)</span>. Харин ямар ч элемент хангахгүй <span class="math inline">\(P(x) := (x ≠ x)\)</span> шинжийг авбал</p>
+<p><span class="math display">\[
+\varnothing=\{x\in M\mid x\ne x\}
+\]</span></p>
+<p>гэсэн хоосон дэд олонлог гарна.</p>
+</section>
+<section id="олонлог-дээрх-энгийн-үйлдлүүд" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="олонлог-дээрх-энгийн-үйлдлүүд"><span class="header-section-number">3.2.3</span> 3. Олонлог дээрх энгийн үйлдлүүд</h3>
+<p><span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(M\)</span>-ийн дэд олонлогууд байг.</p>
+<p><strong>Нэгдэл.</strong> <span class="math inline">\(A\)</span> эсвэл <span class="math inline">\(B\)</span>-ийн ядаж нэгэнд багтах элементүүдийн олонлогийг нэгдэл гэнэ:</p>
+<p><span class="math display">\[
+A\cup B := \{x\in M\mid (x\in A)\vee(x\in B)\}.
+\]</span></p>
+<p><strong>Огтлолцол.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> хоёрт хоёуланд нь багтах элементүүдийн олонлогийг огтлолцол гэнэ:</p>
+<p><span class="math display">\[
+A\cap B := \{x\in M\mid (x\in A)\wedge(x\in B)\}.
+\]</span></p>
+<p><strong>Ялгавар.</strong> <span class="math inline">\(A\)</span>-д багтах боловч <span class="math inline">\(B\)</span>-д үл багтах элементүүдийн олонлогийг <span class="math inline">\(A\)</span>-гаас <span class="math inline">\(B\)</span>-г хассан олонлог гэнэ:</p>
+<p><span class="math display">\[
+A\setminus B := \{x\in M\mid (x\in A)\wedge(x\notin B)\}.
+\]</span></p>
+<p><span class="math inline">\(M\)</span> олонлогоос түүний <span class="math inline">\(A\)</span> дэд олонлогийг хассан <span class="math inline">\(M \setminus A\)</span>-г <span class="math inline">\(A\)</span>-гийн <span class="math inline">\(M\)</span> доторх гүйцээлт гэдэг. Үүнийг <span class="math inline">\(C_M A\)</span> гэж тэмдэглэнэ; суурь олонлог тодорхой үед <span class="math inline">\(C A\)</span> гэж товчилж болно.</p>
+<p>Эдгээр ойлголтын холбоог Де Морганы<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> дүрмээр харуулна:</p>
+<p><span class="math display">\[
+C_M(A\cup B)=C_MA\cap C_MB,\qquad
+C_M(A\cap B)=C_MA\cup C_MB.
+\]</span></p>
+<p>Эхний тэнцэтгэлийг баталъя. Хэрэв <span class="math inline">\(x ∈ C_M(A ∪ B)\)</span> бол <span class="math inline">\(x ∉ A ∪ B\)</span>, тэгэхээр <span class="math inline">\(x ∉ A\)</span> болон <span class="math inline">\(x ∉ B\)</span>. Иймээс <span class="math inline">\(x ∈ C_MA ∩ C_MB\)</span>; улмаар <span class="math inline">\(C_M(A ∪ B) ⊂ C_MA ∩ C_MB\)</span>. Урвуугаар, <span class="math inline">\(x ∈ C_MA ∩ C_MB\)</span> бол <span class="math inline">\(x ∉ A\)</span> болон <span class="math inline">\(x ∉ B\)</span>, тэгэхээр <span class="math inline">\(x ∉ A ∪ B\)</span>, өөрөөр хэлбэл <span class="math inline">\(x ∈ C_M(A ∪ B)\)</span>. Тиймээс <span class="math inline">\(C_MA ∩ C_MB ⊂ C_M(A ∪ B)\)</span>. Хоёр чиглэлийн оруулалтаас эхний тэнцэтгэл гарна.</p>
+<p><strong>Шууд буюу декарт үржвэр.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> хоёр олонлогийн элемент нь зөвхөн <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> өөрсдөө байх <span class="math inline">\({A, B} = {B, A}\)</span> олонлогийг эрэмбэлэгдээгүй хос гэнэ. Харин эрэмбэлэгдсэн хос <span class="math inline">\((A, B)\)</span>-д эхний, хоёр дахь гишүүнийг ялгах дараалал бий. Эрэмбэлэгдсэн хосын тэнцүү байх тодорхойлолт нь</p>
+<p><span class="math display">\[
+(A,B)=(C,D)\quad\Longleftrightarrow\quad A=C\text{ ба }B=D.
+\]</span></p>
+<p>Тиймээс <span class="math inline">\(A ≠ B\)</span> бол <span class="math inline">\((A, B) ≠ (B, A)\)</span>.</p>
+<p><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлогийн шууд буюу декарт үржвэрийг</p>
+<p><span class="math display">\[
+X\times Y := \{(x,y)\mid x\in X,\ y\in Y\}
+\]</span></p>
+<p>гэж тодорхойлно. Эхний координат <span class="math inline">\(X\)</span>-ээс, хоёр дахь нь <span class="math inline">\(Y\)</span>-ээс авсан бүх эрэмбэлэгдсэн хос энд багтана. Ерөнхийдөө <span class="math inline">\(X × Y ≠ Y × X\)</span>; <span class="math inline">\(X=Y\)</span> үед эдгээр нь тэнцүү. Эхэд тэнцүү байх зөвхөн энэ тохиолдлыг дурдсан боловч хоосон олонлогийн захын тохиолдлыг анзаарах хэрэгтэй: хэрэв <span class="math inline">\(X=\varnothing\)</span> эсвэл <span class="math inline">\(Y=\varnothing\)</span> бол хоёр үржвэр хоёулаа хоосон тул мөн тэнцүү, <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> өөр байж болно. Харин <span class="math inline">\(X,Y\)</span> хоёулаа хоосон биш үед <span class="math inline">\(X×Y=Y×X\)</span>-ээс <span class="math inline">\(X=Y\)</span> гарна. <span class="math inline">\(X × X\)</span>-г <span class="math inline">\(X²\)</span> гэж бичнэ.</p>
+<p>Энэ үржвэрийг Декарт<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>ын нэрээр нэрлэжээ. Декарт Ферматай<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> үл хамааран координатын аргаар геометрийг аналитик хэлээр илэрхийлсэн. Хавтгай дахь Декартын координатын систем нь хавтгайг хоёр тоон шулууны шууд үржвэр болгон үзүүлдэг. Жишээлбэл <span class="math inline">\((0, 1)\)</span> ба <span class="math inline">\((1, 0)\)</span> нь өөр цэгүүд; ингэснээр үржигдэхүүнүүдийн дараалал чухал болох нь харагдана.</p>
+<p><span class="math inline">\(z = (x₁, x₂) ∈ X₁ × X₂\)</span> хосын <span class="math inline">\(x₁\)</span>-ийг эхний проекц буюу координат гэж, <span class="math inline">\(x₂\)</span>-ыг хоёр дахь проекц буюу координат гэж нэрлэнэ. Тэдгээрийг <span class="math inline">\(pr₁ z\)</span>, <span class="math inline">\(pr₂ z\)</span> гэж тэмдэглэнэ.</p>
+</section>
+<section id="дасгал-1" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="дасгал-1"><span class="header-section-number">3.2.4</span> Дасгал</h3>
+<p>1–3-р дасгалд <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> нь <span class="math inline">\(M\)</span> олонлогийн дэд олонлогууд.</p>
+<ol type="1">
+<li>Дараах харьцааг шалга:
+<ul>
+<li><span class="math inline">\((A ⊂ C) ∧ (B ⊂ C) ⇔ ((A ∪ B) ⊂ C)\)</span>;</li>
+<li><span class="math inline">\((C ⊂ A) ∧ (C ⊂ B) ⇔ (C ⊂ (A ∩ B))\)</span>;</li>
+<li><span class="math inline">\(C_M(C_M A) = A\)</span>;</li>
+<li><span class="math inline">\((A ⊂ C_M B) ⇔ (B ⊂ C_M A)\)</span>;</li>
+<li><span class="math inline">\((A ⊂ B) ⇔ (C_M A ⊃ C_M B)\)</span>.</li>
+</ul></li>
+<li>Дараахыг харуул:
+<ul>
+<li><span class="math inline">\(A ∪ (B ∪ C) = (A ∪ B) ∪ C =: A ∪ B ∪ C\)</span>;</li>
+<li><span class="math inline">\(A ∩ (B ∩ C) = (A ∩ B) ∩ C =: A ∩ B ∩ C\)</span>;</li>
+<li><span class="math inline">\(A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)\)</span>;</li>
+<li><span class="math inline">\(A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)\)</span>.</li>
+</ul></li>
+<li>Нэгдэл ба огтлолцлын харилцан хоёрдмол холбоог шалга: <span class="math inline">\(C_M(A ∪ B) = C_M A ∩ C_M B\)</span>, <span class="math inline">\(C_M(A ∩ B) = C_M A ∪ C_M B\)</span>.</li>
+<li>Дараах декарт үржвэрүүдийг геометрээр дүрсэл: хоёр хэрчмийн үржвэр (тэгш өнцөгт); хоёр шулууны үржвэр (хавтгай); шулуун ба тойргийн үржвэр (цилиндр гадаргуу); шулуун ба дугуйн үржвэр (цилиндр); хоёр тойргийн үржвэр (тор); тойрог ба дугуйн үржвэр (бүтэн тор).</li>
+<li><span class="math inline">\(Δ = {(x₁, x₂) ∈ X² | x₁ = x₂}\)</span>-г <span class="math inline">\(X²\)</span> декарт квадратын диагональ гэнэ. 4-р дасгалын хоёр хэрчим, хоёр шулуун, хоёр тойргийн үржвэрийн диагоналийг дүрсэл.</li>
+<li>Дараахыг харуул:
+<ul>
+<li><span class="math inline">\((X × Y = ∅) ⇔ (X = ∅) ∨ (Y = ∅)\)</span>;</li>
+<li><span class="math inline">\(X × Y ≠ ∅\)</span> бол <span class="math inline">\((A × B ⊂ X × Y) ⇔ (A ⊂ X) ∧ (B ⊂ Y)\)</span>;</li>
+<li><span class="math inline">\((X × Y) ∪ (Z × Y) = (X ∪ Z) × Y\)</span>;</li>
+<li><span class="math inline">\((X × Y) ∩ (X′ × Y′) = (X ∩ X′) × (Y ∩ Y′)\)</span>.</li>
+</ul>
+Энд <span class="math inline">\(∅\)</span> нь элементгүй хоосон олонлог.</li>
+<li>Энэ §-ийн Де Морганы дүрмүүдийг §1-ийн дасгал дахь логикийн хуулиудтай харьцуулж, өгүүлбэр дээрх <span class="math inline">\(¬\)</span>, <span class="math inline">\(∧\)</span>, <span class="math inline">\(∨\)</span> үйлдэл болон олонлог дээрх гүйцээлт, огтлолцол, нэгдлийн харгалзааг тогтоо.</li>
+</ol>
+</section>
+</section>
+<section id="функц" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="функц"><span class="header-section-number">3.3</span> §3. Функц</h2>
+<section id="функц-буюу-дүрслэлийн-тухай-ойлголт" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="функц-буюу-дүрслэлийн-тухай-ойлголт"><span class="header-section-number">3.3.1</span> 1. Функц буюу дүрслэлийн тухай ойлголт</h3>
+<p>Одоо математикийн төдийгүй бусад олон салбарт суурь болдог функциональ хамаарлын тухай ойлголтыг авч үзье. <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлог байг. Тодорхой нэгэн дүрмийн дагуу <span class="math inline">\(X\)</span>-ийн элемент бүрд <span class="math inline">\(Y\)</span>-ийн нэг элемент харгалзуулж байвал <span class="math inline">\(X\)</span> дээр тодорхойлогдсон, <span class="math inline">\(Y\)</span>-д утгаа авдаг функц байна гэнэ.</p>
+<p><span class="math inline">\(X\)</span>-ийг функцийн тодорхойлогдох муж гэнэ. <span class="math inline">\(x\)</span>-ийг аргумент буюу үл хамаарах хувьсагч гэнэ. Аргумент <span class="math inline">\(x₀ ∈ X\)</span> утгатай байхад харгалзах <span class="math inline">\(y₀ ∈ Y\)</span>-г функцийн <span class="math inline">\(x₀\)</span> дээрх утга гээд <span class="math inline">\(f(x₀)\)</span> гэж тэмдэглэнэ. <span class="math inline">\(x ∈ X\)</span> өөрчлөгдөхөд <span class="math inline">\(y = f(x) ∈ Y\)</span> ч ерөнхийдөө өөрчлөгдөнө; иймээс <span class="math inline">\(y\)</span>-г хамаарах хувьсагч гэж нэрлэх нь бий.</p>
+<p><span class="math inline">\(X\)</span>-ийн элементүүд дээр функцийн авах бүх утгын олонлогийг функцийн утгын олонлог буюу дүрийн олонлог гэнэ:</p>
+<p><span class="math display">\[
+f(X):=\{y\in Y\mid \exists x\ ((x\in X)\wedge(y=f(x)))\}.
+\]</span></p>
+<p><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлогийн шинжээс хамааран “функц”-ийг дүрслэл, хувиргалт, морфизм, оператор, функционал гэх мэтээр нэрлэдэг. “Дүрслэл” гэдэг нь эдгээрээс хамгийн өргөн хэрэглээтэй тул энд мөн хэрэглэнэ.</p>
+<p>Функцийг <span class="math inline">\(f : X → Y\)</span> гэж тэмдэглэнэ. Тодорхойлогдох муж ба утгын олонлог нь ойлгомжтой үед <span class="math inline">\(x ↦ f(x)\)</span>, <span class="math inline">\(y = f(x)\)</span>, эсвэл зүгээр <span class="math inline">\(f\)</span> гэж бичиж болно. <span class="math inline">\(f₁\)</span>, <span class="math inline">\(f₂\)</span> хоёр функцийн тодорхойлогдох муж ижил <span class="math inline">\(X\)</span> бөгөөд бүх <span class="math inline">\(x ∈ X\)</span> дээр <span class="math inline">\(f₁(x) = f₂(x)\)</span> байвал тэдгээрийг тэнцүү гээд <span class="math inline">\(f₁ = f₂\)</span> гэж бичнэ.</p>
+<p><span class="math inline">\(A ⊂ X\)</span> ба <span class="math inline">\(f : X → Y\)</span> байг. <span class="math inline">\(f\)</span>-г <span class="math inline">\(A\)</span> дээр хязгаарласан функцийг <span class="math inline">\(f|A\)</span> гэж тэмдэглэнэ: энэ нь <span class="math inline">\(A → Y\)</span> дүрслэл бөгөөд <span class="math inline">\(x ∈ A\)</span> үед <span class="math inline">\(f|A(x) = f(x)\)</span>. Харин <span class="math inline">\(f|A\)</span>-г <span class="math inline">\(X\)</span> дээр тодорхойлогдсон <span class="math inline">\(f\)</span>-ийн хязгаарлалт, <span class="math inline">\(f\)</span>-г <span class="math inline">\(f|A\)</span>-ийн <span class="math inline">\(X\)</span> хүртэлх өргөтгөл буюу үргэлжлэл гэнэ.</p>
+<p><span class="math inline">\(A ⊂ X\)</span> дээр тодорхойлогдсон функц <span class="math inline">\(φ : A → Y\)</span>-ийн утгын олонлог <span class="math inline">\(φ(A)\)</span> нь <span class="math inline">\(Y\)</span>-ийн бүх хэсгийг заавал хамрахгүй. Функцийн тодорхойлогдох мужийг агуулсан дурын <span class="math inline">\(X\)</span>-ийг заримдаа гаралтын муж, утгын олонлогийг агуулсан <span class="math inline">\(Y\)</span>-г очих муж гэдэг. Иймээс функцийг өгөхөд <span class="math inline">\((X, f, Y)\)</span> гурвалыг заана:</p>
+<ul>
+<li><span class="math inline">\(X\)</span> — дүрслэгдэж буй олонлог буюу тодорхойлогдох муж;</li>
+<li><span class="math inline">\(Y\)</span> — дүрслэл очих олонлог буюу очих муж;</li>
+<li><span class="math inline">\(f\)</span> — <span class="math inline">\(x ∈ X\)</span> бүрд <span class="math inline">\(y ∈ Y\)</span> элементийг оноох дүрэм.</li>
+</ul>
+<p>Энд <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> хоёрын үүрэг тэгш хэмтэй биш: дүрслэл нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүү чиглэнэ.</p>
+<section id="функцийн-жишээнүүд" class="level4" data-number="3.3.1.1">
+<h4 data-number="3.3.1.1" class="anchored" data-anchor-id="функцийн-жишээнүүд"><span class="header-section-number">3.3.1.1</span> Функцийн жишээнүүд</h4>
+<ol type="1">
+<li><p><span class="math inline">\(ℓ = 2πr\)</span> ба <span class="math inline">\(V = \frac{4}{3}πr³\)</span> томьёонууд тойргийн урт <span class="math inline">\(ℓ\)</span>, бөмбөрцгийн эзлэхүүн <span class="math inline">\(V\)</span> радиус <span class="math inline">\(r\)</span>-ээс хамаарахыг илэрхийлнэ. Аль аль нь эерэг бодит тоонуудын <span class="math inline">\(ℝ₊\)</span> олонлог дээр тодорхойлогдсон, <span class="math inline">\(ℝ₊\)</span>-д утга авдаг функц.</p></li>
+<li><p><span class="math inline">\(X\)</span> нь инерциал координатын системүүдийн олонлог байг. <span class="math inline">\(c : X → ℝ\)</span> функц инерциал систем <span class="math inline">\(x\)</span> бүрд тухайн системд хэмжсэн вакуум дахь гэрлийн хурд <span class="math inline">\(c(x)\)</span>-г харгалзуулна. Туршилтаар тогтоосон суурь баримт ёсоор <span class="math inline">\(c\)</span> тогтмол функц: бүх <span class="math inline">\(x ∈ X\)</span> дээр утга нь ижил.</p></li>
+<li><p><span class="math inline">\(ℝ² = ℝ_t × ℝ_x\)</span> гэж хугацааны <span class="math inline">\(ℝ_t\)</span> болон орон зайн <span class="math inline">\(ℝ_x\)</span> тэнхлэгийн үржвэр авъя. <span class="math inline">\(G : ℝ² → ℝ²\)</span> дүрслэл</p>
+<p><span class="math display">\[
+x'=x-vt,\qquad t'=t
+\]</span></p>
+<p>томьёогоор өгөгдвөл нэг инерциал систем <span class="math inline">\((x,t)\)</span>-ээс түүнтэй харьцангуй <span class="math inline">\(v\)</span> хурдтай хөдөлж буй <span class="math inline">\((x′,t′)\)</span> системд шилжүүлэх Галилейн сонгодог хувиргалт болно. Мөн</p>
+<p><span class="math display">\[
+x'=\frac{x-vt}{\sqrt{1-(v/c)^2}},\qquad
+t'=\frac{t-(v/c^2)x}{\sqrt{1-(v/c)^2}}
+\]</span></p>
+<p>харьцаагаар өгсөн <span class="math inline">\(L : ℝ² → ℝ²\)</span> нь нэг хэмжээст Лоренцын хувиргалт бөгөөд харьцангуйн тусгай онолд суурь үүрэгтэй; энд <span class="math inline">\(c\)</span> нь гэрлийн хурд.</p></li>
+<li><p><span class="math inline">\(pr₁ : X₁ × X₂ → X₁\)</span>, <span class="math inline">\((x₁,x₂) ↦ x₁\)</span> нь нэгдүгээр проекц; үүнтэй адил <span class="math inline">\((x₁,x₂) ↦ x₂\)</span> нь <span class="math inline">\(pr₂ : X₁ × X₂ → X₂\)</span> хоёрдугаар проекц болно.</p></li>
+<li><p><span class="math inline">\(P(M)\)</span>-ээр <span class="math inline">\(M\)</span>-ийн бүх дэд олонлогийн олонлогийг тэмдэглэе. <span class="math inline">\(A ∈ P(M)\)</span> бүрд түүний <span class="math inline">\(M\)</span> доторх гүйцээлт <span class="math inline">\(C_M A ∈ P(M)\)</span>-г харгалзуулбал <span class="math inline">\(C_M : P(M) → P(M)\)</span> дүрслэл гарна.</p></li>
+<li><p><span class="math inline">\(E ⊂ M\)</span> байг. <span class="math inline">\(M\)</span> дээр тодорхойлсон <span class="math inline">\(χ_E : M → ℝ\)</span> функцийг <span class="math inline">\(x ∈ E\)</span> үед <span class="math inline">\(χ_E(x)=1\)</span>, <span class="math inline">\(x ∈ C_M E\)</span> үед <span class="math inline">\(χ_E(x)=0\)</span> гэж авбал <span class="math inline">\(E\)</span>-гийн индикатор буюу характеристик функц гэнэ.</p></li>
+<li><p><span class="math inline">\(M(X;Y)\)</span>-ээр <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүү чиглэх дүрслэлүүдийн олонлогийг тэмдэглээд, <span class="math inline">\(x₀ ∈ X\)</span>-ийг тогтоон авъя. <span class="math inline">\(f ∈ M(X;Y)\)</span> бүрд <span class="math inline">\(f(x₀) ∈ Y\)</span>-г харгалзуулахад <span class="math inline">\(F : M(X;Y) → Y\)</span> функц тодорхойлогдоно. Ялангуяа <span class="math inline">\(Y=ℝ\)</span> бол <span class="math inline">\(F(f)=f(x₀)\)</span> гэж функц бүрд бодит тоо харгалзуулна. Функцүүд дээр тодорхойлогддог ийм функцийг функционал гэж нэрлэдэг.</p></li>
+<li><p><span class="math inline">\(Γ\)</span> нь гадаргуу дээр (жишээлбэл, дэлхийн гадаргуу дээр) орших, өгөгдсөн хоёр цэгийг холбосон муруйнуудын олонлог байг. <span class="math inline">\(γ ∈ Γ\)</span> муруй бүрд түүний уртыг оноовол <span class="math inline">\(F : Γ → ℝ\)</span> функц гарна. Ийм функцийг гадаргуу дээрх хоёр цэгийн хоорондох хамгийн богино буюу геодезийн муруйг олоход хэрэглэдэг.</p></li>
+<li><p><span class="math inline">\(M(ℝ;ℝ)\)</span> нь бүх бодит шулуун дээр тодорхойлогдсон, бодит утгатай функцүүдийн олонлог байг. <span class="math inline">\(a ∈ ℝ\)</span>-г тогтоож, <span class="math inline">\(f ∈ M(ℝ;ℝ)\)</span> бүрд <span class="math inline">\(f_a(x)=f(x+a)\)</span> функцийг онооно. <span class="math inline">\(f_a\)</span>-г <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(a\)</span>-гаар шилжүүлсэн хувилбар гэнэ. <span class="math inline">\(A : M(ℝ;ℝ) → M(ℝ;ℝ)\)</span> дүрслэл <span class="math inline">\(A(f)=f_a\)</span> нь шилжилтийн оператор. Операторын жишээ өдөр тутмын туршлагад ч бий: радио хүлээн авагч цахилгаан соронзон дохио <span class="math inline">\(f\)</span>-г дууны дохио <span class="math inline">\(\hat f\)</span> болгоно; мэдрэхүйн эрхтэн бүр өөрийн оролт, гаралттай хувиргагч юм.</p></li>
+<li><p>Бөөмийн орон зай дахь байрлалыг <span class="math inline">\((x,y,z)\)</span> координаттай цэгээр тодорхойлно. Ийм бүх гурвалын олонлогийг <span class="math inline">\(ℝ × ℝ × ℝ = ℝ³\)</span> гэж ойлгож болно. Хөдөлж буй бөөм <span class="math inline">\(t\)</span> агшин бүрд <span class="math inline">\((x(t),y(t),z(t))\)</span> координаттай тул хөдөлгөөн нь хугацааны шулуун <span class="math inline">\(ℝ\)</span>-ээс орон зай <span class="math inline">\(ℝ³\)</span> рүү чиглэсэн <span class="math inline">\(γ : ℝ → ℝ³\)</span> дүрслэл болно. <span class="math inline">\(n\)</span> бөөмтэй системийн төлөвийг <span class="math inline">\(3n\)</span> тооноос бүтэх <span class="math inline">\((x₁,y₁,z₁; …; xₙ,yₙ,zₙ)\)</span> дараалсан багцаар өгнө. Ийм багцуудын олонлогийг системийн конфигурацын орон зай гэнэ; энэ нь <span class="math inline">\(n\)</span> ширхэг <span class="math inline">\(ℝ³\)</span>-ийн үржвэр, өөрөөр хэлбэл <span class="math inline">\(ℝ^{3n}\)</span> болно. Системийн хөдөлгөөн <span class="math inline">\(γ : ℝ → ℝ^{3n}\)</span> дүрслэлээр өгөгдөнө.</p></li>
+<li><p>Механик системийн потенциал энерги <span class="math inline">\(U\)</span> нь бөөмсийн харилцан байрлалаас буюу системийн конфигурацаас хамаарна. <span class="math inline">\(Q\)</span>-г системийн бодитоор боломжтой конфигурацуудын олонлог гэе. <span class="math inline">\(q ∈ Q\)</span> бүрд потенциал энергийн <span class="math inline">\(U(q)\)</span> утга харгалзуулахад <span class="math inline">\(U : Q → ℝ\)</span> функц гарна.</p></li>
+<li><p><span class="math inline">\(n\)</span> материал цэгээс бүрдэх системийн кинетик энерги <span class="math inline">\(K\)</span> нь бөөмсийн хурднаас хамаарна. Иймээс нийт механик энерги <span class="math inline">\(E = K + U\)</span> нь системийн конфигурац <span class="math inline">\(q\)</span> болон бөөмсийн хурдны багцаас хоёулангаас хамаарна. <span class="math inline">\(q\)</span> болон хурдны багц тус бүрийг <span class="math inline">\(3n\)</span> тоогоор өгч болох тул боломжтой төлөвүүдийн <span class="math inline">\((q,v)\)</span> хосууд <span class="math inline">\(ℝ^{3n} × ℝ^{3n} = ℝ^{6n}\)</span>-ийн <span class="math inline">\(Φ\)</span> дэд олонлогийг үүсгэнэ. Үүнийг системийн фазын орон зай гэнэ; <span class="math inline">\(ℝ^{3n}\)</span> конфигурацын орон зайгаас ялгаатай. Нийт энерги <span class="math inline">\(E : Φ → ℝ\)</span> функц бөгөөд хэрэв систем тусгаарлагдсан, гадны хүч үйлчлэхгүй бол энерги хадгалагдах хуулиар <span class="math inline">\(Φ\)</span>-ийн бүх төлөв дээр нэг <span class="math inline">\(E₀ ∈ ℝ\)</span> утгатай байна.</p></li>
+</ol>
+</section>
+</section>
+<section id="дүрслэлийн-энгийн-ангилал" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="дүрслэлийн-энгийн-ангилал"><span class="header-section-number">3.3.2</span> 2. Дүрслэлийн энгийн ангилал</h3>
+<p><span class="math inline">\(f : X → Y\)</span> дүрслэлд <span class="math inline">\(x ∈ X\)</span>-д харгалзах <span class="math inline">\(f(x) ∈ Y\)</span>-г <span class="math inline">\(x\)</span>-ийн дүр гэнэ. <span class="math inline">\(A ⊂ X\)</span> олонлогийн дүрийг</p>
+<p><span class="math display">\[
+f(A):=\{y\in Y\mid \exists x\ ((x\in A)\wedge(y=f(x)))\}
+\]</span></p>
+<p>гэж тодорхойлно. Харин <span class="math inline">\(B ⊂ Y\)</span> олонлогийн дүр нь <span class="math inline">\(B\)</span>-д дүр нь багтдаг <span class="math inline">\(X\)</span>-ийн бүх элементээс бүрдэх бөгөөд түүнийг <span class="math inline">\(B\)</span>-ийн урвуу дүр буюу бүрэн эх дүр гэнэ:</p>
+<p><span class="math display">\[
+f^{-1}(B):=\{x\in X\mid f(x)\in B\}.
+\]</span></p>
+<p><span class="math inline">\(f : X → Y\)</span> дүрслэлийг:</p>
+<ul>
+<li><strong>сюръектив</strong> буюу <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> дээр дүрсэлсэн гэнэ, хэрэв <span class="math inline">\(f(X)=Y\)</span>;</li>
+<li><strong>инъектив</strong> буюу шигтгэл гэнэ, хэрэв бүх <span class="math inline">\(x₁,x₂ ∈ X\)</span>-ийн хувьд <span class="math inline">\(f(x₁)=f(x₂)\)</span>-оос <span class="math inline">\(x₁=x₂\)</span> гардаг. Өөрөөр хэлбэл ялгаатай элементүүд ялгаатай дүртэй;</li>
+<li><strong>биектив</strong> буюу харилцан нэг-нэгээрээ харгалзсан гэнэ, хэрэв сюръектив ба инъектив хоёулаа биелдэг.</li>
+</ul>
+<p><span class="math inline">\(f : X → Y\)</span> биектив бол <span class="math inline">\(Y → X\)</span> урвуу дүрслэл <span class="math inline">\(f⁻¹\)</span> тодорхойлж болно: <span class="math inline">\(f(x)=y\)</span> үед <span class="math inline">\(f⁻¹(y)=x\)</span>. Сюръектив чанараар <span class="math inline">\(y ∈ Y\)</span> бүрд ийм <span class="math inline">\(x\)</span> олдоно; инъектив чанараар энэ <span class="math inline">\(x\)</span> цорын ганц. Тиймээс урвуу дүрслэл зөв тодорхойлогдсон бөгөөд өөрөө биектив. Түүний урвуу нь эхний дүрслэл: <span class="math inline">\((f⁻¹)⁻¹=f\)</span>.</p>
+<p>Урвуу дүрслэлийн <span class="math inline">\(f⁻¹\)</span> тэмдэг ба олонлогийн <span class="math inline">\(B\)</span>-ийн урвуу дүрийн <span class="math inline">\(f⁻¹(B)\)</span> тэмдэг ижил. Гэхдээ <span class="math inline">\(f⁻¹(B)\)</span>-ийн ойлголт дурын <span class="math inline">\(f : X → Y\)</span> дүрслэлд тодорхойлогдоно; <span class="math inline">\(f\)</span> заавал биектив байх албагүй, тиймээс урвуу функцтэй байх шаардлагагүй.</p>
+</section>
+<section id="функцийн-композици-ба-харилцан-урвуу-дүрслэл" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="функцийн-композици-ба-харилцан-урвуу-дүрслэл"><span class="header-section-number">3.3.3</span> 3. Функцийн композици ба харилцан урвуу дүрслэл</h3>
+<p>Функцийн композици нь шинэ функц үүсгэх, мөн нийлмэл функцийг энгийн функцүүдэд задлах арга болдог. <span class="math inline">\(f : X → Y\)</span>, <span class="math inline">\(g : Y → Z\)</span> байг. <span class="math inline">\(g\)</span> нь <span class="math inline">\(f\)</span>-ийн утгуудын олонлог дээр тодорхойлогдож байгаа тул</p>
+<p><span class="math display">\[
+g\circ f:X\to Z,\qquad (g\circ f)(x):=g(f(x))
+\]</span></p>
+<p>гэж шинэ дүрслэл байгуулна. Үүнийг эхлээд <span class="math inline">\(f\)</span>, дараа нь <span class="math inline">\(g\)</span>-г үйлдсэн композици гэнэ. Геометрт хавтгай, орон зайн хувиргалтуудыг дараалан хийх, алгебрт энгийн функцүүдийг залгаж нийлмэл функц байгуулахдаа энэ ойлголттой таардаг.</p>
+<p>Композици ассоциатив:</p>
+<p><span class="math display">\[
+h\circ(g\circ f)=(h\circ g)\circ f.
+\]</span></p>
+<p>Үнэхээр, дурын <span class="math inline">\(x\)</span> дээр хоёр тал хоёулаа <span class="math inline">\(h(g(f(x)))\)</span> утгатай. Иймээс олон функцийг дараалуулан зохиохдоо хаалтыг бичихгүй байж болно. Композицид бүх функц <span class="math inline">\(f\)</span> байвал <span class="math inline">\(n\)</span> удаагийн композицийг <span class="math inline">\(fⁿ\)</span> гэж тэмдэглэнэ.</p>
+<p>Жишээ нь эерэг <span class="math inline">\(a\)</span>-гийн квадрат язгуурыг</p>
+<p><span class="math display">\[
+x_{n+1}=\frac12\left(x_n+\frac{a}{x_n}\right),\qquad x_0&gt;0
+\]</span></p>
+<p>давталтаар тооцож болно. Энэ нь <span class="math inline">\(f(x)=\frac12(x+a/x)\)</span> функцийг <span class="math inline">\(x₀\)</span> дээр дараалан хэрэглэх, өөрөөр хэлбэл <span class="math inline">\(fⁿ(x₀)\)</span>-г бодохтой адил. Өмнөх алхамд гарсан функцийн утгыг дараагийн алхамд аргумент болгодог ийм аргыг итерацийн процесс гэнэ; матемatikт өргөн хэрэглэнэ.</p>
+<p>Хоёр чиглэлд композици тодорхой байсан ч ерөнхийдөө <span class="math inline">\(g ∘ f ≠ f ∘ g\)</span>. Жишээ нь <span class="math inline">\({a,b}\)</span> олонлог дээр <span class="math inline">\(f : {a,b} → a\)</span>, <span class="math inline">\(g : {a,b} → b\)</span> гэж тогтмол функц авбал <span class="math inline">\(g ∘ f\)</span> бүх элементийг <span class="math inline">\(b\)</span>-д, харин <span class="math inline">\(f ∘ g\)</span> бүх элементийг <span class="math inline">\(a\)</span>-д дүрсэлнэ.</p>
+<p><span class="math inline">\(X\)</span>-ийн элемент бүрийг өөрт нь харгалзуулдаг <span class="math inline">\(e_X : X → X\)</span>, <span class="math inline">\(x ↦ x\)</span> дүрслэлийг <span class="math inline">\(X\)</span>-ийн тождеств дүрслэл гэнэ.</p>
+<p><strong>Лемм.</strong> <span class="math inline">\(f : X → Y\)</span>, <span class="math inline">\(g : Y → X\)</span> бөгөөд <span class="math inline">\(g ∘ f = e_X\)</span> бол <span class="math inline">\(g\)</span> сюръектив, <span class="math inline">\(f\)</span> инъектив.</p>
+<p>Учир нь</p>
+<p><span class="math display">\[
+X=e_X(X)=(g\circ f)(X)=g(f(X))\subset g(Y),
+\]</span></p>
+<p>тэгэхээр <span class="math inline">\(g(Y)=X\)</span>, өөрөөр хэлбэл <span class="math inline">\(g\)</span> сюръектив. Мөн <span class="math inline">\(x₁ ≠ x₂\)</span> бол тождеств дүрслэлийн инъектив чанараар <span class="math inline">\(e_X(x₁) ≠ e_X(x₂)\)</span>. <span class="math inline">\(g(f(x))=e_X(x)\)</span> тул <span class="math inline">\(g(f(x₁)) ≠ g(f(x₂))\)</span>, улмаар <span class="math inline">\(f(x₁) ≠ f(x₂)\)</span>; тэгэхээр <span class="math inline">\(f\)</span> инъектив.</p>
+<p><strong>Теорем.</strong> <span class="math inline">\(f : X → Y\)</span>, <span class="math inline">\(g : Y → X\)</span> дүрслэлүүд биектив бөгөөд харилцан урвуу байх нь</p>
+<p><span class="math display">\[
+g\circ f=e_X\qquad\text{ба}\qquad f\circ g=e_Y
+\]</span></p>
+<p>гэсэн хоёр нөхцөл зэрэг биелэхтэй адил.</p>
+<p>Леммийн дагуу эдгээр хоёр нөхцөлөөс <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> хоёулаа сюръектив ба инъектив болж биектив байна. Мөн нөхцөлүүдээс <span class="math inline">\(y=f(x)\)</span> байх нь <span class="math inline">\(x=g(y)\)</span> байхтай адил. Иймээс урвуу дүрслэлийг ил тод байгуулахаас гадна харилцан урвуу дүрслэлийг дээрх хоёр тождеств нөхцөлөөр тэгш хэмтэй тодорхойлж болно.</p>
+</section>
+<section id="функцийг-харьцаа-ба-графикаар-илэрхийлэх-нь" class="level3" data-number="3.3.4">
+<h3 data-number="3.3.4" class="anchored" data-anchor-id="функцийг-харьцаа-ба-графикаар-илэрхийлэх-нь"><span class="header-section-number">3.3.4</span> 4. Функцийг харьцаа ба графикаар илэрхийлэх нь</h3>
+<p>Функцийн ойлголт олон зуун жилийн турш өөрчлөгдөж ирсэн. Лейбниц “функц” гэсэн нэрийг XVII зууны сүүлчээр арай явцуу утгаар хэрэглэж эхэлсэн; орчин үеийн утгад ойр хэрэглээ нь Иоганн Бернулли, Лейбниц хоёрын захидалд гарчээ. XVIII зууны дунд үед Эйлерийн тайлбар өнөөгийн эхний тодорхойлолттой төстэй болсон. XIX зууны эхээр Лакруагийн сурах бичгүүдэд хэрэглэгдэж, Лобачевский энэ өргөн ойлголтыг идэвхтэй дэмжсэн. Одоо функцийн олонлогийн онолын тодорхойлолтыг авч үзье. Лейбницийн бүтээлд харьцааны ойлголт функцээс өмнө гарч байсан нь сонирхолтой.</p>
+<p><strong>Харьцаа.</strong> <span class="math inline">\(R\)</span> харьцаа гэдэг нь эрэмбэлэгдсэн хосуудын дурын олонлог. Хосуудын эхний гишүүдийн олонлогийг <span class="math inline">\(R\)</span>-ийн тодорхойлогдох муж, хоёр дахь гишүүдийн олонлогийг утгын муж гэнэ. Тэгвэл <span class="math inline">\(R ⊂ X × Y\)</span> гэж үзэж болно. Хэрэв <span class="math inline">\(X ⊂ X′\)</span>, <span class="math inline">\(Y ⊂ Y′\)</span> бол <span class="math inline">\(R ⊂ X × Y ⊂ X′ × Y′\)</span>; иймээс нэг харьцааг өөр өөр суурь олонлогийн дэд олонлог хэлбэрээр илэрхийлж болно. Тодорхойлогдох мужийг агуулсан олонлогийг харьцааны гаралтын олонлог, утгын мужийг агуулсныг очих олонлог гэнэ.</p>
+<p><span class="math inline">\((x,y) ∈ R\)</span> гэж бичихийн оронд <span class="math inline">\(x R y\)</span> гэж бичээд “<span class="math inline">\(x\)</span> нь <span class="math inline">\(y\)</span>-тэй <span class="math inline">\(R\)</span> харьцаагаар холбогдоно” гэж уншиж болно. Хэрэв <span class="math inline">\(R ⊂ X²\)</span> бол <span class="math inline">\(R\)</span> харьцаа <span class="math inline">\(X\)</span> дээр өгөгдсөн гэнэ.</p>
+<p><strong>Жишээ 13.</strong></p>
+<p><span class="math display">\[
+\Delta=\{(a,b)\in X^2\mid a=b\}
+\]</span></p>
+<p>нь <span class="math inline">\(X\)</span>-ийн элементүүдийн тэнцүү байх харьцааг өгдөг <span class="math inline">\(X²\)</span>-ийн дэд олонлог. Учир нь <span class="math inline">\(a Δ b\)</span> гэдэг нь <span class="math inline">\((a,b) ∈ Δ\)</span>, өөрөөр хэлбэл <span class="math inline">\(a=b\)</span> гэсэн утгатай.</p>
+<p><strong>Жишээ 14.</strong> <span class="math inline">\(X\)</span> нь хавтгайн шулуунуудын олонлог байг. <span class="math inline">\(a,b ∈ X\)</span> шулуунуудын хувьд <span class="math inline">\(b\)</span> нь <span class="math inline">\(a\)</span>-тай параллель бол <span class="math inline">\(a R b\)</span> гэж авъя. Параллель байх харьцаа рефлексив (<span class="math inline">\(a R a\)</span>), симметр (<span class="math inline">\(a R b ⇒ b R a\)</span>), транзитив (<span class="math inline">\(a R b\)</span>, <span class="math inline">\(b R c\)</span>-ээс <span class="math inline">\(a R c\)</span>) шинжтэй. Энэ гурван шинжийг агуулсан харьцааг эквивалент харьцаа гэнэ. Эквивалент харьцааг <span class="math inline">\(∼\)</span> тэмдэглэж, <span class="math inline">\(a ∼ b\)</span> гэж бичнэ.</p>
+<p><strong>Жишээ 15.</strong> <span class="math inline">\(M\)</span> олонлог өгөгдөж, <span class="math inline">\(X=P(M)\)</span> нь түүний бүх дэд олонлогуудын олонлог байг. <span class="math inline">\(a,b ∈ X\)</span> үед <span class="math inline">\(a R b := (a ⊂ b)\)</span> гэж оруулалтын харьцааг тодорхойлъё. Энэ харьцаа рефлексив, транзитив бөгөөд антисимметр: <span class="math inline">\(a R b\)</span>, <span class="math inline">\(b R a\)</span>-аас <span class="math inline">\(a=b\)</span> гарна. Эдгээр гурван шинжтэй харьцааг <span class="math inline">\(X\)</span> дээрх хэсэгчилсэн эрэмбэ гэнэ; <span class="math inline">\(a R b\)</span>-ийн оронд <span class="math inline">\(a ≼ b\)</span> гэж бичих нь бий. Хэрэв дурын <span class="math inline">\(a,b ∈ X\)</span>-ийн хувьд <span class="math inline">\(a R b\)</span> эсвэл <span class="math inline">\(b R a\)</span> биелдэг бол <span class="math inline">\(R\)</span>-г эрэмбийн харьцаа, ийм харьцаатай <span class="math inline">\(X\)</span>-г шугаман эрэмбэлэгдсэн олонлог гэнэ. Тоон шулуун дээр дурын хоёр бодит тоог харьцуулж болдог нь үүний жишээ.</p>
+<p><strong>Функц ба функцийн график.</strong> <span class="math inline">\(R\)</span> харьцаа</p>
+<p><span class="math display">\[
+(x R y_1)\wedge(x R y_2)\Rightarrow y_1=y_2
+\]</span></p>
+<p>нөхцөлийг хангаж байвал функциональ харьцаа гэнэ. <span class="math inline">\(R ⊂ X × Y\)</span> функциональ байх нь <span class="math inline">\(x ∈ X\)</span> бүрд <span class="math inline">\(x R y\)</span> нөхцөлтэй цорын ганц <span class="math inline">\(y ∈ Y\)</span> олдоно гэсэн үг. Энэ нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүү чиглэсэн дүрслэл буюу функц. <span class="math inline">\(x R y\)</span>-г <span class="math inline">\(y=f(x)\)</span> эсвэл <span class="math inline">\(x ↦ y\)</span> гэж бичиж болно.</p>
+<p>Эхний тайлбарын утгаар <span class="math inline">\(f : X → Y\)</span> функцийн график нь <span class="math inline">\(X × Y\)</span>-ийн</p>
+<p><span class="math display">\[
+\Gamma=\{(x,y)\in X\times Y\mid y=f(x)\}
+\]</span></p>
+<p>дэд олонлог юм. Харин функцийг өөрийг нь <span class="math inline">\(X × Y\)</span>-ийн функциональ дэд олонлог гэж үзэх олонлогийн онолын тайлбарт функц ба графикийн хооронд ялгаа үлдэхгүй. Гэсэн ч функцийг аналитик томьёо, утгын хүснэгт, эсвэл <span class="math inline">\(x ∈ X\)</span>-ээс харгалзах <span class="math inline">\(y ∈ Y\)</span>-г олох алгоритмын үгэн дүрслэлээр өгч болно. Эдгээр аргаар өгсөн функцийн графикийг байгуулах асуудал утгатай хэвээр.</p>
+<p>Тоон функцийн график нь хамаарлын чанарын гол шинжийг дүрслэн харуулна. Графикийг номограмм маягаар тооцоонд хэрэглэж болох ч өндөр нарийвчлал шаарддаггүй үед л тохиромжтой. Нарийн тооцоонд хүснэгтчилсэн, эсвэл тооцоолуурт хэрэгжүүлсэн алгоритмчилсан дүрслэл хэрэглэнэ.</p>
+</section>
+<section id="дасгал-2" class="level3" data-number="3.3.5">
+<h3 data-number="3.3.5" class="anchored" data-anchor-id="дасгал-2"><span class="header-section-number">3.3.5</span> Дасгал</h3>
+<ol type="1">
+<li><span class="math inline">\(R₁\)</span>, <span class="math inline">\(R₂\)</span> харьцааны композицыг <span class="math inline">\(R₂ ∘ R₁ := {(x,z) | ∃y (x R₁ y ∧ y R₂ z)}\)</span> гэж тодорхойлъё. <span class="math inline">\(R₁ ⊂ X × Y\)</span>, <span class="math inline">\(R₂ ⊂ Y × Z\)</span> үед: (a) <span class="math inline">\(R₂ ∘ R₁ = Δ_X\)</span>, <span class="math inline">\(R₁ ∘ R₂ = Δ_Y\)</span> бол хоёулаа харилцан урвуу дүрслэл болох; (b) <span class="math inline">\(R ⊂ X²\)</span> транзитив байх нь <span class="math inline">\(R ∘ R ⊂ R\)</span>-тэй адил; (c) транспоз <span class="math inline">\(R′ ⊂ Y × X\)</span>-г <span class="math inline">\(y R′ x ⇔ x R y\)</span> гэвэл <span class="math inline">\(R\)</span> антисимметр байх нь <span class="math inline">\(R ∩ R′ ⊂ Δ_X\)</span>-тэй адил; (d) <span class="math inline">\(R ∪ R′ = X²\)</span> байх нь дурын хоёр элемент ямар нэг дарааллаар <span class="math inline">\(R\)</span>-ээр холбогдохтой адил болохыг харуул.</li>
+<li><span class="math inline">\(f : X → Y\)</span> дүрслэлд <span class="math inline">\(y ∈ Y\)</span>-ийн <span class="math inline">\(f⁻¹(y) ⊂ X\)</span> урвуу дүрийг <span class="math inline">\(y\)</span> дээрх ширхэг гэнэ. <span class="math inline">\(pr₁\)</span>, <span class="math inline">\(pr₂\)</span> проекцын ширхэгийг ол. <span class="math inline">\(x₁ R x₂\)</span> гэдгийг <span class="math inline">\(f(x₁)=f(x₂)\)</span> гэвэл <span class="math inline">\(R\)</span> эквивалент болох, ширхэгүүд хоорондоо үл огтлолцох ба нийлбэр нь <span class="math inline">\(X\)</span> болох, эквивалент харьцаа олонлогийг үл огтлолцох эквивалент ангиудад хуваахыг харуул.</li>
+<li><span class="math inline">\(f : X → Y\)</span>, <span class="math inline">\(A,B ⊂ X\)</span> байг. (a) <span class="math inline">\(A ⊂ B\)</span> бол <span class="math inline">\(f(A) ⊂ f(B)\)</span> болох ч урвуу дүгнэлт заавал биш; (b) <span class="math inline">\(A ≠ ∅\)</span> бол <span class="math inline">\(f(A) ≠ ∅\)</span>; (c) <span class="math inline">\(f(A ∩ B) ⊂ f(A) ∩ f(B)\)</span>, <span class="math inline">\(f(A ∪ B)=f(A) ∪ f(B)\)</span>. Мөн <span class="math inline">\(A′,B′ ⊂ Y\)</span> үед урвуу дүрслэл оруулалтыг хадгалж, огтлолцол, нэгдэлтэй солилцоно. <span class="math inline">\(Y ⊃ A′ ⊃ B′\)</span> үед ялгавар, гүйцээлтэд ч адил харьцаа биелнэ. Дурын <span class="math inline">\(A ⊂ X\)</span>, <span class="math inline">\(B′ ⊂ Y\)</span> дээр <span class="math inline">\(f⁻¹(f(A)) ⊃ A\)</span>, <span class="math inline">\(f(f⁻¹(B′)) ⊂ B′\)</span> болохыг харуул.</li>
+<li><span class="math inline">\(f : X → Y\)</span> сюръектив байх нь дурын <span class="math inline">\(B′ ⊂ Y\)</span> дээр <span class="math inline">\(f(f⁻¹(B′))=B′\)</span> байхтай адил. Биектив байх нь дурын <span class="math inline">\(A ⊂ X\)</span>, <span class="math inline">\(B′ ⊂ Y\)</span> дээр <span class="math inline">\(f⁻¹(f(A))=A\)</span>, <span class="math inline">\(f(f⁻¹(B′))=B′\)</span> хоёр биелэхтэй адил болохыг харуул.</li>
+<li><span class="math inline">\(f : X → Y\)</span> инъектив байх нь дараах бүртэй адил болохыг шалга: дурын <span class="math inline">\(A ⊂ X\)</span> дээр <span class="math inline">\(f⁻¹(f(A))=A\)</span>; дурын <span class="math inline">\(A,B ⊂ X\)</span> дээр <span class="math inline">\(f(A∩B)=f(A)∩f(B)\)</span>; <span class="math inline">\(f(A)∩f(B)=∅ ⇔ A∩B=∅\)</span>; <span class="math inline">\(X ⊃ A ⊃ B\)</span> үед <span class="math inline">\(f(A\B)=f(A)\f(B)\)</span>.</li>
+<li><span class="math inline">\(f : X → Y\)</span>, <span class="math inline">\(g : Y → X\)</span>, <span class="math inline">\(g∘f=e_X\)</span> бол <span class="math inline">\(g\)</span> нь <span class="math inline">\(f\)</span>-ийн зүүн урвуу, <span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-ийн баруун урвуу. Нэг талын урвуу цорын ганц байх албагүйг нэг болон хоёр элементтэй олонлог, эсвэл <span class="math inline">\(f(x₁,x₂,…)= (a,x₁,x₂,…)\)</span>, <span class="math inline">\(g(y₁,y₂,…)= (y₂,y₃,…)\)</span> шилжилтээр жишээл. Мөн биектив <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span>-ийн хувьд <span class="math inline">\(g∘f\)</span> биектив ба <span class="math inline">\((g∘f)⁻¹=f⁻¹∘g⁻¹\)</span>; дурын <span class="math inline">\(C ⊂ Z\)</span> дээр <span class="math inline">\((g∘f)⁻¹(C)=f⁻¹(g⁻¹(C))\)</span> болохыг харуул. <span class="math inline">\((x,y) ↦ (y,x)\)</span> дүрслэл <span class="math inline">\(X×Y → Y×X\)</span> биектив бөгөөд <span class="math inline">\(f\)</span>, <span class="math inline">\(f⁻¹\)</span>-ийн графикийн холбоог тодорхойл.</li>
+<li><span class="math inline">\(f : X → Y\)</span> дурын дүрслэл байхад <span class="math inline">\(x ↦ (x,f(x))\)</span> нь <span class="math inline">\(F : X → X×Y\)</span> инъектив болохыг харуул. Тойрог дээр жигд хөдөлж буй бөөмийн хугацааны тэнхлэгээс байрлалд харгалзуулах функцийн графикийг <span class="math inline">\(X×Y\)</span> дээр дүрсэл.</li>
+<li>§3-ын 1–12-р жишээний дүрслэл тус бүр сюръектив, инъектив, биектив эсэхийг тогтоо. Ом-ын <span class="math inline">\(I=V/R\)</span> хуульд тохирох <span class="math inline">\(O : X → Y\)</span>-г тодорхойлж, түүнийг дүрслэх харьцаа ямар олонлогийн дэд олонлог болохыг хэл. Галилей, Лоренцын хувиргалтын урвуу <span class="math inline">\(G⁻¹\)</span>, <span class="math inline">\(L⁻¹\)</span>-г ол.</li>
+<li><span class="math inline">\(S ⊂ X\)</span> нь <span class="math inline">\(f : X → X\)</span>-д тогтвортой байх нь <span class="math inline">\(f(S) ⊂ S\)</span>; инвариант байх нь <span class="math inline">\(f(I)=I\)</span> гэсэн үг. Өгсөн вектороор хавтгайг шилжүүлэхэд тогтвортой олонлог, тогтмол цэгийг тойруулан эргүүлэхэд инвариант олонлогийг тайлбарла. <span class="math inline">\(f(p)=p\)</span> бол <span class="math inline">\(p\)</span>-г үл хөдлөх цэг гэнэ. Коэффициент нь <span class="math inline">\(1\)</span>-ээс бага гомотет ба хавтгайн шилжилт, эргэлтийн композици үл хөдлөх цэгтэй болохыг шалга. Галилей, Лоренцын хувиргалтын инвариант олонлогуудыг ол.</li>
+<li>Тогтсон урсгалд <span class="math inline">\(x\)</span> цэгт байгаа бөөм <span class="math inline">\(t\)</span> хугацааны дараа <span class="math inline">\(f_t(x)\)</span>-д хүрнэ. <span class="math inline">\(f_t\)</span> нь орон зайн цэгүүдийн дүрслэл. <span class="math inline">\(f_{t₂}∘f_{t₁}=f_{t₁}∘f_{t₂}=f_{t₁+t₂}\)</span>, <span class="math inline">\(f_t∘f_{-t}=f_0=e_X\)</span> болохыг харуул.</li>
+</ol>
+</section>
+</section>
+<section id="зарим-нэмэлт-ойлголт" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="зарим-нэмэлт-ойлголт"><span class="header-section-number">3.4</span> §4. Зарим нэмэлт ойлголт</h2>
+<section id="олонлогийн-чадал-кардинал-тоо" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="олонлогийн-чадал-кардинал-тоо"><span class="header-section-number">3.4.1</span> 1. Олонлогийн чадал (кардинал тоо)</h3>
+<p><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлогуудын хооронд биектив дүрслэл оршин байвал тэдгээрийг ижил чадалтай гэнэ. Энэ нь <span class="math inline">\(X\)</span>-ийн элемент бүрийг <span class="math inline">\(Y\)</span>-ийн яг нэг элементтэй харгалзуулж, өөр өөр элементүүдийг өөр өөр элементтэй холбохын зэрэгцээ <span class="math inline">\(Y\)</span>-ийн нэг ч элементийг хоосон үлдээхгүй гэсэн үг. Өөрөөр хэлбэл <span class="math inline">\(X\)</span>-ийн бүх элемент өөрийн суудалтай бөгөөд <span class="math inline">\(Y\)</span>-д сул суудал үлдэхгүй. Ижил чадалтай байх харьцаа эквивалент тул <span class="math inline">\(X ∼ Y\)</span> гэж бичнэ.</p>
+<p><span class="math inline">\(X\)</span>-тэй ижил чадалтай олонлогуудын эквивалент ангийг <span class="math inline">\(X\)</span>-ийн чадал, кардинал буюу кардинал тоо гээд <span class="math inline">\(card X\)</span> гэж тэмдэглэнэ. <span class="math inline">\(X ∼ Y\)</span> бол <span class="math inline">\(card X = card Y\)</span>. Энэ ойлголт нь элементүүдийг натурал тоонуудтай тулгаж тоолохгүйгээр олонлогуудын хэмжээг харьцуулах боломж олгоно. Заримдаа ийм шууд тоолол боломжгүй.</p>
+<p><span class="math inline">\(card X ≤ card Y\)</span> гэдгийг <span class="math inline">\(X\)</span> нь <span class="math inline">\(Y\)</span>-ийн ямар нэг дэд олонлогтой ижил чадалтай гэсэн утгаар тодорхойлно:</p>
+<p><span class="math display">\[
+(card\,X\le card\,Y):=\exists Z\subset Y\ (card\,X=card\,Z).
+\]</span></p>
+<p><span class="math inline">\(X ⊂ Y\)</span> бол <span class="math inline">\(card X ≤ card Y\)</span>. Гэвч <span class="math inline">\(X\)</span> нь <span class="math inline">\(Y\)</span>-ийн жинхэнэ дэд олонлог байсан ч <span class="math inline">\(card Y ≤ card X\)</span> биелж болно. Жишээ нь</p>
+<p><span class="math display">\[
+x\longmapsto\frac{x}{1-|x|}
+\]</span></p>
+<p>нь <span class="math inline">\(−1 &lt; x &lt; 1\)</span> завсрыг бүх бодит шулуун <span class="math inline">\(ℝ\)</span> дээр биективээр дүрсэлнэ.</p>
+<p>Олонлог өөрийн жинхэнэ дэд олонлогтой ижил чадалтай байх нь хязгааргүй олонлогийн шинж юм. Дедекинд хязгааргүй олонлогийн тодорхойлолт болгохыг санал болгосон: олонлог нь өөрийн ямар ч жинхэнэ дэд олонлогтой ижил чадалгүй бол Дедекиндийн утгаар төгсгөлөг, үгүй бол хязгааргүй гэнэ.</p>
+<p><span class="math inline">\(≤\)</span> харьцаа кардинал тоонуудыг шугаман эрэмбэлнэ. Тухайлбал:</p>
+<ol type="1">
+<li><span class="math inline">\(card X ≤ card Y\)</span>, <span class="math inline">\(card Y ≤ card Z\)</span> бол <span class="math inline">\(card X ≤ card Z\)</span>;</li>
+<li><span class="math inline">\(card X ≤ card Y\)</span>, <span class="math inline">\(card Y ≤ card X\)</span> бол <span class="math inline">\(card X = card Y\)</span> (Шрёдер–Бернштейний теорем);</li>
+<li>дурын <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>-ийн хувьд <span class="math inline">\(card X ≤ card Y\)</span> эсвэл <span class="math inline">\(card Y ≤ card X\)</span> (Канторын теорем).</li>
+</ol>
+<p><span class="math inline">\(card X &lt; card Y\)</span> гэдгийг <span class="math inline">\(card X ≤ card Y\)</span> бөгөөд <span class="math inline">\(card X ≠ card Y\)</span> гэж ойлгоно. <span class="math inline">\(P(X)\)</span>-ээр <span class="math inline">\(X\)</span>-ийн бүх дэд олонлогийн олонлогийг тэмдэглэвэл Канторын теорем:</p>
+<p><span class="math display">\[
+card\,X &lt; card\,P(X).
+\]</span></p>
+<p>Хоосон олонлогт энэ ойлгомжтой. <span class="math inline">\(X ≠ ∅\)</span> гэж үзье. Нэг элементтэй дэд олонлогууд <span class="math inline">\(P(X)\)</span>-д багтах тул <span class="math inline">\(card X ≤ card P(X)\)</span>. Тэнцүү байж болохгүйг харуулъя. Эсрэгээр, <span class="math inline">\(f : X → P(X)\)</span> биектив гэж бодоод</p>
+<p><span class="math display">\[
+A=\{x\in X\mid x\notin f(x)\}
+\]</span></p>
+<p>олонлогийг байгуулъя. <span class="math inline">\(A ∈ P(X)\)</span> тул биектив чанараар <span class="math inline">\(f(a)=A\)</span> байх <span class="math inline">\(a ∈ X\)</span> олдоно. Тэгвэл <span class="math inline">\(a ∈ A\)</span> байж болохгүй (тодорхойлолтоор <span class="math inline">\(a ∉ f(a)=A\)</span>), бас <span class="math inline">\(a ∉ A\)</span> байж болохгүй (тэгвэл тодорхойлолтоор <span class="math inline">\(a ∈ f(a)=A\)</span>). Энэ нь зөрчил. Иймээс <span class="math inline">\(card X ≠ card P(X)\)</span>, тэгэхээр <span class="math inline">\(card X &lt; card P(X)\)</span>. Энэ теорем хязгааргүй олонлог оршдог бол хязгааргүй байдлын хэмжээ ялгаатай олонлог бас оршино гэдгийг харуулна.</p>
+</section>
+<section id="олонлогийн-онолын-аксиомын-тухай" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="олонлогийн-онолын-аксиомын-тухай"><span class="header-section-number">3.4.2</span> 2. Олонлогийн онолын аксиомын тухай</h3>
+<p>Энэ хэсэг олонлог хэмээх математик объектын шинжүүдийг тогтоодог аксиомын тухай ерөнхий ойлголт өгөх, зарим энгийн үр дагаврыг үзүүлэх зорилготой.</p>
+<p><strong>1. Эзлэхүүний аксиом.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> олонлог ижил элементүүдтэй бол тэнцүү. Өөрөөр хэлбэл <span class="math inline">\(A=B\)</span> гэдгийг батлахын тулд дурын <span class="math inline">\(x\)</span> дээр <span class="math inline">\(x ∈ A ⇔ x ∈ B\)</span> гэдгийг шалгана.</p>
+<p><strong>2. Ялган авах аксиом.</strong> <span class="math inline">\(A\)</span> олонлог ба <span class="math inline">\(P\)</span> шинж өгөгдөхөд <span class="math inline">\(P\)</span>-г хангах <span class="math inline">\(A\)</span>-гийн элементүүдээс бүрдэх олонлог мөн оршино:</p>
+<p><span class="math display">\[
+B=\{x\in A\mid P(x)\}.
+\]</span></p>
+<p>Энэ аксиом олонлогийн элементүүдээс тодорхой шинжтэй дэд олонлог үүсгэхэд хэрэглэгдэнэ. Жишээ нь <span class="math inline">\(X\)</span> бүрд <span class="math inline">\(∅_X={x ∈ X | x ≠ x}\)</span> хоосон дэд олонлог оршино. Эзлэхүүний аксиомоор ямар ч <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>-д <span class="math inline">\(∅_X=∅_Y\)</span>; тэгэхээр хоосон олонлог цорын ганц бөгөөд <span class="math inline">\(∅\)</span> гэж тэмдэглэнэ. Мөн <span class="math inline">\(A \ B={x ∈ A | x ∉ B}\)</span> болон <span class="math inline">\(A\)</span>-гийн гүйцээлт олонлог болно.</p>
+<p><strong>3. Нэгдлийн аксиом.</strong> Олонлогуудын дурын <span class="math inline">\(M\)</span> олонлогийн элементүүдэд орших бүх элементээс бүрдэх нэгдэл <span class="math inline">\(⋃M\)</span> олонлог оршино. Өөрөөр хэлбэл</p>
+<p><span class="math display">\[
+x\in\bigcup M\quad\Longleftrightarrow\quad\exists X\ ((X\in M)\wedge(x\in X)).
+\]</span></p>
+<p>Ялган авах аксиомтой нийлүүлбэл огтлолцлыг</p>
+<p><span class="math display">\[
+\bigcap M:=\left\{x\in\bigcup M\mid\forall X\ ((X\in M)\Rightarrow(x\in X))\right\}
+\]</span></p>
+<p>гэж тодорхойлно.</p>
+<p><strong>4. Хосын аксиом.</strong> Дурын <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлогийн цорын ганц элемент нь тэд байх <span class="math inline">\(Z\)</span> олонлог оршино. Үүнийг <span class="math inline">\({X,Y}\)</span> гэж тэмдэглэдэг. <span class="math inline">\(X=Y\)</span> үед <span class="math inline">\({X,Y}\)</span> ганц элементтэй. Эрэмбэлэгдсэн хосыг, жишээ нь,</p>
+<p><span class="math display">\[
+(X,Y):=\bigl\{\{X,X\},\{X,Y\}\bigr\}
+\]</span></p>
+<p>гэж тодорхойлж болно. Ингэснээр хосын аксиомоос эрэмбэлэгдсэн хос, ялган авах аксиом ба дараагийн аксиомоос декарт үржвэр байгуулна.</p>
+<p><strong>5. Зэрэгт олонлогийн аксиом.</strong> Дурын <span class="math inline">\(X\)</span> олонлогийн бүх дэд олонлогоос бүрдэх <span class="math inline">\(P(X)\)</span> олонлог оршино. Үүнийг ашиглан <span class="math inline">\(x ∈ X\)</span>, <span class="math inline">\(y ∈ Y\)</span> нөхцөлтэй бүх хос <span class="math inline">\((x,y)\)</span>-ийн олонлогийг байгуулж, <span class="math inline">\(X × Y\)</span> гэж тэмдэглэж болно.</p>
+<p>Эхний таван аксиом олонлог байгуулах боломжийг хязгаарлана. Канторын теоремоор <span class="math inline">\(P(X)\)</span>-д <span class="math inline">\(X\)</span>-д багтдаггүй элемент заавал байна. Тиймээс “бүх олонлогийн олонлог” оршиж болохгүй; Расселийн парадокс яг ийм олонлог гэж төсөөлөхөөс үүсдэг.</p>
+<p><strong>6. Хязгааргүй олонлогийн аксиом.</strong> <span class="math inline">\(X⁺ := X ∪ {X}\)</span>-г <span class="math inline">\(X\)</span>-ийн дараагийн олонлог гэнэ. Хоосон олонлогийг элементээ болгон агуулж, өөрийн элемент бүрийн дараагийн олонлогийг бас агуулсан олонлогийг индуктив олонлог гэнэ. Индуктив олонлогууд оршино. Энэ аксиомын тусламжтайгаар фон Нейманы загварт натурал тооны <span class="math inline">\(N₀\)</span> олонлогийг бүх индуктив олонлогийн огтлолцол буюу хамгийн бага индуктив олонлог гэж байгуулна. Түүний элементүүд <span class="math inline">\(∅\)</span>, <span class="math inline">\(∅⁺={∅}\)</span>, <span class="math inline">\({∅}⁺={∅,{∅}}\)</span>, … бөгөөд бидний <span class="math inline">\(0,1,2,…\)</span> гэж тэмдэглэдэг натурал тоонуудын загвар болно.</p>
+<p><strong>7. Орлуулах аксиом.</strong> <span class="math inline">\(F(x,y)\)</span> томьёоны хувьд <span class="math inline">\(X\)</span>-ийн <span class="math inline">\(x₀\)</span> бүрд <span class="math inline">\(F(x₀,y₀)\)</span>-г хангах цорын ганц <span class="math inline">\(y₀\)</span> байдаг бол ямар нэг <span class="math inline">\(x ∈ X\)</span>-д харгалзах ийм бүх <span class="math inline">\(y\)</span>-ээс олонлог байгуулж болно. Анализ байгуулахдаа энэ аксиомыг хэрэглэхгүй.</p>
+<p>Эхний долоон аксиомыг Цермело–Френкелийн аксиомын систем гэнэ.</p>
+<p><strong>8. Сонголтын аксиом.</strong> Хоосон биш, хос хосоороо үл огтлолцох олонлогуудын дурын бүлгээс яг нэг нэг элемент сонгож авах боломжтой олонлог <span class="math inline">\(C\)</span> оршино. Өөрөөр хэлбэл бүлгийн олонлог бүрийн <span class="math inline">\(C\)</span>-тэй огтлолцол ганц элементтэй. Сонгогдсон төлөөлөгчдийг <span class="math inline">\(C\)</span> олонлог бүрдүүлнэ. Математикт Цермелогийн сонголтын аксиом гэгддэг энэ аксиом мэргэжилтнүүдийн дунд ихээхэн хэлэлцүүлэг үүсгэж ирсэн.</p>
+</section>
+<section id="математик-өгүүлбэрийн-бүтэц-ба-олонлогийн-онолын-хэлээр-бичих-нь" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="математик-өгүүлбэрийн-бүтэц-ба-олонлогийн-онолын-хэлээр-бичих-нь"><span class="header-section-number">3.4.3</span> 3. Математик өгүүлбэрийн бүтэц ба олонлогийн онолын хэлээр бичих нь</h3>
+<p>Олонлогийн онолын хэлэнд математикийн өгүүлбэрийн үндсэн буюу атомар хоёр хэлбэр бий: <span class="math inline">\(x ∈ A\)</span> (“<span class="math inline">\(x\)</span> нь <span class="math inline">\(A\)</span> олонлогийн элемент”) ба <span class="math inline">\(A = B\)</span> (“<span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> олонлог тэнцүү”). Эзлэхүүний аксиомын дагуу хоёр дахь өгүүлбэрийг эхний хэлбэрээр <span class="math inline">\(∀x ((x ∈ A) ⇔ (x ∈ B))\)</span> гэж илэрхийлж болно.</p>
+<p>Нийлмэл өгүүлбэр, логик томьёог атомар өгүүлбэрүүдээс <span class="math inline">\(¬\)</span>, <span class="math inline">\(∧\)</span>, <span class="math inline">\(∨\)</span>, <span class="math inline">\(⇒\)</span> холбоос, <span class="math inline">\(∀\)</span>, <span class="math inline">\(∃\)</span> квантор болон хаалт ашиглан байгуулна. Үүнд гурван суурь үйлдэл хэрэглэнэ: өгүүлбэрийг үгүйсгэж хаалтлах; хоёр өгүүлбэрийн хооронд логик холбоос тавьж хаалтлах; “дурын <span class="math inline">\(x\)</span>-д <span class="math inline">\(P\)</span> шинж биелнэ” (<span class="math inline">\(∀x P(x)\)</span>) эсвэл “<span class="math inline">\(P\)</span> шинжтэй <span class="math inline">\(x\)</span> олдоно” (<span class="math inline">\(∃x P(x)\)</span>) гэж бичих.</p>
+<p>Жишээ нь</p>
+<p><span class="math display">\[
+\exists x\bigl(P(x)\wedge\forall y(P(y)\Rightarrow y=x)\bigr)
+\]</span></p>
+<p>гэдэг нь <span class="math inline">\(P\)</span> шинжтэй <span class="math inline">\(x\)</span> олдож, уг шинжтэй дурын <span class="math inline">\(y\)</span> нь тэр <span class="math inline">\(x\)</span>-тэй тэнцүү гэсэн үг. Өөрөөр хэлбэл <span class="math inline">\(P\)</span> шинжтэй яг нэг объект оршино. Үүнийг <span class="math inline">\(∃!x P(x)\)</span> гэж товчилно.</p>
+<p>Тодорхой тайлбар алдагдахгүйгээр хаалтыг аль болох цөөлдөг. Тэмдэгтүүдийн холбогдох дарааллыг дараах байдлаар авъя: эхлээд <span class="math inline">\(∈\)</span>, <span class="math inline">\(=\)</span>; дараа нь <span class="math inline">\(∃\)</span>, <span class="math inline">\(∀\)</span>; эцэст нь <span class="math inline">\(¬\)</span>, <span class="math inline">\(∧\)</span>, <span class="math inline">\(∨\)</span>, <span class="math inline">\(⇒\)</span>. Тэгвэл дээрх товчлолыг</p>
+<p><span class="math display">\[
+\exists!x\,P(x):=\exists x\bigl(P(x)\wedge\forall y(P(y)\Rightarrow y=x)\bigr)
+\]</span></p>
+<p>гэж дэлгэж болно. Мөн дараах түгээмэл товчлолуудыг хэрэглэнэ:</p>
+<p><span class="math display">\[
+\begin{aligned}
+(\forall x\in X)\,P &amp;:= \forall x\,(x\in X\Rightarrow P(x)),\\
+(\exists x\in X)\,P &amp;:= \exists x\,(x\in X\wedge P(x)),\\
+(\forall x&gt;a)\,P &amp;:= \forall x\,(x\in\mathbb R\wedge x&gt;a\Rightarrow P(x)),\\
+(\exists x&gt;a)\,P &amp;:= \exists x\,(x\in\mathbb R\wedge x&gt;a\wedge P(x)).
+\end{aligned}
+\]</span></p>
+<p>Энд <span class="math inline">\(ℝ\)</span> нь бодит тоонуудын олонлог. Эдгээр товчлолыг ашиглавал <span class="math inline">\(A\)</span> нь <span class="math inline">\(a ∈ ℝ\)</span> цэг дээрх <span class="math inline">\(f : ℝ → ℝ\)</span> функцийн хязгаар гэдгийг</p>
+<p><span class="math display">\[
+\left(\lim_{x\to a}f(x)=A\right):=\forall\varepsilon&gt;0\ \exists\delta&gt;0\ \forall x\in\mathbb R\;\bigl(0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-A|&lt;\varepsilon\bigr)
+\]</span></p>
+<p>гэж тодорхой бичиж болно.</p>
+<p>Квантор агуулсан өгүүлбэрийг үгүйсгэхдээ “ямар нэг <span class="math inline">\(x\)</span>-д <span class="math inline">\(P(x)\)</span> үнэн биш” гэдэг нь “дурын <span class="math inline">\(x\)</span>-д <span class="math inline">\(P(x)\)</span> худал”, харин “дурын <span class="math inline">\(x\)</span>-д <span class="math inline">\(P(x)\)</span> үнэн биш” гэдэг нь “<span class="math inline">\(P(x)\)</span> худал байх <span class="math inline">\(x\)</span> олдоно” гэдгийг анхаарна:</p>
+<p><span class="math display">\[
+\neg\exists x\,P(x)\Longleftrightarrow\forall x\,\neg P(x),\qquad
+\neg\forall x\,P(x)\Longleftrightarrow\exists x\,\neg P(x).
+\]</span></p>
+<p>Жишээлбэл,</p>
+<p><span class="math display">\[
+\neg\bigl((\forall x&gt;a)P\bigr)\Longleftrightarrow(\exists x&gt;a)\neg P.
+\]</span></p>
+<p>Үүнийг <span class="math inline">\((∃x ≤ a)¬P\)</span> гэж бичих нь буруу: эсрэг өгүүлбэр нь <span class="math inline">\(a\)</span>-гаас их мужид <span class="math inline">\(P\)</span> биелэхгүй цэг олдоно гэдгийг хэлнэ. Хязгаарын тодорхойлолтын үгүйсгэл ч мөн адил:</p>
+<p><span class="math display">\[
+\neg\left(\lim_{x\to a}f(x)=A\right)
+\Longleftrightarrow
+\exists\varepsilon&gt;0\ \forall\delta&gt;0\ \exists x\in\mathbb R\;
+\bigl(0&lt;|x-a|&lt;\delta\wedge|f(x)-A|\ge\varepsilon\bigr).
+\]</span></p>
+<p>Үгүйсгэлийг зөв байгуулах нь эсрэгээс батлах аргад чухал: <span class="math inline">\(P\)</span> үнэн гэдгийг <span class="math inline">\(¬P\)</span> худал болохоос гаргана.</p>
+</section>
+<section id="дасгал-3" class="level3" data-number="3.4.4">
+<h3 data-number="3.4.4" class="anchored" data-anchor-id="дасгал-3"><span class="header-section-number">3.4.4</span> Дасгал</h3>
+<ol type="1">
+<li><span class="math inline">\([0,1]\)</span> хэрчим, <span class="math inline">\((0,1)\)</span> завсар, <span class="math inline">\(ℝ\)</span> бодит шулууны ижил чадалтайг Шрёдер–Бернштейний теорем ашиглан болон биекцийг шууд байгуулж харуул. Мөн Шрёдер–Бернштейний теоремын өгөгдсөн баталгааг судал: <span class="math inline">\(X ⊃ Y ⊃ Z\)</span>, <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Z\)</span> рүү биекц <span class="math inline">\(f\)</span> байхад <span class="math inline">\(f\)</span>-ийн итерацуудын тусламжтай <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүү биекц байгуулж, <span class="math inline">\(card X = card Y\)</span> гаргах аргыг шалга.</li>
+<li>Хосын тодорхойлолтоос <span class="math inline">\(P(P(X) ∪ P(Y))\)</span> дотор <span class="math inline">\(x ∈ X\)</span>, <span class="math inline">\(y ∈ Y\)</span> нөхцөлтэй бүх <span class="math inline">\((x,y)\)</span> хос багтахыг шалга. <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> тогтмол олонлог байхад бүх <span class="math inline">\(f : X → Y\)</span> дүрслэл өөрсдөө <span class="math inline">\(M(X,Y)\)</span> олонлог үүсгэдгийг харуул. Мөн <span class="math inline">\(R\)</span> эрэмбэлэгдсэн хосуудын олонлог бол тэдгээрийн эхний гишүүдийн (мөн хоёр дахь гишүүдийн) олонлог оршихыг батал.</li>
+<li>Фон Нейманы <span class="math inline">\(N₀\)</span> загварт: (a) <span class="math inline">\(x=y ⇒ x⁺=y⁺\)</span>, <span class="math inline">\(x⁺≠∅\)</span>, <span class="math inline">\(x⁺=y⁺ ⇒ x=y\)</span>, <span class="math inline">\(x≠∅ ⇒ x=y⁺\)</span> байх <span class="math inline">\(y∈N₀\)</span> олдохыг; (b) натурал тоонуудын олонлог дээр <span class="math inline">\(card x ≤ card x⁺\)</span>, <span class="math inline">\(card ∅ &lt; card x⁺\)</span>, <span class="math inline">\(card x &lt; card y ⇔ card x⁺ &lt; card y⁺\)</span>, <span class="math inline">\(card x &lt; card x⁺\)</span>, <span class="math inline">\(card x &lt; card y ⇒ card x⁺ ≤ card y\)</span>, <span class="math inline">\(x=y ⇔ card x=card y\)</span>, мөн <span class="math inline">\(x ⊂ y\)</span> эсвэл <span class="math inline">\(x ⊃ y\)</span> гэдгийг харуул; (c) <span class="math inline">\(N₀\)</span>-ийн хоосон биш дэд олонлог бүр хамгийн бага элементтэйг шалга.</li>
+<li><ol type="a">
+<li>Өгөгдсөн кванторын томьёо олонлогуудын нэгдлийн аксиомыг илэрхийлж байгааг тайлбарла. (b) Өгөгдсөн дөрвөн формулын аль нь эзлэхүүний, хосын, зэрэгт олонлогийн, хязгааргүй олонлогийн аксиом болохыг тогтоо. (c) Дүрслэлийн өгөгдсөн формаль томьёо <span class="math inline">\(f ⊂ X × Y\)</span>, <span class="math inline">\(X\)</span>-ийн проекц нь <span class="math inline">\(X\)</span>, мөн <span class="math inline">\(X\)</span>-ийн элемент бүрд яг нэг <span class="math inline">\(Y\)</span>-ийн элемент харгалзах гурван нөхцөлийг дараалан илэрхийлж байгааг тайлбарла.</li>
+</ol></li>
+<li><span class="math inline">\(f : X → Y\)</span> байхад дараах өгүүлбэр тус бүрийн логик үгүйсгэлийг бич: (a) <span class="math inline">\(f\)</span> сюръектив; (b) <span class="math inline">\(f\)</span> инъектив; (c) <span class="math inline">\(f\)</span> биектив.</li>
+<li><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> олонлог ба <span class="math inline">\(f ⊂ X × Y\)</span> байг. <span class="math inline">\(f\)</span> функц биш гэдэг нь ямар утгатайг бич.</li>
+</ol>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Готфрид Вильгельм Лейбниц (1646–1716) нь Ньютоны хамт хязгааргүй бага хэмжигдэхүүний анализыг нээсэн гавьяатай Германы эрдэмтэн, философич, математикч.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Анри Пуанкаре (1854–1912) нь математикийн олон салбарыг шинэчилж, математик физикийн суурь хэрэглээг хөгжүүлсэн Францын математикч.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Галилео Галилей (1564–1642) нь Италийн эрдэмтэн, байгаль судлаач; түүний бүтээлүүд орон зай, цаг хугацааны дараах физик төсөөллийн суурийг тавьсан.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Георг Кантор (1845–1918) нь Германы математикч, хязгааргүй олонлогийн онолыг үндэслэгч бөгөөд олонлогийн хэлний эхлэлийг тавьсан.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Бертран Рассел (1872–1970) нь Английн логикч, философич, социологич, нийгмийн зүтгэлтэн.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Огастес де Морган (1806–1871) нь Шотландын математикч.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Рене Декарт (1596–1650) нь Францын философич, математикч, физикч; шинжлэх ухааны сэтгэлгээ, танин мэдэхүйн онолд суурь хувь нэмэр оруулсан.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Пьер Ферма (1601–1665) нь мэргэжлээрээ хуульч, математикийн анализ, аналитик геометр, магадлалын онол, тооны онолын хөгжлийн эх суурийг тавьсан Францын математикч.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Төслийн тухай">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/02-real-numbers.html" class="pagination-link" aria-label="II бүлэг. Бодит тоо">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

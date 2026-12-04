@@ -1,0 +1,46 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Математик анализ — I боть"
+  subtitle: "В. А. Зоричийн сурах бичгийн Монгол орчуулгын төсөл"
+  author: "В. А. Зорич; Монгол орчуулгын төсөл"
+  language: mn
+  chapters:
+    - front-matter.qmd
+    - index.qmd
+    - chapters/01-general-concepts.qmd
+    - chapters/02-real-numbers.qmd
+    - chapters/03-limit.qmd
+    - chapters/04-continuous-functions.qmd
+    - chapters/05-differential-calculus.qmd
+    - chapters/06-integral.qmd
+    - chapters/07-multivariable-limits.qmd
+    - chapters/08-multivariable-differential.qmd
+    - chapters/09-colloquium-exam.qmd
+    - chapters/10-appendix-intro-analysis.qmd
+    - chapters/11-appendix-numerical-roots.qmd
+    - chapters/12-appendix-legendre.qmd
+    - chapters/13-appendix-stieltjes-distributions.qmd
+    - chapters/14-appendix-euler-maclaurin.qmd
+    - chapters/15-appendix-implicit-function.qmd
+    - chapters/16-bibliography.qmd
+    - chapters/17-name-index.qmd
+    - chapters/18-subject-index.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+    lang: mn
+
+execute:
+  freeze: auto
+
+
+
+
+
+

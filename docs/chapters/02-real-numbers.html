@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; II бүлэг. Бодит тоо – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/03-limit.html" rel="next">
+<link href="../chapters/01-general-concepts.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/02-real-numbers.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#бодит-тооны-олонлогийн-тодорхойлолт" id="toc-бодит-тооны-олонлогийн-тодорхойлолт" class="nav-link active" data-scroll-target="#бодит-тооны-олонлогийн-тодорхойлолт"><span class="header-section-number">4.1</span> §1. Бодит тооны олонлогийн тодорхойлолт</a>
+  <ul class="collapse">
+  <li><a href="#бодит-тооны-олонлогийн-аксиом" id="toc-бодит-тооны-олонлогийн-аксиом" class="nav-link" data-scroll-target="#бодит-тооны-олонлогийн-аксиом"><span class="header-section-number">4.1.1</span> 1. Бодит тооны олонлогийн аксиом</a></li>
+  <li><a href="#бодит-тооны-зарим-ерөнхий-алгебрын-шинж" id="toc-бодит-тооны-зарим-ерөнхий-алгебрын-шинж" class="nav-link" data-scroll-target="#бодит-тооны-зарим-ерөнхий-алгебрын-шинж"><span class="header-section-number">4.1.2</span> 2. Бодит тооны зарим ерөнхий алгебрын шинж</a></li>
+  <li><a href="#бүрэн-чанарын-аксиом-ба-тоон-олонлогийн-дээд-доод-хязгаар" id="toc-бүрэн-чанарын-аксиом-ба-тоон-олонлогийн-дээд-доод-хязгаар" class="nav-link" data-scroll-target="#бүрэн-чанарын-аксиом-ба-тоон-олонлогийн-дээд-доод-хязгаар"><span class="header-section-number">4.1.3</span> 3. Бүрэн чанарын аксиом ба тоон олонлогийн дээд, доод хязгаар</a></li>
+  </ul></li>
+  <li><a href="#натурал-тоо-ба-математик-индукцийн-зарчим" id="toc-натурал-тоо-ба-математик-индукцийн-зарчим" class="nav-link" data-scroll-target="#натурал-тоо-ба-математик-индукцийн-зарчим"><span class="header-section-number">4.2</span> §2. Натурал тоо ба математик индукцийн зарчим</a>
+  <ul class="collapse">
+  <li><a href="#натурал-тооны-олонлогийн-тодорхойлолт" id="toc-натурал-тооны-олонлогийн-тодорхойлолт" class="nav-link" data-scroll-target="#натурал-тооны-олонлогийн-тодорхойлолт"><span class="header-section-number">4.2.1</span> 1. Натурал тооны олонлогийн тодорхойлолт</a></li>
+  <li><a href="#рационал-ба-иррационал-тоо" id="toc-рационал-ба-иррационал-тоо" class="nav-link" data-scroll-target="#рационал-ба-иррационал-тоо"><span class="header-section-number">4.2.2</span> 2. Рационал ба иррационал тоо</a></li>
+  <li><a href="#архимедийн-зарчим" id="toc-архимедийн-зарчим" class="nav-link" data-scroll-target="#архимедийн-зарчим"><span class="header-section-number">4.2.3</span> 3. Архимедийн зарчим</a></li>
+  <li><a href="#бодит-тоонуудын-геометр-дүрслэл-ба-үйлдлийн-тооцоолол" id="toc-бодит-тоонуудын-геометр-дүрслэл-ба-үйлдлийн-тооцоолол" class="nav-link" data-scroll-target="#бодит-тоонуудын-геометр-дүрслэл-ба-үйлдлийн-тооцоолол"><span class="header-section-number">4.2.4</span> 4. Бодит тоонуудын геометр дүрслэл ба үйлдлийн тооцоолол</a></li>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">4.2.5</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#бодит-тооны-бүрэн-чанарын-хэдэн-үндсэн-лемм" id="toc-бодит-тооны-бүрэн-чанарын-хэдэн-үндсэн-лемм" class="nav-link" data-scroll-target="#бодит-тооны-бүрэн-чанарын-хэдэн-үндсэн-лемм"><span class="header-section-number">4.3</span> §3. Бодит тооны бүрэн чанарын хэдэн үндсэн лемм</a>
+  <ul class="collapse">
+  <li><a href="#нэг-нь-нөгөөгөө-агуулсан-хэрчмүүдийн-лемм-кошиканторын-зарчим" id="toc-нэг-нь-нөгөөгөө-агуулсан-хэрчмүүдийн-лемм-кошиканторын-зарчим" class="nav-link" data-scroll-target="#нэг-нь-нөгөөгөө-агуулсан-хэрчмүүдийн-лемм-кошиканторын-зарчим"><span class="header-section-number">4.3.1</span> 1. Нэг нь нөгөөгөө агуулсан хэрчмүүдийн лемм (Коши–Канторын зарчим)</a></li>
+  <li><a href="#төгсгөлөг-дэд-бүрхүүлтэй-байх-лемм-борельлебегийн-зарчим" id="toc-төгсгөлөг-дэд-бүрхүүлтэй-байх-лемм-борельлебегийн-зарчим" class="nav-link" data-scroll-target="#төгсгөлөг-дэд-бүрхүүлтэй-байх-лемм-борельлебегийн-зарчим"><span class="header-section-number">4.3.2</span> 2. Төгсгөлөг дэд бүрхүүлтэй байх лемм (Борель–Лебегийн зарчим)</a></li>
+  <li><a href="#хязгаарын-цэгийн-лемм-больцановейерштрассын-зарчим" id="toc-хязгаарын-цэгийн-лемм-больцановейерштрассын-зарчим" class="nav-link" data-scroll-target="#хязгаарын-цэгийн-лемм-больцановейерштрассын-зарчим"><span class="header-section-number">4.3.3</span> 3. Хязгаарын цэгийн лемм (Больцано–Вейерштрассын зарчим)</a></li>
+  <li><a href="#ын-дасгал" id="toc-ын-дасгал" class="nav-link" data-scroll-target="#ын-дасгал"><span class="header-section-number">4.3.4</span> §3-ын дасгал</a></li>
+  </ul></li>
+  <li><a href="#тоон-олонлогийн-чадал" id="toc-тоон-олонлогийн-чадал" class="nav-link" data-scroll-target="#тоон-олонлогийн-чадал"><span class="header-section-number">4.4</span> §4. Тоон олонлогийн чадал</a>
+  <ul class="collapse">
+  <li><a href="#континуумын-чадал" id="toc-континуумын-чадал" class="nav-link" data-scroll-target="#континуумын-чадал"><span class="header-section-number">4.4.1</span> 2. Континуумын чадал</a></li>
+  <li><a href="#ийн-дасгал" id="toc-ийн-дасгал" class="nav-link" data-scroll-target="#ийн-дасгал"><span class="header-section-number">4.4.2</span> §4-ийн дасгал</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Математикийн онолууд өгөгдсөн тоонуудын багцыг боловсруулж, завсрын эсвэл эцсийн зорилгод хүрэх өөр багц тоо гаргахад хэрэглэгддэг. Иймээс тоон функц математик болон түүний хэрэглээнд онцгой байр суурь эзэлнэ. Сонгодог анализын гол судлах зүйл нь, нарийвчилбал, дифференциалчлагдах тоон функцүүд юм. Гэвч эдгээр функц ажиллах бодит тооны олонлогийг нарийн тодорхойлохгүйгээр тэдгээрийн шинжийг орчин үеийн математикийн шаардлагаар бүрэн тайлбарлах боломжгүй.</p>
+<p>Физикт цаг хугацаа хүн бүрт танил боловч мөн чанарыг нь мэргэжилтнүүд л бүрэн ойлгодог гэдэг шиг тоо ч математикийн суурь хийсвэр ойлголтуудын нэг. Энэ бүлэгт уншигчийн дунд сургуулиас мэдэх бодит тооны шинжүүдийг нэгтгэн, тэдгээрээс суурь бөгөөд бие даасан шинжүүдийг аксиом болгон ялгана. Зорилго нь цаашдын математикийн хэрэглээнд тохирох тодорхойлолт өгөх, мөн хязгаарын шилжилтийн эх сурвалж болох бодит тооны бүрэн буюу тасралтгүй чанарт анхаарах явдал.</p>
+<section id="бодит-тооны-олонлогийн-тодорхойлолт" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="бодит-тооны-олонлогийн-тодорхойлолт"><span class="header-section-number">4.1</span> §1. Бодит тооны олонлогийн тодорхойлолт</h2>
+<section id="бодит-тооны-олонлогийн-аксиом" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="бодит-тооны-олонлогийн-аксиом"><span class="header-section-number">4.1.1</span> 1. Бодит тооны олонлогийн аксиом</h3>
+<p><span class="math inline">\(ℝ\)</span> олонлогийг бодит тоонуудын олонлог, түүний элементүүдийг бодит тоо гэнэ. <span class="math inline">\(ℝ\)</span> дараах нөхцөлийг хангана; эдгээрийг бодит тооны аксиомын систем гэж нэрлэнэ.</p>
+<section id="i.-нэмэх-үйлдлийн-аксиомууд" class="level4" data-number="4.1.1.1">
+<h4 data-number="4.1.1.1" class="anchored" data-anchor-id="i.-нэмэх-үйлдлийн-аксиомууд"><span class="header-section-number">4.1.1.1</span> I. Нэмэх үйлдлийн аксиомууд</h4>
+<p><span class="math inline">\(+ : ℝ × ℝ → ℝ\)</span> үйлдэл эрэмбэлэгдсэн <span class="math inline">\((x,y)\)</span> хос бүрд <span class="math inline">\(x+y ∈ ℝ\)</span> нийлбэр харгалзуулна. Дараах нөхцөл биелнэ:</p>
+<ol type="1">
+<li><strong>Тэг элемент:</strong> <span class="math inline">\(0 ∈ ℝ\)</span> оршин байх бөгөөд бүх <span class="math inline">\(x ∈ ℝ\)</span> дээр <span class="math inline">\(x+0=0+x=x\)</span>.</li>
+<li><strong>Эсрэг элемент:</strong> <span class="math inline">\(x ∈ ℝ\)</span> бүрд <span class="math inline">\(−x ∈ ℝ\)</span> оршин байх бөгөөд <span class="math inline">\(x+(−x)=(−x)+x=0\)</span>.</li>
+<li><strong>Ассоциатив чанар:</strong> бүх <span class="math inline">\(x,y,z ∈ ℝ\)</span> дээр <span class="math inline">\(x+(y+z)=(x+y)+z\)</span>.</li>
+<li><strong>Коммутатив чанар:</strong> бүх <span class="math inline">\(x,y ∈ ℝ\)</span> дээр <span class="math inline">\(x+y=y+x\)</span>.</li>
+</ol>
+<p><span class="math inline">\(G\)</span> олонлог дээр 1–3 нөхцөлийг хангах үйлдэл тодорхойлогдсон бол <span class="math inline">\(G\)</span> бүлгийн бүтэцтэй гэнэ. Үйлдлийг нэмэх гэвэл аддитив бүлэг гэнэ. 4-р нөхцөл ч биелбэл коммутатив буюу Абелийн бүлэг<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> гэнэ. Тэгэхээр нэмэхийн эдгээр аксиом нь <span class="math inline">\(ℝ\)</span>-г аддитив Абелийн бүлэг болгоно.</p>
+</section>
+<section id="ii.-үржүүлэх-үйлдлийн-аксиомууд" class="level4" data-number="4.1.1.2">
+<h4 data-number="4.1.1.2" class="anchored" data-anchor-id="ii.-үржүүлэх-үйлдлийн-аксиомууд"><span class="header-section-number">4.1.1.2</span> II. Үржүүлэх үйлдлийн аксиомууд</h4>
+<p><span class="math inline">\(· : ℝ × ℝ → ℝ\)</span> үржүүлэх үйлдэл <span class="math inline">\((x,y)\)</span> хос бүрд <span class="math inline">\(x·y ∈ ℝ\)</span> үржвэр харгалзуулна. Дараах нөхцөл биелнэ:</p>
+<ol type="1">
+<li><strong>Нэгж элемент:</strong> <span class="math inline">\(1\in\mathbb{R}\setminus\{0\}\)</span> оршин байх бөгөөд бүх <span class="math inline">\(x\in\mathbb{R}\)</span> дээр <span class="math inline">\(x\cdot1=1\cdot x=x\)</span>.</li>
+<li><strong>Урвуу элемент:</strong> <span class="math inline">\(x\in\mathbb{R}\setminus\{0\}\)</span> бүрд <span class="math inline">\(x^{-1}\in\mathbb{R}\)</span> оршин байх бөгөөд <span class="math inline">\(x\cdot x^{-1}=x^{-1}\cdot x=1\)</span>.</li>
+<li><strong>Ассоциатив чанар:</strong> <span class="math inline">\(x·(y·z)=(x·y)·z\)</span>.</li>
+<li><strong>Коммутатив чанар:</strong> <span class="math inline">\(x·y=y·x\)</span>.</li>
+</ol>
+<p><span class="math inline">\(\mathbb{R}\setminus\{0\}\)</span> нь үржүүлэх үйлдлийн хувьд (мультипликатив) бүлэг болдог.</p>
+</section>
+<section id="i-ii.-түгээх-чанар" class="level4" data-number="4.1.1.3">
+<h4 data-number="4.1.1.3" class="anchored" data-anchor-id="i-ii.-түгээх-чанар"><span class="header-section-number">4.1.1.3</span> I, II. Түгээх чанар</h4>
+<p>Үржүүлэх нь нэмэхийн хувьд түгээнэ:</p>
+<p><span class="math display">\[
+(x+y)z=xz+yz\qquad(x,y,z\in\mathbb R).
+\]</span></p>
+<p>Үржүүлэх коммутатив тул хүчин зүйлсийн дарааллыг сольсон ч энэ хамаарал хэвээр. Олонлог дээр хоёр үйлдэл дээрх бүх аксиомыг хангаж байвал алгебрын талбар буюу энгийнээр талбар гэнэ. Иймээс <span class="math inline">\(ℝ\)</span> нь талбар.</p>
+</section>
+<section id="iii.-эрэмбийн-аксиомууд" class="level4" data-number="4.1.1.4">
+<h4 data-number="4.1.1.4" class="anchored" data-anchor-id="iii.-эрэмбийн-аксиомууд"><span class="header-section-number">4.1.1.4</span> III. Эрэмбийн аксиомууд</h4>
+<p><span class="math inline">\(ℝ\)</span>-ийн элементүүдийн хооронд <span class="math inline">\(≤\)</span> харьцаа өгөгдсөн байна. Дурын <span class="math inline">\(x,y,z ∈ ℝ\)</span> дээр:</p>
+<ol type="1">
+<li><strong>Рефлексив чанар:</strong> <span class="math inline">\(x ≤ x\)</span>.</li>
+<li><strong>Антисимметр чанар:</strong> <span class="math inline">\(x ≤ y\)</span>, <span class="math inline">\(y ≤ x\)</span> бол <span class="math inline">\(x=y\)</span>.</li>
+<li><strong>Транзитив чанар:</strong> <span class="math inline">\(x ≤ y\)</span>, <span class="math inline">\(y ≤ z\)</span> бол <span class="math inline">\(x ≤ z\)</span>.</li>
+<li><strong>Харьцуулагдах чанар:</strong> <span class="math inline">\(x ≤ y\)</span> эсвэл <span class="math inline">\(y ≤ x\)</span>.</li>
+</ol>
+<p><span class="math inline">\(≤\)</span>-г тэнцэтгэл бишийн харьцаа гэнэ. Эхний гурван нөхцөлтэй олонлог хэсэгчилсэн эрэмбэтэй; дөрөв дэх нөхцөл ч биелбэл шугаман эрэмбэтэй гэнэ. Иймээс бодит тоонууд <span class="math inline">\(≤\)</span> харьцаагаар шугаман эрэмбэлэгдэнэ.</p>
+</section>
+<section id="i-iii.-нэмэх-үйлдлийн-эрэмбэ-хадгалах-чанар" class="level4" data-number="4.1.1.5">
+<h4 data-number="4.1.1.5" class="anchored" data-anchor-id="i-iii.-нэмэх-үйлдлийн-эрэмбэ-хадгалах-чанар"><span class="header-section-number">4.1.1.5</span> I, III. Нэмэх үйлдлийн эрэмбэ хадгалах чанар</h4>
+<p>Хэрэв <span class="math inline">\(x ≤ y\)</span> бол дурын <span class="math inline">\(z ∈ ℝ\)</span> дээр</p>
+<p><span class="math display">\[
+x+z\le y+z.
+\]</span></p>
+</section>
+<section id="ii-iii.-эерэг-тоонуудын-үржвэр" class="level4" data-number="4.1.1.6">
+<h4 data-number="4.1.1.6" class="anchored" data-anchor-id="ii-iii.-эерэг-тоонуудын-үржвэр"><span class="header-section-number">4.1.1.6</span> II, III. Эерэг тоонуудын үржвэр</h4>
+<p>Хэрэв <span class="math inline">\(0 ≤ x\)</span>, <span class="math inline">\(0 ≤ y\)</span> бол</p>
+<p><span class="math display">\[
+0\le x\cdot y.
+\]</span></p>
+</section>
+<section id="iv.-тасралтгүй-чанарын-аксиом" class="level4" data-number="4.1.1.7">
+<h4 data-number="4.1.1.7" class="anchored" data-anchor-id="iv.-тасралтгүй-чанарын-аксиом"><span class="header-section-number">4.1.1.7</span> IV. Тасралтгүй чанарын аксиом</h4>
+<p><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> нь хоосон биш, бодит тоонуудын дэд олонлогууд байг. <span class="math inline">\(X\)</span>-ийн бүх <span class="math inline">\(x\)</span>, <span class="math inline">\(Y\)</span>-ийн бүх <span class="math inline">\(y\)</span> дээр <span class="math inline">\(x ≤ y\)</span> бол тэдгээрийн хооронд байрлах <span class="math inline">\(c ∈ ℝ\)</span> олдоно:</p>
+<p><span class="math display">\[
+x\le c\le y\qquad(x\in X,\ y\in Y).
+\]</span></p>
+<p>Ийнхүү дурын олонлог дээр дээрх бүх нөхцөлийг хангах <span class="math inline">\(ℝ\)</span>-ийн загвар байгуулж чадвал түүнийг бодит тооны олонлогийн нэг хэрэгжилт буюу модель гэж үзнэ.</p>
+<p>Энэ формаль тодорхойлолт тооны тухай урьдчилсан мэдлэг шаардахгүй; аксиомоос нь бодит тооны бусад шинжийг теорем болгон гаргах ёстой. Гэхдээ тооны аксиомын энэ жагсаалт нь хүний туршлагаас урган гарсан түүхэн санаануудыг орхигдуулбал хийсвэр, дур зоргын мэт харагдана. Эхлээд бодит юмсыг тоолж натурал тоо, хэрчмийг хэмжиж рационал тоо, квадратын диагональ ба талыг харьцуулж иррационал тооны шаардлагад хүрсэн. Мөн “их”, “бага” ойлголт, тоон шулууны дүрслэл бий болсон. Энэ замналыг санахгүй бол аксиомууд яагаад яг ийм байгааг ойлгоход бэрх.</p>
+<p>Ямар ч аксиомын системд дор хаяж хоёр асуулт тавина. Нэгдүгээрт, зөрчилгүй юу—эдгээр бүх нөхцөлийг хангах олонлог оршдог уу? Хоёрдугаарт, аксиомууд тухайн объектыг нэг утгатай тодорхойлдог уу? Өөрөөр хэлбэл систем категоритой юу? Хэрэв хоёр хүн <span class="math inline">\(ℝ_A\)</span>, <span class="math inline">\(ℝ_B\)</span> модель бие даан байгуулсан бол</p>
+<p><span class="math display">\[
+f(x+y)=f(x)+f(y),\qquad f(xy)=f(x)f(y),\qquad
+x\le y\Longleftrightarrow f(x)\le f(y)
+\]</span></p>
+<p>нөхцөлийг хангах биектив <span class="math inline">\(f : ℝ_A → ℝ_B\)</span> дүрслэл оршин байвал хоёр модель изоморф гэнэ. Жишээ нь нэгийг төгсгөлгүй аравтын бутархайгаар, нөгөөг тоон шулууны цэгүүдээр байгуулж болно. Математикийн үр дүн нь нэг онцгой байгуулалтад бус, тухайн аксиомын изоморф бүх модельд хамаарна.</p>
+<p>Энд зөрчилгүй ба категоритой эсэхийг дэлгэрүүлэн батлахгүй. Зөрчилгүй байдлын эерэг хариу нөхцөлтэй: I бүлгийн §4.2-т авч үзсэн олонлогийн аксиомоос натурал тоо, дараа нь рационал тоо, эцэст нь дээрх шинжүүдийг хангах бодит тооны <span class="math inline">\(ℝ\)</span> олонлогийг байгуулж болно. Бодит тооны аксиом категоритой болохыг дараагийн §-ийн 23, 24-р дасгалаар бие даан шалгах боломжтой.</p>
+</section>
+</section>
+<section id="бодит-тооны-зарим-ерөнхий-алгебрын-шинж" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="бодит-тооны-зарим-ерөнхий-алгебрын-шинж"><span class="header-section-number">4.1.2</span> 2. Бодит тооны зарим ерөнхий алгебрын шинж</h3>
+<p>Энэ хэсэгт бодит тооны аксиомуудаас тоонуудын сайн мэдэх шинжүүд хэрхэн гарахыг харуулна.</p>
+<section id="a.-нэмэх-аксиомын-үр-дагавар" class="level4" data-number="4.1.2.1">
+<h4 data-number="4.1.2.1" class="anchored" data-anchor-id="a.-нэмэх-аксиомын-үр-дагавар"><span class="header-section-number">4.1.2.1</span> a. Нэмэх аксиомын үр дагавар</h4>
+<ol type="1">
+<li><p>Бодит тооны олонлогт тэг цорын ганц. Хэрэв <span class="math inline">\(0₁\)</span>, <span class="math inline">\(0₂\)</span> хоёр тэг бол</p>
+<p><span class="math display">\[
+0_1=0_1+0_2=0_2+0_1=0_2.
+\]</span></p></li>
+<li><p><span class="math inline">\(x ∈ ℝ\)</span> бүр ганц эсрэг элементтэй. Хэрэв <span class="math inline">\(x₁\)</span>, <span class="math inline">\(x₂\)</span> хоёулаа <span class="math inline">\(x\)</span>-ийн эсрэг бол</p>
+<p><span class="math display">\[
+x_1=x_1+0=x_1+(x+x_2)=(x_1+x)+x_2=0+x_2=x_2.
+\]</span></p>
+<p>Энд тэг, эсрэг элемент ба нэмэхийн ассоциатив чанарын тодорхойлолтыг хэрэглэв.</p></li>
+<li><p><span class="math inline">\(a+x=b\)</span> тэгшитгэл цорын ганц шийдтэй бөгөөд</p>
+<p><span class="math display">\[
+x=b+(-a)=b-a.
+\]</span></p>
+<p>Учир нь</p>
+<p><span class="math display">\[
+(a+x=b)\Longleftrightarrow((x+a)+(-a)=b+(-a))
+\Longleftrightarrow x+(a+(-a))=b+(-a)
+\Longleftrightarrow x=b+(-a).
+\]</span></p></li>
+</ol>
+</section>
+<section id="b.-үржүүлэх-аксиомын-үр-дагавар" class="level4" data-number="4.1.2.2">
+<h4 data-number="4.1.2.2" class="anchored" data-anchor-id="b.-үржүүлэх-аксиомын-үр-дагавар"><span class="header-section-number">4.1.2.2</span> b. Үржүүлэх аксиомын үр дагавар</h4>
+<p>Бодит тоонд нэгж элемент ганц; тэгээс ялгаатай <span class="math inline">\(x\)</span> бүр ганц урвуу <span class="math inline">\(x⁻¹\)</span>-тэй; <span class="math inline">\(a ≠ 0\)</span> үед <span class="math inline">\(a·x=b\)</span> тэгшитгэл цорын ганц <span class="math inline">\(x=b·a⁻¹\)</span> шийдтэй. Эдгээрийн баталгаа нь нэмэхийн дээрх баталгаатай ижил бүтэцтэй.</p>
+</section>
+<section id="c.-нэмэх-ба-үржүүлэхийн-холбооны-үр-дагавар" class="level4" data-number="4.1.2.3">
+<h4 data-number="4.1.2.3" class="anchored" data-anchor-id="c.-нэмэх-ба-үржүүлэхийн-холбооны-үр-дагавар"><span class="header-section-number">4.1.2.3</span> c.&nbsp;Нэмэх ба үржүүлэхийн холбооны үр дагавар</h4>
+<ol type="1">
+<li><span class="math inline">\(x·0=0·x=0\)</span>. Учир нь <span class="math inline">\(x·0=x(0+0)=x·0+x·0\)</span>; хоёр талаас <span class="math inline">\(x·0\)</span>-ийн эсрэгийг нэмэхэд тэг гарна. Үүнээс <span class="math inline">\(x ≠ 0\)</span> бол <span class="math inline">\(x⁻¹ ≠ 0\)</span> гэдэг нь мөн харагдана.</li>
+<li><span class="math inline">\(x·y=0\)</span> бол <span class="math inline">\(x=0\)</span> эсвэл <span class="math inline">\(y=0\)</span>. Жишээ нь <span class="math inline">\(y ≠ 0\)</span> байхад тэгшитгэлийн цорын ганц шийдээс <span class="math inline">\(x=0·y⁻¹=0\)</span>.</li>
+<li>Бүх <span class="math inline">\(x ∈ ℝ\)</span> дээр <span class="math inline">\(−x=(−1)·x\)</span>, учир нь <span class="math inline">\((1+(−1))x=0·x=0\)</span>.</li>
+<li><span class="math inline">\((−1)(−x)=x\)</span>.</li>
+<li><span class="math inline">\((-x)(-x)=x·x\)</span>, өөрөөр хэлбэл <span class="math inline">\((-x)²=x²\)</span>. Үүнд үржүүлэхийн коммутатив, ассоциатив чанар болон өмнөх хоёр дүгнэлтийг хэрэглэнэ.</li>
+</ol>
+</section>
+<section id="d.-эрэмбийн-аксиомын-үр-дагавар" class="level4" data-number="4.1.2.4">
+<h4 data-number="4.1.2.4" class="anchored" data-anchor-id="d.-эрэмбийн-аксиомын-үр-дагавар"><span class="header-section-number">4.1.2.4</span> d.&nbsp;Эрэмбийн аксиомын үр дагавар</h4>
+<p><span class="math inline">\(x ≤ y\)</span>-г “<span class="math inline">\(y ≥ x\)</span>” гэж мөн бичнэ. Хэрэв <span class="math inline">\(x ≤ y\)</span>, <span class="math inline">\(x ≠ y\)</span> бол <span class="math inline">\(x &lt; y\)</span> буюу <span class="math inline">\(y &gt; x\)</span> гэж бичиж, хатуу тэнцэтгэл биш гэнэ.</p>
+<ol type="1">
+<li><p>Дурын <span class="math inline">\(x,y ∈ ℝ\)</span>-ийн хувьд дараах гурваас яг нэг нь биелнэ: <span class="math inline">\(x &lt; y\)</span>, <span class="math inline">\(x=y\)</span>, <span class="math inline">\(x&gt;y\)</span>. Энэ нь харьцуулагдах болон антисимметр чанараас гарна.</p></li>
+<li><p>Дурын <span class="math inline">\(x,y,z ∈ ℝ\)</span> дээр</p>
+<p><span class="math display">\[
+(x&lt;y\wedge y\le z)\Rightarrow x&lt;z,\qquad
+(x\le y\wedge y&lt;z)\Rightarrow x&lt;z.
+\]</span></p>
+<p>Хоёр дахь жишээг харуулъя. Транзитив чанараар <span class="math inline">\(x ≤ z\)</span>. Хэрэв <span class="math inline">\(x=z\)</span> бол <span class="math inline">\(z ≤ y\)</span> ба <span class="math inline">\(y &lt; z\)</span> болж, антисимметр чанараар <span class="math inline">\(y=z\)</span> гарна; энэ нь <span class="math inline">\(y&lt;z\)</span>-тэй зөрчилдөнө. Тэгэхээр <span class="math inline">\(x≠z\)</span>, өөрөөр хэлбэл <span class="math inline">\(x&lt;z\)</span>.</p></li>
+</ol>
+</section>
+<section id="e.-эрэмбэ-ба-арифметик-үйлдлийн-холбооны-үр-дагавар" class="level4" data-number="4.1.2.5">
+<h4 data-number="4.1.2.5" class="anchored" data-anchor-id="e.-эрэмбэ-ба-арифметик-үйлдлийн-холбооны-үр-дагавар"><span class="header-section-number">4.1.2.5</span> e. Эрэмбэ ба арифметик үйлдлийн холбооны үр дагавар</h4>
+<p>Нэмэх үйлдлийн хувьд дурын <span class="math inline">\(x,y,z,w ∈ ℝ\)</span> дээр:</p>
+<p><span class="math display">\[
+\begin{aligned}
+x&lt;y&amp;\Rightarrow x+z&lt;y+z,\\
+0&lt;x&amp;\Rightarrow -x&lt;0,\\
+x\le y,\ z\le w&amp;\Rightarrow x+z\le y+w,\\
+x\le y,\ z&lt;w&amp;\Rightarrow x+z&lt;y+w.
+\end{aligned}
+\]</span></p>
+<p>Жишээ нь эхнийхэд аксиомоор <span class="math inline">\(x+z ≤ y+z\)</span>. Хэрэв тэнцүү бол <span class="math inline">\(z\)</span>-г хасахад <span class="math inline">\(x=y\)</span> болох тул хатуу тэнцэтгэл биш хадгалагдана.</p>
+<p>Үржүүлэхийн хувьд:</p>
+<p><span class="math display">\[
+\begin{aligned}
+0&lt;x,\ 0&lt;y&amp;\Rightarrow 0&lt;xy,\\
+x&lt;0,\ y&lt;0&amp;\Rightarrow 0&lt;xy,\\
+x&lt;0,\ 0&lt;y&amp;\Rightarrow xy&lt;0,\\
+x&lt;y,\ 0&lt;z&amp;\Rightarrow xz&lt;yz,\\
+x&lt;y,\ z&lt;0&amp;\Rightarrow yz&lt;xz.
+\end{aligned}
+\]</span></p>
+<p>Эхний мөрөнд аксиомоор <span class="math inline">\(xy\ge0\)</span>; харин <span class="math inline">\(xy=0\)</span> бол <span class="math inline">\(x=0\)</span> эсвэл <span class="math inline">\(y=0\)</span> болох учир <span class="math inline">\(x,y&gt;0\)</span> нөхцөлтэй зөрчилдөнө. Иймээс <span class="math inline">\(xy&gt;0\)</span>. Гурав дахь мөрийн жишээ нь: <span class="math inline">\(x&lt;0\)</span>, <span class="math inline">\(0&lt;y\)</span> бол <span class="math inline">\(0&lt;-x\)</span> бөгөөд эерэг тоонуудын үржвэр эерэг тул <span class="math inline">\(0&lt;(-x)y=-(xy)\)</span>; тэгэхээр <span class="math inline">\(xy&lt;0\)</span>. Үлдсэн мөрүүдийг адил батална. Эдгээрт оролцож буй сул тэнцэтгэлийн аль нэгийг сул чигээр нь үлдээвэл дүгнэлтэд ч сул тэнцэтгэл гарна.</p>
+<p>Түүнчлэн <span class="math inline">\(0&lt;1\)</span>. Үнэхээр <span class="math inline">\(1\ne0\)</span>. Хэрэв <span class="math inline">\(1&lt;0\)</span> бол сөрөг хоёр тооны үржвэр эерэг гэдгээс <span class="math inline">\(1\cdot1=1&gt;0\)</span> гарах бөгөөд энэ нь <span class="math inline">\(1&lt;0\)</span>-той зөрчилдөнө. Мөн</p>
+<p><span class="math display">\[
+0&lt;x\Rightarrow 0&lt;x^{-1},\qquad
+0&lt;x&lt;y\Rightarrow 0&lt;y^{-1}&lt;x^{-1}.
+\]</span></p>
+<p>Эерэг тоог эерэг, тэгээс бага тоог сөрөг гэнэ. Иймээс нэгж эерэг; эерэг ба сөрөг тооны үржвэр сөрөг; эерэг тооны урвуу эерэг байна.</p>
+</section>
+</section>
+<section id="бүрэн-чанарын-аксиом-ба-тоон-олонлогийн-дээд-доод-хязгаар" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="бүрэн-чанарын-аксиом-ба-тоон-олонлогийн-дээд-доод-хязгаар"><span class="header-section-number">4.1.3</span> 3. Бүрэн чанарын аксиом ба тоон олонлогийн дээд, доод хязгаар</h3>
+<p><span class="math inline">\(X ⊂ ℝ\)</span> олонлогийн бүх <span class="math inline">\(x ∈ X\)</span>-д <span class="math inline">\(x ≤ c\)</span> байх <span class="math inline">\(c ∈ ℝ\)</span> олдвол <span class="math inline">\(X\)</span>-г дээрээс хязгаарлагдсан гэнэ; ийм <span class="math inline">\(c\)</span>-г дээд хязгаар буюу мажорант гэнэ. Бүх <span class="math inline">\(x ∈ X\)</span>-д <span class="math inline">\(c ≤ x\)</span> байх тоо олдвол доороос хязгаарлагдсан бөгөөд тэр <span class="math inline">\(c\)</span>-г доод хязгаар буюу минорант гэнэ. Дээрээс ч, доороос ч хязгаарлагдсан олонлогийг хязгаарлагдсан гэнэ.</p>
+<p><span class="math inline">\(a ∈ X\)</span> нь бүх <span class="math inline">\(x ∈ X\)</span>-д <span class="math inline">\(x ≤ a\)</span> байвал <span class="math inline">\(X\)</span>-ийн хамгийн их буюу максимум элемент; <span class="math inline">\(a ≤ x\)</span> байвал хамгийн бага буюу минимум элемент гэнэ:</p>
+<p><span class="math display">\[
+a=\max X\;:\Longleftrightarrow\;a\in X\wedge\forall x\in X\ (x\le a),\qquad
+a=\min X\;:\Longleftrightarrow\;a\in X\wedge\forall x\in X\ (a\le x).
+\]</span></p>
+<p>Ийм элемент байвал ганцхан байна. Гэвч хязгаарлагдсан олонлог бүр максимум, минимумтай байх албагүй. Жишээлбэл <span class="math inline">\(X={x ∈ ℝ | 0 ≤ x &lt; 1}\)</span> нь минимумтай ч максимумгүй.</p>
+<p><span class="math inline">\(X ⊂ ℝ\)</span>-г дээрээс хязгаарладаг тоонуудын хамгийн багыг <span class="math inline">\(X\)</span>-ийн дээд зааг буюу супремум гэнэ; <span class="math inline">\(sup X\)</span> гэж тэмдэглэнэ. Энэ нь</p>
+<p><span class="math display">\[
+s=\sup X\;:\Longleftrightarrow\;(\forall x\in X\ x\le s)\wedge
+(\forall s'&lt;s\ \exists x'\in X\ s'&lt;x')
+\]</span></p>
+<p>гэсэн утгатай: <span class="math inline">\(s\)</span> бол дээд хязгаар, харин <span class="math inline">\(s\)</span>-ээс бага ямар ч тоо дээд хязгаар биш. Үүнтэй адил хамгийн их доод хязгаарыг доод зааг буюу инфимум гэнэ:</p>
+<p><span class="math display">\[
+i=\inf X\;:\Longleftrightarrow\;(\forall x\in X\ i\le x)\wedge
+(\forall i'&gt;i\ \exists x'\in X\ x'&lt;i').
+\]</span></p>
+<p>Товчоор, <span class="math inline">\(sup X := min{c ∈ ℝ | ∀x ∈ X, x ≤ c}\)</span>, <span class="math inline">\(inf X := max{c ∈ ℝ | ∀x ∈ X, c ≤ x}\)</span>. Цааш нь эх олонлог дээд, доод заагтай байх нөхцөлийг болон тэдгээрийн оршихуйг үргэлжлүүлэн авч үзнэ.</p>
+<p><strong>Дээд заагийн лемм (супремумын зарчим).</strong> Бодит тоонуудын хоосон биш, дээрээс хязгаарлагдсан дэд олонлог бүр цорын ганц дээд заагтай.</p>
+<p>Цорын ганц байх нь эрэмбийн антисимметр чанараас шууд гарна. Оршихыг баталъя. <span class="math inline">\(X ⊂ ℝ\)</span> нь хоосон биш, дээрээс хязгаарлагдсан байг. <span class="math inline">\(Y={y ∈ ℝ | ∀x ∈ X, x ≤ y}\)</span> гэж <span class="math inline">\(X\)</span>-ийн бүх дээд хязгаарын олонлогийг авъя. Нөхцөлөөр <span class="math inline">\(X ≠ ∅\)</span>, <span class="math inline">\(Y ≠ ∅\)</span>. Бүрэн чанарын аксиомоор <span class="math inline">\(x ≤ c ≤ y\)</span> бүх <span class="math inline">\(x ∈ X\)</span>, <span class="math inline">\(y ∈ Y\)</span> дээр биелэх <span class="math inline">\(c ∈ ℝ\)</span> олдоно. Тэгэхээр <span class="math inline">\(c\)</span> нь <span class="math inline">\(X\)</span>-ийн дээд хязгаар, өөрөөр хэлбэл <span class="math inline">\(c ∈ Y\)</span>; бас <span class="math inline">\(Y\)</span>-ийн доод хязгаар учир түүний хамгийн бага элемент болно. Иймээс <span class="math inline">\(c=min Y=sup X\)</span>.</p>
+<p>Үүнтэй адил, доороос хязгаарлагдсан хоосон биш олонлог цорын ганц доод заагтай:</p>
+<p><span class="math display">\[
+(X\ne\varnothing\text{ ба }X\text{ доороос хязгаарлагдсан})\Rightarrow(\exists!\inf X).
+\]</span></p>
+<p>Жишээ болгон <span class="math inline">\(X={x ∈ ℝ | 0 ≤ x &lt; 1}\)</span>-г авъя. Дээд заагийн леммээр <span class="math inline">\(sup X\)</span> оршино; <span class="math inline">\(1\)</span> нь дээд хязгаар тул <span class="math inline">\(sup X ≤ 1\)</span>. Дурын <span class="math inline">\(q&lt;1\)</span>-ийн хувьд <span class="math inline">\(x=(q+1)/2\)</span> гэж авбал <span class="math inline">\(q&lt;x&lt;1\)</span>, иймээс <span class="math inline">\(x∈X\)</span>. Тэгэхээр <span class="math inline">\(q\)</span> нь дээд хязгаар биш, улмаар <span class="math inline">\(sup X=1\)</span>. Доод зааг нь минимумтай олонлогт минимумтайгаа тэнцүү; энд <span class="math inline">\(inf X=0\)</span>. Дараагийн хэсэгт эдгээр ойлголтыг илүү олон жишээнд хэрэглэнэ.</p>
+</section>
+</section>
+<section id="натурал-тоо-ба-математик-индукцийн-зарчим" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="натурал-тоо-ба-математик-индукцийн-зарчим"><span class="header-section-number">4.2</span> §2. Натурал тоо ба математик индукцийн зарчим</h2>
+<section id="натурал-тооны-олонлогийн-тодорхойлолт" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="натурал-тооны-олонлогийн-тодорхойлолт"><span class="header-section-number">4.2.1</span> 1. Натурал тооны олонлогийн тодорхойлолт</h3>
+<p><span class="math inline">\(1\)</span>, <span class="math inline">\(1+1\)</span>, <span class="math inline">\((1+1)+1\)</span> гэх мэт тоонуудыг <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> гэх мэтээр тэмдэглэж, натурал тоо гэнэ. “Гэх мэт” гэдэг үргэлжлэл дангаараа нэг утгатай биш учраас математик индукцийн зарчмаар тодруулна.</p>
+<p><strong>Тодорхойлолт 1.</strong> <span class="math inline">\(X ⊂ ℝ\)</span> олонлогийг индуктив гэнэ, хэрэв <span class="math inline">\(x ∈ X\)</span> бүрд <span class="math inline">\(x+1 ∈ X\)</span> мөн байвал. Жишээ нь <span class="math inline">\(ℝ\)</span> болон эерэг бодит тоонууд индуктив. Индуктив олонлогуудын хоосон биш бүлгийн огтлолцол мөн индуктив: огтлолцолд байгаа <span class="math inline">\(x\)</span> нь бүлгийн олонлог бүрд орших тул <span class="math inline">\(x+1\)</span> ч бүгдэд нь оршино.</p>
+<p><strong>Тодорхойлолт 2.</strong> <span class="math inline">\(1\)</span>-ийг агуулсан бүх индуктив олонлогийн огтлолцол буюу тэдгээрийн хамгийн бага нь болох индуктив олонлогийг натурал тооны олонлог гэнэ. Үүнийг <span class="math inline">\(ℕ\)</span> гэж тэмдэглэнэ. Олонлогийн онолд дугаарлалтыг <span class="math inline">\(0\)</span>-ээс эхлүүлж болох ч энд <span class="math inline">\(1\)</span>-ээс эхлэх нь тохиромжтой.</p>
+<section id="b.-математик-индукцийн-зарчим" class="level4" data-number="4.2.1.1">
+<h4 data-number="4.2.1.1" class="anchored" data-anchor-id="b.-математик-индукцийн-зарчим"><span class="header-section-number">4.2.1.1</span> b. Математик индукцийн зарчим</h4>
+<p>Хэрэв <span class="math inline">\(E ⊂ ℕ\)</span>, <span class="math inline">\(1 ∈ E\)</span>, мөн <span class="math inline">\(n ∈ E\)</span> бүрд <span class="math inline">\(n+1 ∈ E\)</span> байвал <span class="math inline">\(E=ℕ\)</span>. Энэ нь натурал тооны тодорхойлолтоос шууд гарна.</p>
+<p>Үүнийг ашиглан натурал тоонуудын хэдэн суурь шинжийг баталъя.</p>
+<ol type="1">
+<li><p><strong>Нэмэх, үржүүлэхэд хаалттай.</strong> Бүх <span class="math inline">\(m,n ∈ ℕ\)</span> дээр <span class="math inline">\(m+n ∈ ℕ\)</span>, <span class="math inline">\(mn ∈ ℕ\)</span>. Нэмэхийн хувьд <span class="math inline">\(E\)</span>-г дурын <span class="math inline">\(m ∈ ℕ\)</span>-д <span class="math inline">\(m+n ∈ ℕ\)</span> болох <span class="math inline">\(n\)</span>-үүдийн олонлог гэе. <span class="math inline">\(1 ∈ E\)</span>, учир нь <span class="math inline">\(m+1 ∈ ℕ\)</span>. Хэрэв <span class="math inline">\(n ∈ E\)</span> бол <span class="math inline">\(m+(n+1)=(m+n)+1 ∈ ℕ\)</span>, тэгэхээр <span class="math inline">\(n+1 ∈ E\)</span>. Индукцээр <span class="math inline">\(E=ℕ\)</span>. Үржүүлэхэд мөн адил: <span class="math inline">\(m·1=m ∈ ℕ\)</span>, харин <span class="math inline">\(m(n+1)=mn+m\)</span> нь натурал тоонуудын нийлбэр тул натурал.</p></li>
+<li><p>Хэрэв <span class="math inline">\(n ∈ ℕ\)</span>, <span class="math inline">\(n≠1\)</span> бол <span class="math inline">\(n-1 ∈ ℕ\)</span>. Үүний тулд <span class="math inline">\(E={n-1 | n∈ℕ, n≠1}\)</span> гэж авна. <span class="math inline">\(2=1+1∈ℕ\)</span>, иймээс <span class="math inline">\(1=2-1∈E\)</span>. <span class="math inline">\(m∈E\)</span> бол <span class="math inline">\(m=n-1\)</span> хэлбэртэй тул <span class="math inline">\(m+1=(n+1)-1∈E\)</span>. Индукцээр <span class="math inline">\(E=ℕ\)</span>.</p></li>
+<li><p>Дурын <span class="math inline">\(n∈ℕ\)</span>-д <span class="math inline">\(n\)</span>-ээс их натурал тоонуудын хамгийн бага нь <span class="math inline">\(n+1\)</span>:</p>
+<p><span class="math display">\[
+\min\{x\in\mathbb N\mid n&lt;x\}=n+1.
+\]</span></p>
+<p>Эхэд энэ өгүүлбэрийн баталгааг индукцийн хоёр давхар алхмаар өгсөн. Эхлээд <span class="math inline">\(M=\{x\in\mathbb N\mid x=1\text{ эсвэл }2\le x\}\)</span> гэж авъя. <span class="math inline">\(1\in M\)</span> бөгөөд <span class="math inline">\(x\in M\)</span> байвал <span class="math inline">\(x+1\in M\)</span> тул индукцээр <span class="math inline">\(M=\mathbb N\)</span>. Иймээс <span class="math inline">\(1\)</span>-ээс өөр натурал тоо бүр <span class="math inline">\(2\)</span>-оос багагүй; тэгэхээр <span class="math inline">\(\min\{x\in\mathbb N\mid1&lt;x\}=2\)</span>.</p>
+<p>Одоо <span class="math inline">\(E=\{n\in\mathbb N\mid\min\{x\in\mathbb N\mid n&lt;x\}=n+1\}\)</span> гэе. <span class="math inline">\(1\in E\)</span> болохыг дээр харууллаа. Хэрэв <span class="math inline">\(n\in E\)</span>, <span class="math inline">\(n+1&lt;x\)</span> бол <span class="math inline">\(x\ne1\)</span>, тэгэхээр өмнөх үр дүнгээр <span class="math inline">\(x-1\in\mathbb N\)</span>. Мөн <span class="math inline">\(n&lt;x-1\)</span>, иймээс индукцийн таамгаар <span class="math inline">\(x-1\ge n+1\)</span>, өөрөөр хэлбэл <span class="math inline">\(x\ge n+2\)</span>. Тэгэхээр <span class="math inline">\(\min\{x\in\mathbb N\mid n+1&lt;x\}=n+2\)</span>, өөрөөр хэлбэл <span class="math inline">\(n+1\in E\)</span>. Индукцээр <span class="math inline">\(E=\mathbb N\)</span>.</p></li>
+</ol>
+<p>Эдгээрээс дараах үр дагавар гарна: <span class="math inline">\(n&lt;m\)</span> натурал бол <span class="math inline">\(n+1≤m\)</span>; дараалсан <span class="math inline">\(n\)</span>, <span class="math inline">\(n+1\)</span> хоёрын хооронд натурал тоо байхгүй; <span class="math inline">\(n≠1\)</span> бол натурал <span class="math inline">\(n-1\)</span> нь <span class="math inline">\(n\)</span>-ийн шууд өмнөх тоо.</p>
+<ol start="4" type="1">
+<li><strong>Натурал тоонуудын сайн эрэмбэ.</strong> Натурал тоонуудын хоосон биш дэд олонлог бүр хамгийн бага элементтэй. <span class="math inline">\(M\subset\mathbb N\)</span>, <span class="math inline">\(M\ne\varnothing\)</span> байг. Хэрэв <span class="math inline">\(1\in M\)</span> бол <span class="math inline">\(\min M=1\)</span>. Үгүй бол <span class="math inline">\(E=\mathbb N\setminus M\)</span> нь <span class="math inline">\(1\)</span>-ийг агуулна. <span class="math inline">\(E\)</span>-д бүх натурал тоо орж чадахгүй, учир нь тэгвэл <span class="math inline">\(M=\varnothing\)</span>. Иймээс <span class="math inline">\(n\in E\)</span> боловч <span class="math inline">\(n+1\notin E\)</span> байх <span class="math inline">\(n\)</span> олдоно; сонгосон <span class="math inline">\(n+1\)</span>-ийн хувьд <span class="math inline">\(n\)</span> хүртэлх натурал тоо бүр <span class="math inline">\(E\)</span>-д байна. Тэгвэл <span class="math inline">\(n+1\in M\)</span>, харин <span class="math inline">\(n+1\)</span>-ээс бага натурал тоо бүр <span class="math inline">\(E\)</span>-д, өөрөөр хэлбэл <span class="math inline">\(M\)</span>-д байхгүй. Иймээс <span class="math inline">\(n+1=\min M\)</span>.</li>
+</ol>
+</section>
+</section>
+<section id="рационал-ба-иррационал-тоо" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="рационал-ба-иррационал-тоо"><span class="header-section-number">4.2.2</span> 2. Рационал ба иррационал тоо</h3>
+<section id="a.-бүхэл-тоо" class="level4" data-number="4.2.2.1">
+<h4 data-number="4.2.2.1" class="anchored" data-anchor-id="a.-бүхэл-тоо"><span class="header-section-number">4.2.2.1</span> a. Бүхэл тоо</h4>
+<p><strong>Тодорхойлолт 3.</strong> Натурал тоонууд, тэдгээрийн эсрэг тоонууд, тэгийн нэгдлийг бүхэл тооны олонлог гэнэ. Үүнийг <span class="math inline">\(ℤ\)</span> гэж тэмдэглэнэ.</p>
+<p>Натурал тоон дээр нэмэх, үржүүлэхэд <span class="math inline">\(ℕ\)</span>-ээс гарахгүйг баталсан. Бүхэл тоонуудын нэмэх хаалттай чанарыг тэмдгээр нь шалгаж болно: аль нэг нь тэг бол нийлбэр нь нөгөө тоо; ижил тэмдэгтэй хоёр тооны нийлбэр тухайн тэмдэгтэй бүхэл; эсрэг тэмдэгтэй бол нийлбэр нь тэг эсвэл их модультай тооны тэмдэгтэй, модулиудын натурал ялгавар байна. Үржвэрт тэг оролцвол үржвэр тэг; бусад тохиолдолд үржигдэхүүнүүд ижил тэмдэгтэй бол үржвэр эерэг натурал, эсрэг тэмдэгтэй бол сөрөг натурал байна. Иймээс хоёр үйлдэл хоёулаа <span class="math inline">\(ℤ\)</span>-д хаалттай. Нэмэхийн ассоциатив, коммутатив чанар, тэгийн саармаг чанар нь бодит тооны аксиомоос гарна; <span class="math inline">\(m\)</span>-ийн эсрэг элемент <span class="math inline">\(-m\)</span> тул <span class="math inline">\(ℤ\)</span> нь нэмэх үйлдлээр Абелийн бүлэг.</p>
+<p>Харин үржүүлэхийн хувьд <span class="math inline">\(ℤ\)</span>, тэр ч байтугай <span class="math inline">\(ℤ\setminus\{0\}\)</span> бүлэг биш: <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span>-ээс бусад тэг биш бүхэл тоонуудын урвуу нь бүхэл тоо биш. Жишээ нь <span class="math inline">\(m∈ℕ\)</span>, <span class="math inline">\(m&gt;1\)</span> бол <span class="math inline">\(0&lt;m^{-1}&lt;1\)</span>, тэгэхээр <span class="math inline">\(m^{-1}∉ℤ\)</span>; сөрөг бүхэл тоонд адил дүгнэлт үйлчилнэ.</p>
+<p><span class="math inline">\(m,n ∈ ℤ\)</span> бөгөөд <span class="math inline">\(k=mn^{-1} ∈ ℤ\)</span> буюу <span class="math inline">\(m=kn\)</span> байвал <span class="math inline">\(m\)</span> нь <span class="math inline">\(n\)</span>-д хуваагдана, <span class="math inline">\(n\)</span> нь <span class="math inline">\(m\)</span>-ийн хуваагч гэнэ. Тэмдгийг тохируулан өөрчилснөөр бүхэл тоонуудын хуваагдах чанарыг натурал тоон дээрх хуваагдах чанарт шилжүүлж болно.</p>
+<p>Натурал <span class="math inline">\(p≠1\)</span> тоог энгийн гэнэ, хэрэв <span class="math inline">\(1\)</span>, <span class="math inline">\(p\)</span>-ээс өөр натурал хуваагчгүй бол. Баталгаагүйгээр ашиглах арифметикийн үндсэн теоремоор натурал тоо бүр энгийн тоонуудын үржвэрт үржигдэхүүний дарааллыг үл харгалзан цорын ганц байдлаар задарна:</p>
+<p><span class="math display">\[
+n=p_1\cdots p_k.
+\]</span></p>
+<p>Нийтлэг <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span>-ээс өөр хуваагчгүй <span class="math inline">\(m,n ∈ ℤ\)</span>-г харилцан анхны гэнэ. Арифметикийн үндсэн теоремоос: харилцан анхны <span class="math inline">\(m,n\)</span>-ийн үржвэр энгийн <span class="math inline">\(p\)</span> тоонд хуваагддаг бол <span class="math inline">\(m\)</span> эсвэл <span class="math inline">\(n\)</span>-ийн аль нэг нь <span class="math inline">\(p\)</span>-д хуваагдана.</p>
+</section>
+<section id="b.-рационал-тоо" class="level4" data-number="4.2.2.2">
+<h4 data-number="4.2.2.2" class="anchored" data-anchor-id="b.-рационал-тоо"><span class="header-section-number">4.2.2.2</span> b. Рационал тоо</h4>
+<p><strong>Тодорхойлолт 4.</strong> <span class="math inline">\(m,n ∈ ℤ\)</span>, <span class="math inline">\(n≠0\)</span> үед <span class="math inline">\(mn^{-1}\)</span> хэлбэртэй тоог рационал гэнэ. Рационал тоонуудын олонлогийг <span class="math inline">\(ℚ\)</span> гэж тэмдэглэнэ. Өөрөөр хэлбэл <span class="math inline">\((m,n)\)</span> эрэмбэлэгдсэн хос рационал <span class="math inline">\(q=mn^{-1}\)</span> тоог өгнө; үүнийг <span class="math inline">\(m/n\)</span> бутархайгаар бичдэг. <span class="math inline">\(Q\)</span> тэмдэг нь англи <em>quotient</em> (“харьцаа”, “ноогдвор”) үгийн эхний үсгээс гаралтай.</p>
+<p>Сургуулийн бутархайн үйлдлийн дүрмүүд рационал тооны тодорхойлолт болон бодит тооны аксиомоос шууд гарна. Тухайлбал, хүртвэр ба хуваарийг ижил тэг биш бүхэл <span class="math inline">\(k\)</span>-гаар үржүүлэхэд тооны утга өөрчлөгдөхгүй:</p>
+<p><span class="math display">\[
+(mk)(nk)^{-1}=mk(k^{-1}n^{-1})=mn^{-1}.
+\]</span></p>
+<p>Иймээс хураасны дараа рационал тоог харилцан анхны бүхэл тоонуудын хосоор өгч болно. Хоёр хос <span class="math inline">\((m_1,n_1)\)</span>, <span class="math inline">\((m_2,n_2)\)</span> нэг рационал тоог заах нөхцөл нь <span class="math inline">\(m_1n_2=m_2n_1\)</span>. Хэрэв эхний хос харилцан анхны байхаар сонгосон бол арифметикийн үндсэн теоремын үр дагавраар бүхэл <span class="math inline">\(k\)</span> олдож <span class="math inline">\(m_2=km_1\)</span>, <span class="math inline">\(n_2=kn_1\)</span> болно; өөрөөр хэлбэл хоёр хос бүхэл үржигдэхүүнээр пропорциональ. Энэ урвуу чиглэл ч шууд биелнэ.</p>
+</section>
+<section id="c.-иррационал-тоо" class="level4" data-number="4.2.2.3">
+<h4 data-number="4.2.2.3" class="anchored" data-anchor-id="c.-иррационал-тоо"><span class="header-section-number">4.2.2.3</span> c.&nbsp;Иррационал тоо</h4>
+<p><strong>Тодорхойлолт 5.</strong> Рационал биш бодит тоог иррационал гэнэ. Сонгодог жишээ нь эерэг бөгөөд <span class="math inline">\(s²=2\)</span> байх <span class="math inline">\(s=√2\)</span> тоо. Геометрийн хувьд энэ нь квадратын диагональ ба тал хэмжигдэхүүнүүдийн нэгж бус нийтлэг хэмжүүргүй гэсэнтэй адил.</p>
+<p><span class="math inline">\(√2\)</span> оршихыг бүрэн чанарын аксиомоор харуулъя. <span class="math inline">\(X={x∈ℝ | x&gt;0, x²&lt;2}\)</span>, <span class="math inline">\(Y={y∈ℝ | y&gt;0, y²&gt;2}\)</span> гэж авъя. <span class="math inline">\(1∈X\)</span>, <span class="math inline">\(2∈Y\)</span> тул хоёулаа хоосон биш. Эерэг тоонуудын хувьд <span class="math inline">\(x&lt;y\)</span> нь <span class="math inline">\(x²&lt;y²\)</span>-тэй адил тул <span class="math inline">\(X\)</span>-ийн дурын элемент <span class="math inline">\(Y\)</span>-ийн дурын элементээс бага. Бүрэн чанарын аксиомоор бүх <span class="math inline">\(x∈X\)</span>, <span class="math inline">\(y∈Y\)</span> дээр <span class="math inline">\(x≤s≤y\)</span> байх <span class="math inline">\(s∈ℝ\)</span> олдоно.</p>
+<p>Хэрэв <span class="math inline">\(s²&lt;2\)</span> бол <span class="math inline">\(Δ=2-s²\)</span> гэж аваад <span class="math inline">\(s+Δ/(3s)\)</span>-г авч үзье. <span class="math inline">\(1∈X\)</span> тул <span class="math inline">\(s≥1\)</span>, мөн <span class="math inline">\(0&lt;Δ&lt;1\)</span>. Тэгвэл</p>
+<p><span class="math display">\[
+\left(s+\frac{\Delta}{3s}\right)^2
+=s^2+\frac{2\Delta}{3}+\left(\frac{\Delta}{3s}\right)^2
+&lt;s^2+\Delta=2.
+\]</span></p>
+<p>Энэ шинэ тоо <span class="math inline">\(s\)</span>-ээс их бөгөөд <span class="math inline">\(X\)</span>-д багтана; гэвч <span class="math inline">\(s\)</span> нь <span class="math inline">\(X\)</span>-ийн бүх элементийн дээд хязгаар байсан. Зөрчил. Харин <span class="math inline">\(s²&gt;2\)</span> бол <span class="math inline">\(Δ=s²-2\)</span> гэж авъя. <span class="math inline">\(2∈Y\)</span> учир <span class="math inline">\(s≤2\)</span>, тэгэхээр <span class="math inline">\(0&lt;Δ&lt;3\)</span>. Энэ удаа</p>
+<p><span class="math display">\[
+\left(s-\frac{\Delta}{3s}\right)^2
+=s^2-\frac{2\Delta}{3}+\left(\frac{\Delta}{3s}\right)^2
+&gt;s^2-\Delta=2.
+\]</span></p>
+<p>Гарсан тоо <span class="math inline">\(s\)</span>-ээс бага бөгөөд <span class="math inline">\(Y\)</span>-д байна; энэ нь <span class="math inline">\(s\)</span>-г <span class="math inline">\(Y\)</span>-ийн доод хязгаар гэсэнтэй зөрчилдөнө. Иймээс заавал <span class="math inline">\(s²=2\)</span>.</p>
+<p>Одоо <span class="math inline">\(s\)</span> рационал гэж бодоод хураагдсан <span class="math inline">\(s=m/n\)</span> хэлбэрээр бичье. <span class="math inline">\(m²=2n²\)</span>-оос <span class="math inline">\(m²\)</span>, тэгэхээр <span class="math inline">\(m\)</span> нь <span class="math inline">\(2\)</span>-т хуваагдана. <span class="math inline">\(m=2k\)</span> гэвэл <span class="math inline">\(n²=2k²\)</span> болж, <span class="math inline">\(n\)</span> ч <span class="math inline">\(2\)</span>-т хуваагдана. Энэ нь <span class="math inline">\(m/n\)</span> хураагдсан бутархай гэсэнтэй зөрчилдөнө. Тэгэхээр <span class="math inline">\(√2\)</span> иррационал.</p>
+<p>Бодит тоог рационал коэффициенттэй алгебрын тэгшитгэлийн</p>
+<p><span class="math display">\[
+a_0x^n+\cdots+a_{n-1}x+a_n=0
+\]</span></p>
+<p>язгуур байвал алгебрын тоо гэнэ; тийм язгуур биш бол трансцендент тоо гэнэ. Алгебрын тоонуудын олонлог рационал тоонуудтай адил чадалтай, харин трансцендент тоонуудын олонлог бүх бодит тоотой адил чадалтай байдаг ч тодорхой трансцендент тоо нэрлэж, түүний трансцендент чанарыг батлах нь хэцүү. Тухайлбал, <span class="math inline">\(π\)</span>-ийн трансцендент чанарыг 1882 онд Германы математикч Фердинанд Линдеман (1852–1939) баталсан. Үүнээс циркуль, шугам ашиглан урт нь <span class="math inline">\(π\)</span> байх хэрчим байгуулах боломжгүй, мөн эртний “тойргийг квадратад хувиргах” бодлого эдгээр аргаар шийдэгдэхгүй нь гарна. Гильбертийн 1900 онд дэвшүүлсэн 23 асуудлын долоо дахь нь алгебрын <span class="math inline">\(α&gt;0\)</span>, <span class="math inline">\(α≠1\)</span> ба алгебрын иррационал <span class="math inline">\(β\)</span> үед <span class="math inline">\(α^β\)</span> трансцендент болохыг батлах байв. Үүнийг 1934 онд Зөвлөлтийн математикч Александр Гельфонд (1906–1968), Германы математикч Теодор Шнайдер (1911–1989) нар эерэгээр шийдсэн.</p>
+</section>
+</section>
+<section id="архимедийн-зарчим" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="архимедийн-зарчим"><span class="header-section-number">4.2.3</span> 3. Архимедийн зарчим</h3>
+<p>Архимедийн зарчим нь онолын хувьд ч, тоо хэмжих болон тооцоолох практикт ч чухал. Үүнийг бодит тооны бүрэн чанарын аксиомоос буюу түүнтэй эквивалент дээд заагийн леммээс гаргана. Бодит тоог өөр аксиомын системээр тодорхойлох үед энэ суурь зарчмыг аксиомын жагсаалтад шууд оруулах нь бий. Өмнө натурал болон бүхэл тоон дээр баталсан үр дүнгүүд бүрэн чанарын аксиом ашиглаагүй; одоо тэдгээрийг бүрэн чанартай холбосон үр дагаврыг харуулна.</p>
+<ol type="1">
+<li>Натурал тоонуудын хоосон биш, дээрээс хязгаарлагдсан дэд олонлог бүр хамгийн их элементтэй. <span class="math inline">\(E⊂ℕ\)</span>, <span class="math inline">\(s=sup E\)</span> байг. Дээд заагийн тодорхойлолтоор <span class="math inline">\(s-1&lt;n≤s\)</span> байх <span class="math inline">\(n∈E\)</span> олдоно. <span class="math inline">\(n\)</span>-ээс их натурал тоо бүр дор хаяж <span class="math inline">\(n+1&gt;s\)</span> тул <span class="math inline">\(n=max E\)</span>.</li>
+<li><span class="math inline">\(ℕ\)</span> дээрээс хязгаарлагдаагүй. Эс бөгөөс хамгийн их натурал <span class="math inline">\(n\)</span> байх байсан ч <span class="math inline">\(n&lt;n+1\)</span>.</li>
+<li>Бүхэл тоонуудын хоосон биш, дээрээс хязгаарлагдсан дэд олонлог бүр хамгийн их элементтэй; үүнийг натурал тооны дээрх баталгаатай ижил аргаар харуулна.</li>
+<li>Бүхэл тоонуудын хоосон биш, доороос хязгаарлагдсан дэд олонлог бүр хамгийн бага элементтэй. Энэ нь доод заагийн леммээс эсвэл тэмдгийг эсрэг болгоод гарна.</li>
+<li><span class="math inline">\(ℤ\)</span> нь дээрээс ч, доороос ч хязгаарлагдаагүй.</li>
+</ol>
+<p><strong>Архимедийн зарчим.</strong> Дурын <span class="math inline">\(h&gt;0\)</span>, <span class="math inline">\(x∈ℝ\)</span>-д</p>
+<p><span class="math display">\[
+(k-1)h\le x&lt;kh
+\]</span></p>
+<p>байх цорын ганц <span class="math inline">\(k∈ℤ\)</span> олдоно. Энд дурдсан Архимед нь МЭӨ 287–212 онд амьдарсан Грекийн эрдэмтэн. Лейбниц түүний бүтээлүүдийг судалснаар орчин үеийн математикчдын амжилтад гайхахаа больдог хэмээн үнэлсэн байдаг. Баталгаанд <span class="math inline">\(\{n∈ℤ\mid x/h&lt;n\}\)</span> олонлогийг авъя. <span class="math inline">\(ℤ\)</span> дээрээс хязгааргүй тул энэ олонлог хоосон биш; харин <span class="math inline">\(x/h\)</span>-ээр доороос хязгаарлагдсан. Тиймээс 4-р үр дүнгээр хамгийн бага <span class="math inline">\(k\)</span> элементтэй. Тэгвэл <span class="math inline">\(k-1≤x/h&lt;k\)</span>; үүнийг эерэг <span class="math inline">\(h\)</span>-аар үржүүлэхэд зарчмын тэнцэтгэл биш гарна. Минимумын цорын ганц чанар <span class="math inline">\(k\)</span>-гийн цорын ганц чанарыг өгнө.</p>
+<p>Үүнээс дараах үр дагавар гарна:</p>
+<ol start="6" type="1">
+<li>Дурын <span class="math inline">\(ε&gt;0\)</span>-д <span class="math inline">\(0&lt;1/n&lt;ε\)</span> байх <span class="math inline">\(n∈ℕ\)</span> олдоно. Архимедийн зарчмаар <span class="math inline">\(1&lt;εn\)</span> болох бүхэл <span class="math inline">\(n\)</span> олдоно; энэ нь эерэг тул натурал.</li>
+<li><span class="math inline">\(x≥0\)</span> бөгөөд бүх <span class="math inline">\(n∈ℕ\)</span>-д <span class="math inline">\(x&lt;1/n\)</span> бол <span class="math inline">\(x=0\)</span>. Үгүй бол <span class="math inline">\(x&gt;0\)</span>, харин 6-р үр дагавраар <span class="math inline">\(1/n&lt;x\)</span> болох <span class="math inline">\(n\)</span> олдоно.</li>
+<li>Дурын <span class="math inline">\(a&lt;b\)</span> бодит тооны хооронд рационал тоо оршино. <span class="math inline">\(1/n&lt;b-a\)</span> байхаар <span class="math inline">\(n∈ℕ\)</span> сонгоод Архимедийн зарчмаар <span class="math inline">\((m-1)/n≤a&lt;m/n\)</span> байх <span class="math inline">\(m∈ℤ\)</span> авъя. Хэрэв <span class="math inline">\(m/n≥b\)</span> бол <span class="math inline">\(1/n≥b-a\)</span> болох бөгөөд сонголттой зөрчилдөнө. Иймээс <span class="math inline">\(a&lt;m/n&lt;b\)</span>; <span class="math inline">\(m/n∈ℚ\)</span>.</li>
+<li>Дурын <span class="math inline">\(x∈ℝ\)</span>-д <span class="math inline">\(k≤x&lt;k+1\)</span> байх цорын ганц <span class="math inline">\(k∈ℤ\)</span> оршино. Үүнийг <span class="math inline">\([x]\)</span> гэж тэмдэглэн <span class="math inline">\(x\)</span>-ийн бүхэл хэсэг гэнэ. <span class="math inline">\(\{x\}:=x-[x]\)</span>-г бутархай хэсэг гэнэ; тэгвэл <span class="math inline">\(x=[x]+\{x\}\)</span>, <span class="math inline">\(0≤\{x\}&lt;1\)</span>.</li>
+</ol>
+</section>
+<section id="бодит-тоонуудын-геометр-дүрслэл-ба-үйлдлийн-тооцоолол" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="бодит-тоонуудын-геометр-дүрслэл-ба-үйлдлийн-тооцоолол"><span class="header-section-number">4.2.4</span> 4. Бодит тоонуудын геометр дүрслэл ба үйлдлийн тооцоолол</h3>
+<section id="a.-тоон-шулуун" class="level4" data-number="4.2.4.1">
+<h4 data-number="4.2.4.1" class="anchored" data-anchor-id="a.-тоон-шулуун"><span class="header-section-number">4.2.4.1</span> a. Тоон шулуун</h4>
+<p>Бодит тоонуудыг геометрээр төсөөлөхөд шулууны цэгүүд <span class="math inline">\(L\)</span> ба бодит тоонуудын <span class="math inline">\(ℝ\)</span> олонлогийн хооронд биекц <span class="math inline">\(f:L→ℝ\)</span> тогтооно. Шулууныг өөр рүү нь параллель шилжүүлдэг <span class="math inline">\(T\)</span> хувиргалт бүрт зөвхөн тэр шилжилтээс хамаарах <span class="math inline">\(t∈ℝ\)</span> тоо олдож, бүх <span class="math inline">\(x∈L\)</span> дээр</p>
+<p><span class="math display">\[
+f(T(x))=f(x)+t.
+\]</span></p>
+<p><span class="math inline">\(f(x)\)</span>-г <span class="math inline">\(x\)</span> цэгийн координат гэнэ. Биекц тул координаттай цэгийг заримдаа зүгээр л тоогоор нь нэрлэнэ: “координат нь <span class="math inline">\(1\)</span> цэг” гэдгийн оронд “<span class="math inline">\(1\)</span> цэг” гэж хэлж болно. Ийм биекцтэй <span class="math inline">\(L\)</span>-г координатын буюу тоон шулуун гэнэ; <span class="math inline">\(ℝ\)</span>-ийг ч тоон шулуун гэж нэрлэх нь бий.</p>
+<p>Координат <span class="math inline">\(0\)</span>-тэй эхлэл цэг, координат <span class="math inline">\(1\)</span>-тэй цэгийг тогтоосноор <span class="math inline">\(f\)</span> бүрэн тодорхойлогдоно. Эдгээрийн хоорондох хэрчмийг нэгж хэрчим гэнэ. <span class="math inline">\(0\)</span>-оос <span class="math inline">\(1\)</span> рүү чиглэл эерэг бөгөөд түүнийг зүүнээс баруун тийш чиглэл гэж үзнэ. <span class="math inline">\(0\)</span>-ийг <span class="math inline">\(1\)</span> рүү шилжүүлэх параллель хувиргалтыг давтан хийснээр бүхэл координаттай цэгүүдийг гаргана. Нэгж хэрчмийг хувааж, Фалесын теоремыг хэрэглэснээр координат нь <span class="math inline">\(1/n\)</span>, улмаар бүх рационал <span class="math inline">\(m/n∈ℚ\)</span> цэгийг дүрсэлнэ.</p>
+<p>Гэвч нэгж хэрчимтэй үл хэмжигдэх хэрчмүүд бас бий; тэдгээрийн цэгүүд рационал координаттай биш. Шулууны дурын цэг шулууныг зүүн, баруун хоёр цацрагт хуваана. Архимедийн зарчмаар цацраг тус бүрт рационал координаттай цэгүүд байна. Тэгэхээр шулууны цэг рационал тоонуудын олонлог <span class="math inline">\(ℚ\)</span>-г зүүн талын <span class="math inline">\(X\)</span>, баруун талын <span class="math inline">\(Y\)</span> гэсэн хоёр хоосон биш хэсэгт хуваана. Бүрэн чанарын аксиомаар <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>-г зааглах <span class="math inline">\(c∈ℝ\)</span> олдож, <span class="math inline">\(x≤c≤y\)</span> бүх <span class="math inline">\(x∈X\)</span>, <span class="math inline">\(y∈Y\)</span> дээр биелнэ. <span class="math inline">\(X∪Y=ℚ\)</span> тул <span class="math inline">\(sup X=inf Y=c\)</span>; өөрөөр байвал <span class="math inline">\(sup X\)</span> ба <span class="math inline">\(inf Y\)</span> хоёрын хооронд тэдгээрийн аль ч хэсэгт үл багтах рационал тоо гарах байв. Энэ цорын ганц <span class="math inline">\(c\)</span>-г тухайн шулууны цэгийн координат болгоно.</p>
+<p>Энэ дүрслэл <span class="math inline">\(ℝ\)</span>-ийн эрэмбэ болон бүрэн чанарын аксиомыг харагдахуйц болгоно: шулуунд хоёр хэсгийг салгаж, нийтлэг цэггүй үлдээх “нүх” байхгүй. Формаль баталгаанууд цаашид ч бодит тооны аксиомоос гаргана; геометрийн хэллэгийг дүрслэл, геометрийн зөн совин өгөхөд ашиглана.</p>
+<p>Хоёр бодит <span class="math inline">\(a&lt;b\)</span> тооны хоорондох завсар, хэрчим, хагас завсрыг дараах байдлаар тэмдэглэнэ:</p>
+<p><span class="math display">\[
+\begin{aligned}
+(a,b)&amp;:=\{x\in\mathbb R\mid a&lt;x&lt;b\},\\
+[a,b]&amp;:=\{x\in\mathbb R\mid a\le x\le b\},\\
+(a,b]&amp;:=\{x\in\mathbb R\mid a&lt;x\le b\},\\
+[a,b)&amp;:=\{x\in\mathbb R\mid a\le x&lt;b\}.
+\end{aligned}
+\]</span></p>
+<p>Эдгээрийг тоон завсар гэнэ; <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> нь төгсгөлүүд. Завсрын урт нь <span class="math inline">\(b-a\)</span>. Завсар <span class="math inline">\(I\)</span>-ийн уртыг <span class="math inline">\(|I|\)</span> гэж тэмдэглэнэ.</p>
+<p>Дараах хязгааргүй завсруудыг мөн авч үзнэ: <span class="math inline">\((a,+∞)=\{x∈ℝ|a&lt;x\}\)</span>, <span class="math inline">\((-∞,b)=\{x∈ℝ|x&lt;b\}\)</span>, <span class="math inline">\([a,+∞)=\{x∈ℝ|a≤x\}\)</span>, <span class="math inline">\((-∞,b]=\{x∈ℝ|x≤b\}\)</span>, мөн <span class="math inline">\((-∞,+∞)=ℝ\)</span>. Олонлог <span class="math inline">\(X\)</span> дээрээс хязгааргүй бол <span class="math inline">\(sup X=+∞\)</span>, доороос хязгааргүй бол <span class="math inline">\(inf X=-∞\)</span> гэж бичдэг.</p>
+</section>
+<section id="b.-модуль-зай-ба-окрестность" class="level4" data-number="4.2.4.2">
+<h4 data-number="4.2.4.2" class="anchored" data-anchor-id="b.-модуль-зай-ба-окрестность"><span class="header-section-number">4.2.4.2</span> b. Модуль, зай ба окрестность</h4>
+<p><span class="math inline">\(x∈ℝ\)</span> цэгийг агуулсан завсрыг түүний орчин гэнэ. <span class="math inline">\(δ&gt;0\)</span> үед <span class="math inline">\((x-δ,x+δ)\)</span> нь <span class="math inline">\(x\)</span> цэгийн <span class="math inline">\(δ\)</span>-орчин бөгөөд урт нь <span class="math inline">\(2δ\)</span>.</p>
+<p>Хоёр тооны зай нь тэдгээрийн төгсгөлтэй завсрын урт. Чиглэлийг ялгахгүйгээр бичихэд тооны модуль буюу абсолют хэмжээг хэрэглэнэ:</p>
+<p><span class="math display">\[
+|x|=\begin{cases}
+x,&amp;x&gt;0,\\
+0,&amp;x=0,\\
+-x,&amp;x&lt;0.
+\end{cases}
+\]</span></p>
+<p>Тэгвэл <span class="math inline">\(x,y∈ℝ\)</span>-ийн хоорондох зай нь <span class="math inline">\(|x-y|\)</span>. Энэ зай сөрөг биш, зөвхөн <span class="math inline">\(x=y\)</span> үед тэг, чиглэл солиход өөрчлөгдөхгүй: <span class="math inline">\(|x-y|=|y-x|\)</span>. Мөн дурын <span class="math inline">\(z∈ℝ\)</span> дээр</p>
+<p><span class="math display">\[
+|x-y|\le|x-z|+|z-y|
+\]</span></p>
+<p>гэсэн гурвалжны тэнцэтгэл биш биелнэ. Үүний үндэс нь <span class="math inline">\(|x+y|≤|x|+|y|\)</span>. Тэнцэл нь <span class="math inline">\(x,y\)</span> хоёр хоёулаа сөрөг биш эсвэл хоёулаа эерэг биш үед, зөвхөн тэр үед биелнэ.</p>
+<p>Үнэхээр нэг тэмдэгтэй хоёр тоонд абсолют утгыг нээхэд тэнцэл шууд гарна. Харин тэмдэг нь эсрэг байхад, жишээ нь <span class="math inline">\(x&lt;0&lt;y\)</span>, нийлбэр <span class="math inline">\(x+y\)</span> нь <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн аль нэгний завсарт орж, <span class="math inline">\(|x+y|&lt;|x|+|y|\)</span> болно. Индукцээр</p>
+<p><span class="math display">\[
+|x_1+\cdots+x_n|\le|x_1|+\cdots+|x_n|
+\]</span></p>
+<p>болохыг харуулж болно; тэнцэл нь бүх <span class="math inline">\(x_i\)</span> нэгэн зэрэг сөрөг биш эсвэл нэгэн зэрэг эерэг биш үед биелнэ. <span class="math inline">\((a+b)/2\)</span> нь <span class="math inline">\(a,b\)</span> төгсгөлөөс ижил зайтай тул завсрын дундаж буюу төв гэнэ. Тухайлбал <span class="math inline">\(x\)</span> нь өөрийн <span class="math inline">\(δ\)</span>-орчны төв бөгөөд уг орчны цэгүүд <span class="math inline">\(x\)</span>-ээс <span class="math inline">\(δ\)</span>-ээс бага зайд байна.</p>
+</section>
+<section id="c.-тоог-ойролцооллын-дарааллаар-өгөх-нь" class="level4" data-number="4.2.4.3">
+<h4 data-number="4.2.4.3" class="anchored" data-anchor-id="c.-тоог-ойролцооллын-дарааллаар-өгөх-нь"><span class="header-section-number">4.2.4.3</span> c.&nbsp;Тоог ойролцооллын дарааллаар өгөх нь</h4>
+<p>Бодит физик хэмжигдэхүүнийг хэмжихэд ихэнхдээ ойролцоо тоо гарна; багаж, арга солиход үр дүн өөрчлөгдөж болно. Нарийвчлалыг жинхэнэ утгаас хазайж болох дээд хэмжээгээр тодорхойлж болно. Заримдаа жинхэнэ утгыг яг таг бичих боломжгүй боловч хүссэн дурын нарийвчлалд хэмжиж чадвал түүнийг мэдэж байна гэж үзэх нь бүтээлч байр суурь юм. Энэ нь тоог улам нарийвчилсан ойролцооллуудын дараалалтай адилтгах санаа болно.</p>
+<p>Хэмжилт нь эталон буюу түүнтэй харьцуулах хэмжигдэхүүнтэй харьцуулсан төгсгөлөг тооны харьцуулалтаас бүрдэх учир үр дүн нь натурал, бүхэл, эсвэл ерөнхийдөө рационал тоогоор илэрхийлэгдэнэ. Иймээс рационал тоонуудын дарааллаар бодит тоонуудыг дүрслэх боломжтой мэт харагдана. Хоёр тоог ойролцооллын дарааллаар өгсөн бол тэдгээрийн нийлбэрийг дарааллуудын гишүүн бүрийг нэмж тодорхойлох санаа гарна. Гэвч дурын дараалал бодит тооны улам нарийн ойролцоолол биш тул ямар дараалал тоог төлөөлж байгааг таних шаардлагатай. Мөн хэд хэдэн өөр дараалал нэг тоог төлөөлж болно. Энэ хамаарал нь газрын зураг дээрх цэг ба түүнийг зааж буй заагчтай төстэй: заагчийн байрлал цэгийг тодорхойлдог ч цэг нь заагчийн зөвхөн үзүүрийг тогтооно. Эдгээрийг дараагийн хэсэгт математик загвар болгон нарийвчлан авч үзнэ.</p>
+<p>Коши эдгээр санаанд нарийн математик хэлбэр өгч, бодит тооны нэг загварыг байгуулсан. Хязгаарын онолыг үзсэний дараа уг байгуулалтыг бие даан сэргээн хийж болно. Эндхийн тайлбар хатуу баталгаа болох зорилгогүй; бодит тооны өөр өөр загвар байж болохыг, тоо ба биднийг хүрээлэх хэмжигдэхүүний хамаарал, натурал болон рационал тооны суурь үүрэг, ойролцоолсон тооцооллын хэрэгцээг ойлгуулахад чиглэнэ. Хэмжилтийн дугаар <span class="math inline">\(n\)</span>-д үр дүн <span class="math inline">\(x_n\)</span> харгалзуулах <span class="math inline">\(n\mapsto x_n\)</span> дүрслэл нь натурал аргументтай функц, өөрөөр хэлбэл дараалал юм. Тоон дарааллыг III бүлгийн §1-д нарийвчлан судална. Огюстен Коши (1789–1857) бол Францын математикч, сонгодог анализын орчин үеийн хэл ба арга хэрэгслийг бүрдүүлэхэд ихээхэн хувь нэмэр оруулсан эрдэмтэн.</p>
+<p><strong>Тодорхойлолт 9.</strong> <span class="math inline">\(x\)</span> нь хэмжигдэхүүний яг утга, <span class="math inline">\(\tilde{x}\)</span> нь ойролцоо утга байг. <span class="math inline">\(\Delta(\tilde{x}):=|x-\tilde{x}|\)</span>-г абсолют алдаа, <span class="math inline">\(\delta(\tilde{x}):=\Delta(\tilde{x})/|\tilde{x}|\)</span>-г харьцангуй алдаа гэнэ. <span class="math inline">\(\tilde{x}=0\)</span> үед харьцангуй алдаа тодорхойлогдохгүй. Ихэвчлэн <span class="math inline">\(\Delta(\tilde{x})&lt;\Delta\)</span>, <span class="math inline">\(\delta(\tilde{x})&lt;\delta\)</span> гэх мэт дээд үнэлгээ мэдэгдэнэ. <span class="math inline">\(x=\tilde{x}±\Delta\)</span> гэдэг нь <span class="math inline">\(\tilde{x}-\Delta≤x≤\tilde{x}+\Delta\)</span> гэсэн үг.</p>
+<p>Эхийн хэвлэлд нарийвчлалын жишээ болгон гравитацын тогтмолыг <span class="math inline">\((6.67259±0.00085)·10^{-11}\)</span>, гэрлийн хурдыг яг <span class="math inline">\(299792458\)</span> м/с, Планкийн тогтмолыг <span class="math inline">\((6.6260755±0.0000040)·10^{-34}\)</span>, электроны цэнэгийг <span class="math inline">\((1.60217733±0.00000049)·10^{-19}\)</span>, электроны тайван массыг <span class="math inline">\((9.1093897±0.0000054)·10^{-31}\)</span> гэж өгчээ. Нарийвчлалын гол хэмжүүр нь ихэвчлэн хувиар илэрхийлсэн харьцангуй алдаа.</p>
+<p>Эдгээр жишээний харьцангуй алдааны дээд үнэлгээнүүд дарааллаар <span class="math inline">\(13·10^{-5}\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(6·10^{-7}\)</span>, <span class="math inline">\(31·10^{-8}\)</span>, <span class="math inline">\(6·10^{-7}\)</span>; хувиар илэрхийлбэл <span class="math inline">\(13·10^{-3}\%\)</span>, <span class="math inline">\(0\%\)</span>, <span class="math inline">\(6·10^{-5}\%\)</span>, <span class="math inline">\(31·10^{-6}\%\)</span>, <span class="math inline">\(6·10^{-5}\%\)</span> байна.</p>
+<p><strong>Ойролцоо утгууд дээрх үйлдлийн алдаа.</strong> Хэрэв <span class="math inline">\(|x-\tilde{x}|=\Delta(\tilde{x})\)</span>, <span class="math inline">\(|y-\tilde{y}|=\Delta(\tilde{y})\)</span> бол</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Delta(\tilde{x}+\tilde{y})&amp;:=|(x+y)-(\tilde{x}+\tilde{y})|\le\Delta(\tilde{x})+\Delta(\tilde{y}),\\
+\Delta(\tilde{x}\tilde{y})&amp;:=|xy-\tilde{x}\tilde{y}|\le|\tilde{x}|\Delta(\tilde{y})+|\tilde{y}|\Delta(\tilde{x})+\Delta(\tilde{x})\Delta(\tilde{y}).
+\end{aligned}
+\]</span></p>
+<p>Хэрэв <span class="math inline">\(y≠0\)</span>, <span class="math inline">\(\tilde{y}≠0\)</span>, <span class="math inline">\(\delta(\tilde{y})&lt;1\)</span> бол</p>
+<p><span class="math display">\[
+\Delta\left(\frac{\tilde{x}}{\tilde{y}}\right)
+\le\frac{|\tilde{x}|\Delta(\tilde{y})+|\tilde{y}|\Delta(\tilde{x})}{|\tilde{y}|^2(1-\delta(\tilde{y}))}.
+\]</span></p>
+<p>Баталгаа. <span class="math inline">\(x=\tilde{x}+\alpha\)</span>, <span class="math inline">\(y=\tilde{y}+\beta\)</span> гэж тавья. Тэгвэл <span class="math inline">\(|\alpha|=\Delta(\tilde{x})\)</span>, <span class="math inline">\(|\beta|=\Delta(\tilde{y})\)</span>. Нэмэхэд</p>
+<p><span class="math display">\[
+|(x+y)-(\tilde{x}+\tilde{y})|=|\alpha+\beta|\le|\alpha|+|\beta|.
+\]</span></p>
+<p>Үржүүлэхэд</p>
+<p><span class="math display">\[
+|xy-\tilde{x}\tilde{y}|=|(\tilde{x}+\alpha)(\tilde{y}+\beta)-\tilde{x}\tilde{y}|
+=|\tilde{x}\beta+\tilde{y}\alpha+\alpha\beta|
+\le|\tilde{x}|\Delta(\tilde{y})+|\tilde{y}|\Delta(\tilde{x})+\Delta(\tilde{x})\Delta(\tilde{y}).
+\]</span></p>
+<p>Хуваахад <span class="math inline">\(y=\tilde{y}+\beta\)</span> тул <span class="math inline">\(|y|=|\tilde{y}|\,|1+\beta/\tilde{y}|\ge|\tilde{y}|(1-\delta(\tilde{y}))&gt;0\)</span>. Иймээс</p>
+<p><span class="math display">\[
+\left|\frac{x}{y}-\frac{\tilde{x}}{\tilde{y}}\right|
+=\frac{|x\tilde{y}-y\tilde{x}|}{|y\tilde{y}|}
+=\frac{|\tilde{y}\alpha-\tilde{x}\beta|}{|y\tilde{y}|}
+\le\frac{|\tilde{y}|\Delta(\tilde{x})+|\tilde{x}|\Delta(\tilde{y})}{|\tilde{y}|^2(1-\delta(\tilde{y}))}.
+\]</span></p>
+<p>Ингэснээр абсолют алдааны гурван үнэлгээ гарлаа. Харьцангуй алдааны хувьд ойролцоо үр дүн тэг биш байх үед абсолют үнэлгээг түүний модулиар хуваана. Тиймээс доорх нэмэхийн үнэлгээнд <span class="math inline">\(\tilde{x}+\tilde{y}\ne0\)</span>, үржүүлэхийн үнэлгээнд <span class="math inline">\(\tilde{x}\tilde{y}\ne0\)</span>, хуваахын үнэлгээнд <span class="math inline">\(\tilde{x}\ne0\)</span> гэж үзнэ; мөн хуваахын өмнөх нөхцөл <span class="math inline">\(\delta(\tilde{y})&lt;1\)</span>-ээс <span class="math inline">\(y\ne0\)</span> гарна. Тэгвэл</p>
+<p><span class="math display">\[
+\begin{aligned}
+\delta(\tilde{x}+\tilde{y})&amp;\le\frac{\Delta(\tilde{x})+\Delta(\tilde{y})}{|\tilde{x}+\tilde{y}|},\\
+\delta(\tilde{x}\tilde{y})&amp;\le\delta(\tilde{x})+\delta(\tilde{y})+\delta(\tilde{x})\delta(\tilde{y}),\\
+\delta\left(\frac{\tilde{x}}{\tilde{y}}\right)&amp;\le\frac{\delta(\tilde{x})+\delta(\tilde{y})}{1-\delta(\tilde{y})}.
+\end{aligned}
+\]</span></p>
+<p>Сайн ойролцоололд <span class="math inline">\(\Delta(\tilde{x})\Delta(\tilde{y})≈0\)</span>, <span class="math inline">\(\delta(\tilde{x})\delta(\tilde{y})≈0\)</span>, <span class="math inline">\(1-\delta(\tilde{y})≈1\)</span> гэж үзэн дараах хялбаршуулсан хувилбарыг хэрэглэдэг:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Delta(\tilde{x}\tilde{y})&amp;\lesssim|\tilde{x}|\Delta(\tilde{y})+|\tilde{y}|\Delta(\tilde{x}),\\
+\Delta\left(\frac{\tilde{x}}{\tilde{y}}\right)&amp;\lesssim\frac{|\tilde{x}|\Delta(\tilde{y})+|\tilde{y}|\Delta(\tilde{x})}{|\tilde{y}|^2},\\
+\delta(\tilde{x}\tilde{y})&amp;\lesssim\delta(\tilde{x})+\delta(\tilde{y}),\\
+\delta\left(\frac{\tilde{x}}{\tilde{y}}\right)&amp;\lesssim\delta(\tilde{x})+\delta(\tilde{y}).
+\end{aligned}
+\]</span></p>
+<p>Эдгээр нь практикт ашигтай боловч яг тэнцэтгэл биш биш; <span class="math inline">\(\lesssim\)</span> тэмдэг энд ойролцоолсон үнэлгээг заана. Хуваахдаа <span class="math inline">\(\tilde{y}\)</span> тэгтэй ойр эсвэл <span class="math inline">\(\delta(\tilde{y})\)</span> нэгтэй ойр байвал алдаа өсөж болно. Мөн <span class="math inline">\(\tilde{x}\)</span>, <span class="math inline">\(\tilde{y}\)</span> абсолют утгаараа ойролцоо боловч эсрэг тэмдэгтэй үед нэмэхэд <span class="math inline">\(|\tilde{x}+\tilde{y}|\)</span> бага болж, харьцангуй алдаа ихэснэ. Ийм алдааны үнэлгээг ашиглан санамсаргүй радио саад буюу “цагаан шуугиан”-аас сул үечилсэн дохиог ялгах арга ч боловсруулж болно.</p>
+<p>Жишээ нь өндрийг <span class="math inline">\(±0.5\)</span> см нарийвчлалтай хоёр хэмжихэд <span class="math inline">\(H_1=(200±0.5)\)</span> см, <span class="math inline">\(H_2=(199.8±0.5)\)</span> см гарсан байж болно. Эдгээрийн ялгаанаас цаасны зузааныг олох нь утгагүй: зөвхөн <span class="math inline">\(0.8\)</span> см-ээс ихгүй гэсэн бүдүүн хязгаар гарна. Харин ижил багажаар <span class="math inline">\(1000\)</span> хуудас цаасны багцын зузааныг <span class="math inline">\((20±0.5)\)</span> см гэж хэмжвэл нэг хуудас <span class="math inline">\((0.02±0.0005)\)</span> см буюу <span class="math inline">\((0.2±0.005)\)</span> мм зузаан гэсэн үр дүнтэй. Харьцангуй алдаа <span class="math inline">\(2.5\%\)</span>-иас ихгүй. Бүдүүн багажаар давтан, нийлмэл хэмжилт хийж харьцангуй нарийн үр дүн гаргаж болдгийн жишээ энэ.</p>
+</section>
+<section id="d.-позицион-тооллын-систем" class="level4" data-number="4.2.4.4">
+<h4 data-number="4.2.4.4" class="anchored" data-anchor-id="d.-позицион-тооллын-систем"><span class="header-section-number">4.2.4.4</span> d.&nbsp;Позицион тооллын систем</h4>
+<p>Бүхэл суурь <span class="math inline">\(q&gt;1\)</span>-ийг тогтоовол дурын эерэг <span class="math inline">\(x∈ℝ\)</span>-д</p>
+<p><span class="math display">\[
+q^p≤x&lt;q^{p+1}
+\]</span></p>
+<p>байх цорын ганц бүхэл <span class="math inline">\(p\)</span> олдоно. Үүнийг эхлээд харуулъя. <span class="math inline">\(q&gt;1\)</span> учир <span class="math inline">\(q^n=(1+(q-1))^n\ge1+n(q-1)\)</span>; иймээс натурал <span class="math inline">\(n\)</span> өсөхөд <span class="math inline">\(q^n\)</span> хязгааргүй өснө. Тэгэхээр дурын <span class="math inline">\(c&gt;0\)</span>-д <span class="math inline">\(c&lt;q^n\)</span> болох <span class="math inline">\(n\)</span> олдоно. Үүнээс дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(q^{-n}&lt;\varepsilon\)</span> байх <span class="math inline">\(n\)</span> ч олдоно. <span class="math inline">\(M=\{m\in\mathbb Z\mid x&lt;q^m\}\)</span> гэж авъя. Энэ олонлог хоосон биш, бүхэл зэрэгтүүдийн дотроос доороос хязгаарлагдсан; тиймээс хамгийн бага <span class="math inline">\(k\)</span> элементтэй. Тэгвэл <span class="math inline">\(q^{k-1}\le x&lt;q^k\)</span> бөгөөд <span class="math inline">\(p=k-1\)</span> гэвэл шаардлагатай тэнцэтгэл биш гарна. Хэрэв өөр <span class="math inline">\(p'\)</span> мөн уг нөхцөлийг хангана гэвэл зэрэгтийн өсөх чанараас <span class="math inline">\(p'&lt;p\)</span> үед <span class="math inline">\(q^{p'+1}\le q^p\le x\)</span>, харин <span class="math inline">\(p'&gt;p\)</span> үед <span class="math inline">\(x&lt;q^{p+1}\le q^{p'}\)</span> болох тул зөрчил. Иймээс <span class="math inline">\(p\)</span> цорын ганц. Үүнийг <span class="math inline">\(x\)</span>-ийн <span class="math inline">\(q\)</span> сууриарх эрэмбэ гэнэ.</p>
+<p>Архимедийн зарчмаар <span class="math inline">\(\alpha_p∈\{1,\ldots,q-1\}\)</span> гэсэн цорын ганц цифр олдож,</p>
+<p><span class="math display">\[
+\alpha_pq^p≤x&lt;(\alpha_p+1)q^p.
+\]</span></p>
+<p>Дараа нь <span class="math inline">\(\alpha_{p-1}∈\{0,1,\ldots,q-1\}\)</span>-г</p>
+<p><span class="math display">\[
+\alpha_pq^p+\alpha_{p-1}q^{p-1}≤x&lt;\alpha_pq^p+\alpha_{p-1}q^{p-1}+q^{p-1}
+\]</span></p>
+<p>байхаар сонгоно. Энэ алхмыг давтсаар <span class="math inline">\(\alpha_p,\alpha_{p-1},\ldots\)</span> цифрүүд болон</p>
+<p><span class="math display">\[
+r_n=\alpha_pq^p+\cdots+\alpha_{p-n}q^{p-n}
+\]</span></p>
+<p>рационал ойролцооллуудыг байгуулна. Тэдгээр нь</p>
+<p><span class="math display">\[
+r_n≤x&lt;r_n+q^{p-n}
+\]</span></p>
+<p>нөхцөлийг хангаж, улам нарийн доод ба дээд ойролцоолол өгнө. Цифрийн цуваа ба таслалыг тогтоохын тулд эрэмбэ <span class="math inline">\(p\)</span>-г тэмдэглэнэ: <span class="math inline">\(p≥0\)</span> үед <span class="math inline">\(\alpha_0\)</span>-гийн дараа таслал тавина; <span class="math inline">\(p&lt;0\)</span> үед <span class="math inline">\(|p|\)</span> тэгийг зүүн талд нэмж, эхний цифрийн өмнө таслал байрлуулна.</p>
+<p>Жишээлбэл, аравтын системд <span class="math inline">\(123.45=1·10^2+2·10^1+3·10^0+4·10^{-1}+5·10^{-2}\)</span>, <span class="math inline">\(0.00123=1·10^{-3}+2·10^{-4}+3·10^{-5}\)</span>. Хоёртын системд <span class="math inline">\(1000.001=1·2^3+1·2^{-3}\)</span>. Цифрийн утга нь таслалтай харьцах байрлалаас хамаардаг учраас энэ аргыг позицион тоолол гэнэ.</p>
+<p>Энэ алгоритм эерэг бодит тоо бүрд цифрийн цуваа өгнө. Урвуугаар, эрэмбэ <span class="math inline">\(p\)</span> болон <span class="math inline">\(\{0,1,\ldots,q-1\}\)</span>-ээс авсан <span class="math inline">\(\alpha_p,\alpha_{p-1},\ldots\)</span> цифрүүд байг. <span class="math inline">\(r_n=\sum_{j=0}^{n}\alpha_{p-j}q^{p-j}\)</span> гэж тодорхойлбол <span class="math inline">\(r_n\)</span> өснө. <span class="math inline">\(s_n=r_n+q^{p-n}\)</span> гэж тавибал <span class="math inline">\(s_n\le s_{n-1}\)</span> бүх <span class="math inline">\(n\ge1\)</span>-д; <span class="math inline">\(\alpha_{p-n}&lt;q-1\)</span> үед хатуу тэнцэтгэл биш болно. Тэгэхээр <span class="math inline">\(r_n\le s_m\)</span> бүх <span class="math inline">\(m,n\)</span>-д, мөн <span class="math inline">\(s_n-r_n=q^{p-n}\to0\)</span>. Бүрэн чанарын аксиомоор <span class="math inline">\(x=\sup_n r_n=\inf_n s_n\)</span> оршиж, ганц байна; <span class="math inline">\(r_n\le x\le r_n+q^{p-n}\)</span> тул уг цифрийн цуваа <span class="math inline">\(x\)</span>-г төлөөлнө.</p>
+<p>Харин цифрүүд тодорхой орноос хойш бүгд <span class="math inline">\(q-1\)</span> бол тухайн цуваа өмнөх цифрийн нэгжийг нэгээр нэмээд, цааш тэгээр үргэлжлүүлсэн бичлэгтэй ижил тоо зааж болно. Жишээ нь <span class="math inline">\(0.12999\ldots=0.13000\ldots\)</span>. Эдгээрийн нэгийг каноник бичлэг болгон сонгохын тулд алгоритмаас гарах, өөрөөр хэлбэл <span class="math inline">\(q-1\)</span>-ээс бага цифр дурын холын оронд дахин гардаг цувааг авна. Хоёр өөр каноник цувааны анх ялгаатай цифрийг харьцуулбал эхний зөрүүний хэмжээ цаашдын цифрүүдийн нийт боломжит зөрүүгээс их байна; тэнцэх цорын ганц боломж нь бага цифрийн араас дан <span class="math inline">\(q-1\)</span> үргэлжлэх явдал бөгөөд каноник нөхцөл үүнийг хориглоно. Иймээс тэд өөр бодит тоо заана. Тэгэхээр эерэг бодит тоо бүр цорын ганц каноник <span class="math inline">\(q\)</span> суурьт бичлэгтэй. Сөрөг тоог эерэг эсрэг тооны өмнө хасах тэмдэг тавьж, тэгийг бүх оронд тэгээр бичнэ. Өдөр тутам аравтын, электрон тооцоолуурт хоёртын суурь хамгийн түгээмэл; гурвалсан болон наймтын системийг ч тооцоолох техникийн төхөөрөмжид хэрэглэдэг.</p>
+<p>Цифрийн бичлэгийн эхний хэдэн оронг үлдээж, бусдыг тэг болговол <span class="math inline">\(x\)</span>-ийн ойролцооллын абсолют алдаа хамгийн сүүлд үлдээсэн орны нэгжээс ихгүй. Энэ үнэлгээг ойролцоо утгууд дээрх үйлдлийн алдааны томьёотой нэгтгэж, бичлэгээр өгсөн тоонууд дээрх арифметик үйлдлийн алдааг хянаж болно. Онолын хувьд бодит тоог цифрийн бичлэгтэй адилтгаад, тэдгээр тэмдэг дээрх нэмэх, үржүүлэх үйлдлийг улам нарийн рационал ойролцооллуудаар тодорхойлбол бодит тооны тооцоололд тохирсон өөр нэг загвар байгуулж болох юм.</p>
+<p>Бодит тоог байгуулах өөр нэг загварыг Дедекинд санал болгосон: бодит тоог рационал тоонуудын <span class="math inline">\(ℚ\)</span> олонлогийг огтлолцолгүй, <span class="math inline">\(a&lt;b\)</span> бүх <span class="math inline">\(a∈A\)</span>, <span class="math inline">\(b∈B\)</span> дээр байх хоёр хэсэг <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>-д хуваасан огтлол буюу сечение гэж үзнэ. Энэ загварт бидний бүрэн чанарын аксиом Дедекиндийн теорем болно; тиймээс түүнийг Дедекиндийн аксиом гэж мөн нэрлэдэг.</p>
+<p>Ингээд энэ хэсэгт тоонуудын үндсэн ангиллуудыг ялгаж, натурал болон рационал тоонуудын суурь үүргийг, тэдгээрийн шинж бодит тооны аксиомоос хэрхэн гарахыг авч үзлээ. Мөн бодит тоог байгуулах өөр өөр загвар болон ойролцооллын тооцооны асуудлыг, арифметик үйлдлийн алдааны үнэлгээ ба <span class="math inline">\(q\)</span>-суурьт позицион бичлэгийн жишээгээр тайлбарлав.</p>
+</section>
+</section>
+<section id="дасгал" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">4.2.5</span> Дасгал</h3>
+<ol type="1">
+<li>Индукцийн зарчмыг ашиглан дараахыг харуул: (a) <span class="math inline">\(x_1+\cdots+x_n\)</span> нийлбэрийг хаалтны байрлалаас үл хамааран тодорхойлж болно; (b) үржвэрт мөн адил; (c) <span class="math inline">\(|x_1+\cdots+x_n|≤|x_1|+\cdots+|x_n|\)</span>; (d) <span class="math inline">\(|x_1\cdots x_n|=|x_1|\cdots|x_n|\)</span>; (e) <span class="math inline">\(m,n∈ℕ\)</span>, <span class="math inline">\(m&lt;n\)</span> бол <span class="math inline">\(n-m∈ℕ\)</span>; (f) <span class="math inline">\(x&gt;-1\)</span>, <span class="math inline">\(n∈ℕ\)</span> үед <span class="math inline">\((1+x)^n≥1+nx\)</span> (Бернуллийн тэнцэтгэл биш), тэнцэл зөвхөн <span class="math inline">\(n=1\)</span> эсвэл <span class="math inline">\(x=0\)</span> үед биелэхийг; (g) биномын томьёо</li>
+</ol>
+<p><span class="math display">\[
+(a+b)^n=a^n+na^{n-1}b+\frac{n(n-1)}{2!}a^{n-2}b^2+\cdots+\frac{n(n-1)\cdots2}{(n-1)!}ab^{n-1}+b^n.
+\]</span> 2. <span class="math inline">\(ℤ\)</span>, <span class="math inline">\(ℚ\)</span> индуктив болохыг шалга; <span class="math inline">\(ℕ\)</span>, <span class="math inline">\(ℤ\)</span>, <span class="math inline">\(ℚ\)</span>, <span class="math inline">\(ℝ\)</span>-ээс өөр индуктив олонлогийн жишээ ол. 3. Индуктив олонлог бүр дээрээс хязгааргүй болохыг харуул. 4. (a) Индуктив олонлог бүр хязгааргүй, өөрөөр хэлбэл өөрөөсөө ялгаатай дэд олонлогтойгоо чадлаараа тэнцүү болохыг; (b) <span class="math inline">\(E_n=\{x∈ℕ\mid x≤n\}\)</span> төгсгөлөг бөгөөд <span class="math inline">\(\operatorname{card}E_n=n\)</span> болохыг харуул. 5. (a) <strong>Евклидийн алгоритм.</strong> <span class="math inline">\(m,n∈ℕ\)</span>, <span class="math inline">\(m&gt;n\)</span> байг. <span class="math inline">\(r_0=m\)</span>, <span class="math inline">\(r_1=n\)</span> гэж тавиад, <span class="math inline">\(r_j&gt;0\)</span> хэвээр байхад</p>
+<p><span class="math display">\[
+r_{j-1}=q_jr_j+r_{j+1},\qquad 0\le r_{j+1}&lt;r_j.
+\]</span></p>
+<p>Үлдэгдлүүд натурал тоонуудын дотор эрс буурдаг тул энэ үйл явц төгсөнө. Эхний тэг үлдэгдлийг <span class="math inline">\(r_{k+1}=0\)</span> гэвэл сүүлчийн тэг биш үлдэгдэл <span class="math inline">\(d=r_k\)</span> нь <span class="math inline">\(\gcd(m,n)\)</span>. (b) <span class="math inline">\(d=\gcd(m,n)\)</span> бол <span class="math inline">\(pm+qn=d\)</span> байх <span class="math inline">\(p,q∈ℤ\)</span> олдгийг; ялангуяа <span class="math inline">\(m,n\)</span> харилцан анхны бол <span class="math inline">\(pm+qn=1\)</span> болохыг харуул. 6. Арифметикийн үндсэн теоремыг бие даан батлахыг оролд. 7. Натурал <span class="math inline">\(mn\)</span> үржвэр энгийн <span class="math inline">\(p\)</span>-д хуваагдвал <span class="math inline">\(m\)</span> эсвэл <span class="math inline">\(n\)</span>-ийн аль нэг нь <span class="math inline">\(p\)</span>-д хуваагдахыг харуул. 8. Арифметикийн үндсэн теоремоос энгийн тоонууд хязгааргүй болохыг гарга. 9. Натурал <span class="math inline">\(n\)</span> нь <span class="math inline">\(km\)</span> хэлбэргүй (энд <span class="math inline">\(k,m∈ℕ\)</span>) бол <span class="math inline">\(x^m=n\)</span> тэгшитгэл рационал язгуургүйг харуул. 10. Рационал тооны <span class="math inline">\(q\)</span> суурьт бичлэг үечилсэн болохыг, өөрөөр хэлбэл тодорхой орны дараа цифрийн бүлэг давтагддагийг харуул. 11. Иррационал <span class="math inline">\(α\)</span>-г сайн рационал ойролцоололтой гэнэ, хэрэв дурын <span class="math inline">\(n,N∈ℕ\)</span>-д <span class="math inline">\(|α-p/q|&lt;1/(Nq^n)\)</span> байх рационал <span class="math inline">\(p/q\)</span> олддог бол. (a) Ийм иррационалын жишээ байгуул. (b) Ийм тоо алгебрын байж болохгүй, өөрөөр хэлбэл трансцендент гэдгийг (Лиувиллийн теорем) батал. Жозеф Лиувилл (1809–1882) нь комплекс анализ, геометр, дифференциал тэгшитгэл, тооны онол, механикийн чиглэлээр ажилласан Францын математикч. 12. <span class="math inline">\(m/n:=mn^{-1}\)</span> тодорхойлолтоос бутархайг нэмэх, үржүүлэх, хуваах дүрэм болон хоёр бутархай тэнцүү байх нөхцөлийг гарга. 13. <span class="math inline">\(ℚ\)</span> нь бодит тооны аксиомыг бүрэн чанарын аксиомаас бусдыг хангадагийг шалга. 14. Тоон шулууны геометр загварт <span class="math inline">\(a+b\)</span>, <span class="math inline">\(a-b\)</span>, <span class="math inline">\(ab\)</span>, <span class="math inline">\(a/b\)</span> тоонуудыг хэрхэн байгуулахыг тайлбарла. 15. (a) Тоон шулуун дээр бүрэн чанарын аксиомыг дүрсэл. (b) Дээд заагийн зарчим бүрэн чанарын аксиомтой эквивалент болохыг батал. 16. (a) <span class="math inline">\(A⊂B⊂ℝ\)</span> бол <span class="math inline">\(sup A≤sup B\)</span>, <span class="math inline">\(inf A≥inf B\)</span>. (b) Хоосон биш <span class="math inline">\(X,Y⊂ℝ\)</span>, бүх <span class="math inline">\(x∈X,y∈Y\)</span>-д <span class="math inline">\(x≤y\)</span> бол <span class="math inline">\(X\)</span> дээрээс, <span class="math inline">\(Y\)</span> доороос хязгаарлагдаж <span class="math inline">\(sup X≤inf Y\)</span> болохыг харуул. (c) Нэмж <span class="math inline">\(X∪Y=ℝ\)</span> бол <span class="math inline">\(sup X=inf Y\)</span>. (d) Ийм нөхцөлд <span class="math inline">\(max X\)</span> эсвэл <span class="math inline">\(min Y\)</span>-ийн аль нэг оршихыг (Дедекиндийн теорем) харуул. (e) Энэ теорем бүрэн чанарын аксиомтой эквивалент болохыг үзүүл. 17. <span class="math inline">\(A+B=\{a+b|a∈A,b∈B\}\)</span>, <span class="math inline">\(A·B=\{ab|a∈A,b∈B\}\)</span> байг. <span class="math inline">\(sup(A+B)=sup A+sup B\)</span>, <span class="math inline">\(sup(A·B)=sup A·sup B\)</span> тэнцэтгэлүүд үргэлж биелэх эсэхийг шалга. 18. <span class="math inline">\(-A=\{-a|a∈A\}\)</span> бол <span class="math inline">\(sup(-A)=-inf A\)</span> болохыг харуул. 19. (a) <span class="math inline">\(n∈ℕ\)</span>, <span class="math inline">\(a&gt;0\)</span> үед <span class="math inline">\(x^n=a\)</span> эерэг шийдтэйг батал; түүнийг <span class="math inline">\(\sqrt[n]{a}=a^{1/n}\)</span> гэж тэмдэглэ. (b) <span class="math inline">\(a,b&gt;0\)</span>, <span class="math inline">\(n,m∈ℕ\)</span> үед <span class="math inline">\(\sqrt[n]{ab}=\sqrt[n]{a}\sqrt[n]{b}\)</span>, <span class="math inline">\(\sqrt[n]{\sqrt[m]{a}}=\sqrt[nm]{a}\)</span> болохыг шалга. (c) <span class="math inline">\((a^{1/n})^m=(a^m)^{1/n}=:a^{m/n}\)</span>, <span class="math inline">\(a^{1/n}a^{1/m}=a^{1/n+1/m}\)</span>; (d) <span class="math inline">\((a^{m/n})^{-1}=(a^{-1})^{m/n}=:a^{-m/n}\)</span>; (e) дурын <span class="math inline">\(r_1,r_2∈ℚ\)</span>-д <span class="math inline">\(a^{r_1}a^{r_2}=a^{r_1+r_2}\)</span>, <span class="math inline">\((a^{r_1})^{r_2}=a^{r_1r_2}\)</span> болохыг харуул. 20. (a) Оруулалтын харьцаа олонлогуудыг хэсэгчлэн эрэмбэлдэг боловч шугаман эрэмбэлдэггүйг харуул. (b) <span class="math inline">\(A\subset C\)</span>, <span class="math inline">\(B\subset C\)</span>, <span class="math inline">\(A\setminus B\ne\varnothing\)</span>, <span class="math inline">\(B\setminus A\ne\varnothing\)</span> байг. <span class="math inline">\(\{A,B,C\}\)</span> дээр (a)-гийн адил хэсэгчилсэн эрэмбэ тогтоогоод максимал болон минимал элементүүдийг ол. Максимал элемент цорын ганц байх албагүйг анхаар.</p>
+<ol start="21" type="1">
+<li><ol type="a">
+<li><span class="math inline">\(\mathbb{Q}\)</span>-ийн адил, бүхэл квадрат биш тогтмол натурал <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(a+b\sqrt n\)</span> (<span class="math inline">\(a,b\in\mathbb{Q}\)</span>) хэлбэрийн тоонуудын олонлог эрэмбэт талбар бөгөөд Архимедийн зарчмыг хангах боловч бүрэн чанарын аксиомыг хангахгүйг харуул. (b) <span class="math inline">\(\mathbb{Q}(\sqrt n)\)</span>-д ердийн арифметик үйлдлүүдийг үлдээж, эрэмбийг <span class="math inline">\(a+b\sqrt n\le a'+b'\sqrt n\)</span> гэдгийг <span class="math inline">\(b&lt;b'\)</span> эсвэл <span class="math inline">\(b=b'\)</span> ба <span class="math inline">\(a\le a'\)</span> гэж тодорхойлбол бодит тооны аль аксиомууд биелэхийг шалга. Архимедийн зарчим биелэх үү? (c) Рационал эсвэл бодит коэффициенттэй <span class="math inline">\(P[x]\)</span> олон гишүүнтийн олонлогийг, <span class="math inline">\(P_m(x)=a_0+a_1x+\cdots+a_mx^m\succ0\)</span> гэдгийг <span class="math inline">\(a_m&gt;0\)</span> гэж үзэн эрэмбэл. (d) <span class="math inline">\(\mathbb{Q}\)</span> эсвэл <span class="math inline">\(\mathbb{R}\)</span> коэффициенттэй бүх рационал бутархайн талбарыг <span class="math inline">\(R_{m,n}(x)=\frac{a_0+a_1x+\cdots+a_mx^m}{b_0+b_1x+\cdots+b_nx^n}\)</span> гэж авч, <span class="math inline">\(R_{m,n}\succ0\)</span> гэдгийг <span class="math inline">\(a_mb_n&gt;0\)</span> гэж тогтоон ердийн арифметик үйлдэл хэрэглэвэл эрэмбэт, Архимедийн бус талбар болохыг харуул. Иймээс бүрэн чанарын аксиомыг алгасвал Архимедийн зарчмыг бусад бодит тооны аксиомоос гаргаж болохгүй.</li>
+</ol></li>
+<li><span class="math inline">\(n&gt;1\)</span> натурал байг. Эхэд <span class="math inline">\(E_n=\{0,1,\ldots,n\}\)</span> гэж хэвлэсэн боловч <span class="math inline">\(n\)</span>-д хуваахад үлдэгдлүүдийн олонлог нь <span class="math inline">\(E_n=\{0,1,\ldots,n-1\}\)</span> байх ёстой; энд энэ засварыг хэрэглэв. Нийлбэр, үржвэрийг ердийн үйлдлийн <span class="math inline">\(n\)</span>-д хуваах үлдэгдлээр тодорхойлж, олонлогийг <span class="math inline">\(\mathbb{Z}_n\)</span> гэж тэмдэглэ. (a) <span class="math inline">\(n\)</span> анхны биш бол <span class="math inline">\(\mathbb{Z}_n\)</span> дотор тэгээс ялгаатай <span class="math inline">\(m,k\)</span> байж, <span class="math inline">\(mk=0\)</span> болохыг харуул. Эдгээр нь тэгийн хуваагч бөгөөд <span class="math inline">\(b\ne0\)</span> үед <span class="math inline">\(ab=cb\)</span>-ээс <span class="math inline">\(a=c\)</span> заавал гарахгүй. (b) <span class="math inline">\(p\)</span> анхны үед <span class="math inline">\(\mathbb{Z}_p\)</span> тэгийн хуваагчгүй, талбар болохыг харуул. (c) Ямар ч анхны <span class="math inline">\(p\)</span>-д <span class="math inline">\(\mathbb{Z}_p\)</span>-ийг арифметик үйлдэлтэй нийцсэн эрэмбээр эрэмбэлэх боломжгүйг харуул.</li>
+<li><span class="math inline">\(\mathbb{R}\)</span> ба <span class="math inline">\(\mathbb{R}'\)</span> нь бодит тооны хоёр модель, <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}'\)</span> нь дурын <span class="math inline">\(x,y\)</span> дээр <span class="math inline">\(f(x+y)=f(x)+f(y)\)</span>, <span class="math inline">\(f(xy)=f(x)f(y)\)</span> нөхцөлийг хангадаг байг. (a) <span class="math inline">\(f(0)=0'\)</span>; (b) <span class="math inline">\(f\)</span> тэг дүрслэл биш гэж үзвэл <span class="math inline">\(f(1)=1'\)</span>; (c) <span class="math inline">\(f(m)=m'\)</span> (<span class="math inline">\(m\in\mathbb{Z}\)</span>), мөн <span class="math inline">\(f:\mathbb{Z}\to\mathbb{Z}'\)</span> эрэмбэ хадгалсан биекц; (d) <span class="math inline">\(f(m/n)=m'/n'\)</span> бөгөөд <span class="math inline">\(f:\mathbb{Q}\to\mathbb{Q}'\)</span> эрэмбэ хадгалсан биекц болохыг; (e) <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}'\)</span> мөн эрэмбэ хадгалсан биекц болохыг харуул.</li>
+<li>Өмнөх дасгал ба бүрэн чанарын аксиомд тулгуурлан бодит тооны аксиомууд олонлогийг изоморфизм хүртэл бүрэн тодорхойлдогийг батал: хоёр модель хооронд арифметик үйлдэл хадгалж, <span class="math inline">\(x\le y\)</span> байхтай <span class="math inline">\(f(x)\le f(y)\)</span> эквивалент байх биекц байгуул.</li>
+<li>Компьютерт <span class="math inline">\(x=\pm q^p\sum_{n=1}^{k}\frac{\alpha_n}{q^n}\)</span> хэлбэрээр дүрсэлдэг гэж үзье. Энд <span class="math inline">\(p\)</span> нь эрэмбэ, <span class="math inline">\(M=\sum_{n=1}^{k}\alpha_n/q^n\)</span> нь мантисс бөгөөд <span class="math inline">\(1/q\le M&lt;1\)</span>. <span class="math inline">\(q=2\)</span> үед <span class="math inline">\(|p|\le64\)</span>, <span class="math inline">\(k=35\)</span> бол дүрсэлж болох тооны мужийг аравтын системд ойролцоол.</li>
+<li><ol type="a">
+<li>Зургаан суурьт системийн <span class="math inline">\(6\times6\)</span> үржүүлэх хүснэгт байгуул. (b) <span class="math inline">\((532)_6(145)_6\)</span>-г баганан үржүүлж, аравтын системээр шалга. (c) <span class="math inline">\((1301)_6\)</span>-г <span class="math inline">\((25)_6\)</span>-д урт хувааж, аравтын системээр шалга. (d) <span class="math inline">\((4052)_6+(3125)_6\)</span>-г баганан нэм.</li>
+</ol></li>
+<li><span class="math inline">\((100)_{10}\)</span>-ыг хоёртын болон гуравтын системд бич.</li>
+<li><ol type="a">
+<li>Эерэг бүхэл тоо бүр <span class="math inline">\((\alpha_n\alpha_{n-1}\ldots\alpha_0)_3\)</span> (<span class="math inline">\(\alpha_i\in\{0,1,2\}\)</span>) хэлбэрээр цорын ганц бичигдэхийн зэрэгцээ <span class="math inline">\((\beta_n\beta_{n-1}\ldots\beta_0)_3\)</span> (<span class="math inline">\(\beta_i\in\{-1,0,1\}\)</span>) хэлбэрээр мөн цорын ганц бичигдэхийг харуул. Эхийн “бүхэл тоо” гэсэн үгийг сөрөг бүхэлд ердийн бичлэгийн хасах тэмдэг нэмэгдэнэ гэж ойлгоно. (b) Жин нь бусдаасаа өөр хуурамч зоос нэг ширхэг байгаа нь мэдэгдэж байвал жинлүүрээр гурван удаа жинлэн хамгийн олондоо хэдэн зоосноос түүнийг илрүүлж болох вэ?</li>
+</ol></li>
+<li>Долоон оронтой дурын утасны дугаарыг тогтоохын тулд “тийм/үгүй” гэсэн хариулттай хамгийн цөөн хэдэн асуулт хэрэгтэй вэ?</li>
+<li><ol type="a">
+<li>Хорин аравтын тэмдэгтээр (жишээлбэл, тус бүр 10 боломжит тэмдэгтэй хоёр орон) хэдэн өөр тоо бичиж болох вэ? Хоёртын системд (10 орон тус бүр хоёр тэмдэгтэй) мөн адил тооцоолж, аль систем хэмнэлттэйг харьцуул. (b) <span class="math inline">\(q\)</span> суурийн <span class="math inline">\(n\)</span> тэмдэгтээр бичих боломжтой өөр тоонуудын тоог үнэл. (Хариу: <span class="math inline">\(q^{n/q}\)</span>.) (c) Натурал утгатай <span class="math inline">\(x\)</span> дээр <span class="math inline">\(f(x)=x^{n/x}\)</span> функцийн график зурж, янз бүрийн тооллын системийн хэмнэлтийг харьцуул.</li>
+</ol></li>
+</ol>
+</section>
+</section>
+<section id="бодит-тооны-бүрэн-чанарын-хэдэн-үндсэн-лемм" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="бодит-тооны-бүрэн-чанарын-хэдэн-үндсэн-лемм"><span class="header-section-number">4.3</span> §3. Бодит тооны бүрэн чанарын хэдэн үндсэн лемм</h2>
+<p>Бүрэн чанарын аксиомыг бодит тооны онолын суурь болгон хэрэглэхийн оронд анализын теоремын баталгаанд өргөн хэрэглэгдэх хэдэн энгийн зарчмыг ашиглаж болно. Тэдгээрийг <strong>үндсэн леммүүд</strong> гэж нэрлэе.</p>
+<section id="нэг-нь-нөгөөгөө-агуулсан-хэрчмүүдийн-лемм-кошиканторын-зарчим" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="нэг-нь-нөгөөгөө-агуулсан-хэрчмүүдийн-лемм-кошиканторын-зарчим"><span class="header-section-number">4.3.1</span> 1. Нэг нь нөгөөгөө агуулсан хэрчмүүдийн лемм (Коши–Канторын зарчим)</h3>
+<p>Натурал аргументтай <span class="math inline">\(f:\mathbb{N}\to X\)</span> функцийг <span class="math inline">\(X\)</span> олонлогийн элементүүдийн дараалал гэнэ. <span class="math inline">\(f(n)\)</span> утгыг ихэвчлэн <span class="math inline">\(x_n\)</span> гэж тэмдэглэнэ. <span class="math inline">\(X_1,X_2,\ldots\)</span> олонлогууд <span class="math inline">\(X_1\supset X_2\supset\cdots\supset X_n\supset\cdots\)</span> нөхцөлийг хангаж байвал агуулсан олонлогуудын дараалал гэнэ.</p>
+<p><strong>Лемм (Коши–Кантор).</strong> Нэг нь нөгөөгөө агуулсан дурын хэрчмүүдийн <span class="math inline">\(I_1\supset I_2\supset\cdots\supset I_n\supset\cdots\)</span> дараалалд бүх хэрчимд нь харьяалагдах <span class="math inline">\(c\in\mathbb{R}\)</span> цэг олдоно. Хэрэв дараалалд дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-ээс бага урттай хэрчим байвал нийтлэг цэг цорын ганц байна.</p>
+<p>Үүнийг батлахын тулд <span class="math inline">\(I_m=[a_m,b_m]\)</span>, <span class="math inline">\(I_n=[a_n,b_n]\)</span> гэе. Хэрчмүүд агуулсан тул <span class="math inline">\(a_m\le b_n\)</span>; эс бөгөөс тэд огтлолцохгүй болох байв. Иймд <span class="math inline">\(A=\{a_m:m\in\mathbb{N}\}\)</span>, <span class="math inline">\(B=\{b_n:n\in\mathbb{N}\}\)</span> олонлог бүрэн чанарын аксиомын нөхцөлийг хангаж, <span class="math inline">\(a_m\le c\le b_n\)</span> байх <span class="math inline">\(c\)</span> олдоно. Тэгэхээр <span class="math inline">\(c\in I_n\)</span> бүх <span class="math inline">\(n\)</span>-д.</p>
+<p>Хэрэв хоёр өөр нийтлэг цэг <span class="math inline">\(c_1&lt;c_2\)</span> байсан бол бүх <span class="math inline">\(n\)</span>-д <span class="math inline">\(a_n\le c_1&lt;c_2\le b_n\)</span>, тэгэхээр <span class="math inline">\(|I_n|=b_n-a_n\ge c_2-c_1&gt;0\)</span>. Энэ нь дурын эерэг тооноос бага урттай хэрчим олдоно гэсэн нөхцөлтэй зөрчилдөнө. Иймээс нийтлэг цэг ганц.</p>
+</section>
+<section id="төгсгөлөг-дэд-бүрхүүлтэй-байх-лемм-борельлебегийн-зарчим" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="төгсгөлөг-дэд-бүрхүүлтэй-байх-лемм-борельлебегийн-зарчим"><span class="header-section-number">4.3.2</span> 2. Төгсгөлөг дэд бүрхүүлтэй байх лемм (Борель–Лебегийн зарчим)</h3>
+<p>Олонлогуудын <span class="math inline">\(S\)</span> систем <span class="math inline">\(Y\)</span>-г бүрхэнэ гэдэг нь <span class="math inline">\(Y\subset\bigcup_{U\in S}U\)</span>, өөрөөр хэлбэл <span class="math inline">\(Y\)</span>-ийн цэг бүр ядаж нэг <span class="math inline">\(U\)</span>-д оршино гэсэн үг.</p>
+<p><strong>Лемм (Борель–Лебег).</strong> Хэрчмийг бүрхэж буй интервалуудын аливаа системээс тухайн хэрчмийг бүрхэх төгсгөлөг дэд систем сонгож болно.</p>
+<p>Эсрэгээр нь, <span class="math inline">\(I_1=[a,b]\)</span>-г бүрхсэн системд төгсгөлөг бүрхүүл байхгүй гэж үзье. <span class="math inline">\(I_1\)</span>-г хоёр хуваахад ядаж нэг тал нь төгсгөлөг бүрхүүлгүй; түүнийг <span class="math inline">\(I_2\)</span> гэе. Энэ үйлдлийг давтаж <span class="math inline">\(I_1\supset I_2\supset\cdots\)</span> дараалал байгуулна. <span class="math inline">\(|I_n|=|I_1|2^{-n}\)</span> тул урт нь дурын бага хэмжээнд хүрнэ. Нэг нь нөгөөгөө агуулсан хэрчмүүдийн леммээр тэдгээрт нийтлэг <span class="math inline">\(c\)</span> цэг байна. <span class="math inline">\(c\)</span>-г агуулсан бүрхүүлийн нэг интервал <span class="math inline">\(U=(\alpha,\beta)\)</span>-г сонгоод <span class="math inline">\(\varepsilon=\min(c-\alpha,\beta-c)&gt;0\)</span> гэе. <span class="math inline">\(|I_n|&lt;\varepsilon\)</span> байх <span class="math inline">\(n\)</span>-д <span class="math inline">\(c\in I_n\)</span> тул <span class="math inline">\(I_n\subset U\)</span>. Тэгвэл <span class="math inline">\(I_n\)</span> нэг интервалаар төгсгөлөг бүрхэгдэв; байгуулалттай зөрчилдөнө.</p>
+</section>
+<section id="хязгаарын-цэгийн-лемм-больцановейерштрассын-зарчим" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="хязгаарын-цэгийн-лемм-больцановейерштрассын-зарчим"><span class="header-section-number">4.3.3</span> 3. Хязгаарын цэгийн лемм (Больцано–Вейерштрассын зарчим)</h3>
+<p><span class="math inline">\(x\in\mathbb{R}\)</span>-ийг агуулсан интервалыг <span class="math inline">\(x\)</span>-ийн орчин, <span class="math inline">\((x-\delta,x+\delta)\)</span>-г <span class="math inline">\(\delta\)</span>-орчин гэнэ.</p>
+<p><strong>Тодорхойлолт.</strong> <span class="math inline">\(p\in\mathbb{R}\)</span> цэг нь <span class="math inline">\(X\subset\mathbb{R}\)</span> олонлогийн хязгаарын цэг гэдэг нь <span class="math inline">\(p\)</span>-ийн дурын орчинд <span class="math inline">\(X\)</span>-ийн төгсгөлгүй олон цэг агуулагдана гэсэн үг. Үүнтэй адил, дурын орчинд <span class="math inline">\(p\)</span>-ээс ялгаатай ядаж нэг <span class="math inline">\(X\)</span>-ийн цэг байх нөхцөлөөр тодорхойлж болно.</p>
+<p>Жишээлбэл, <span class="math inline">\(X=\{1/n:n\in\mathbb{N}\}\)</span> олонлогийн цорын ганц хязгаарын цэг нь <span class="math inline">\(0\)</span>.</p>
+<p>Нээлттэй <span class="math inline">\((a,b)\)</span> интервалын хязгаарын цэгүүд нь яг хаалттай <span class="math inline">\([a,b]\)</span> хэрчмийн цэгүүд; үүнээс өөр хязгаарын цэг байхгүй. Харин рационал тоонуудын <span class="math inline">\(\mathbb{Q}\)</span> олонлогийн хязгаарын цэг нь бүх бодит тоо. Учир нь бодит шулууны ямар ч нээлттэй интервал рационал тоонуудыг төгсгөлгүй олно.</p>
+<p><strong>Теорем (Больцано–Вейерштрасс).</strong> Хязгааргүй, хязгаарлагдсан бодит тоон олонлог дор хаяж нэг хязгаарын цэгтэй.</p>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(X\)</span> хязгааргүй, хязгаарлагдсан байг. Тэгвэл <span class="math inline">\(X\subset I=[a,b]\)</span> байх хэрчим олдоно. <span class="math inline">\(I\)</span>-ийн цэг бүр <span class="math inline">\(X\)</span>-ийн хязгаарын цэг биш гэж эсрэгээр үзье. Тэгвэл дурын <span class="math inline">\(x\in I\)</span>-д <span class="math inline">\(U(x)\)</span> орчин олдож, <span class="math inline">\(U(x)\cap X\)</span> төгсгөлөг байна. Эдгээр орчин <span class="math inline">\(I\)</span>-г бүрхэнэ. Борель–Лебегийн леммээр <span class="math inline">\(U(x_1),\ldots,U(x_m)\)</span> гэсэн төгсгөлөг дэд бүрхүүл сонгоно. Гэвч <span class="math inline">\(X\subset I\)</span> тул энэ төгсгөлөг систем <span class="math inline">\(X\)</span>-г бүхэлд нь бүрхэнэ; орчин бүрд <span class="math inline">\(X\)</span>-ийн төгсгөлөг олон цэг байгаа учир <span class="math inline">\(X\)</span> өөрөө төгсгөлөг болно. Энэ нь <span class="math inline">\(X\)</span> хязгааргүй гэсэнтэй зөрчилдөнө. Иймд <span class="math inline">\(X\)</span> дор хаяж нэг хязгаарын цэгтэй. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="ын-дасгал" class="level3" data-number="4.3.4">
+<h3 data-number="4.3.4" class="anchored" data-anchor-id="ын-дасгал"><span class="header-section-number">4.3.4</span> §3-ын дасгал</h3>
+<ol type="1">
+<li><ol type="a">
+<li>Нэг нь нөгөөгөө агуулсан хэрчмүүдийн дурын <span class="math inline">\(I\)</span> системд <span class="math display">\[
+\alpha=\sup\{a\in\mathbb{R}:[a,b]\in I\}\le\beta=\inf\{b\in\mathbb{R}:[a,b]\in I\},\qquad [\alpha,\beta]=\bigcap_{[a,b]\in I}[a,b]
+\]</span> болохыг харуул. (b) Нэг нь нөгөөгөө агуулсан нээлттэй интервалуудын огтлол хоосон байж болохыг харуул. Санамж: <span class="math inline">\((a_n,b_n)=(0,1/n)\)</span> гэж ав.</li>
+</ol></li>
+<li><ol type="a">
+<li>Хэрчмийг бүрхэж буй хэрчмүүдийн системээс тухайн хэрчмийг бүрхэх төгсгөлөг дэд систем үргэлж сонгож болохгүйг; (b) интервалыг бүрхсэн интервалуудын системд мөн ийм хязгаарлалт байдгийг; (c) интервалыг бүрхсэн хэрчмүүдийн системд ч мөн адил болохыг харуул.</li>
+</ol></li>
+<li><span class="math inline">\(\mathbb{R}\)</span>-ийн оронд зөвхөн <span class="math inline">\(\mathbb{Q}\)</span>-г авч, <span class="math inline">\(r\in\mathbb{Q}\)</span>-ийн орчин гэдгийг <span class="math inline">\(\mathbb{Q}\)</span>-ийн дэд олонлог гэж үзвэл дээрх гурван үндсэн леммээс аль нь ч хүчинтэй үлдэхгүйг харуул.</li>
+<li>Бодит тооны бүрэн чанарын аксиомын оронд (a) Больцано–Вейерштрассын зарчим, эсвэл (b) Борель–Лебегийн зарчмыг аксиом болговол анхны <span class="math inline">\(\mathbb{R}\)</span>-ийн аксиомтой эквивалент систем гарахыг харуул. Санамж: (a)-аас Архимедийн зарчим болон бүрэн чанарын аксиомын анхны хэлбэр гарна. (c) Бүрэн чанарын аксиомыг Коши–Канторын зарчмаар солиход, Коши–Канторын зарчимд Архимедийн зарчмыг нэмбэл анхны системтэй эквивалент болохыг харуул.</li>
+</ol>
+</section>
+</section>
+<section id="тоон-олонлогийн-чадал" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="тоон-олонлогийн-чадал"><span class="header-section-number">4.4</span> §4. Тоон олонлогийн чадал</h2>
+<p>Энэ бүлэгт I бүлэгт өгсөн олонлогийн тухай мэдээлэлд цаашид хэрэг болох хэдэн үр дүнг нэмж авч үзнэ. ### 1. Тоологдох олонлог</p>
+<p><strong>Тодорхойлолт.</strong> <span class="math inline">\(X\)</span> олонлог натурал тоонуудын <span class="math inline">\(\mathbb{N}\)</span> олонлогтой чадлаараа тэнцүү, өөрөөр хэлбэл <span class="math inline">\(\operatorname{card}X=\operatorname{card}\mathbb{N}\)</span> бол тоологдох гэнэ.</p>
+<p><strong>Теорем.</strong> (a) Тоологдох олонлогийн хязгааргүй дэд олонлог мөн тоологдоно. (b) Төгсгөлөг эсвэл тоологдох тооны тоологдох олонлогийн нэгдэл тоологдоно.</p>
+<p>(a)-г батлахад <span class="math inline">\(\mathbb{N}\)</span>-ийн дурын хязгааргүй <span class="math inline">\(E\)</span> дэд олонлогийг авч, хамгийн бага элементийг <span class="math inline">\(e_1\)</span>, үлдсэн олонлогийн хамгийн багыг <span class="math inline">\(e_2\)</span> гэх мэтээр сонгоно. Ингэснээр <span class="math inline">\(n\mapsto e_n\)</span> инъекц байгуулна. Энэ дүрслэл сюръекц гэдгийг шалгая: <span class="math inline">\(e\in E\)</span> гэвэл <span class="math inline">\(e\)</span>-ээс ихгүй натурал тоо төгсгөлөг олон. Тэдгээрээс <span class="math inline">\(E\)</span>-д байх элементийн тоо <span class="math inline">\(k\)</span> бол сонголтын дарааллаар <span class="math inline">\(e=e_k\)</span>. Иймээс биекц үүснэ.</p>
+<p>(b)-д <span class="math inline">\(X_m=\{x_{1m},x_{2m},\ldots\}\)</span> (<span class="math inline">\(m\in\mathbb{N}\)</span>) бүр тоологдох байг. Нэгдлийн элемент бүрийг өөрт нь харгалзах <span class="math inline">\((m,n)\)</span> хосын аль нэгээр индексэлнэ. Давхардлыг арилгахдаа хосуудыг диагональ дарааллаар жагсааж, тухайн элементийг анх төлөөлсөн хосыг авна. Натурал хосуудын олонлог тоологдох; жишээ нь диагональд дугаар өгөх биекцийн нэг томьёо нь <span class="math inline">\((m,n)\mapsto (m+n-2)(m+n-1)/2+m\)</span>. Иймээс нэгдэл хамгийн ихдээ тоологдох. Харин <span class="math inline">\(X_1\)</span> өөрөө хязгааргүй учраас нэгдэл хязгааргүй, тэгэхээр тоологдох.</p>
+<p>Тоологдох олонлогийн дэд олонлог бүр төгсгөлөг эсвэл тоологдох байна. Аль нэг нь төгсгөлөг эсвэл тоологдох олонлог байвал <strong>хамгийн ихдээ тоологдох</strong> гэнэ. Дээрх нотолгоогоор хамгийн ихдээ тоологдох тооны хамгийн ихдээ тоологдох олонлогийн нэгдэл мөн хамгийн ихдээ тоологдох.</p>
+<p>Жишээнүүд:</p>
+<ol type="1">
+<li><span class="math inline">\(\operatorname{card}\mathbb{Z}=\operatorname{card}\mathbb{N}\)</span>.</li>
+<li><span class="math inline">\(\operatorname{card}(\mathbb{N}\times\mathbb{N})=\operatorname{card}\mathbb{N}\)</span>; өөрөөр хэлбэл тоологдох олонлогуудын декарт үржвэр тоологдоно.</li>
+<li><span class="math inline">\(\operatorname{card}\mathbb{Q}=\operatorname{card}\mathbb{N}\)</span>. Рационал тоог бүхэл тоонуудын хосоор бичиж, ижил бутархайг төлөөлөх хосуудаас хамгийн бага натурал хуваарьтайг сонгон авна. Ингэснээр <span class="math inline">\(\mathbb{Q}\)</span> нь <span class="math inline">\(\mathbb{Z}\times\mathbb{Z}\)</span>-ийн хязгааргүй дэд олонлогтой чадлаараа тэнцэнэ.</li>
+<li>Алгебрын тоонуудын олонлог тоологдоно. Рационал коэффициенттэй, <span class="math inline">\(k\)</span> зэргийн олон гишүүнт бүрийг ахлах коэффициентийг <span class="math inline">\(1\)</span> болгон нормчилж болно. Түүний үлдсэн коэффициентүүд <span class="math inline">\(\mathbb{Q}^k\)</span>-ийн элемент тул ийм олон гишүүнтийн олонлог тоологдоно. Нэг олон гишүүнт төгсгөлөг олон язгууртай; бүх <span class="math inline">\(k\in\mathbb{N}\)</span>-ээр нэгтгэхэд алгебрын тоонууд хамгийн ихдээ тоологдох. Тэд хязгааргүй учир тоологдоно.</li>
+</ol>
+<section id="континуумын-чадал" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="континуумын-чадал"><span class="header-section-number">4.4.1</span> 2. Континуумын чадал</h3>
+<p>Бодит тоонуудын олонлогийг тоон континуум, түүний чадлыг континуумын чадал гэнэ.</p>
+<p><strong>Канторын теорем.</strong> <span class="math inline">\(\operatorname{card}\mathbb{N}&lt;\operatorname{card}\mathbb{R}\)</span>.</p>
+<p>Баталгаа. Хэрэв <span class="math inline">\([0,1]\)</span> хэрчмийн бүх цэгийг <span class="math inline">\(x_1,x_2,\ldots\)</span> гэж жагсааж болно гэвэл, эхлээд <span class="math inline">\(x_1\)</span>-ийг агуулаагүй эерэг урттай <span class="math inline">\(I_1\subset[0,1]\)</span> хэрчим сонгоно. Дараа нь <span class="math inline">\(I_n\)</span> дотор <span class="math inline">\(x_{n+1}\)</span>-ийг агуулаагүй эерэг урттай <span class="math inline">\(I_{n+1}\)</span> хэрчим сонгоно. Нэг нь нөгөөгөө агуулсан хэрчмүүдийн леммээр бүх <span class="math inline">\(I_n\)</span>-д байх <span class="math inline">\(c\)</span> цэг олдоно. Байгуулалтаар <span class="math inline">\(c\ne x_n\)</span> бүх <span class="math inline">\(n\)</span>-д; энэ нь жагсаалт бүх цэгийг агуулсан гэсэн таамаглалтай зөрчилдөнө. Тэгэхээр <span class="math inline">\([0,1]\)</span>, улмаар <span class="math inline">\(\mathbb{R}\)</span> тоологдохгүй.</p>
+<p>Иймээс иррационал тоонууд оршино. Алгебрын тоонууд тоологдох боловч бодит тоонууд тоологдохгүй тул трансцендент тоонууд ч оршино. Континуумын чадлын завсрын олонлог байдаг эсэх тухай континуумын таамаглал олонлогийн онолын суурьтай холбоотой. Коэн 1963 онд уг таамаглал болон түүний үгүйсгэл хоёулаа тухайн үеийн олонлогийн онолын аксиомтой зөрчилдөхгүйг харуулсан; тиймээс эдгээр аксиомоос таамаглалыг батлах ч, няцаах ч боломжгүй.</p>
+</section>
+<section id="ийн-дасгал" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="ийн-дасгал"><span class="header-section-number">4.4.2</span> §4-ийн дасгал</h3>
+<ol type="1">
+<li>Бүх бодит тооны олонлог <span class="math inline">\((-1,1)\)</span> интервалын цэгүүдтэй чадлаараа тэнцүүг харуул.</li>
+<li><ol type="a">
+<li>Хоёр интервалын; (b) хоёр хэрчмийн; (c) хэрчим ба интервалын цэгүүдийн; (d) <span class="math inline">\([0,1]\)</span> хэрчим ба <span class="math inline">\(\mathbb{R}\)</span>-ийн хооронд биекц байгуул.</li>
+</ol></li>
+<li><ol type="a">
+<li>Хязгааргүй олонлог бүр тоологдох дэд олонлогтой; (b) тэгш натурал тоонуудын олонлог <span class="math inline">\(\mathbb{N}\)</span>-тэй чадлаараа тэнцүү; (c) хязгааргүй <span class="math inline">\(X\)</span> олонлог дээр хамгийн ихдээ тоологдох олонлог нэмэхэд чадал өөрчлөгдөхгүй; (d) иррационал тоонуудын олонлог; (e) трансцендент тоонуудын олонлог континуумын чадалтайг харуул.</li>
+</ol></li>
+<li><ol type="a">
+<li>Өсөх натурал дарааллуудын олонлог <span class="math inline">\(0,\alpha_1\alpha_2\ldots\)</span> хэлбэрийн бутархайн олонлогтой чадлаараа тэнцүү; (b) тоологдох олонлогийн бүх дэд олонлогуудын олонлог континуумын чадалтайг харуул.</li>
+</ol></li>
+<li><span class="math inline">\(P(X)\)</span>-г <span class="math inline">\(X\)</span>-ийн бүх дэд олонлогуудын олонлог гэе. (a) <span class="math inline">\(P(X)\)</span> нь <span class="math inline">\(X\to\{0,1\}\)</span> функцүүдийн олонлогтой чадлаараа тэнцүү; (b) <span class="math inline">\(X\)</span> төгсгөлөг бөгөөд <span class="math inline">\(n\)</span> элементтэй бол <span class="math inline">\(\operatorname{card}P(X)=2^n\)</span>; (c) <span class="math inline">\(\operatorname{card}P(X)=2^{\operatorname{card}X}\)</span>, ялангуяа <span class="math inline">\(\operatorname{card}P(\mathbb{N})=\operatorname{card}\mathbb{R}\)</span> гэж бичиж болохыг; (d) дурын <span class="math inline">\(X\)</span>-д <span class="math inline">\(\operatorname{card}X&lt;2^{\operatorname{card}X}\)</span> болохыг харуул. Санамж: I бүлгийн §4-ийн Канторын теорем.</li>
+<li><span class="math inline">\(X_1,\ldots,X_m\)</span> нь төгсгөлөг олонлогууд байг. Оруулалт-хасалтын томьёог батал: <span class="math display">\[
+\operatorname{card}\Bigl(\bigcup_{i=1}^mX_i\Bigr)=\sum_i\operatorname{card}X_i-\sum_{i&lt;j}\operatorname{card}(X_i\cap X_j)+\sum_{i&lt;j&lt;k}\operatorname{card}(X_i\cap X_j\cap X_k)-\cdots+(-1)^{m-1}\operatorname{card}(X_1\cap\cdots\cap X_m).
+\]</span></li>
+<li><span class="math inline">\([0,1]\)</span> дотор гуравтын бичлэг нь <span class="math inline">\(x=0,\alpha_1\alpha_2\ldots\)</span> (<span class="math inline">\(\alpha_i\in\{0,1,2\}\)</span>) байх тоонуудаас (a) <span class="math inline">\(\alpha_1\ne1\)</span>; (b) эхний хоёр цифр хоёулаа <span class="math inline">\(1\)</span> биш; (c) бүх <span class="math inline">\(i\)</span>-д <span class="math inline">\(\alpha_i\ne1\)</span> байх нөхцөлтэй дэд олонлогуудыг дүрсэл. (c)-г Канторын олонлог гэнэ.</li>
+<li><ol type="a">
+<li>Гуравтын бичлэгтээ <span class="math inline">\(1\)</span> агуулаагүй тоонуудын олонлог хоёртын бичлэгтэй тоонуудын олонлогтой чадлаараа тэнцүүг; (b) Канторын олонлог <span class="math inline">\([0,1]\)</span> хэрчимтэй чадлаараа тэнцүүг харуул.</li>
+</ol></li>
+</ol>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Нильс Хенрик Абель (1802–1829) бол дөрөвдүгээр зэргээс дээших ерөнхий алгебрын тэгшитгэлийг язгуураар бодох боломжгүйг нотолсон Норвегийн нэрт математикч.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/01-general-concepts.html" class="pagination-link" aria-label="I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/03-limit.html" class="pagination-link" aria-label="III бүлэг. Хязгаар">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

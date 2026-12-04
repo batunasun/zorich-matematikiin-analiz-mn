@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; III бүлэг. Хязгаар – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-continuous-functions.html" rel="next">
+<link href="../chapters/02-real-numbers.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-limit.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#дарааллын-хязгаар" id="toc-дарааллын-хязгаар" class="nav-link active" data-scroll-target="#дарааллын-хязгаар"><span class="header-section-number">5.1</span> §1. Дарааллын хязгаар</a>
+  <ul class="collapse">
+  <li><a href="#тодорхойлолт-ба-жишээ" id="toc-тодорхойлолт-ба-жишээ" class="nav-link" data-scroll-target="#тодорхойлолт-ба-жишээ"><span class="header-section-number">5.1.1</span> 1. Тодорхойлолт ба жишээ</a></li>
+  <li><a href="#дарааллын-хязгаарын-шинжүүд" id="toc-дарааллын-хязгаарын-шинжүүд" class="nav-link" data-scroll-target="#дарааллын-хязгаарын-шинжүүд"><span class="header-section-number">5.1.2</span> 2. Дарааллын хязгаарын шинжүүд</a></li>
+  <li><a href="#дарааллын-хязгаар-орших-нөхцөл" id="toc-дарааллын-хязгаар-орших-нөхцөл" class="nav-link" data-scroll-target="#дарааллын-хязгаар-орших-нөхцөл"><span class="header-section-number">5.1.3</span> 3. Дарааллын хязгаар орших нөхцөл</a></li>
+  <li><a href="#цувааны-тухай-эхний-ойлголт" id="toc-цувааны-тухай-эхний-ойлголт" class="nav-link" data-scroll-target="#цувааны-тухай-эхний-ойлголт"><span class="header-section-number">5.1.4</span> 4. Цувааны тухай эхний ойлголт</a></li>
+  <li><a href="#ийн-дасгал" id="toc-ийн-дасгал" class="nav-link" data-scroll-target="#ийн-дасгал"><span class="header-section-number">5.1.5</span> §1-ийн дасгал</a></li>
+  </ul></li>
+  <li><a href="#функцийн-хязгаар" id="toc-функцийн-хязгаар" class="nav-link" data-scroll-target="#функцийн-хязгаар"><span class="header-section-number">5.2</span> §2. Функцийн хязгаар</a>
+  <ul class="collapse">
+  <li><a href="#тодорхойлолт-ба-жишээ-1" id="toc-тодорхойлолт-ба-жишээ-1" class="nav-link" data-scroll-target="#тодорхойлолт-ба-жишээ-1"><span class="header-section-number">5.2.1</span> 1. Тодорхойлолт ба жишээ</a></li>
+  <li><a href="#функцийн-хязгаарын-шинжүүд" id="toc-функцийн-хязгаарын-шинжүүд" class="nav-link" data-scroll-target="#функцийн-хязгаарын-шинжүүд"><span class="header-section-number">5.2.2</span> 2. Функцийн хязгаарын шинжүүд</a></li>
+  <li><a href="#функцийн-хязгаарын-ерөнхий-тодорхойлолт" id="toc-функцийн-хязгаарын-ерөнхий-тодорхойлолт" class="nav-link" data-scroll-target="#функцийн-хязгаарын-ерөнхий-тодорхойлолт"><span class="header-section-number">5.2.3</span> 3. Функцийн хязгаарын ерөнхий тодорхойлолт</a></li>
+  <li><a href="#монотон-функцийн-хязгаар" id="toc-монотон-функцийн-хязгаар" class="nav-link" data-scroll-target="#монотон-функцийн-хязгаар"><span class="header-section-number">5.2.4</span> 4. Монотон функцийн хязгаар</a></li>
+  <li><a href="#ын-дасгал" id="toc-ын-дасгал" class="nav-link" data-scroll-target="#ын-дасгал"><span class="header-section-number">5.2.5</span> §2-ын дасгал</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Бодит физик хэмжигдэхүүнийг хэмжихэд түүний ойролцоо утгуудын дараалал гарч ирдэг бөгөөд тооцоонд тэр дарааллыг ашигладаг. Үүнээс хэд хэдэн асуулт ургана. Ойролцоо утгуудын дараалал хэмжиж буй хэмжигдэхүүнтэй ямар холбоотой вэ? Ойролцоо утгууд дээрх үйлдлүүд яг утгууд дээрх үйлдэлтэй хэрхэн холбогдох вэ? Өгөгдсөн тоон дараалал ямар нэг утгын улам нарийн ойролцоолол мөн эсэхийг зөвхөн дарааллаас нь хэрхэн тогтоох вэ?</p>
+<p>Эдгээр болон төстэй асуултад функцийн хязгаарын ойлголт хариулна. Эхлээд натурал аргументтай функц буюу дарааллын хязгаарыг авч үзье. Хязгаарын онолын үндсэн шинжүүд энэ энгийн тохиолдолд тод харагдана.</p>
+<section id="дарааллын-хязгаар" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="дарааллын-хязгаар"><span class="header-section-number">5.1</span> §1. Дарааллын хязгаар</h2>
+<section id="тодорхойлолт-ба-жишээ" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="тодорхойлолт-ба-жишээ"><span class="header-section-number">5.1.1</span> 1. Тодорхойлолт ба жишээ</h3>
+<p><strong>Тодорхойлолт 1.</strong> Тодорхойлогдох муж нь натурал тоонуудын олонлог байх <span class="math inline">\(f:\mathbb{N}\to X\)</span> функцийг дараалал гэнэ. <span class="math inline">\(f(n)\)</span> утгуудыг дарааллын гишүүд гэж нэрлэж, <span class="math inline">\(x_n:=f(n)\)</span> гэж тэмдэглэнэ. Дарааллыг <span class="math inline">\(\{x_n\}\)</span> эсвэл <span class="math inline">\(x_1,x_2,\ldots,x_n,\ldots\)</span> гэж бичнэ; <span class="math inline">\(x_n\)</span> нь <span class="math inline">\(n\)</span>-р гишүүн. Эндээс цааш бодит тоон дараалал <span class="math inline">\(f:\mathbb{N}\to\mathbb{R}\)</span>-ийг авч үзнэ.</p>
+<p><strong>Тодорхойлолт 2.</strong> <span class="math inline">\(A\in\mathbb{R}\)</span> тоо <span class="math inline">\(\{x_n\}\)</span> дарааллын хязгаар гэдэг нь <span class="math inline">\(A\)</span>-ийн дурын орчин <span class="math inline">\(V(A)\)</span>-д тухайн орчноос хамаарах <span class="math inline">\(N\)</span> дугаар олдож, <span class="math inline">\(n&gt;N\)</span> бүхэнд <span class="math inline">\(x_n\in V(A)\)</span> байхыг хэлнэ. Үүнтэй эквивалент хэлбэр нь: дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(N\in\mathbb{N}\)</span> олдож, <span class="math inline">\(n&gt;N\)</span> бүхэнд <span class="math display">\[
+|x_n-A|&lt;\varepsilon
+\]</span> байна. Өөрөөр хэлбэл дарааллын гишүүдийн <span class="math inline">\(A\)</span>-г ойролцоолох абсолют алдаа ямар ч өгсөн <span class="math inline">\(\varepsilon\)</span>-ээс бага болно.</p>
+<p>Тэмдэглэгээний хувьд <span class="math display">\[
+\lim_{n\to\infty}x_n=A
+\quad\Longleftrightarrow\quad
+\forall V(A)\;\exists N\in\mathbb{N}\;\forall n&gt;N\;(x_n\in V(A)),
+\]</span> мөн <span class="math display">\[
+\lim_{n\to\infty}x_n=A
+\quad\Longleftrightarrow\quad
+\forall\varepsilon&gt;0\;\exists N\in\mathbb{N}\;\forall n&gt;N\;( |x_n-A|&lt;\varepsilon).
+\]</span></p>
+<p><strong>Тодорхойлолт 3.</strong> <span class="math inline">\(\lim_{n\to\infty}x_n=A\)</span> бол <span class="math inline">\(\{x_n\}\)</span> дараалал <span class="math inline">\(A\)</span>-д нийлнэ, эсвэл <span class="math inline">\(A\)</span> руу тэмүүлнэ гэнэ. Хязгаартай дарааллыг нийлэгч, хязгааргүйг сарнигч гэнэ.</p>
+<p><strong>Жишээ 1.</strong> <span class="math inline">\(\lim_{n\to\infty}1/n=0\)</span>, учир нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(n&gt;1/\varepsilon\)</span> байхаар авбал <span class="math inline">\(|1/n|&lt;\varepsilon\)</span>.</p>
+<p><strong>Жишээ 2.</strong> <span class="math inline">\(\lim_{n\to\infty}(n+1)/n=1\)</span>, учир нь <span class="math inline">\(|(n+1)/n-1|=1/n\to0\)</span>.</p>
+<p><strong>Жишээ 3.</strong> <span class="math inline">\(\lim_{n\to\infty}(1+(-1)^n/n)=1\)</span>, учир нь ялгаврын абсолют утга <span class="math inline">\(1/n\)</span>-ээс ихгүй.</p>
+<p><strong>Жишээ 4.</strong> <span class="math inline">\(\lim_{n\to\infty}\sin(n)/n=0\)</span>, учир нь <span class="math inline">\(|\sin(n)/n|\le1/n\)</span>.</p>
+<p><strong>Жишээ 5.</strong> <span class="math inline">\(|q|&gt;1\)</span> үед <span class="math inline">\(\lim_{n\to\infty}1/q^n=0\)</span>. Архимедийн зарчмаар дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(1/|q|^N&lt;\varepsilon\)</span> байх <span class="math inline">\(N\)</span> олдоно. Тэгвэл <span class="math inline">\(n&gt;N\)</span> үед <span class="math inline">\(|1/q^n|&lt;1/|q|^N&lt;\varepsilon\)</span>.</p>
+<p><strong>Жишээ 6.</strong> <span class="math inline">\(x_{2k-1}=1/(2k-1)\)</span>, <span class="math inline">\(x_{2k}=2k\)</span> гэж өгсөн дараалал сарнина. Хэрэв хязгаар нь <span class="math inline">\(A\ne0\)</span> бол <span class="math inline">\(1/(2k)\)</span> гишүүд <span class="math inline">\(A\)</span>-ийн <span class="math inline">\(|A|/2\)</span> радиустай орчноос хязгааргүй олон удаа гадуур үлдэнэ. <span class="math inline">\(A=0\)</span> байсан ч <span class="math inline">\(2k\)</span> гишүүд тэгийн нэгж орчноос гадуур хязгааргүй олон байна. Иймээс хязгаар байхгүй.</p>
+<p><strong>Жишээ 7.</strong> <span class="math inline">\(x_n=(-1)^n\)</span> дараалал нийлдэггүй; гишүүд нь <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span> гэж ээлжилдэг тул ямар ч тооны дурын орчинд хангалттай холын бүх гишүүн багтахгүй.</p>
+</section>
+<section id="дарааллын-хязгаарын-шинжүүд" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="дарааллын-хязгаарын-шинжүүд"><span class="header-section-number">5.1.2</span> 2. Дарааллын хязгаарын шинжүүд</h3>
+<section id="a.-ерөнхий-шинж" class="level4" data-number="5.1.2.1">
+<h4 data-number="5.1.2.1" class="anchored" data-anchor-id="a.-ерөнхий-шинж"><span class="header-section-number">5.1.2.1</span> a. Ерөнхий шинж</h4>
+<p>Зөвхөн нэг утга авдаг дарааллыг тогтмол гэнэ. Хэрэв зарим <span class="math inline">\(N\)</span>-ийн дараа бүх гишүүн <span class="math inline">\(x_n=A\)</span> байвал эцсийн мөчөөс тогтмол дараалал гэнэ. Хэрэв <span class="math inline">\(|x_n|&lt;M\)</span> байх нэг <span class="math inline">\(M\)</span> бүх <span class="math inline">\(n\)</span>-д олдвол дарааллыг хязгаарлагдсан гэнэ.</p>
+<p><strong>Теорем 1.</strong></p>
+<ol type="1">
+<li>Эцсийн мөчөөс тогтмол дараалал нийлнэ.</li>
+<li>Нийлэгч дарааллын хязгаарын дурын орчинд төгсгөлөг тооны эхний гишүүнээс бусад нь бүгд багтана.</li>
+<li>Дараалал хоёр өөр хязгаартай байж болохгүй.</li>
+<li>Нийлэгч дараалал хязгаарлагдсан байна.</li>
+</ol>
+<p>Эхний хоёр өгүүлбэр тодорхойлолтоос шууд гарна. Гурав дахь өгүүлбэрт хоёр өөр хязгаар <span class="math inline">\(A_1\ne A_2\)</span> байна гэж үзээд, огтлолцохгүй орчин сонгоно. Хязгаарын тодорхойлолтоор дарааллын хангалттай холын гишүүн хоёр орчинд хоёуланд нь байх ёстой болох ч орчин огтлолцохгүй тул зөрчил үүснэ. Дөрөв дэхэд хязгаарын тодорхойлолтод <span class="math inline">\(\varepsilon=1\)</span> гэж тавьж, хангалттай холын гишүүд <span class="math inline">\(|A|+1\)</span>-ээс бага утгатай болохыг хэрэглэнэ. Эхний төгсгөлөг тооны гишүүдийг хамрах том <span class="math inline">\(M\)</span> сонгож болно.</p>
+</section>
+<section id="b.-арифметик-үйлдэл-ба-хязгаарт-шилжих" class="level4" data-number="5.1.2.2">
+<h4 data-number="5.1.2.2" class="anchored" data-anchor-id="b.-арифметик-үйлдэл-ба-хязгаарт-шилжих"><span class="header-section-number">5.1.2.2</span> b. Арифметик үйлдэл ба хязгаарт шилжих</h4>
+<p><strong>Тодорхойлолт 4.</strong> <span class="math inline">\(\{x_n\}\)</span> ба <span class="math inline">\(\{y_n\}\)</span> дарааллын нийлбэр, үржвэр, хуваарь гэдэг нь харгалзан <span class="math inline">\(\{x_n+y_n\}\)</span>, <span class="math inline">\(\{x_ny_n\}\)</span>, <span class="math inline">\(\{x_n/y_n\}\)</span> дараалал юм. Хуваарийн хувьд бүх <span class="math inline">\(n\)</span>-д <span class="math inline">\(y_n\ne0\)</span> байх шаардлагатай.</p>
+<p><strong>Теорем 2.</strong> Хэрэв <span class="math inline">\(\lim x_n=A\)</span>, <span class="math inline">\(\lim y_n=B\)</span> бол <span class="math display">\[
+\lim_{n\to\infty}(x_n+y_n)=A+B,\qquad
+\lim_{n\to\infty}x_ny_n=AB.
+\]</span> Хэрэв бүх <span class="math inline">\(n\)</span>-д <span class="math inline">\(y_n\ne0\)</span> бөгөөд <span class="math inline">\(B\ne0\)</span> бол <span class="math display">\[
+\lim_{n\to\infty}\frac{x_n}{y_n}=\frac{A}{B}.
+\]</span></p>
+<p>Баталгаа. <span class="math inline">\(\Delta(x_n)=|A-x_n|\)</span>, <span class="math inline">\(\Delta(y_n)=|B-y_n|\)</span> гэж тэмдэглэе. (a)-д эдгээр хоёр алдааг тус бүр <span class="math inline">\(\varepsilon/2\)</span>-оос бага байхаар <span class="math inline">\(N\)</span> сонговол</p>
+<p><span class="math display">\[
+|(A+B)-(x_n+y_n)|\le\Delta(x_n)+\Delta(y_n)&lt;\varepsilon.
+\]</span></p>
+<p>(b)-д өмнөх бүлгийн алдааны үнэлгээг хэрэглэнэ:</p>
+<p><span class="math display">\[
+|AB-x_ny_n|\le|x_n|\Delta(y_n)+|y_n|\Delta(x_n)+\Delta(x_n)\Delta(y_n).
+\]</span></p>
+<p>Хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(\Delta(x_n)&lt;\min\{1,\varepsilon/[3(|B|+1)]\}\)</span>, <span class="math inline">\(\Delta(y_n)&lt;\min\{1,\varepsilon/[3(|A|+1)]\}\)</span> байхаар авъя. Тэгвэл <span class="math inline">\(|x_n|&lt;|A|+1\)</span>, <span class="math inline">\(|y_n|&lt;|B|+1\)</span> бөгөөд дээрх гурван нэмэгдэхүүн тус бүр <span class="math inline">\(\varepsilon/3\)</span>-аас бага. Иймээс <span class="math inline">\(x_ny_n\to AB\)</span>.</p>
+<p>(c)-д <span class="math inline">\(B\ne0\)</span> учраас <span class="math inline">\(\Delta(y_n)&lt;|B|/4\)</span> байхаар сонгож, <span class="math inline">\(|y_n|&gt;|B|/2\)</span>, <span class="math inline">\(\delta(y_n):=\Delta(y_n)/|y_n|&lt;1/2\)</span> болгоно. Мөн <span class="math inline">\(\Delta(x_n)&lt;\min\{1,\varepsilon|B|/8\}\)</span>, <span class="math inline">\(\Delta(y_n)&lt;\varepsilon|B|^2/[16(|A|+1)]\)</span> гэж шаардъя. Хуваалтын алдааны томьёогоор</p>
+<p><span class="math display">\[
+\left|\frac AB-\frac{x_n}{y_n}\right|
+\le\frac{|x_n|\Delta(y_n)+|y_n|\Delta(x_n)}{|y_n|^2(1-\delta(y_n))}.
+\]</span></p>
+<p>Энд <span class="math inline">\(|x_n|&lt;|A|+1\)</span>, <span class="math inline">\(1/|y_n|&lt;2/|B|\)</span>, <span class="math inline">\(1/|y_n|^2&lt;4/|B|^2\)</span>, <span class="math inline">\(1/(1-\delta(y_n))&lt;2\)</span>. Иймээс хүртвэрийн эхний гишүүнийг хуваарийн үнэлгээнд оруулсны дараах хувь нэмэр <span class="math inline">\(\varepsilon/2\)</span>-оос, хоёр дахь гишүүнийх мөн <span class="math inline">\(\varepsilon/2\)</span>-оос бага. Тэгэхээр <span class="math inline">\(x_n/y_n\to A/B\)</span>. Баталгаа дуусав.</p>
+</section>
+<section id="c.-хязгаарт-шилжих-ба-тэнцэтгэл-биш" class="level4" data-number="5.1.2.3">
+<h4 data-number="5.1.2.3" class="anchored" data-anchor-id="c.-хязгаарт-шилжих-ба-тэнцэтгэл-биш"><span class="header-section-number">5.1.2.3</span> c.&nbsp;Хязгаарт шилжих ба тэнцэтгэл биш</h4>
+<p><strong>Теорем 3.</strong> Хэрэв <span class="math inline">\(x_n\to A\)</span>, <span class="math inline">\(y_n\to B\)</span> бөгөөд <span class="math inline">\(A&lt;B\)</span> бол хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(x_n&lt;y_n\)</span>. Мөн хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(x_n\le y_n\le z_n\)</span> бөгөөд <span class="math inline">\(x_n,z_n\)</span> хоёулаа <span class="math inline">\(A\)</span>-д нийлбэл <span class="math inline">\(y_n\to A\)</span>.</p>
+<p>Эхний өгүүлбэрт <span class="math inline">\(A&lt;C&lt;B\)</span> байх <span class="math inline">\(C\)</span> сонгоод, <span class="math inline">\(x_n\)</span>-ийг <span class="math inline">\(A\)</span>-ийн, <span class="math inline">\(y_n\)</span>-ийг <span class="math inline">\(B\)</span>-ийн хангалттай бага орчинд оруулна. Хоёр дахь өгүүлбэрт дурын <span class="math inline">\(\varepsilon&gt;0\)</span> авч, хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(A-\varepsilon&lt;x_n\le y_n\le z_n&lt;A+\varepsilon\)</span> болохыг хэрэглэнэ.</p>
+<p><strong>Үр дагавар.</strong> Хэрэв хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(x_n\ge y_n\)</span> бол <span class="math inline">\(\lim x_n\ge\lim y_n\)</span>. Мөн <span class="math inline">\(x_n\ge B\)</span> эсвэл <span class="math inline">\(x_n&gt;B\)</span> байвал <span class="math inline">\(\lim x_n\ge B\)</span>. Хязгаарт хатуу тэнцэтгэл биш тэнцэтгэл болж хувирч болно: <span class="math inline">\(1/n&gt;0\)</span> бүх <span class="math inline">\(n\)</span>-д боловч <span class="math inline">\(1/n\to0\)</span>.</p>
+</section>
+</section>
+<section id="дарааллын-хязгаар-орших-нөхцөл" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="дарааллын-хязгаар-орших-нөхцөл"><span class="header-section-number">5.1.3</span> 3. Дарааллын хязгаар орших нөхцөл</h3>
+<section id="a.-кошийн-шалгуур" class="level4" data-number="5.1.3.1">
+<h4 data-number="5.1.3.1" class="anchored" data-anchor-id="a.-кошийн-шалгуур"><span class="header-section-number">5.1.3.1</span> a. Кошийн шалгуур</h4>
+<p><strong>Тодорхойлолт 7.</strong> Дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(N\)</span> олдож, <span class="math inline">\(m,n&gt;N\)</span> үед <span class="math inline">\(|x_m-x_n|&lt;\varepsilon\)</span> байвал <span class="math inline">\(\{x_n\}\)</span>-ийг фундаменталь буюу Кошийн дараалал гэнэ.</p>
+<p><strong>Теорем 4 (Кошийн нийлэлт шалгуур).</strong> Бодит тоон дараалал нийлнэ гэдэг нь фундаменталь байхтай эквивалент.</p>
+<p>Хэрэв <span class="math inline">\(x_n\to A\)</span> бол өгсөн <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(|x_n-A|&lt;\varepsilon/2\)</span> байхаар <span class="math inline">\(N\)</span> сонгоно. <span class="math inline">\(m,n&gt;N\)</span> үед</p>
+<p><span class="math display">\[
+|x_m-x_n|\le|x_m-A|+|x_n-A|&lt;\varepsilon,
+\]</span></p>
+<p>тэгэхээр дараалал фундаменталь.</p>
+<p>Эсрэгээр, <span class="math inline">\(\{x_n\}\)</span> фундаменталь гэж үзье. <span class="math inline">\(\varepsilon=1\)</span>-д тохирох <span class="math inline">\(N\)</span> авч, <span class="math inline">\(m=N+1\)</span> гэж тогтоовол бүх <span class="math inline">\(k&gt;N\)</span>-д <span class="math inline">\(|x_k-x_{N+1}|&lt;1\)</span>. Иймээс дарааллын сүүл хэсэг хязгаарлагдсан; эхний төгсгөлөг олон гишүүнийг хамарсан хязгаар нэмээд бүх дарааллыг хязгаарлана. Одоо <span class="math inline">\(a_n=\inf_{k\ge n}x_k\)</span>, <span class="math inline">\(b_n=\sup_{k\ge n}x_k\)</span> гэж авбал <span class="math display">\[
+a_n\le a_{n+1}\le b_{n+1}\le b_n.
+\]</span> Иймээс <span class="math inline">\([a_n,b_n]\)</span> нь агуулсан хэрчмүүдийн дараалал бөгөөд Коши–Канторын леммээр нийтлэг <span class="math inline">\(A\)</span> цэгтэй. Өгсөн <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(m,k&gt;N\)</span> үед <span class="math inline">\(|x_m-x_k|&lt;\varepsilon/3\)</span> байхаар <span class="math inline">\(N\)</span> сонго. <span class="math inline">\(m&gt;N\)</span>-ийг тогтоовол бүх <span class="math inline">\(k&gt;N\)</span>-д <span class="math inline">\(x_m-\varepsilon/3&lt;x_k&lt;x_m+\varepsilon/3\)</span>; тиймээс <span class="math inline">\(b_{N+1}-a_{N+1}\le2\varepsilon/3&lt;\varepsilon\)</span>. <span class="math inline">\(A\)</span> болон <span class="math inline">\(x_n\)</span> (<span class="math inline">\(n&gt;N\)</span>) бүгд <span class="math inline">\([a_{N+1},b_{N+1}]\)</span>-д орших тул <span class="math inline">\(|x_n-A|\le b_{N+1}-a_{N+1}&lt;\varepsilon\)</span>. Иймээс <span class="math inline">\(x_n\to A\)</span>. Фундаменталь дарааллыг Болцано анх судалсан бөгөөд хязгаарын тухай нарийн ойлголтгүй байх үедээ ч түүний нийлэлтэд итгэн батлахыг оролдсон. Коши үүнтэй төстэй баталгааг өгсөн ч агуулсан хэрчмүүдийн зарчмыг ил тод үндэслэлгүй гэж үзсэн; уг зарчмыг хожим Кантор үндэслэсэн.</p>
+<p><strong>Жишээ 8.</strong> <span class="math inline">\(x_n=(-1)^n\)</span> фундаменталь биш: дурын <span class="math inline">\(N\)</span>-ийн дараа хөрш хоёр гишүүний ялгаврын абсолют утга <span class="math inline">\(2\)</span>. Тиймээс нийлдэггүй.</p>
+<p><strong>Жишээ 9.</strong> Хоёртын бутархайг дараалан цифр нэмж байгуулсан <span class="math display">\[
+x_n=0,\alpha_1\alpha_2\ldots\alpha_n,\qquad \alpha_i\in\{0,1\}
+\]</span> дараалал нийлнэ. <span class="math inline">\(m&gt;n\)</span> үед <span class="math inline">\(|x_m-x_n|&lt;2^{-n}\)</span> тул Кошийн шалгуураар фундаменталь.</p>
+<p><strong>Жишээ 10.</strong> <span class="math inline">\(x_n=1+1/2+\cdots+1/n\)</span> дараалал нийлдэггүй. Учир нь <span class="math display">\[
+x_{2n}-x_n=\frac1{n+1}+\cdots+\frac1{2n}&gt;n\cdot\frac1{2n}=\frac12,
+\]</span> тиймээс Кошийн шалгуур биелэхгүй.</p>
+</section>
+<section id="b.-монотон-дарааллын-хязгаарын-шалгуур" class="level4" data-number="5.1.3.2">
+<h4 data-number="5.1.3.2" class="anchored" data-anchor-id="b.-монотон-дарааллын-хязгаарын-шалгуур"><span class="header-section-number">5.1.3.2</span> b. Монотон дарааллын хязгаарын шалгуур</h4>
+<p><strong>Тодорхойлолт 8.</strong> Бүх <span class="math inline">\(n\)</span>-д <span class="math inline">\(x_n&lt;x_{n+1}\)</span> бол өсөх, <span class="math inline">\(x_n\le x_{n+1}\)</span> бол буурдаггүй, <span class="math inline">\(x_n\ge x_{n+1}\)</span> бол өсдөггүй, <span class="math inline">\(x_n&gt;x_{n+1}\)</span> бол буурах дараалал гэнэ. Эдгээрийг монотон дараалал гэж нэгтгэнэ. Дээрээс хязгаарлагдсан гэдэг нь <span class="math inline">\(x_n&lt;M\)</span> байх нэг <span class="math inline">\(M\)</span> бүх <span class="math inline">\(n\)</span>-д олдоно гэсэн үг; доороос хязгаарлагдахыг адил тодорхойлно.</p>
+<p><strong>Теорем 5 (Вейерштрасс).</strong> Буурдаггүй дараалал нийлнэ гэдэг нь дээрээс хязгаарлагдсан байхтай эквивалент. Хязгаар нь <span class="math inline">\(s=\sup_n x_n\)</span>. Үнэхээр дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(s-\varepsilon&lt;x_N\le s\)</span> байх <span class="math inline">\(x_N\)</span> олдоно. Монотон чанараар <span class="math inline">\(n&gt;N\)</span> үед <span class="math inline">\(s-\varepsilon&lt;x_N\le x_n\le s\)</span>, тэгэхээр <span class="math inline">\(x_n\to s\)</span>. Буурдаггүй нөхцөлийн оронд өсдөггүй, дээрээс хязгаарлагдсан нөхцөлийн оронд доороос хязгаарлагдсан гэж сольвол хязгаар нь <span class="math inline">\(\inf_n x_n\)</span> болно.</p>
+<p><strong>Жишээ 11.</strong> <span class="math inline">\(q&gt;1\)</span> үед <span class="math inline">\(x_n=n/q^n\to0\)</span>. Учир нь <span class="math inline">\(x_{n+1}/x_n=(1+1/n)/q\to1/q&lt;1\)</span> тул дараалал тодорхой нэг гишүүнээс хойш буурна; эерэг тул хязгаартай. Хязгаарыг <span class="math inline">\(x_{n+1}=((n+1)/(nq))x_n\)</span> харьцаанаас олбол <span class="math inline">\(x=x/q\)</span>, тэгэхээр <span class="math inline">\(x=0\)</span>.</p>
+<p><strong>Жишээ 12.</strong> <span class="math inline">\(\sqrt[n]{n}\to1\)</span>. Үнэхээр дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(q=1+\varepsilon&gt;1\)</span> гэж тавихад өмнөх жишгээр <span class="math inline">\(n/q^n\to0\)</span>, тэгэхээр хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(1\le n&lt;q^n\)</span>. Иймээс <span class="math inline">\(1\le\sqrt[n]{n}&lt;1+\varepsilon\)</span>.</p>
+<p>Мөн дурын <span class="math inline">\(a&gt;0\)</span>-д <span class="math inline">\(\sqrt[n]{a}\to1\)</span>. Хэрэв <span class="math inline">\(a\ge1\)</span> бол хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(1\le a&lt;(1+\varepsilon)^n\)</span>, тэгэхээр <span class="math inline">\(1\le\sqrt[n]{a}&lt;1+\varepsilon\)</span>. Харин <span class="math inline">\(0&lt;a&lt;1\)</span> үед <span class="math inline">\(1/a&gt;1\)</span> ба <span class="math inline">\(\sqrt[n]{a}=1/\sqrt[n]{1/a}\to1\)</span>.</p>
+<p><strong>Жишээ 13.</strong> Дурын бодит <span class="math inline">\(q\)</span>-д <span class="math inline">\(q^n/n!\to0\)</span>, энд <span class="math inline">\(n!=1\cdot2\cdots n\)</span>. <span class="math inline">\(q=0\)</span> бол илэрхий. <span class="math inline">\(q\ne0\)</span> үед абсолют утгыг авч, дараалсан харьцаа <span class="math inline">\(|q|/(n+1)\)</span> нь хангалттай их <span class="math inline">\(n\)</span>-д нэгээс бага болох тул эерэг гишүүдтэй буурах дараалал үүснэ. Хязгаарыг харьцаанаас олбол заавал тэг байна.</p>
+</section>
+<section id="c.-e-тоо" class="level4" data-number="5.1.3.3">
+<h4 data-number="5.1.3.3" class="anchored" data-anchor-id="c.-e-тоо"><span class="header-section-number">5.1.3.3</span> c.&nbsp;<span class="math inline">\(e\)</span> тоо</h4>
+<p><strong>Жишээ 14.</strong> <span class="math inline">\(\left(1+\frac1n\right)^n\)</span> дараалал нийлнэ. Үүнийг харуулахад Бернуллийн тэнцэтгэл бишийг хэрэглэнэ: <span class="math display">\[
+(1+\alpha)^n\ge1+n\alpha\qquad(n\in\mathbb{N},\;\alpha\ge-1).
+\]</span> Баталгаа. <span class="math inline">\(n=1\)</span> үед тэнцэтгэл биш биелнэ. Хэрэв <span class="math inline">\(n\)</span> дээр үнэн бол <span class="math inline">\(1+\alpha\ge0\)</span> тул</p>
+<p><span class="math display">\[
+(1+\alpha)^{n+1}\ge(1+\alpha)(1+n\alpha)=1+(n+1)\alpha+n\alpha^2\ge1+(n+1)\alpha.
+\]</span></p>
+<p>Индукцээр бүх <span class="math inline">\(n∈\mathbb N\)</span>-д үнэн. <span class="math inline">\(n&gt;1\)</span>, <span class="math inline">\(\alpha\ne0\)</span> үед индукцийн алхамд эерэг <span class="math inline">\(n\alpha^2\)</span> нэмэгдэх тул хатуу тэнцэтгэл биш болно. Энэ тэнцэтгэл бишийг заримдаа Я. Бернуллийн нэрээр нэрлэдэг. Якоб Бернулли (1654–1705) нь Швейцарийн математикч, Бернуллийн эрдэмтдийн гэр бүлийн төлөөлөгч бөгөөд вариацын тооцоолол, магадлалын онолын эхлэлийг тавигчдын нэг байв.</p>
+<p>Одоо <span class="math inline">\(y_n=(1+1/n)^{n+1}\)</span> гэж авъя. <span class="math inline">\(n\ge2\)</span> үед</p>
+<p><span class="math display">\[
+\frac{y_{n-1}}{y_n}=\left(1+\frac1{n^2-1}\right)^n\frac n{n+1}
+\ge\left(1+\frac n{n^2-1}\right)\frac n{n+1}
+=\frac{n(n^2+n-1)}{(n+1)(n^2-1)}&gt;1,
+\]</span></p>
+<p>энд Бернуллийн тэнцэтгэл бишийг хэрэглэв. Иймээс <span class="math inline">\(y_n\)</span> буурна; эерэг тул доороос хязгаарлагдсан, тэгэхээр нийлнэ. Харин</p>
+<p><span class="math display">\[
+\left(1+\frac1n\right)^n=y_n\left(1+\frac1n\right)^{-1},\qquad \left(1+\frac1n\right)^{-1}\to1,
+\]</span></p>
+<p>учир энэ дараалал мөн <span class="math inline">\(y_n\)</span>-ийн адил хязгаарт нийлнэ. Тэр хязгаарыг Эйлерийн тэмдэглэгээгээр <span class="math display">\[
+e:=\lim_{n\to\infty}\left(1+\frac1n\right)^n
+\]</span> гэж тодорхойлно. Анализад <span class="math inline">\(e\)</span> тоо олонтаа тохиолдоно.</p>
+</section>
+<section id="d.-дэд-дараалал-ба-хязгаарын-дээд-доод-утга" class="level4" data-number="5.1.3.4">
+<h4 data-number="5.1.3.4" class="anchored" data-anchor-id="d.-дэд-дараалал-ба-хязгаарын-дээд-доод-утга"><span class="header-section-number">5.1.3.4</span> d.&nbsp;Дэд дараалал ба хязгаарын дээд, доод утга</h4>
+<p><strong>Тодорхойлолт 11.</strong> <span class="math inline">\(n_1&lt;n_2&lt;\cdots\)</span> нь натурал тоонуудын өсөх дараалал бол <span class="math inline">\(x_{n_1},x_{n_2},\ldots\)</span>-г <span class="math inline">\(\{x_n\}\)</span>-ийн дэд дараалал гэнэ. Жишээлбэл, <span class="math inline">\(1,3,5,\ldots\)</span> нь <span class="math inline">\(1,2,3,\ldots\)</span>-ийн дэд дараалал; харин <span class="math inline">\(3,1,5,7,\ldots\)</span> нь индексүүд өсөхгүй тул дэд дараалал биш.</p>
+<p><strong>Лемм (Больцано–Вейерштрасс).</strong> Хязгаарлагдсан бодит дараалал бүр нийлэгч дэд дараалалтай.</p>
+<p>Баталгаа. <span class="math inline">\(E=\{x_n\mid n\in\mathbb N\}\)</span> гэж дарааллын утгуудын олонлогийг авъя. Хэрэв <span class="math inline">\(E\)</span> төгсгөлөг бол <span class="math inline">\(E\)</span>-ийн ядаж нэг утга хязгааргүй олон удаа давтагдана; түүнийг өгөх индексүүдийг өсөхөөр сонговол тогтмол, тэгэхээр нийлэгч дэд дараалал гарна. Харин <span class="math inline">\(E\)</span> хязгааргүй бол өмнөх бүлгийн Больцано–Вейерштрассын зарчмаар <span class="math inline">\(x\)</span> хязгаарын цэгтэй. Тэгвэл <span class="math inline">\(x\)</span>-ийн дурын орчинд <span class="math inline">\(E\)</span>-ийн хязгааргүй олон ялгаатай утга байна. Иймээс дарааллын эхний <span class="math inline">\(n_1\)</span> гишүүний дараа <span class="math inline">\(|x_{n_1}-x|&lt;1\)</span> байх гишүүн сонгож болно. <span class="math inline">\(n_k\)</span> сонгогдсон гэж үзвэл <span class="math inline">\(x\)</span>-ийн <span class="math inline">\(1/(k+1)\)</span>-радиустай орчинд утга нь багтах, өмнөх индексээс их <span class="math inline">\(n_{k+1}\)</span> индекс олдоно. Ингэж <span class="math inline">\(n_1&lt;n_2&lt;\cdots\)</span> байгуулбал <span class="math inline">\(|x_{n_k}-x|&lt;1/k\to0\)</span>, тиймээс <span class="math inline">\(x_{n_k}\to x\)</span>. Баталгаа дуусав.</p>
+<p>Хязгааргүй дарааллын хувьд <span class="math inline">\(x_n\to+\infty\)</span> гэдэг нь дурын <span class="math inline">\(c\in\mathbb{R}\)</span>-д <span class="math inline">\(N\)</span> олдож, <span class="math inline">\(n&gt;N\)</span> бүхэнд <span class="math inline">\(x_n&gt;c\)</span> байхыг хэлнэ. Үүнтэй адил <span class="math inline">\(x_n\to-\infty\)</span> гэдгийг тодорхойлно; харин <span class="math inline">\(x_n\to\infty\)</span> гэдэг нь дурын <span class="math inline">\(c\in\mathbb R\)</span>-д хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(|x_n|&gt;c\)</span> байхыг хэлнэ. Жишээ 15 дахь <span class="math inline">\(x_n=n^{(-1)^n}\)</span> дараалал доош ч, дээш ч хязгааргүй биш бөгөөд <span class="math inline">\(|x_n|\to\infty\)</span> ч биш. Эдгээр гурван тохиолдолд дарааллыг төгсгөлөг хязгаарт нийлэгчид тооцохгүй.</p>
+<p>Дарааллын доод, дээд хязгаарыг сүүл хэсгүүдийн инфимум, супремумаар тодорхойлъё:</p>
+<p><span class="math display">\[
+\underline{\lim}_{n\to\infty}x_n:=\lim_{n\to\infty}\inf_{k\ge n}x_k,
+\qquad
+\overline{\lim}_{n\to\infty}x_n:=\lim_{n\to\infty}\sup_{k\ge n}x_k.
+\]</span></p>
+<p>Үнэхээр <span class="math inline">\(i_n=\inf_{k\ge n}x_k\)</span> өсөх, <span class="math inline">\(s_n=\sup_{k\ge n}x_k\)</span> буурах дараалал. Хэрэв <span class="math inline">\(\{x_n\}\)</span> доороос хязгаарлагдаагүй бол <span class="math inline">\(i_n=-\infty\)</span> бүх <span class="math inline">\(n\)</span>-д; доороос хязгаарлагдсан бол <span class="math inline">\(i_n\)</span> төгсгөлөг утга эсвэл <span class="math inline">\(+\infty\)</span> рүү өснө. <span class="math inline">\(s_n\)</span>-д эсрэгээр адил. Ингэснээр хязгааргүй утгуудыг зөвшөөрсөн дарааллын хувьд доод, дээд хязгаар үргэлж оршино.</p>
+<p><strong>Жишээ 14.</strong> <span class="math inline">\(x_k=(-1)^k\)</span> бол <span class="math inline">\(\underline{\lim}x_k=-1\)</span>, <span class="math inline">\(\overline{\lim}x_k=1\)</span>.</p>
+<p><strong>Жишээ 15.</strong> <span class="math inline">\(x_k=k^{(-1)^k}\)</span> бол сондгой <span class="math inline">\(k\)</span>-д <span class="math inline">\(x_k=1/k\)</span>, тэгш <span class="math inline">\(k\)</span>-д <span class="math inline">\(x_k=k\)</span>. Иймээс <span class="math inline">\(\underline{\lim}x_k=0\)</span>, <span class="math inline">\(\overline{\lim}x_k=+\infty\)</span>.</p>
+<p><strong>Жишээ 16.</strong> <span class="math inline">\(x_k=k\)</span> бол <span class="math inline">\(\underline{\lim}x_k=\overline{\lim}x_k=+\infty\)</span>.</p>
+<p><strong>Жишээ 17.</strong> <span class="math inline">\(x_k=(-1)^k/k\)</span> бол <span class="math inline">\(\underline{\lim}x_k=\overline{\lim}x_k=0\)</span>.</p>
+<p><strong>Жишээ 18.</strong> <span class="math inline">\(x_k=-k^2\)</span> бол <span class="math inline">\(\underline{\lim}x_k=-\infty\)</span>.</p>
+<p><strong>Жишээ 19.</strong> <span class="math inline">\(x_k=(-1)^k k\)</span> бол <span class="math inline">\(\underline{\lim}x_k=-\infty\)</span>, <span class="math inline">\(\overline{\lim}x_k=+\infty\)</span>.</p>
+<p><strong>Тодорхойлолт 12.</strong> <span class="math inline">\(A∈\mathbb R\)</span> (эсвэл <span class="math inline">\(A=-\infty,+\infty\)</span>)-г <span class="math inline">\(\{x_n\}\)</span>-ийн хэсэгчилсэн хязгаар гэнэ, хэрэв түүнд нийлэх дэд дараалал оршдог бол.</p>
+<p><strong>Өгүүлбэр 1.</strong> Хязгаарлагдсан дарааллын доод ба дээд хязгаар нь түүний хэсэгчилсэн хязгааруудын хамгийн бага, хамгийн их утга мөн.</p>
+<p>Баталгаа. <span class="math inline">\(i=\underline{\lim}x_n=\lim i_n\)</span> байг. Эхлээд <span class="math inline">\(i\)</span> төгсгөлөг гэж үзье. <span class="math inline">\(i_n\to i\)</span> тул өсөх <span class="math inline">\(n_j\)</span> дугааруудыг <span class="math inline">\(n_j&gt;k_{j-1}\)</span>, <span class="math inline">\(i_{n_j}&gt;i-1/j\)</span> байхаар сонгоно (<span class="math inline">\(k_0=0\)</span> гэж авъя). <span class="math inline">\(i_{n_j}\)</span> нь <span class="math inline">\(n_j\)</span>-р сүүл хэсгийн инфимум тул тухайн сүүл хэсэгт <span class="math display">\[
+i_{n_j}\le x_{k_j}&lt;i_{n_j}+1/j
+\]</span> байх <span class="math inline">\(k_j\ge n_j\)</span> олдоно. Ингэж сонгосон индексүүд өсөх бөгөөд <span class="math inline">\(i_{n_j}\to i\)</span>, <span class="math inline">\(i_{n_j}+1/j\to i\)</span>. Хавчигдах теоремоор <span class="math inline">\(x_{k_j}\to i\)</span>. Иймээс <span class="math inline">\(i\)</span> хэсэгчилсэн хязгаар мөн. Хэрэв <span class="math inline">\(L\)</span> дурын хэсэгчилсэн хязгаар бол дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(i_n&gt;i-\varepsilon\)</span> болох <span class="math inline">\(n\)</span> олдоно. Тэгвэл <span class="math inline">\(k\ge n\)</span> бүхэнд <span class="math inline">\(x_k\ge i_n&gt;i-\varepsilon\)</span>, иймээс <span class="math inline">\(L\ge i-\varepsilon\)</span>. <span class="math inline">\(\varepsilon\)</span> дурын тул <span class="math inline">\(L\ge i\)</span>. Тэгэхээр <span class="math inline">\(i\)</span> нь хамгийн бага хэсэгчилсэн хязгаар. Дээд хязгаарын баталгаа яг адил.</p>
+<p>Хэрэв дараалал доороос хязгааргүй бол түүнээс <span class="math inline">\(x_{k_n}&lt;-n\)</span> байх өсөх индексүүдийг сонгож, <span class="math inline">\(x_{k_n}\to-\infty\)</span> болгоно; энэ үед доод хязгаар <span class="math inline">\(-\infty\)</span>. Дээрээс хязгааргүй тохиолдол адил. Хэрэв доод хязгаар <span class="math inline">\(+\infty\)</span> бол <span class="math inline">\(i_n\to+\infty\)</span> ба <span class="math inline">\(x_n\ge i_n\)</span> тул <span class="math inline">\(x_n\to+\infty\)</span>; дээд хязгаар <span class="math inline">\(-\infty\)</span> байх тохиолдолд мөн адил. Ийнхүү төгсгөлөг болон хязгааргүй утгын бүх тохиолдол хамрагдав. Баталгаа дуусав.</p>
+<p><strong>Өгүүлбэр 1′.</strong> Дурын дарааллын доод хязгаар нь түүний хэсэгчилсэн хязгааруудын хамгийн бага, дээд хязгаар нь хамгийн их утга мөн.</p>
+<p>Хязгаарлагдсан үед Өгүүлбэр 1 шууд үйлчилнэ. Ерөнхий тохиолдолд <span class="math inline">\(i=\lim i_n\)</span> төгсгөлөг байвал <span class="math inline">\(i_n\to i\)</span> ба инфимумын тодорхойлолтоор өсөх индексүүдийг сонгон <span class="math inline">\(i_{n_j}\le x_{k_j}&lt;i_{n_j}+1/j\)</span> болгоно; тэгвэл <span class="math inline">\(x_{k_j}\to i\)</span>. <span class="math inline">\(i=-\infty\)</span> үед сүүл хэсэг бүр доороос хязгааргүй тул <span class="math inline">\(x_{k_j}&lt;-j\)</span> байх өсөх индекс сонгоно. <span class="math inline">\(i=+\infty\)</span> үед <span class="math inline">\(x_n\ge i_n\to+\infty\)</span>, өөрөөр хэлбэл дараалал өөрөө <span class="math inline">\(+\infty\)</span> руу тэмүүлнэ. Дээд хязгаарт яг адил, супремум ашиглан дээд талаас ойртох дэд дараалал сонгоно; <span class="math inline">\(s=+\infty\)</span> бол <span class="math inline">\(x_{k_j}&gt;j\)</span>, <span class="math inline">\(s=-\infty\)</span> бол дараалал өөрөө <span class="math inline">\(-\infty\)</span> руу тэмүүлнэ. Иймээс доод, дээд хязгаар бүр тус тус хамгийн бага, хамгийн их хэсэгчилсэн хязгаар болно.</p>
+<p><strong>Теорем 1.</strong> Дараалал төгсгөлөг хязгаартай, эсвэл <span class="math inline">\(+\infty\)</span>, <span class="math inline">\(-\infty\)</span> руу тэмүүлнэ гэдэг нь доод ба дээд хязгаар нь тэнцүү байхтай эквивалент.</p>
+<p>Хязгааргүй нийтлэг утгатай тохиолдлыг сүүл хэсгийн инфимум, супремумын тодорхойлолтоор өмнө нь авч үзсэн. Нийтлэг утга <span class="math inline">\(A\in\mathbb R\)</span> байг. <span class="math inline">\(i_n=\inf_{k\ge n}x_k\)</span> ба <span class="math inline">\(s_n=\sup_{k\ge n}x_k\)</span> гэвэл <span class="math inline">\(i_n\le x_n\le s_n\)</span>. Нөхцөлөөр <span class="math inline">\(i_n\to A\)</span>, <span class="math inline">\(s_n\to A\)</span> тул хавчигдах теоремоор <span class="math inline">\(x_n\to A\)</span>. Эсрэг чиглэлд <span class="math inline">\(x_n\to A\)</span> бол бүх сүүл хэсгийн инфимум, супремум мөн <span class="math inline">\(A\)</span> руу тэмүүлнэ.</p>
+<p><strong>Теорем 2.</strong> Дараалал нийлнэ гэдэг нь түүний дурын дэд дараалал нийлдэг байхтай эквивалент бөгөөд тэд бүгд үндсэн дарааллын нэг хязгаарт нийлнэ.</p>
+<p>Хэрэв үндсэн дараалал нийлбэл дэд дарааллын доод ба дээд хязгаар үндсэн дарааллын доод ба дээд хязгаарын хооронд оршино. Үндсэн дарааллын хоёр хязгаар давхцах тул дэд дараалал ч мөн тэр хязгаарт нийлнэ. Эсрэгээр, дурын дэд дараалал нийлдэг бол үндсэн дарааллыг өөрийг нь дэд дараалал гэж сонгож болох тул үндсэн дараалал нийлнэ.</p>
+<p><strong>Теорем 3 (Больцано–Вейерштрассын өргөтгөсөн теорем).</strong> Дурын бодит дарааллаас нийлэгч дэд дараалал эсвэл <span class="math inline">\(+\infty\)</span>, <span class="math inline">\(-\infty\)</span>-ийн аль нэг рүү тэмүүлэх дэд дараалал сонгож болно.</p>
+<p>Хязгаарлагдсан үед Больцано–Вейерштрассын леммийг хэрэглэнэ. Хязгаарлагдаагүй үед аль нэг талаасаа хязгааргүй дэд дараалал сонгож, түүний тэмдэг эерэг эсвэл сөрөг байх хязгааргүй олон гишүүний индексийг авна. Ингэснээр тохирох тэмдэгтэй хязгааргүй рүү тэмүүлэх дэд дараалал гарна.</p>
+<p>Ингэснээр дарааллын хязгаарын тодорхойлолт, хязгаарын цорын ганц чанар, бодит тоонуудын бүтцэд хязгаарын үйлдэл хэрхэн тулгуурлах, нийлэлт ба дэд дарааллын шалгууруудыг тогтоолоо. Одоо түгээмэл хэрэглээтэй тусгай төрлийн дараалал болох цувааг авч үзье.</p>
+</section>
+</section>
+<section id="цувааны-тухай-эхний-ойлголт" class="level3" data-number="5.1.4">
+<h3 data-number="5.1.4" class="anchored" data-anchor-id="цувааны-тухай-эхний-ойлголт"><span class="header-section-number">5.1.4</span> 4. Цувааны тухай эхний ойлголт</h3>
+<section id="a.-цувааны-нийлбэр-ба-кошийн-шалгуур" class="level4" data-number="5.1.4.1">
+<h4 data-number="5.1.4.1" class="anchored" data-anchor-id="a.-цувааны-нийлбэр-ба-кошийн-шалгуур"><span class="header-section-number">5.1.4.1</span> a. Цувааны нийлбэр ба Кошийн шалгуур</h4>
+<p>Бодит тоонуудын <span class="math inline">\(\{a_n\}\)</span> дараалал өгөгдсөн байг. Төгсгөлөг нийлбэр <span class="math inline">\(a_p+a_{p+1}+\cdots+a_q\)</span>-г <span class="math inline">\(\sum_{n=p}^{q}a_n\)</span> гэж бичнэ.</p>
+<p><strong>Тодорхойлолт 16.</strong> Хязгааргүй нийлбэрийн тэмдэглэгээ <span class="math display">\[
+a_1+a_2+\cdots+a_n+\cdots=\sum_{n=1}^{\infty}a_n
+\]</span> -ийг цуваа буюу хязгааргүй цуваа гэнэ.</p>
+<p><strong>Тодорхойлолт 17.</strong> <span class="math inline">\(\{a_n\}\)</span> дарааллын гишүүдийг цувааны гишүүд гэнэ; <span class="math inline">\(a_n\)</span> нь цувааны <span class="math inline">\(n\)</span>-р гишүүн.</p>
+<p><strong>Тодорхойлолт 18.</strong> <span class="math display">\[
+s_n:=\sum_{k=1}^{n}a_k
+\]</span> тоог цувааны хэсэгчилсэн нийлбэр, <span class="math inline">\(n\)</span>-р хэсэгчилсэн нийлбэр гэнэ.</p>
+<p><strong>Тодорхойлолт 19.</strong> Хэсэгчилсэн нийлбэрүүдийн <span class="math inline">\(\{s_n\}\)</span> дараалал нийлбэл цувааг нийлэгч, нийлэлтгүй бол сарнигч гэнэ.</p>
+<p><strong>Тодорхойлолт 20.</strong> <span class="math inline">\(s=\lim_{n\to\infty}s_n\)</span> хязгаар оршин байвал түүнийг цувааны нийлбэр гээд <span class="math display">\[
+\sum_{n=1}^{\infty}a_n=s
+\]</span> гэж тэмдэглэнэ. Нарийн утгаараа цуваа гэдэг нь <span class="math inline">\(\bigl(\{a_n\},\{s_n\}\bigr)\)</span> гэсэн, <span class="math inline">\(s_n=\sum_{k=1}^{n}a_k\)</span> холбоогоор холбогдсон эрэмбэлэгдсэн хос юм.</p>
+<p><strong>Теорем 6 (цувааны Кошийн шалгуур).</strong> <span class="math inline">\(\sum_{n=1}^{\infty}a_n\)</span> цуваа нийлнэ гэдэг нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(N\)</span> олдож, <span class="math inline">\(m\ge n&gt;N\)</span> үед <span class="math display">\[
+|a_n+a_{n+1}+\cdots+a_m|&lt;\varepsilon
+\]</span> байхтай эквивалент. Үнэхээр <span class="math inline">\(s_n\)</span> хэсэгчилсэн нийлбэрүүдийн Кошийн шалгуурт <span class="math inline">\(s_m-s_{n-1}=a_n+\cdots+a_m\)</span> гэж бичихэд уг нөхцөл гарна.</p>
+<p>Цувааны төгсгөлөг тооны гишүүнийг өөрчлөхөд нийлэлт, сарнилт өөрчлөгдөхгүй. Нийлэгч цувааны гишүүд заавал тэг рүү тэмүүлнэ. Гэхдээ энэ нөхцөл дангаараа хангалттай биш.</p>
+<p><strong>Жишээ 20.</strong> Геометр цуваа <span class="math inline">\(1+q+q^2+\cdots\)</span> нь <span class="math inline">\(|q|&lt;1\)</span> үед нийлж, <span class="math display">\[
+\sum_{n=1}^{\infty}q^{n-1}=\frac{1}{1-q}
+\]</span> нийлбэртэй. <span class="math inline">\(|q|\ge1\)</span> бол гишүүд тэг рүү тэмүүлэх зайлшгүй нөхцөл биелэхгүй тул цуваа сарнина.</p>
+<p><strong>Жишээ 21.</strong> Гармоник цуваа <span class="math display">\[
+1+\frac12+\cdots+\frac1n+\cdots
+\]</span> сарнина. Гишүүд нь тэг рүү тэмүүлдэг ч хэсэгчилсэн нийлбэрийн Кошийн шалгуур биелэхгүй; хэсэгчилсэн нийлбэрүүд <span class="math inline">\(+\infty\)</span> руу өснө.</p>
+<p><strong>Жишээ 22.</strong> <span class="math inline">\(1-1+1-1+\cdots\)</span> цуваа сарнина: хэсэгчилсэн нийлбэрүүд <span class="math inline">\(1,0,1,0,\ldots\)</span> гэж ээлжилнэ. Харин хаалтыг өөрөөр бүлэглэвэл $ (1-1)+(1-1)+$ гэсэн тэг нийлбэртэй, эсвэл <span class="math inline">\(1+(-1+1)+\cdots\)</span> гэсэн нэг нийлбэртэй хэлбэр гарна. Сөрөг бүх гишүүн <span class="math inline">\(-1\)</span>-ийг хоёр байр урагш шилжүүлбэл <span class="math inline">\(1+1-1+1-1+\cdots\)</span> гарна. Үүнийг <span class="math inline">\((1+1)+(-1+1)+(-1+1)+\cdots\)</span> гэж бүлэглэвэл нийлбэр нь <span class="math inline">\(2\)</span> мэт болно. Иймээс төгсгөлөг нийлбэрийн ердийн бүлэглэх, эрэмбэлэх хувиргалтыг хязгааргүй цуваанд болгоомжгүй хэрэглэж болохгүй. Цаашид ийм үйлдэл зөвшөөрөгдөх абсолют нийлэгч цувааг тусгайлан авч үзнэ.</p>
+</section>
+<section id="b.-абсолют-нийлэлт-харьцуулах-теорем" class="level4" data-number="5.1.4.2">
+<h4 data-number="5.1.4.2" class="anchored" data-anchor-id="b.-абсолют-нийлэлт-харьцуулах-теорем"><span class="header-section-number">5.1.4.2</span> b. Абсолют нийлэлт, харьцуулах теорем</h4>
+<p><strong>Тодорхойлолт 21.</strong> <span class="math inline">\(\sum_{n=1}^{\infty}a_n\)</span> цувааны абсолют утгуудын <span class="math inline">\(\sum_{n=1}^{\infty}|a_n|\)</span> цуваа нийлбэл анхны цувааг абсолют нийлэгч гэнэ. Кошийн шалгуураар абсолют нийлэлт нь ердийн нийлэлтээс хүчтэй нөхцөл: абсолют нийлэгч цуваа заавал нийлнэ, харин эсрэг нь үргэлж үнэн биш.</p>
+<p><strong>Жишээ 23.</strong> <span class="math display">\[
+1-1+\frac12-\frac12+\frac13-\frac13+\cdots
+\]</span> цувааны хэсэгчилсэн нийлбэрүүд <span class="math inline">\(1/n\)</span> эсвэл <span class="math inline">\(0\)</span> тул нийлбэр нь <span class="math inline">\(0\)</span>. Харин абсолют утгуудын цуваа гармоник цувааны хоёр хувьтай тэнцүү тул сарнина.</p>
+<p><strong>Теорем 7.</strong> Сөрөг биш гишүүдтэй цуваа нийлнэ гэдэг нь түүний хэсэгчилсэн нийлбэрүүд дээрээс хязгаарлагдсан байхтай эквивалент. Хэсэгчилсэн нийлбэрүүд буурдаггүй тул Вейерштрассын монотон дарааллын шалгуур шууд үйлчилнэ.</p>
+<p><strong>Теорем 8 (харьцуулах теорем).</strong> Сөрөг биш гишүүдтэй <span class="math inline">\(\sum a_n\)</span>, <span class="math inline">\(\sum b_n\)</span> цуваанд хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(a_n\le b_n\)</span> бол <span class="math inline">\(\sum b_n\)</span> нийлснээс <span class="math inline">\(\sum a_n\)</span> нийлнэ; <span class="math inline">\(\sum a_n\)</span> сарниснаас <span class="math inline">\(\sum b_n\)</span> сарнина.</p>
+<p>Баталгаа. Цөөн эхний гишүүн нийлэлтэд нөлөөлөхгүй тул <span class="math inline">\(a_n\le b_n\)</span> бүх <span class="math inline">\(n\)</span>-д гэж үзэж болно. <span class="math inline">\(A_n=\sum_{k=1}^na_k\)</span>, <span class="math inline">\(B_n=\sum_{k=1}^nb_k\)</span> гэвэл <span class="math inline">\(0\le A_n\le B_n\)</span>. Хэрэв <span class="math inline">\(\sum b_n\)</span> нийлбэл <span class="math inline">\(B_n\)</span> хязгаарлагдсан тул <span class="math inline">\(A_n\)</span> хязгаарлагдсан; Теорем 7-оор <span class="math inline">\(\sum a_n\)</span> нийлнэ. Нөгөө чиглэлийг сөргүүлбэл <span class="math inline">\(\sum a_n\)</span> сарних үед <span class="math inline">\(\sum b_n\)</span> мөн сарнина.</p>
+<p><strong>Жишээ 24.</strong> <span class="math inline">\(n\ge2\)</span> үед <span class="math display">\[
+\frac1{n(n+1)}&lt;\frac1{n^2}&lt;\frac1{(n-1)n}.
+\]</span> Гэхдээ <span class="math inline">\(1/[k(k+1)]=1/k-1/(k+1)\)</span> тул <span class="math display">\[
+\sum_{k=1}^{n}\frac1{k(k+1)}=1-\frac1{n+1}\longrightarrow1.
+\]</span> Тэгэхээр харьцуулах теоремоор <span class="math inline">\(\sum 1/n^2\)</span> нийлнэ. Түүний нийлбэр хожим <span class="math inline">\(\pi^2/6\)</span> болох нь батлагдана.</p>
+<p><strong>Жишээ 25.</strong> Харьцуулах теоремд хоёр цувааны гишүүд сөрөг биш байх нөхцөл чухал. Жишээлбэл, <span class="math inline">\(a_n=-n\)</span>, <span class="math inline">\(b_n=0\)</span> бол <span class="math inline">\(a_n&lt;b_n\)</span>, харин <span class="math inline">\(\sum b_n\)</span> нийлж, <span class="math inline">\(\sum a_n\)</span> сарнина.</p>
+<p><strong>Вейерштрассын мажорантын шалгуур.</strong> Хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(|a_n|\le b_n\)</span> бөгөөд сөрөг биш гишүүдтэй <span class="math inline">\(\sum b_n\)</span> нийлдэг бол <span class="math inline">\(\sum a_n\)</span> абсолют нийлнэ. Үнэхээр харьцуулах теоремоор <span class="math inline">\(\sum|a_n|\)</span> нийлнэ; энэ нь тодорхойлолтоор абсолют нийлэлт юм.</p>
+<p><strong>Жишээ 26.</strong> <span class="math inline">\(|\sin n/n^2|\le1/n^2\)</span> ба <span class="math inline">\(\sum1/n^2\)</span> нийлдэг тул <span class="math inline">\(\sum\sin(n)/n^2\)</span> абсолют нийлнэ.</p>
+</section>
+<section id="c.-кошийн-язгуурын-шалгуур" class="level4" data-number="5.1.4.3">
+<h4 data-number="5.1.4.3" class="anchored" data-anchor-id="c.-кошийн-язгуурын-шалгуур"><span class="header-section-number">5.1.4.3</span> c.&nbsp;Кошийн язгуурын шалгуур</h4>
+<p><span class="math inline">\(\sum a_n\)</span> цувааны хувьд <span class="math display">\[
+\alpha=\limsup_{n\to\infty}\sqrt[n]{|a_n|}
+\]</span> гэж авъя. Хэрэв <span class="math inline">\(\alpha&lt;1\)</span> бол цуваа абсолют нийлнэ; <span class="math inline">\(\alpha&gt;1\)</span> бол сарнина. <span class="math inline">\(\alpha=1\)</span> үед хоёр боломж хоёулаа бий. Эхний тохиолдолд <span class="math inline">\(\alpha&lt;q&lt;1\)</span> сонгоно. Дээд хязгаарын тодорхойлолтоор хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(\sqrt[n]{|a_n|}&lt;q\)</span>, тэгэхээр <span class="math inline">\(|a_n|&lt;q^n\)</span>. Геометр цуваатай харьцуулснаар абсолют нийлэлт гарна. Хэрэв <span class="math inline">\(\alpha&gt;1\)</span> бол дээд хязгаарт хүрэх дэд дараалал сонгож, тэнд <span class="math inline">\(\sqrt[n_k]{|a_{n_k}|}&gt;1+\eta\)</span> байх нэг <span class="math inline">\(\eta&gt;0\)</span> олдоно. Тэгвэл <span class="math inline">\(|a_{n_k}|&gt;(1+\eta)^{n_k}\)</span> тул ерөнхий гишүүн тэг рүү тэмүүлэхгүй, цуваа сарнина. Заагт нэг нь сарних гармоник цуваа, нөгөө нь абсолют нийлэгч <span class="math inline">\(\sum1/n^2\)</span> хоёулаа <span class="math inline">\(\alpha=1\)</span>-тэй.</p>
+<p><span class="math inline">\(\sum1/n\)</span> сарнидаг, <span class="math inline">\(\sum1/n^2\)</span> нийлдэг боловч хоёр цувааны хувьд дээрх <span class="math inline">\(\alpha=1\)</span>. Тиймээс шалгуурын зааг дээр шийдвэр гарахгүй.</p>
+<p><strong>Жишээ 27.</strong> <span class="math display">\[
+\sum_{n=1}^{\infty}(2+(-1)^n)^n x^n
+\]</span> цуваанд Кошийн шалгуурын утга <span class="math inline">\(3|x|\)</span>. Иймээс <span class="math inline">\(|x|&lt;1/3\)</span> үед абсолют нийлж, <span class="math inline">\(|x|&gt;1/3\)</span> үед сарнина. <span class="math inline">\(|x|=1/3\)</span> заагийн тохиолдолд тэгш <span class="math inline">\(n\)</span>-д ерөнхий гишүүний абсолют утга <span class="math inline">\(1\)</span> тул гишүүд тэг рүү тэмүүлэх зайлшгүй нөхцөл биелэхгүй, цуваа сарнина.</p>
+</section>
+<section id="d.-даламберын-харьцааны-шалгуур-ба-кошийн-конденсацийн-шалгуур" class="level4" data-number="5.1.4.4">
+<h4 data-number="5.1.4.4" class="anchored" data-anchor-id="d.-даламберын-харьцааны-шалгуур-ба-кошийн-конденсацийн-шалгуур"><span class="header-section-number">5.1.4.4</span> d.&nbsp;Даламберын харьцааны шалгуур ба Кошийн конденсацийн шалгуур</h4>
+<p><strong>Даламберын шалгуур.</strong> Хэрэв <span class="math display">\[
+\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=\alpha
+\]</span> оршин байвал <span class="math inline">\(\alpha&lt;1\)</span> үед <span class="math inline">\(\sum a_n\)</span> абсолют нийлнэ, <span class="math inline">\(\alpha&gt;1\)</span> үед сарнина. <span class="math inline">\(\alpha=1\)</span> үед энэ шалгуур шийдвэрлэхгүй. Баталгаа. <span class="math inline">\(\alpha&lt;1\)</span> бол <span class="math inline">\(\alpha&lt;q&lt;1\)</span> сонгоно. Хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(|a_{n+1}/a_n|&lt;q\)</span> тул эхний төгсгөлөг хэдэн гишүүнийг үл тооцоод <span class="math inline">\(|a_{n+1}|&lt;q|a_n|\)</span> гэж үзэж болно. Индукцээр <span class="math inline">\(|a_n|\le |a_1|q^{n-1}\)</span> маягийн геометр үнэлгээ гарч, харьцуулалтаар абсолют нийлэлт тогтоно. Харин <span class="math inline">\(\alpha&gt;1\)</span> бол хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(|a_{n+1}/a_n|&gt;1\)</span>; тэгэхээр абсолют утгууд өсөж, тэг рүү тэмүүлэхгүй. Иймд цуваа сарнина. <span class="math inline">\(\alpha=1\)</span> үед гармоник болон квадрат урвуугийн цуваа хоёр өөр хариу өгнө.</p>
+<p><strong>Жишээ 28.</strong> <span class="math inline">\(\sum x^n/n!\)</span> дурын бодит <span class="math inline">\(x\)</span>-д абсолют нийлнэ. <span class="math inline">\(x\ne0\)</span> үед дараалсан гишүүдийн абсолют утгын харьцаа <span class="math inline">\(|x|/(n+1)\to0\)</span>.</p>
+<p><strong>Кошийн конденсацийн шалгуур.</strong> Хэрэв <span class="math inline">\(a_1\ge a_2\ge\cdots\ge0\)</span> бол <span class="math display">\[
+\sum_{n=1}^{\infty}a_n
+\]</span> нийлнэ гэдэг нь <span class="math display">\[
+a_1+2a_2+4a_4+8a_8+\cdots=\sum_{k=0}^{\infty}2^ka_{2^k}
+\]</span> нийлнэ гэдэгтэй эквивалент. Баталгаа. <span class="math inline">\(k\)</span>-р хоёртын блокт монотон чанараар <span class="math display">\[
+2^ka_{2^{k+1}}\le a_{2^k+1}+\cdots+a_{2^{k+1}}\le2^ka_{2^k}.
+\]</span> Эдгээрийг давхарлан нэмбэл блокийн нийлбэрүүд болон конденсацлагдсан цувааны хэсэгчилсэн нийлбэрүүд нэг нь хязгаарлагдсан байхтай нөгөө нь хязгаарлагдсан байхыг дагуулна. Эерэг гишүүдтэй цуваанд хэсэгчилсэн нийлбэр хязгаарлагдах нь нийлэлттэй эквивалент тул шалгуур батлагдав.</p>
+<p>Үүнээс <span class="math inline">\(p&gt;1\)</span> үед <span class="math display">\[
+\sum_{n=1}^{\infty}\frac1{n^p}
+\]</span> нийлж, <span class="math inline">\(p\le1\)</span> үед сарнина. Эхийн энэ хэсэгт <span class="math inline">\(n^p\)</span>-г одоогоор зөвхөн рационал <span class="math inline">\(p\)</span>-д тодорхойлсон тул бодит зэрэгт зориулсан тодорхойлолт гарах хүртэл уг үр дүнг рационал <span class="math inline">\(p\)</span>-д ойлгоно. <span class="math inline">\(p&gt;0\)</span>-д конденсацлагдсан цуваа <span class="math inline">\(\sum 2^{k(1-p)}\)</span> болж, геометр цуваа <span class="math inline">\(1-p&lt;0\)</span>, өөрөөр хэлбэл <span class="math inline">\(p&gt;1\)</span> үед л нийлнэ. <span class="math inline">\(p\le0\)</span> бол анхны цувааны гишүүд тэг рүү ч тэмүүлэхгүй тул цуваа сарнина.</p>
+</section>
+<section id="e.-e-тоог-цуваагаар-илэрхийлэх-нь" class="level4" data-number="5.1.4.5">
+<h4 data-number="5.1.4.5" class="anchored" data-anchor-id="e.-e-тоог-цуваагаар-илэрхийлэх-нь"><span class="header-section-number">5.1.4.5</span> e. <span class="math inline">\(e\)</span> тоог цуваагаар илэрхийлэх нь</h4>
+<p>Биномын томьёогоор <span class="math display">\[
+\left(1+\frac1n\right)^n
+=1+1+\frac1{2!}\left(1-\frac1n\right)+\cdots+
+\frac1{k!}\left(1-\frac1n\right)\left(1-\frac2n\right)\cdots\left(1-\frac{k-1}{n}\right)+\cdots.
+\]</span> Тогтмол <span class="math inline">\(k\)</span>-д <span class="math inline">\(n\to\infty\)</span> үед төгсгөлийн хэсэг <span class="math inline">\(1/k!\)</span>-д дөхнө. Тиймээс <span class="math inline">\(s_k=1+1/1!+\cdots+1/k!\le e\)</span>, харин биномын задаргаанаас <span class="math inline">\((1+1/n)^n&lt;s_n\)</span> байна. Эдгээр үнэлгээгээр <span class="math inline">\(s_n\to e\)</span>, өөрөөр хэлбэл <span class="math display">\[
+e=1+\frac1{1!}+\frac1{2!}+\cdots+\frac1{n!}+\cdots.
+\]</span> Энэ нь <span class="math inline">\(e\)</span>-г тооцоолоход тохиромжтой цуваа. Үлдэгдэл нь <span class="math display">\[
+0&lt;e-s_n=\frac1{(n+1)!}+\frac1{(n+2)!}+\cdots&lt;\frac1{n\,n!}.
+\]</span> Иймээс жишээ нь <span class="math inline">\(s_6\)</span>-аар ойролцоолбол абсолют алдаа <span class="math inline">\(10^{-3}\)</span>-аас бага.</p>
+<p>Үүнээс <span class="math inline">\(e=2.7182818284590\ldots\)</span> гэсэн аравтын эхний цифрүүд болон иррациональ чанарыг гаргана. Хэрэв <span class="math inline">\(e=p/q\)</span> рационал байсан бол <span class="math inline">\(q!e\)</span> бүхэл тоо байх ёстой. Харин дээрх үлдэгдлийн дүрслэлээр <span class="math inline">\(q!e\)</span> нь бүхэл тоо дээр <span class="math inline">\(0&lt;\theta_q/q&lt;1\)</span>-ийг нэмсэн хэлбэртэй болох тул бүхэл байж чадахгүй. Иймээс <span class="math inline">\(e\)</span> иррационал. Цаашлаад трансцендент болохыг ч мэддэг.</p>
+</section>
+</section>
+<section id="ийн-дасгал" class="level3" data-number="5.1.5">
+<h3 data-number="5.1.5" class="anchored" data-anchor-id="ийн-дасгал"><span class="header-section-number">5.1.5</span> §1-ийн дасгал</h3>
+<ol type="1">
+<li><span class="math inline">\(q\ge2\)</span> бүхэл суурьтай дурын тооллын системд <span class="math inline">\(x\in\mathbb{R}\)</span> рационал байх нь түүний бичлэг үетэй байхтай эквивалент болохыг харуул.</li>
+<li>Бөмбөг <span class="math inline">\(h\)</span> өндрөөс унахдаа өмнөх өндрийн <span class="math inline">\(q\)</span> (<span class="math inline">\(0&lt;q&lt;1\)</span>) дахин өндөрт ойдог байг. Бөмбөг зогсох хүртэлх нийт хугацаа болон туулсан замыг ол.</li>
+<li>Тойрог дээр тогтсон цэгээс бүхэл <span class="math inline">\(n\)</span> радианаар эргүүлж гаргасан цэгүүдийн хязгаарын цэгүүдийг тодорхойл.</li>
+<li><span class="math inline">\(q_1,\ldots,q_n\in\mathbb{N}\)</span> байг. <span class="math inline">\(n&gt;1\)</span> үед <span class="math inline">\(q_n\ne1\)</span> гэж тохиръё. Төгсгөлөг үргэлжилсэн бутархай <span class="math display">\[
+q_1+\frac1{q_2+\dfrac1{q_3+\cdots+\dfrac1{q_n}}}
+\]</span> болон төгсгөлгүй ийм хэлбэрийг авч үзье. Төгсгөлгүй үргэлжилсэн бутархайн утгыг тохирох бутархайн дарааллын хязгаараар тодорхойлно. (a) Рационал <span class="math inline">\(m/n\)</span>-ийг Евклидийн алгоритмаар цорын ганц төгсгөлөг үргэлжилсэн бутархай болгон задалж болохыг; (b) тохирох бутархайнууд <span class="math inline">\(R_1&lt;R_3&lt;\cdots&lt;R_{2k-1}&lt;m/n&lt;R_{2k}&lt;\cdots&lt;R_2\)</span> дарааллаар <span class="math inline">\(m/n\)</span>-ийг хавчиж байгааг; (c) хүртвэр, хуваарийн <span class="math inline">\(P_k=q_kP_{k-1}+P_{k-2}\)</span>, <span class="math inline">\(Q_k=q_kQ_{k-1}+Q_{k-2}\)</span> рекуррент томьёо, <span class="math inline">\(P_1=q_1\)</span>, <span class="math inline">\(P_2=q_1q_2+1\)</span>, <span class="math inline">\(Q_1=1\)</span>, <span class="math inline">\(Q_2=q_2\)</span> эхлэх утгыг; (d) <span class="math inline">\(R_k-R_{k-1}=(-1)^k/(Q_kQ_{k-1})\)</span> хөрш хоёр тохирох бутархайн ялгаврын томьёог; (e) төгсгөлгүй үргэлжилсэн бутархай утгатайг; (f) тэр утга иррационал болохыг харуул. (g) <span class="math inline">\(\frac{1+\sqrt5}{2}=1+\frac1{1+\frac1{1+\cdots}}\)</span> болохыг; (h) эндэх тохирох бутархайн хуваариуд болох <span class="math inline">\(u_1=u_2=1\)</span>, <span class="math inline">\(u_n=u_{n-1}+u_{n-2}\)</span> рекуррентээр тодорхойлогдох Фибоначчийн тоонууд <span class="math inline">\(u_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right]\)</span> томьёогоор өгөгдөхийг; (Эхийн (c)-д <span class="math inline">\(P_2=q_1q_2\)</span> гэж хэвлэсэн нь <span class="math inline">\(R_2=q_1+1/q_2\)</span>-той зөрнө; зөв эхлэх утга <span class="math inline">\(P_2=q_1q_2+1\)</span> тул математик зөрүүг ил тод засав.) (i) <span class="math inline">\(R_n=P_n/Q_n\)</span> тохирох бутархайн хувьд <span class="math inline">\(\left|\frac{1+\sqrt5}{2}-\frac{P_n}{Q_n}\right|&gt;\frac1{\sqrt5\,Q_n^2}\)</span> алдааны үнэлгээг гаргаж, II бүлгийн §2-ын 11-р дасгалтай харьцуул.</li>
+<li><ol type="a">
+<li><span class="math inline">\(n\ge2\)</span> үед факториалын нийлбэрийн дараах тэнцэтгэлийг батал: <span class="math display">\[
+1+\frac1{1!}+\cdots+\frac1{n!}+\frac1{n\,n!}=3-\frac1{1\cdot2\cdot2!}-\cdots-\frac1{(n-1)n\,n!}.
+\]</span></li>
+</ol></li>
+</ol>
+<ol start="2" type="a">
+<li>Үүнээс <span class="math inline">\(e=3-\sum_{n=0}^{\infty}\frac1{(n+1)(n+2)(n+2)!}\)</span> болохыг; (c) <span class="math inline">\(e\)</span>-г ойролцоолоход аль томьёо илүү үр ашигтайг алдааг нь үнэлж тогтоо.</li>
+</ol>
+<ol start="6" type="1">
+<li><span class="math inline">\(a,b&gt;0\)</span>, <span class="math inline">\(p\ne0\)</span> үед <span class="math display">\[
+S_p(a,b)=\left(\frac{a^p+b^p}{2}\right)^{1/p}
+\]</span> хэмжигдэхүүнийг <span class="math inline">\(p\)</span> эрэмбийн дундаж гэнэ. <span class="math inline">\(p=1\)</span>-д арифметик, <span class="math inline">\(p=2\)</span>-т квадрат дундаж, <span class="math inline">\(p=-1\)</span>-д гармоник дундаж гарна. (a) <span class="math inline">\(S_p(a,b)\)</span> нь <span class="math inline">\(a,b\)</span>-ийн хооронд оршихыг; (b) <span class="math inline">\(S_n(a,b)\)</span> болон <span class="math inline">\(S_{-n}(a,b)\)</span> дарааллын хязгаарыг ол.</li>
+<li><span class="math inline">\(a&gt;0\)</span> үед <span class="math inline">\(x_{n+1}=\frac12(x_n+a/x_n)\)</span> дараалал дурын <span class="math inline">\(x_1&gt;0\)</span>-оос эхлээд <span class="math inline">\(\sqrt a\)</span>-д нийлдгийг харуул. <span class="math inline">\(|x_n-\sqrt a|\)</span> алдааны хурдыг үнэл.</li>
+<li><span class="math inline">\(S_k(n)=1^k+\cdots+n^k\)</span>-г авч үзье. (a) <span class="math inline">\(S_0(n)=n\)</span>, <span class="math inline">\(S_1(n)=n(n+1)/2\)</span>, <span class="math inline">\(S_2(n)=n(n+1)(2n+1)/6\)</span>, <span class="math inline">\(S_3(n)=n^2(n+1)^2/4\)</span> болохыг баталж, ерөнхийдөө <span class="math inline">\(S_k(n)\)</span> нь <span class="math inline">\(k+1\)</span> зэрэгтэй <span class="math inline">\(n\)</span>-ийн олон гишүүнт болохыг харуул. (b) <span class="math inline">\(\lim_{n\to\infty}S_k(n)/n^{k+1}=1/(k+1)\)</span> болохыг харуул.</li>
+</ol>
+</section>
+</section>
+<section id="функцийн-хязгаар" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="функцийн-хязгаар"><span class="header-section-number">5.2</span> §2. Функцийн хязгаар</h2>
+<section id="тодорхойлолт-ба-жишээ-1" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="тодорхойлолт-ба-жишээ-1"><span class="header-section-number">5.2.1</span> 1. Тодорхойлолт ба жишээ</h3>
+<p><span class="math inline">\(E\subset\mathbb{R}\)</span>, <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f:E\to\mathbb{R}\)</span> функц байг. <span class="math inline">\(x\in E\)</span> цэг <span class="math inline">\(a\)</span>-д ойртоход <span class="math inline">\(f(x)\)</span> утгууд <span class="math inline">\(A\)</span> тоонд ойртох үзэгдлийг <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(x\to a\)</span> үеийн хязгаар гэнэ. Дараагийн хэсэгт энэ санааг орчны болон <span class="math inline">\(\varepsilon\)</span>-ийн хэлээр нарийн тодорхойлно.</p>
+<p><strong>Тодорхойлолт 1 (функцийн хязгаар).</strong> <span class="math inline">\(E\subset\mathbb{R}\)</span>, <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f:E\to\mathbb{R}\)</span> байг. <span class="math inline">\(A\)</span> тоо <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(x\to a\)</span> үеийн хязгаар гэдэг нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(\delta&gt;0\)</span> олдож, <span class="math display">\[
+x\in E,\quad 0&lt;|x-a|&lt;\delta\quad\Longrightarrow\quad |f(x)-A|&lt;\varepsilon
+\]</span> байхыг хэлнэ. Үүнийг <span class="math display">\[
+\lim_{E\ni x\to a}f(x)=A
+\]</span> гэж бичнэ. <span class="math inline">\(\delta\)</span>-г <span class="math inline">\(\varepsilon\)</span>-ээс хамааруулан сонгодог. Энэ тодорхойлолтод <span class="math inline">\(x\ne a\)</span> гэж заасан тул <span class="math inline">\(f(a)\)</span> тодорхой байх албагүй, тодорхой байсан ч утга нь хязгаарт нөлөөлөхгүй.</p>
+<p><strong>Тодорхойлолт 2.</strong> <span class="math inline">\(a\)</span> цэгийн өөрийг нь хассан орчныг цоолсон орчин гэнэ. <span class="math inline">\(U(a)\)</span>-г <span class="math inline">\(a\)</span>-ийн орчин гэвэл <span class="math inline">\(\mathring U(a)=U(a)\setminus\{a\}\)</span> нь цоолсон орчин.</p>
+<p><strong>Тодорхойлолт 3.</strong> <span class="math inline">\(E\)</span> олонлог доторх <span class="math inline">\(a\)</span>-ийн орчин, цоолсон орчин гэж харгалзан <span class="math inline">\(U_E(a)=E\cap U(a)\)</span>, <span class="math inline">\(\mathring U_E(a)=E\cap\mathring U(a)\)</span>-г нэрлэнэ. <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг бол дурын <span class="math inline">\(U(a)\)</span>-д <span class="math inline">\(\mathring U_E(a)\ne\varnothing\)</span>.</p>
+<p>Иймээс функцийн хязгаарын тодорхойлолтыг орчны хэлээр: <span class="math inline">\(A\)</span>-ийн дурын орчин <span class="math inline">\(V(A)\)</span>-д дүрс нь бүхлээрээ багтах <span class="math inline">\(a\)</span>-ийн цоолсон орчин <span class="math inline">\(\mathring U_E(a)\)</span> олдоно гэж бичиж болно. Өөрөөр хэлбэл <span class="math inline">\(f(\mathring U_E(a))\subset V(A)\)</span>. Тоон үнэлгээнд эхний <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> хэлбэр, харин ерөнхий орчны ойлголтод энэ хэлбэр тохиромжтой.</p>
+<p><strong>Жишээ 1.</strong> <span class="math inline">\(f(x)=x\sin(1/x)\)</span>, <span class="math inline">\(E=\mathbb{R}\setminus\{0\}\)</span> байг. <span class="math inline">\(|x\sin(1/x)|\le|x|\)</span> тул <span class="math inline">\(\lim_{x\to0}x\sin(1/x)=0\)</span>.</p>
+<p><strong>Жишээ 2.</strong> <span class="math display">\[
+\operatorname{sgn}x=\begin{cases}1,&amp;x&gt;0,\\0,&amp;x=0,\\-1,&amp;x&lt;0\end{cases}
+\]</span> функцийн <span class="math inline">\(x\to0\)</span> үеийн хоёр талын хязгаар байхгүй. Ямар ч цоолсон орчинд эерэг ба сөрөг <span class="math inline">\(x\)</span> хоёулаа байгаа бөгөөд функцийн утгууд нь <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span>; эдгээрийг нэг жижиг орчинд хамтад нь багтаах боломжгүй.</p>
+<p>Функцийн хязгаарыг дарааллын хязгаараар шалгаж болно.</p>
+<p><strong>Теорем 1 (Гейне).</strong> <span class="math inline">\(\lim_{E\ni x\to a}f(x)=A\)</span> гэдэг нь <span class="math inline">\(E\setminus\{a\}\)</span>-ийн дурын <span class="math inline">\(x_n\to a\)</span> дараалалд <span class="math inline">\(f(x_n)\to A\)</span> байхтай эквивалент.</p>
+<p>Баталгаа. Функцийн хязгаар оршдог гэж үзье. <span class="math inline">\(A\)</span>-ийн дурын орчин <span class="math inline">\(V(A)\)</span>-д дүрс нь багтах цоолсон орчин <span class="math inline">\(\mathring U_E(a)\)</span> олдоно. <span class="math inline">\(x_n\to a\)</span> тул хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(x_n\in\mathring U_E(a)\)</span>, иймээс <span class="math inline">\(f(x_n)\in V(A)\)</span>. Тэгэхээр <span class="math inline">\(f(x_n)\to A\)</span>.</p>
+<p>Эсрэгээр, бүх <span class="math inline">\(x_n\in E\setminus\{a\}\)</span>, <span class="math inline">\(x_n\to a\)</span> дараалалд <span class="math inline">\(f(x_n)\to A\)</span> гэж үзье. Функцийн хязгаар <span class="math inline">\(A\)</span> биш бол <span class="math inline">\(A\)</span>-ийн нэг <span class="math inline">\(\varepsilon\)</span>-орчин олдож, дурын <span class="math inline">\(n\)</span>-д <span class="math inline">\(|x_n-a|&lt;1/n\)</span>, <span class="math inline">\(x_n\in E\setminus\{a\}\)</span> боловч <span class="math inline">\(|f(x_n)-A|\ge\varepsilon\)</span> байх цэг сонгож болно. Тэгвэл <span class="math inline">\(x_n\to a\)</span>, харин <span class="math inline">\(f(x_n)\)</span> нь <span class="math inline">\(A\)</span>-д нийлэхгүй — зөрчил. Баталгаа дуусав.</p>
+<p>Энэ шалгуурыг Кошийн орчны тодорхойлолт ба Гейне дарааллын тодорхойлолтын эквивалент гэж нэрлэдэг. Э. Гейне (1821–1881) нь Германы математикч байв.</p>
+<p><strong>Жишээ 3.</strong> <span class="math inline">\(x\ne0\)</span> үед <span class="math inline">\(|\operatorname{sgn}x|=1\)</span> тул <span class="math inline">\(\lim_{x\to0}|\operatorname{sgn}x|=1\)</span>, хэдийгээр <span class="math inline">\(|\operatorname{sgn}0|=0\)</span>. Энэ нь цэг дээрх утгыг тухайн цэг рүү дөхөх үеийн хязгаартай андуурч болохгүйг харуулна.</p>
+<p>Функцийг <span class="math inline">\(x&lt;0\)</span> болон <span class="math inline">\(x&gt;0\)</span> мужуудад тус тус хязгаарлавал <span class="math inline">\(\operatorname{sgn}x\)</span>-ийн нэг талын хязгаарууд <span class="math inline">\(-1\)</span>, <span class="math inline">\(1\)</span> гарна. Мөн <span class="math inline">\(\sin(1/x)\)</span> функцийн тодорхой сонгосон дарааллуудын дагуу <span class="math inline">\(x\to0\)</span> үед утгууд нь <span class="math inline">\(-1\)</span> болон <span class="math inline">\(1\)</span>-д тус тус очдог; иймээс нийт хязгаар оршихгүй.</p>
+<p>Энд нэг чиглэлд хандах мужийг өөрчилснөөр хязгаар өөрчлөгдөж болдгийг анхааръя. <span class="math inline">\(E_- =(-\infty,0)\)</span>, <span class="math inline">\(E_+=(0,\infty)\)</span> гэж авбал <span class="math display">\[
+\lim_{E_-\ni x\to0}\operatorname{sgn}x=-1,\qquad
+\lim_{E_+\ni x\to0}\operatorname{sgn}x=1.
+\]</span> Үүнтэй адил <span class="math inline">\(n\ge1\)</span> үед <span class="math display">\[
+E^{\sin}_+=\left\{\frac1{\pi/2+2\pi n}:n\in\mathbb N\right\},\qquad
+E^{\sin}_-=\left\{\frac1{-\pi/2+2\pi n}:n\in\mathbb N\right\}
+\]</span> гэж авъя. Эдгээр олонлогийн цэгүүд тэг рүү дөхөхөд синусын утга харгалзан <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span> байдаг тул <span class="math display">\[
+\lim_{E^{\sin}_+\ni x\to0}\sin(1/x)=1,\qquad
+\lim_{E^{\sin}_-\ni x\to0}\sin(1/x)=-1.
+\]</span> Тиймээс бүх бодит цоолсон орчноор хандахад нийт хязгаар оршихгүй.</p>
+<p>Гейне теоремоос функцийн хязгаар цорын ганц байх, нийлбэр ба үржвэрийн хязгаарын дүрэм зэрэг өмнөх дарааллын шинжүүд шууд шилжинэ.</p>
+</section>
+<section id="функцийн-хязгаарын-шинжүүд" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="функцийн-хязгаарын-шинжүүд"><span class="header-section-number">5.2.2</span> 2. Функцийн хязгаарын шинжүүд</h3>
+<p>Хэрэв <span class="math inline">\(f\)</span> бүхэл цоолсон орчинд тодорхойлогдсон бол <span class="math inline">\(E=\mathbb R\)</span>-ийг бичихгүйгээр <span class="math inline">\(x\to a\)</span> гэж товчилж болно. Энэ хэсгийн шинжүүдэд <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг байх хоёр нөхцөл ашиглагдана: дурын цоолсон орчин <span class="math inline">\(\mathring U_E(a)\)</span> хоосон биш; мөн дурын хоёр цоолсон орчны огтлолцолд <span class="math inline">\(a\)</span>-ийн цоолсон орчин багтана. Эдгээр нь хязгаарын оршин байх, цорын ганц чанар зэрэг баталгаанд хэрэглэгдэнэ.</p>
+<p>Функц <span class="math inline">\(f:E\to\mathbb{R}\)</span> нь <span class="math inline">\(E\)</span>-ийн <span class="math inline">\(a\)</span> цэгийн цоолсон орчинд тогтмол байвал <span class="math inline">\(x\to a\)</span> үед эцсийн мөчөөс тогтмол гэнэ. Хэрэв тэр цоолсон орчинд <span class="math inline">\(|f(x)|&lt;C\)</span>, эсвэл <span class="math inline">\(f(x)&lt;C\)</span>, эсвэл <span class="math inline">\(C&lt;f(x)\)</span> байх <span class="math inline">\(C\)</span> олдвол харгалзан эцсийн мөчөөс хязгаарлагдсан, дээрээс хязгаарлагдсан, доороос хязгаарлагдсан гэнэ.</p>
+<p>Энд <span class="math inline">\(E\)</span> дээрээ хязгаарлагдсан гэдэг нь нэг <span class="math inline">\(C\)</span> олдож бүх <span class="math inline">\(x\in E\)</span>-д <span class="math inline">\(|f(x)|&lt;C\)</span> байхыг; дээрээс, доороос хязгаарлагдсанг мөн адил бүх <span class="math inline">\(E\)</span> дээр ойлгоно. Эдгээр хязгаарлалт зөвхөн нэг цоолсон орчинд биелэхэд эцсийн мөчөөс хязгаарлагдсан гэнэ. Функц бүхэл <span class="math inline">\(E\)</span> дээрээ хязгааргүй байсан ч тухайн цэг орчимдоо эцсийн мөчөөс хязгаарлагдсан байж болно. Жишээлбэл, <span class="math inline">\(x\ne0\)</span> үед <span class="math display">\[
+f(x)=\sin\frac1x+x\cos\frac1x
+\]</span> нь <span class="math inline">\(x\to0\)</span> үед хязгаарлагдсан боловч <span class="math inline">\(\mathbb{R}\setminus\{0\}\)</span> дээр хязгааргүй. Мөн <span class="math inline">\(f(x)=x\)</span> бүх бодит шулуун дээр хязгааргүй ч <span class="math inline">\(x\to0\)</span> үед эцсийн мөчөөс хязгаарлагдсан.</p>
+<p><strong>Теорем 2.</strong> (a) <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span>-д дөхөхөд эцсийн мөчөөс тогтмол <span class="math inline">\(A\)</span> байвал <span class="math inline">\(\lim_{E\ni x\to a}f(x)=A\)</span>. (b) Төгсгөлөг хязгаартай функц эцсийн мөчөөс хязгаарлагдсан байна. (c) Функцийн хязгаар цорын ганц.</p>
+<p>(a), (b) нь тодорхойлолтоос шууд гарна. (c)-ийн баталгаа. <span class="math inline">\(A_1\ne A_2\)</span> хоёр өөр хязгаар байг. Огтлолцохгүй <span class="math inline">\(V(A_1)\)</span>, <span class="math inline">\(V(A_2)\)</span> орчнууд сонгоно. Хязгаарын тодорхойлолтоор <span class="math inline">\(f\)</span>-ийн дүрс харгалзан эдгээр орчинд багтах хоёр цоолсон орчин олдоно. Тэдгээрийн огтлолцолд дахин цоолсон орчин багтах бөгөөд энэ нь хоосон биш. Тэндээс авсан <span class="math inline">\(x\)</span>-ийн <span class="math inline">\(f(x)\)</span> хоёр үл огтлолцох орчинд зэрэг багтах шаардлага гарна — зөрчил.</p>
+<p>Ижил мужтай <span class="math inline">\(f,g:E\to\mathbb{R}\)</span> функцүүдийн нийлбэр, үржвэрийг <span class="math inline">\((f+g)(x)=f(x)+g(x)\)</span>, <span class="math inline">\((fg)(x)=f(x)g(x)\)</span> гэж тодорхойлно. Хэрэв <span class="math inline">\(g(x)\ne0\)</span> бол хуваарийг <span class="math inline">\((f/g)(x)=f(x)/g(x)\)</span> гэж авна. Хэрэв <span class="math inline">\(f(x)\to A\)</span>, <span class="math inline">\(g(x)\to B\)</span> бол <span class="math display">\[
+(f+g)(x)\to A+B,\qquad (fg)(x)\to AB.
+\]</span> Мөн <span class="math inline">\(B\ne0\)</span>, <span class="math inline">\(g(x)\ne0\)</span> үед <span class="math display">\[
+\frac{f(x)}{g(x)}\to\frac AB.
+\]</span> Эдгээр нь Гейне теорем болон дарааллын арифметик хязгаарын дүрмээс дагана.</p>
+<p><span class="math inline">\(\lim_{E\ni x\to a}f(x)=0\)</span> бол <span class="math inline">\(f\)</span>-г <span class="math inline">\(a\)</span> руу дөхөхөд хязгааргүй бага функц гэнэ. Хэрэв <span class="math inline">\(\alpha,\beta\)</span> хоёулаа хязгааргүй бага бол тэдгээрийн нийлбэр мөн хязгааргүй бага. Учир нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(|\alpha(x)|&lt;\varepsilon/2\)</span>, <span class="math inline">\(|\beta(x)|&lt;\varepsilon/2\)</span> болох цоолсон орчнуудыг огтолж авбал <span class="math inline">\(|\alpha(x)+\beta(x)|&lt;\varepsilon\)</span>.</p>
+<p>Хязгааргүй бага функц эцсийн мөчөөс хязгаарлагдсан функцээр үржүүлэхэд мөн хязгааргүй бага болно. Үнэхээр <span class="math inline">\(|\beta(x)|&lt;M\)</span> байх цоолсон орчин олдож, өгсөн <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(|\alpha(x)|&lt;\varepsilon/M\)</span> гэж хангалттай ойр орчинд шаардахад <span class="math inline">\(|\alpha(x)\beta(x)|&lt;\varepsilon\)</span>. Хязгаартай функц эцсийн мөчөөс хязгаарлагдсан тул хоёр хязгааргүй бага функцийн үржвэр ч энэ үр дүнгийн тусгай тохиолдол.</p>
+<p>Үүнээс хэрэгтэй дүрслэл гарна: <span class="math display">\[
+f(x)\to A\quad\Longleftrightarrow\quad f(x)=A+\alpha(x),\qquad\alpha(x)\to0.
+\]</span> Үнэхээр <span class="math inline">\(\alpha=f-A\)</span> гэж авахад баруун, зүүн нөхцөл ижил утгатай.</p>
+<p><strong>Теорем 2-ын арифметик дүрмүүдийн баталгаа.</strong> <span class="math inline">\(f(x)\to A\)</span>, <span class="math inline">\(g(x)\to B\)</span> гэвэл <span class="math inline">\(f=A+\alpha\)</span>, <span class="math inline">\(g=B+\beta\)</span>, энд <span class="math inline">\(\alpha,\beta\to0\)</span>. Тэгвэл <span class="math display">\[
+f+g=(A+B)+(\alpha+\beta),\qquad
+fg=AB+(A\beta+B\alpha+\alpha\beta),
+\]</span> хаалт доторх нэмэгдэхүүнүүд хязгааргүй бага тул нийлбэр, үржвэрийн хязгаарын дүрэм гарна. Хуваалтын үед <span class="math inline">\(B\ne0\)</span> бол хангалттай ойр орчинд <span class="math inline">\(|\beta(x)|&lt;|B|/2\)</span>, улмаар <span class="math inline">\(|g(x)|=|B+\beta(x)|&gt;|B|/2\)</span>. Тэгэхээр <span class="math inline">\(1/g\)</span> эцсийн мөчөөс хязгаарлагдсан бөгөөд <span class="math display">\[
+\frac{f(x)}{g(x)}-\frac AB
+=\frac{B\alpha(x)-A\beta(x)}{B(B+\beta(x))}\to0.
+\]</span> Иймээс хуваалтын дүрэм мөн биелнэ. Энэ задлалын санааг Францын математикч, механикч Лазар Карно (1753–1823) тооцоололд хэрэглэхэд хялбар, үзэл санааны хувьд чухал гэж онцолж байжээ.</p>
+<section id="a.-хязгаар-ба-арифметик-үйлдлүүд" class="level4" data-number="5.2.2.1">
+<h4 data-number="5.2.2.1" class="anchored" data-anchor-id="a.-хязгаар-ба-арифметик-үйлдлүүд"><span class="header-section-number">5.2.2.1</span> a. Хязгаар ба арифметик үйлдлүүд</h4>
+<p>Эцсийн мөчөөс тогтмол <span class="math inline">\(A\)</span> утгатай функцийн хязгаар <span class="math inline">\(A\)</span>. Харин хязгаар оршиж, төгсгөлөг байвал функц тухайн цэг рүү дөхөхөд эцсийн мөчөөс хязгаарлагдсан байна. Эдгээр нь хязгаарын тодорхойлолтоос шууд гарна.</p>
+<p>Хязгааргүй бага функцүүдийн шинжээс арифметикийн дүрмүүдийг ил тод гаргаж болно. Хэрэв <span class="math inline">\(f(x)=A+\alpha(x)\)</span>, <span class="math inline">\(g(x)=B+\beta(x)\)</span> бөгөөд <span class="math inline">\(\alpha,\beta\to0\)</span> бол <span class="math display">\[
+f+g=(A+B)+(\alpha+\beta),\qquad
+fg=AB+(A\beta+B\alpha+\alpha\beta).
+\]</span> Хуваарийн хувьд <span class="math inline">\(B\ne0\)</span> бол <span class="math inline">\(g(x)=B+\beta(x)\)</span> нь хангалттай ойр орчинд тэгээс зайтай, <span class="math inline">\(1/g\)</span> хязгаарлагдсан байна. Иймээс <span class="math display">\[
+\lim_{x\to a}\frac{f(x)}{g(x)}=\frac AB.
+\]</span> Эдгээр томьёонд <span class="math inline">\(x\in E\)</span> гэж ойлгоно.</p>
+</section>
+<section id="b.-хязгаар-ба-тэнцэтгэл-биш" class="level4" data-number="5.2.2.2">
+<h4 data-number="5.2.2.2" class="anchored" data-anchor-id="b.-хязгаар-ба-тэнцэтгэл-биш"><span class="header-section-number">5.2.2.2</span> b. Хязгаар ба тэнцэтгэл биш</h4>
+<p><strong>Теорем 3.</strong> Хэрэв <span class="math inline">\(f(x)\to A\)</span>, <span class="math inline">\(g(x)\to B\)</span> бөгөөд <span class="math inline">\(A&lt;B\)</span> бол <span class="math inline">\(a\)</span>-ийн хангалттай жижиг цоолсон орчинд <span class="math inline">\(f(x)&lt;g(x)\)</span>. Хэрэв <span class="math inline">\(f(x)\le g(x)\le h(x)\)</span> бөгөөд <span class="math inline">\(f(x),h(x)\to C\)</span> бол <span class="math inline">\(g(x)\to C\)</span>.</p>
+<p>Баталгаа. (a)-д <span class="math inline">\(A&lt;C&lt;B\)</span> гэж сонгоно. Хязгаарын тодорхойлолтоор хангалттай ойр цоолсон орчинд <span class="math inline">\(|f(x)-A|&lt;C-A\)</span>, <span class="math inline">\(|g(x)-B|&lt;B-C\)</span> болно. Иймд <span class="math inline">\(f(x)&lt;C&lt;g(x)\)</span>. (b)-д дурын <span class="math inline">\(\varepsilon&gt;0\)</span> авч, ойр орчинд <span class="math inline">\(C-\varepsilon&lt;f(x)\)</span> ба <span class="math inline">\(h(x)&lt;C+\varepsilon\)</span> болгоно. Тэгвэл <span class="math inline">\(C-\varepsilon&lt;f(x)\le g(x)\le h(x)&lt;C+\varepsilon\)</span>, иймээс <span class="math inline">\(|g(x)-C|&lt;\varepsilon\)</span>. Баталгаа дуусав.</p>
+<p><strong>Үр дагавар.</strong> Хэрэв <span class="math inline">\(f(x)\to A\)</span>, <span class="math inline">\(g(x)\to B\)</span> бөгөөд хангалттай ойр цоолсон орчинд (a) <span class="math inline">\(f(x)&gt;g(x)\)</span>, (b) <span class="math inline">\(f(x)\ge g(x)\)</span> бол аль алинд нь <span class="math inline">\(A\ge B\)</span>. Үүнийг (a)-д <span class="math inline">\(A&lt;B\)</span> байж болохгүй гэсэн Теорем 3(a)-аас гаргана. (c) <span class="math inline">\(f(x)&gt;B\)</span>, эсвэл (d) <span class="math inline">\(f(x)\ge B\)</span> бол <span class="math inline">\(g(x)\equiv B\)</span> гэж авч эхний хоёр үр дүнг хэрэглэснээр мөн <span class="math inline">\(A\ge B\)</span> болно.</p>
+</section>
+<section id="c.-хоёр-чухал-хязгаар" class="level4" data-number="5.2.2.3">
+<h4 data-number="5.2.2.3" class="anchored" data-anchor-id="c.-хоёр-чухал-хязгаар"><span class="header-section-number">5.2.2.3</span> c.&nbsp;Хоёр чухал хязгаар</h4>
+<p><strong>Жишээ 9.</strong> <span class="math inline">\(0&lt;|x|&lt;\pi/2\)</span> үед <span class="math display">\[
+\cos^2x&lt;\frac{\sin x}{x}&lt;1.
+\]</span> Үүнийг геометрээр харуулъя. Тэгш функцүүд тул <span class="math inline">\(0&lt;x&lt;\pi/2\)</span> гэж үзэхэд хангалттай. Нэгж тойргийн төвийн өнцөг <span class="math inline">\(x\)</span>-тэй секторын талбай <span class="math inline">\(x/2\)</span>, түүнд багтах гурвалжны талбай <span class="math inline">\(\sin x/2\)</span>, нөгөө талаас секторын дотор орших туслах секторын талбай <span class="math inline">\(x\cos^2x/2\)</span>. Эдгээрийн дараалал <span class="math display">\[
+\frac{x\cos^2x}{2}&lt;\frac{\sin x}{2}&lt;\frac{x}{2}
+\]</span> тул <span class="math inline">\(x\)</span>-ээр хувааж хүссэн хавчилтыг авна.</p>
+<p>Үүнээс <span class="math inline">\(|\sin x|&lt;|x|\)</span> нь <span class="math inline">\(0&lt;|x|&lt;\pi/2\)</span> үед гарна. Харин <span class="math inline">\(|x|\ge\pi/2\)</span> бол <span class="math inline">\(|\sin x|\le1&lt;|x|\)</span>; тэгэхээр <span class="math inline">\(|\sin x|\le|x|\)</span> бүх бодит <span class="math inline">\(x\)</span>-д. Хавчлах теоремоор <span class="math inline">\(\sin x\to0\)</span> үед <span class="math inline">\(x\to0\)</span>. Эцэст нь эхний тэнцэтгэл бишийг <span class="math display">\[
+\cos^2x&lt;\frac{\sin x}{x}&lt;1
+\]</span> гэж хавчуулан, хоёр захын функц <span class="math inline">\(x\to0\)</span> үед <span class="math inline">\(1\)</span>-д тэмүүлдгийг ашиглавал <span class="math display">\[
+\lim_{x\to0}\frac{\sin x}{x}=1.
+\]</span></p>
+</section>
+<section id="d.-экспоненциал-логарифм-зэргийн-функцийг-хязгаараар-байгуулах-нь" class="level4" data-number="5.2.2.4">
+<h4 data-number="5.2.2.4" class="anchored" data-anchor-id="d.-экспоненциал-логарифм-зэргийн-функцийг-хязгаараар-байгуулах-нь"><span class="header-section-number">5.2.2.4</span> d.&nbsp;Экспоненциал, логарифм, зэргийн функцийг хязгаараар байгуулах нь</h4>
+<p>Хязгаарын онол ашиглан сургуулийн экспоненциал, логарифм, зэргийн функцийн тодорхойлолтыг бодит зэрэгт өргөтгөж болно. Эхлээд <span class="math inline">\(a&gt;1\)</span> гэж авъя.</p>
+<p><strong>Бүхэл ба рационал зэрэг.</strong> Натурал <span class="math inline">\(n\)</span>-д <span class="math inline">\(a^1=a\)</span>, <span class="math inline">\(a^{n+1}=a^na\)</span> гэж индукцээр тодорхойлно. Ингэвэл <span class="math inline">\(m&gt;n\)</span> үед <span class="math inline">\(a^m/a^n=a^{m-n}\)</span>. Үүнээс <span class="math inline">\(a^0=1\)</span>, <span class="math inline">\(a^{-n}=1/a^n\)</span> гэж тогтоож, бүхэл <span class="math inline">\(m,n\)</span>-д <span class="math inline">\(a^ma^n=a^{m+n}\)</span> болно.</p>
+<p><span class="math inline">\(a&gt;0\)</span> ба <span class="math inline">\(n\in\mathbb N\)</span> үед <span class="math inline">\(a\)</span>-гийн цорын ганц эерэг <span class="math inline">\(n\)</span>-р язгуурыг <span class="math inline">\(a^{1/n}\)</span> гэж тэмдэглээд, <span class="math inline">\(m\in\mathbb Z\)</span>-д <span class="math inline">\(a^{m/n}:=(a^{1/n})^m\)</span> гэж авъя. Энэ нь бутархайн бичлэгээс хамаарахгүй. Үнэхээр <span class="math inline">\(m/n=p/q\)</span> бол эерэг <span class="math inline">\(a^{m/n}=(a^{1/n})^m\)</span>, <span class="math inline">\(a^{p/q}=(a^{1/q})^p\)</span> хоёрын <span class="math inline">\(nq\)</span>-р зэрэгтүүд тус тус <span class="math inline">\(a^{mq}\)</span>, <span class="math inline">\(a^{pn}\)</span> болно. <span class="math inline">\(mq=pn\)</span> тул эдгээр зэрэгтүүд тэнцүү; эерэг тооны зэрэгт функц нэг-нэг утгатай учраас <span class="math inline">\(a^{m/n}=a^{p/q}\)</span>. Ижил аргаар нийтлэг хуваарьт шилжүүлж <span class="math display">\[
+a^{r_1}a^{r_2}=a^{r_1+r_2}\qquad(r_1,r_2\in\mathbb Q)
+\]</span> гэдгийг гаргана. Тодруулбал <span class="math inline">\(r_j=m_j/n_j\)</span> гэж бичээд <span class="math inline">\(N=n_1n_2\)</span>-р зэрэгт дэвшүүлэхэд <span class="math inline">\((a^{r_1}a^{r_2})^N=a^{m_1n_2+m_2n_1}\)</span> болон <span class="math inline">\((a^{r_1+r_2})^N=a^{m_1n_2+m_2n_1}\)</span>; эерэг тоонуудын <span class="math inline">\(N\)</span>-р язгуур цорын ганц тул хоёр тал тэнцүү. <span class="math inline">\(0&lt;x&lt;y\)</span> үед <span class="math inline">\(x&lt;y\)</span> гэдэг нь <span class="math inline">\(x^n&lt;y^n\)</span>-тэй эквивалент гэдгийг натурал зэрэгт индукцээр батална. <span class="math inline">\(a&gt;1\)</span>, <span class="math inline">\(r=m/n&gt;0\)</span> үед <span class="math inline">\(a^{1/n}&gt;1\)</span> (эс бөгөөс <span class="math inline">\(a=(a^{1/n})^n\le1\)</span> болох зөрчил), тэгэхээр <span class="math inline">\(a^r=(a^{1/n})^m&gt;1\)</span>. Улмаар <span class="math inline">\(r_1&lt;r_2\)</span> үед <span class="math inline">\(a^{r_2}=a^{r_1}a^{r_2-r_1}&gt;a^{r_1}\)</span>.</p>
+<p><strong>Рационал зэргийн тасралтгүй чанар.</strong> Эхлээд <span class="math inline">\(a^p\to1\)</span> (<span class="math inline">\(p\in\mathbb Q\)</span>, <span class="math inline">\(p\to0\)</span>) болохыг харуулъя. <span class="math inline">\(|p|&lt;1/n\)</span> бол монотон чанараар <span class="math display">\[
+a^{-1/n}&lt;a^p&lt;a^{1/n}.
+\]</span> Жишээ 12-оос <span class="math inline">\(a^{1/n}=\sqrt[n]{a}\to1\)</span>, мөн <span class="math inline">\(a^{-1/n}=1/\sqrt[n]{a}\to1\)</span>. Иймээс хавчлах теоремоор <span class="math inline">\(a^p\to1\)</span>. Одоо рационал <span class="math inline">\(r\to r_0\)</span> (<span class="math inline">\(r_0\in\mathbb Q\)</span>) үед <span class="math inline">\(p=r-r_0\)</span> гэж тавибал <span class="math display">\[
+a^r=a^{r_0}a^p\to a^{r_0}.
+\]</span></p>
+<p><strong>Бодит зэргийг тодорхойлох.</strong> <span class="math inline">\(x\in\mathbb R\)</span> байг. Рационал зэргийн монотон чанараар <span class="math display">\[
+s:=\sup_{r\in\mathbb Q,\ r&lt;x}a^r,
+\qquad i:=\inf_{r\in\mathbb Q,\ r&gt;x}a^r
+\]</span> гэж тавина. <span class="math inline">\(r_1&lt;x&lt;r_2\)</span> байх рационал тоонууд сонгож болох тул <span class="math inline">\(s,i\)</span> төгсгөлөг бөгөөд <span class="math inline">\(s\le i\)</span>. Үнэндээ дурын рационал <span class="math inline">\(r_1&lt;x&lt;r_2\)</span>-д <span class="math display">\[
+a^{r_1}\le s\le i\le a^{r_2}.
+\]</span> Одоо <span class="math inline">\(i-s\le a^{r_2}-a^{r_1}=a^{r_1}(a^{r_2-r_1}-1)\le s(a^{r_2-r_1}-1)\)</span>. Рационал зэргийн тэг орчмын тасралтгүй чанар ба рационал тоонуудын нягтаас, дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(r_1&lt;x&lt;r_2\)</span>, <span class="math inline">\(r_2-r_1\)</span> хангалттай бага байхаар сонгож <span class="math inline">\(a^{r_2-r_1}-1&lt;\varepsilon/s\)</span> болгоно. Тэгвэл <span class="math inline">\(0\le i-s&lt;\varepsilon\)</span>. Иймээс <span class="math inline">\(i=s\)</span>. Энэ нийтлэг утгыг <span class="math display">\[
+a^x:=s=i
+\]</span> гэж тодорхойлно.</p>
+<p>Энэ тодорхойлолтоор <span class="math inline">\(a^x=\lim_{\mathbb Q\ni r\to x}a^r\)</span>. Үнэхээр дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д супремумын тодорхойлолтоор <span class="math inline">\(r'&lt;x\)</span>, инфимумын тодорхойлолтоор <span class="math inline">\(r''&gt;x\)</span>-г <span class="math inline">\(a^x-\varepsilon&lt;a^{r'}\le a^x\le a^{r''}&lt;a^x+\varepsilon\)</span> байхаар сонгоно. <span class="math inline">\(r'&lt;r&lt;r''\)</span> бол монотон чанараар <span class="math inline">\(a^{r'}&lt;a^r&lt;a^{r''}\)</span> тул <span class="math inline">\(a^r\to a^x\)</span>.</p>
+<p>Өргөтгөсөн <span class="math inline">\(x\mapsto a^x\)</span> функцийн үндсэн шинжүүдийг гаргая. Хэрэв <span class="math inline">\(x_1&lt;x_2\)</span>, тэдгээрийн хооронд <span class="math inline">\(r_1&lt;r_2\)</span> рационал сонгож болно. Тодорхойлолтоос <span class="math inline">\(a^{x_1}\le a^{r_1}&lt;a^{r_2}\le a^{x_2}\)</span>; иймээс функц хатуу өснө.</p>
+<p>Мөн дурын бодит <span class="math inline">\(x_1,x_2\)</span>-д <span class="math display">\[
+a^{x_1}a^{x_2}=a^{x_1+x_2}.
+\]</span> Үүнийг рационал <span class="math inline">\(r_1\to x_1\)</span>, <span class="math inline">\(r_2\to x_2\)</span> гэж ойртуулж, рационал дээрх <span class="math inline">\(a^{r_1}a^{r_2}=a^{r_1+r_2}\)</span> дүрэм болон дээр баталсан тасралтгүй чанарыг хэрэглэн гаргана: үржвэрийн хязгаар <span class="math inline">\(a^{x_1}a^{x_2}\)</span>, харин нийлбэрийн аргумент <span class="math inline">\(r_1+r_2\to x_1+x_2\)</span> учир нөгөө тал <span class="math inline">\(a^{x_1+x_2}\)</span> болно.</p>
+<p>Одоо функц <span class="math inline">\(0\)</span> дээр тасралтгүйг харуулъя. Өгсөн <span class="math inline">\(\varepsilon&gt;0\)</span>-д хангалттай их <span class="math inline">\(n\)</span> авч <span class="math inline">\(1-\varepsilon&lt;a^{-1/n}&lt;a^{1/n}&lt;1+\varepsilon\)</span> болгоно. <span class="math inline">\(|x|&lt;1/n\)</span> үед монотон чанараар <span class="math inline">\(a^{-1/n}&lt;a^x&lt;a^{1/n}\)</span>; тэгэхээр <span class="math inline">\(a^x\to1\)</span> (<span class="math inline">\(x\to0\)</span>). Үржүүлэх дүрмээс <span class="math inline">\(a^x=a^{x_0}a^{x-x_0}\)</span> тул <span class="math inline">\(x\to x_0\)</span> үед <span class="math inline">\(a^x\to a^{x_0}\)</span>.</p>
+<p>Дүрс нь бүх <span class="math inline">\(\mathbb R_+=(0,\infty)\)</span>. Үнэхээр дурын <span class="math inline">\(y_0&gt;0\)</span>-д натурал <span class="math inline">\(n\)</span> олдож <span class="math inline">\(a^{-n}&lt;y_0&lt;a^n\)</span>; тиймээс <span class="math inline">\(A=\{x:a^x&lt;y_0\}\)</span>, <span class="math inline">\(B=\{x:y_0&lt;a^x\}\)</span> хоосон биш. Монотон чанараар <span class="math inline">\(A\)</span>-гийн дурын гишүүн <span class="math inline">\(B\)</span>-гийн дурын гишүүнээс бага тул бодит тоонуудын бүрэн чанараар эдгээр олонлогийн хооронд хуваах <span class="math inline">\(x_0\)</span> байна. Хэрэв <span class="math inline">\(a^{x_0}&lt;y_0\)</span> байсан бол тасралтгүй чанараар хангалттай их <span class="math inline">\(n\)</span>-д <span class="math inline">\(a^{x_0+1/n}&lt;y_0\)</span> болж, <span class="math inline">\(x_0+1/n\in A\)</span> болох нь хуваах чанартай зөрчилдөнө. <span class="math inline">\(a^{x_0}&gt;y_0\)</span> гэж үзэхэд <span class="math inline">\(x_0-1/n\in B\)</span> гэсэн адил зөрчил гарна. Иймд <span class="math inline">\(a^{x_0}=y_0\)</span>.</p>
+<p>Ингэж <span class="math inline">\(a&gt;1\)</span> үед <span class="math inline">\(a^x\)</span>-г бүх бодит <span class="math inline">\(x\)</span>-д байгууллаа. <span class="math inline">\(0&lt;a&lt;1\)</span> тохиолдолд <span class="math inline">\(a^x=(1/a)^{-x}\)</span> гэж тодорхойлж дээрх үр дүнг шилжүүлнэ: энэ үед функц буурах бөгөөд мөн тасралтгүй, дүрс нь бүх эерэг бодит тоо. Иймээс дурын <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span>-д <span class="math inline">\(a^1=a\)</span>, <span class="math inline">\(a^{x_1}a^{x_2}=a^{x_1+x_2}\)</span>; <span class="math inline">\(a&gt;1\)</span> үед өсөх, <span class="math inline">\(0&lt;a&lt;1\)</span> үед буурах бөгөөд дүрс нь <span class="math inline">\(\mathbb R_+\)</span> байна.</p>
+<p><strong>Тодорхойлолт 7.</strong> <span class="math inline">\(x\mapsto a^x\)</span> функцийг суурь <span class="math inline">\(a\)</span>-тай экспоненциал буюу илтгэгч функц гэнэ. <span class="math inline">\(a=e\)</span> үед үүнийг <span class="math inline">\(e^x\)</span> эсвэл <span class="math inline">\(\exp x\)</span> гэж тэмдэглэнэ; ерөнхий суурийг тодруулахдаа <span class="math inline">\(\exp_a x\)</span> гэж мөн бичиж болно.</p>
+<p><strong>Тодорхойлолт 8.</strong> Экспоненциал функц <span class="math inline">\(\exp_a:\mathbb R\to\mathbb R_+\)</span> биекц тул урвууг нь суурь <span class="math inline">\(a\)</span>-тай логарифм гэнэ: <span class="math display">\[
+\log_a:\mathbb R_+\to\mathbb R.
+\]</span> Тодорхойлолтоос <span class="math display">\[
+\log_a(a^x)=x,\qquad a^{\log_a y}=y.
+\]</span> Иймээс <span class="math inline">\(\log_a a=1\)</span>, <span class="math inline">\(\log_a(y_1y_2)=\log_a y_1+\log_a y_2\)</span>. <span class="math inline">\(a&gt;1\)</span> үед логарифм өсөх, <span class="math inline">\(0&lt;a&lt;1\)</span> үед буурах ба дүрс нь бүх бодит тоо.</p>
+<p>Логарифмын тасралтгүй чанар: <span class="math inline">\(y_0&gt;0\)</span>, <span class="math inline">\(\varepsilon&gt;0\)</span> байг. <span class="math inline">\(a&gt;1\)</span> үед <span class="math inline">\(y_0a^{-\varepsilon}&lt;y&lt;y_0a^{\varepsilon}\)</span> бол монотон чанар болон логарифмын үржвэрийн дүрмээр <span class="math inline">\(-\varepsilon&lt;\log_a y-\log_a y_0&lt;\varepsilon\)</span>. <span class="math inline">\(0&lt;a&lt;1\)</span> үед захын хоёр утгын эрэмбэ урвах ч мөн адил <span class="math inline">\(|\log_a y-\log_a y_0|&lt;\varepsilon\)</span> дүгнэлт гарна. <span class="math inline">\(y\to y_0&gt;0\)</span> үед <span class="math inline">\(y\)</span> эдгээр хоёр босгын хооронд ордог тул <span class="math inline">\(\log_a y\to\log_a y_0\)</span>.</p>
+<p>Экспоненциал ба логарифмын өсөх графикуудыг Зураг 9-д, суурь нь <span class="math inline">\(0\)</span> ба <span class="math inline">\(1\)</span>-ийн хооронд байх буурах хувилбаруудыг Зураг 10-д үзүүлэв.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/09-exp-log-growing.svg" class="img-fluid figure-img"></p>
+<figcaption>Зураг 9. Өсөх экспоненциал ба логарифм функцүүд</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/10-exp-log-decreasing.svg" class="img-fluid figure-img"></p>
+<figcaption>Зураг 10. Буурах экспоненциал ба логарифм функцүүд</figcaption>
+</figure>
+</div>
+<p><strong>Тодорхойлолт 9.</strong> <span class="math inline">\(a=e\)</span> үед <span class="math inline">\(\log_e\)</span>-г натураль логарифм гээд <span class="math inline">\(\ln\)</span> гэж тэмдэглэнэ.</p>
+<p>Дурын <span class="math inline">\(b&gt;0\)</span>, <span class="math inline">\(\alpha\in\mathbb R\)</span>-д <span class="math display">\[
+\log_a(b^\alpha)=\alpha\log_a b.
+\]</span> Эхлээд эерэг бүхэл зэрэгт логарифмын үржвэрийн дүрмээр батална; <span class="math inline">\(b^{-1}\)</span>-ийн хувьд <span class="math inline">\(\log_a(b^{-1})=-\log_a b\)</span> тул бүхэл <span class="math inline">\(\alpha\)</span>-д гарна. <span class="math inline">\(n\)</span>-р язгуурын хувьд <span class="math inline">\(\log_a(b^{1/n})=\frac1n\log_a b\)</span>, тэгээд рационал зэрэгт бүхэл ба язгуурын дүрмийг нийлүүлнэ. Бодит <span class="math inline">\(\alpha\)</span>-д рационал <span class="math inline">\(r\to\alpha\)</span> гэж ойртуулж, экспоненциал ба логарифмын тасралтгүй чанарыг хэрэглэнэ. Тэгвэл <span class="math display">\[
+\log_a(b^\alpha)=\lim_{r\to\alpha,\ r\in\mathbb Q}\log_a(b^r)=\lim_{r\to\alpha}r\log_a b=\alpha\log_a b.
+\]</span> Үүнээс дурын <span class="math inline">\(\alpha,\beta\in\mathbb R\)</span>, <span class="math inline">\(a&gt;0\)</span>-д <span class="math display">\[
+(a^\alpha)^\beta=a^{\alpha\beta}.
+\]</span> <span class="math inline">\(a=1\)</span> бол <span class="math inline">\(1^\alpha:=1\)</span> гэж үзэхэд шууд биелнэ. <span class="math inline">\(a\ne1\)</span> үед хоёр талын суурь <span class="math inline">\(a\)</span>-тай логарифм авч өмнөх дүрмээр ижил <span class="math inline">\(\alpha\beta\)</span> гаргана.</p>
+<p><strong>Тодорхойлолт 10.</strong> Тогтмол <span class="math inline">\(\alpha\in\mathbb R\)</span>-д <span class="math inline">\(x\mapsto x^\alpha\)</span> (<span class="math inline">\(x&gt;0\)</span>)-г зэргийн функц гэнэ. Энэ нь экспоненциал ба логарифмын нийлмэл функц: <span class="math display">\[
+x^\alpha=a^{\alpha\log_a x}.
+\]</span></p>
+<p>Зураг 11-д хэд хэдэн зэргийн функцийн графикийг үзүүлэв.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/11-power-functions.svg" class="img-fluid figure-img"></p>
+<figcaption>Зураг 11. <span class="math inline">\(y=x^\alpha\)</span> зэргийн функцүүд</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="функцийн-хязгаарын-ерөнхий-тодорхойлолт" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="функцийн-хязгаарын-ерөнхий-тодорхойлолт"><span class="header-section-number">5.2.3</span> 3. Функцийн хязгаарын ерөнхий тодорхойлолт</h3>
+<p>Функцийн хязгаарыг зөвхөн бодит шулууны цоолсон орчнууд дээр биш, ерөнхий олонлог дахь дөхөлтийг илэрхийлдэг <strong>базаар</strong> тодорхойлж болно.</p>
+<p><strong>Тодорхойлолт 11.</strong> <span class="math inline">\(X\)</span> олонлогийн хоосон биш дэд олонлогуудын <span class="math inline">\(\mathcal{B}\)</span> цуглуулгыг дараах хоёр нөхцөлийг хангаж байвал <span class="math inline">\(X\)</span>-ийн база гэнэ:</p>
+<ol type="1">
+<li><span class="math inline">\(B\ne\varnothing\)</span> бүх <span class="math inline">\(B\in\mathcal{B}\)</span>-д;</li>
+<li><span class="math inline">\(B_1,B_2\in\mathcal{B}\)</span> дурын хосын хувьд <span class="math inline">\(B\in\mathcal{B}\)</span> олдож, <span class="math inline">\(B\subset B_1\cap B_2\)</span> байна.</li>
+</ol>
+<p>Анализад түгээмэл хэрэглэдэг базуудыг дараах байдлаар бичнэ:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Тэмдэглэгээ</th>
+<th>Утга</th>
+<th>Базын элемент</th>
+<th>Нөхцөл</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\to a\)</span></td>
+<td><span class="math inline">\(x\)</span> нь <span class="math inline">\(a\)</span>-д дөхнө</td>
+<td><span class="math inline">\(\mathring U(a)=\{x:a-\delta_1&lt;x&lt;a+\delta_2,\ x\ne a\}\)</span>, <span class="math inline">\(\delta_1,\delta_2&gt;0\)</span></td>
+<td><span class="math inline">\(a\in\mathbb R\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x\to\infty\)</span></td>
+<td><span class="math inline">\(|x|\)</span> хязгааргүй өснө</td>
+<td><span class="math inline">\(U(\infty)=\{x:\delta&lt;|x|\}\)</span></td>
+<td><span class="math inline">\(\delta\in\mathbb R\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(E\ni x\to a\)</span></td>
+<td><span class="math inline">\(x\)</span> нь <span class="math inline">\(E\)</span>-ээр <span class="math inline">\(a\)</span>-д дөхнө</td>
+<td><span class="math inline">\(\mathring U_E(a)=E\cap\mathring U(a)\)</span></td>
+<td><span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(E\ni x\to\infty\)</span></td>
+<td><span class="math inline">\(x\)</span> нь <span class="math inline">\(E\)</span>-ээр хязгааргүйд дөхнө</td>
+<td><span class="math inline">\(U_E(\infty)=E\cap U(\infty)\)</span></td>
+<td><span class="math inline">\(E\)</span> хязгааргүй олонлог</td>
+</tr>
+</tbody>
+</table>
+<p>Хэрэв <span class="math inline">\(E_a^+=\{x:x&gt;a\}\)</span>, <span class="math inline">\(E_a^-=\{x:x&lt;a\}\)</span> бол <span class="math inline">\(x\to a+0\)</span> ба <span class="math inline">\(x\to a-0\)</span> гэж бичиж баруун, зүүн талаас хандахыг заана. <span class="math inline">\(a=0\)</span> үед <span class="math inline">\(x\to+0\)</span>, <span class="math inline">\(x\to-0\)</span> гэж товчилно. <span class="math inline">\(E\ni x\to a+0\)</span> гэдэг нь <span class="math inline">\(x\)</span> нь <span class="math inline">\(E\cap E_a^+\)</span>-ээр <span class="math inline">\(a\)</span>-д дөхөх, <span class="math inline">\(E\ni x\to a-0\)</span> гэдэг нь <span class="math inline">\(E\cap E_a^-\)</span>-ээр дөхөхийг илэрхийлнэ. Хязгааргүйд баруун талаас хандахыг <span class="math inline">\(x\to+\infty\)</span>, зүүн талаас хандахыг <span class="math inline">\(x\to-\infty\)</span> гэнэ; <span class="math inline">\(E\)</span>-ийн хувьд мөн адил огтлолцсон баз хэрэглэнэ. <span class="math inline">\(E=\mathbb N\)</span> үед <span class="math inline">\(E\ni n\to\infty\)</span>-г товчлон <span class="math inline">\(n\to\infty\)</span> гэж бичиж болно.</p>
+<p>Эдгээр тоон базын хоёр элементийн огтлолцол өөрөө мөн базын элемент болдог. Ерөнхий базаар энэ нь зөвхөн огтлолцолд базын нэг элемент агуулагдахыг шаардана. Жишээ нь хавтгайн нэг цэгийг агуулсан нээлттэй дугуйнуудын огтлолцол заавал дугуй биш ч уг цэгийг агуулсан жижиг дугуй агуулна. “Баз” гэдэг нь математикийн “шүүлтүүрийн суурь” гэсэн нэрийн товчлол; базын дагуух хязгаар нь А. Картаны шүүлтүүрийн хязгаарын ойлголтын анализад хэрэглэх чухал хэсэг юм. Энэ нэр томьёоны дэлгэрэнгүйг Н. Бурбакийн <em>Ерөнхий топологи</em> бүтээлээс үзэж болно.</p>
+<section id="базын-дагуух-хязгаар" class="level4" data-number="5.2.3.1">
+<h4 data-number="5.2.3.1" class="anchored" data-anchor-id="базын-дагуух-хязгаар"><span class="header-section-number">5.2.3.1</span> Базын дагуух хязгаар</h4>
+<p><strong>Тодорхойлолт 12.</strong> <span class="math inline">\(\mathcal{B}\)</span> нь <span class="math inline">\(X\)</span> олонлогийн база, <span class="math inline">\(f:X\to\mathbb{R}\)</span> байг. <span class="math inline">\(A\)</span> нь <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(\mathcal{B}\)</span> базаар авах хязгаар гэдэг нь <span class="math inline">\(A\)</span>-ийн дурын орчин <span class="math inline">\(V(A)\)</span>-д <span class="math inline">\(B\in\mathcal{B}\)</span> олдож, <span class="math inline">\(f(B)\subset V(A)\)</span> байхыг хэлнэ. Өөрөөр <span class="math display">\[
+\lim_{\mathcal{B}}f(x)=A
+\quad\Longleftrightarrow\quad
+\forall\varepsilon&gt;0\;\exists B\in\mathcal{B}\;\forall x\in B\;( |f(x)-A|&lt;\varepsilon).
+\]</span> Жишээ нь <span class="math inline">\(x\to a\)</span>, <span class="math inline">\(x\to\infty\)</span>, <span class="math inline">\(x\to a\)</span> тухайн <span class="math inline">\(E\)</span> олонлогоор, эсвэл <span class="math inline">\(x\to\pm\infty\)</span> гэсэн хязгаар бүр тусдаа базаар илэрхийлэгдэнэ. Хэрэв <span class="math inline">\(E=(a,\infty)\)</span> бол <span class="math inline">\(x\to a+0\)</span> гэж бичиж, баруун талаас дөхөхийг заана; зүүн талаас дөхөхийг <span class="math inline">\(x\to a-0\)</span> гэнэ.</p>
+<p>Ерөнхий тодорхойлолтыг тусгай базаар задлан бичихэд, жишээлбэл, <span class="math display">\[
+\lim_{x\to a-0}f(x)=A
+\quad\Longleftrightarrow\quad
+\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x\in(a-\delta,a):\ |f(x)-A|&lt;\varepsilon,
+\]</span> мөн <span class="math display">\[
+\lim_{x\to-\infty}f(x)=A
+\quad\Longleftrightarrow\quad
+\forall\varepsilon&gt;0\;\exists c\in\mathbb{R}\;\forall x&lt;c:\ |f(x)-A|&lt;\varepsilon.
+\]</span> Хязгаар хязгааргүй утга байх тохиолдлыг мөн базаар тодорхойлно: <span class="math display">\[
+\lim_{\mathcal B}f(x)=+\infty
+\quad\Longleftrightarrow\quad
+\forall c\in\mathbb{R}\;\exists B\in\mathcal B\;\forall x\in B:\ f(x)&gt;c,
+\]</span> <span class="math display">\[
+\lim_{\mathcal B}f(x)=-\infty
+\quad\Longleftrightarrow\quad
+\forall c\in\mathbb{R}\;\exists B\in\mathcal B\;\forall x\in B:\ f(x)&lt;c,
+\]</span> харин <span class="math inline">\(\lim_{\mathcal B}f(x)=\infty\)</span> гэдэг нь дурын <span class="math inline">\(c&gt;0\)</span>-д базаас <span class="math inline">\(|f(x)|&gt;c\)</span> байх элемент олдоно гэсэн үг. Эдгээрт <span class="math inline">\(c\)</span> заавал бага эерэг тоо байхгүй, бүх бодит босгыг хамарна.</p>
+<p><strong>Тодорхойлолт 13.</strong> <span class="math inline">\(f:X\to\mathbb R\)</span> функц базаар эцсийн мөчөөс <span class="math inline">\(A\)</span> тогтмол гэдэг нь базын нэг <span class="math inline">\(B\)</span> элемент дээр бүх <span class="math inline">\(x\in B\)</span>-д <span class="math inline">\(f(x)=A\)</span> байхыг хэлнэ.</p>
+<p><strong>Тодорхойлолт 14.</strong> <span class="math inline">\(f\)</span> базаар эцсийн мөчөөс хязгаарлагдсан гэдэг нь <span class="math inline">\(B\)</span> базын элемент, <span class="math inline">\(C&gt;0\)</span> олдож, <span class="math inline">\(x\in B\)</span> бүхэнд <span class="math inline">\(|f(x)|&lt;C\)</span> байхыг хэлнэ.</p>
+<p><strong>Тодорхойлолт 15.</strong> <span class="math inline">\(\lim_{\mathcal B}f=0\)</span> бол <span class="math inline">\(f\)</span> базаар хязгааргүй бага гэнэ.</p>
+<p>Базын хоёр үндсэн нөхцөл буюу элемент бүр хоосон биш байх, дурын хоёр элементийн огтлолцолд базын элемент агуулагдах чанар л өмнө баталсан хязгаарын шинжүүдэд хэрэглэгдэнэ. Тиймээс тэдгээр бүх шинж дурын базаар авах хязгаарт мөн хүчинтэй.</p>
+<p><strong>Тодорхойлолт 16.</strong> <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(B\)</span> олонлог дээрх хэлбэлзлийг <span class="math display">\[
+\omega(f;B):=\sup_{x_1,x_2\in B}|f(x_1)-f(x_2)|
+\]</span> гэж тодорхойлно.</p>
+<p>Эхэд дараах утгуудыг дасгал хэлбэрээр авч үзсэн: <span class="math display">\[
+\omega(x^2;[-1,2])=4,\quad
+\omega(x;[-1,2])=\omega(x;(-1,2))=3,
+\]</span> <span class="math display">\[
+\omega(\operatorname{sgn}x;[-1,2])=2,\quad
+\omega(\operatorname{sgn}x;[0,2])=1,\quad
+\omega(\operatorname{sgn}x;(0,2])=0.
+\]</span> Эдгээр нь хэлбэлзэл функц болон авч үзэж буй олонлогоос хоёулангаас нь хамаардгийг харуулна.</p>
+<p><strong>Теорем 4 (функцийн хязгаар орших Кошийн шалгуур).</strong> <span class="math inline">\(f\)</span> функц базаар хязгаартай байна гэдэг нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(\omega(f;B)&lt;\varepsilon\)</span> байх нэг <span class="math inline">\(B\in\mathcal{B}\)</span> олдохтой эквивалент.</p>
+<p>Хэрэв хязгаар <span class="math inline">\(A\)</span> оршин байвал <span class="math inline">\(|f(x)-A|&lt;\varepsilon/3\)</span> болох базын элемент сонгоход дурын <span class="math inline">\(x_1,x_2\)</span>-д <span class="math inline">\(|f(x_1)-f(x_2)|&lt;2\varepsilon/3&lt;\varepsilon\)</span> болно. Эсрэг чиглэлд <span class="math inline">\(\omega(f;B_n)&lt;1/n\)</span> байх <span class="math inline">\(B_n\in\mathcal{B}\)</span>-г сонгож, тус бүрээс <span class="math inline">\(x_n\in B_n\)</span> авъя. Базын огтлолцлын нөхцөлөөр <span class="math inline">\(B_n\cap B_m\)</span> хоосон биш. Тэндээс нэг <span class="math inline">\(x\)</span> авбал <span class="math display">\[
+|f(x_n)-f(x_m)|\le |f(x_n)-f(x)|+|f(x)-f(x_m)|&lt;\frac1n+\frac1m.
+\]</span> Тэгэхээр <span class="math inline">\(\{f(x_n)\}\)</span> Кошийн дараалал бөгөөд бодит тоонуудын бүрэн чанараар ямар нэг <span class="math inline">\(A\)</span>-д нийлнэ. Одоо <span class="math inline">\(y\in B_n\)</span> гэж тогтоогоод, <span class="math inline">\(B_n\cap B_m\)</span>-ээс сонгосон цэгээр дамжуулан <span class="math inline">\(m\to\infty\)</span> гэж үзвэл <span class="math inline">\(|f(y)-A|\le 2/n\)</span>. Иймээс <span class="math inline">\(n\)</span>-ийг хангалттай их сонгоход бүх <span class="math inline">\(y\in B_n\)</span>-д <span class="math inline">\(f(y)\)</span> нь <span class="math inline">\(A\)</span>-д дурын хэмжээгээр ойр байна. Тэгэхээр <span class="math inline">\(f\)</span> базаар <span class="math inline">\(A\)</span> хязгаартай.</p>
+<p>Бодит утгатай функцийн хүрээнд хангалттай байдлыг бүрэн чанараар бас харуулж болно. Эхлээд хэлбэлзэл нь <span class="math inline">\(1\)</span>-ээс бага байх <span class="math inline">\(B_0\)</span> сонгоод, <span class="math inline">\(B\subset B_0\)</span> байх базын элементүүдээр хязгаарлая. Тэгвэл <span class="math inline">\(m_B=\inf_{x\in B}f(x)\)</span>, <span class="math inline">\(M_B=\sup_{x\in B}f(x)\)</span> нь төгсгөлөг. Базын нөхцөлөөр <span class="math inline">\(B_1\cap B_2\)</span>-д багтах <span class="math inline">\(C\)</span> базын элемент олдоно. Тэгвэл <span class="math inline">\(m_{B_1}\le m_C\le M_C\le M_{B_2}\)</span> тул дурын доод утга дурын дээд утгаас ихгүй. Эхлээд бүх <span class="math inline">\(B\)</span>-г <span class="math inline">\(B\subset B_0\)</span> гэж хязгаарласнаар утгууд төгсгөлөг болгоод, бодит тооны бүрэн чанараар <span class="math inline">\(\{m_B\}\)</span> ба <span class="math inline">\(\{M_B\}\)</span>-г тусгаарлах <span class="math inline">\(A\)</span> сонгоно. <span class="math inline">\(\omega(f;B)=M_B-m_B&lt;\varepsilon\)</span> байх базын элемент дээр бүх <span class="math inline">\(f(x)\)</span> ба <span class="math inline">\(A\)</span> энэ завсарт орших тул <span class="math inline">\(|f(x)-A|&lt;\varepsilon\)</span>. Тэгэхээр <span class="math inline">\(f\to A\)</span>.</p>
+<p><strong>Жишээ 17.</strong> <span class="math inline">\(X=\mathbb N\)</span>, базаа <span class="math inline">\(n\to\infty\)</span>-ийн сүүл хэсгүүд <span class="math inline">\(B_N=\{n\in\mathbb N:n&gt;N\}\)</span> гэж авъя. <span class="math inline">\(\omega(f;B_N)&lt;\varepsilon\)</span> гэдэг нь <span class="math inline">\(m,n&gt;N\)</span> бүхэнд <span class="math inline">\(|f(m)-f(n)|&lt;\varepsilon\)</span> гэсэн үг. Иймд базын дагуух Кошийн шалгуур энэ тохиолдолд дарааллын Кошийн шалгууртай яг адил болно.</p>
+<p><strong>Теорем 5 (композицийн хязгаар).</strong> <span class="math inline">\(\mathcal{B}_Y\)</span> базаар <span class="math inline">\(g:Y\to\mathbb{R}\)</span> функц <span class="math inline">\(A\)</span>-д нийлдэг байг. <span class="math inline">\(X\)</span>-д <span class="math inline">\(\mathcal{B}_X\)</span> база өгөгдөж, <span class="math inline">\(f:X\to Y\)</span> дүрслэлийн хувьд дурын <span class="math inline">\(B_Y\in\mathcal{B}_Y\)</span>-д <span class="math inline">\(f(B_X)\subset B_Y\)</span> байх <span class="math inline">\(B_X\in\mathcal{B}_X\)</span> олддог гэж үзье. Тэгвэл <span class="math inline">\(g\circ f\)</span> нь <span class="math inline">\(\mathcal{B}_X\)</span> базаар <span class="math inline">\(A\)</span>-д нийлнэ.</p>
+<p>Баталгаа. <span class="math inline">\(g\)</span>-ийн хязгаар <span class="math inline">\(A\)</span> байг. <span class="math inline">\(A\)</span>-ийн дурын <span class="math inline">\(V(A)\)</span> орчинд <span class="math inline">\(g(B_Y)\subset V(A)\)</span> байх <span class="math inline">\(B_Y\)</span> базын элемент олдоно. Нөхцөлөөр <span class="math inline">\(f(B_X)\subset B_Y\)</span> байх <span class="math inline">\(B_X\)</span> элемент сонгож болно. Тэгвэл <span class="math inline">\((g\circ f)(B_X)=g(f(B_X))\subset g(B_Y)\subset V(A)\)</span>; иймээс нийлмэл функцийн хязгаар <span class="math inline">\(A\)</span>. Баталгаа дуусав.</p>
+<p><strong>Жишээ 18.</strong> <span class="math inline">\(g(y)=\sin y/y\)</span>, <span class="math inline">\(f(x)=7x\)</span> гэж тавья. <span class="math inline">\(y\)</span>-ийн дурын тэгийн цоолсон орчин <span class="math inline">\(\alpha&lt;y&lt;\beta\)</span>-д харгалзах <span class="math inline">\(x\)</span>-ийн <span class="math inline">\(\alpha/7&lt;x&lt;\beta/7\)</span> орчныг авбал <span class="math inline">\(f(x)=7x\)</span> нь эхний орчинд бууна. Иймээс теоремын нөхцөл биелж, <span class="math display">\[
+\lim_{x\to0}\frac{\sin(7x)}{7x}=\lim_{y\to0}\frac{\sin y}{y}=1.
+\]</span></p>
+<p><strong>Жишээ 19.</strong> <span class="math inline">\(g(y)=|\operatorname{sgn}y|\)</span> функц <span class="math inline">\(y\to0\)</span> үед <span class="math inline">\(1\)</span>-д, <span class="math inline">\(f(x)=x\sin(1/x)\)</span> нь <span class="math inline">\(x\to0\)</span> үед <span class="math inline">\(0\)</span>-д нийлнэ. Гэвч <span class="math inline">\(g(f(x))=|\operatorname{sgn}(x\sin(1/x))|\)</span> хязгааргүй. Үнэхээр дурын тэгийн цоолсон орчинд <span class="math inline">\(\sin(1/x)=0\)</span> болох цэг байгаа тул нийлмэл функц <span class="math inline">\(0\)</span> утга авна; мөн синус тэг биш цэгүүд байгаа тул <span class="math inline">\(1\)</span> утгыг авна. Иймээс композици хязгааргүй. Энэ нь Теорем 5-д дүрслэлийн базаас суурийн баз руу дүрс буулгах нөхцөл зайлшгүйг харуулна.</p>
+<p><strong>Жишээ 20.</strong> Дарааллын хязгаарын тодорхойлолтоос <span class="math display">\[
+\lim_{x\to+\infty}\left(1+\frac1x\right)^x=e,\qquad
+\lim_{x\to-\infty}\left(1+\frac1x\right)^x=e
+\]</span> гэдгийг гаргая. Эхлээд <span class="math inline">\(x\to+\infty\)</span> үед <span class="math inline">\(n=[x]\)</span> (доош бүхэл хэсэг) гэж тавина. <span class="math inline">\(n=[x]\)</span> ба <span class="math inline">\(n+1=[x]+1\)</span>-ийн хувьд дарааллын хязгаар нь <span class="math inline">\(e\)</span> болох <span class="math display">\[
+g(n)=\left(1+\frac1n\right)^n,\quad
+g_1(n)=\left(1+\frac1{n+1}\right)^n,\quad
+g_2(n)=\left(1+\frac1n\right)^{n+1}
+\]</span> гэсэн гурван дарааллыг авъя. <span class="math inline">\(g_1(n)=g(n+1)/(1+1/(n+1))\)</span>, <span class="math inline">\(g_2(n)=g(n)(1+1/n)\)</span> учраас хоёулаа мөн <span class="math inline">\(e\)</span>-д нийлнэ. Базын композици хийх теоремоор тэдгээрийн <span class="math inline">\(n=[x]\)</span> үеийн хувилбарууд ч <span class="math inline">\(x\to+\infty\)</span> үед <span class="math inline">\(e\)</span>-д нийлнэ. <span class="math inline">\(x\ge1\)</span> үед шууд үнэлгээгээр <span class="math display">\[
+\left(1+\frac1{[x]+1}\right)^{[x]}
+&lt;\left(1+\frac1x\right)^x
+&lt;\left(1+\frac1{[x]}\right)^{[x]+1}.
+\]</span> Зүүн, баруун зах хоёулаа <span class="math inline">\(e\)</span>-д тэмүүлэх тул хавчлах теоремоор эхний хязгаар батлагдав.</p>
+<p>Одоо <span class="math inline">\(x\to-\infty\)</span> гэж, <span class="math inline">\(t=-x\to+\infty\)</span> гэж тавибал <span class="math display">\[
+\left(1+\frac1x\right)^x=\left(1-\frac1t\right)^{-t}
+=\left(1+\frac1{t-1}\right)^t
+=\left(1+\frac1{u}\right)^{u+1},\qquad u=t-1.
+\]</span> Сүүлийн илэрхийлэл нь <span class="math inline">\(g_2(u)\)</span> бөгөөд <span class="math inline">\(u\to+\infty\)</span> үед <span class="math inline">\(e\)</span>-д нийлнэ. Өөрчлөлт <span class="math inline">\(u=-x-1\)</span> нь хязгааргүйд дөхөх базын нөхцөлийг хадгална; композици хийх теоремоор хоёр дахь хязгаар мөн <span class="math inline">\(e\)</span>.</p>
+<p><strong>Жишээ 21.</strong> Өмнөх жишээнүүдэд хоёр талын хязгаар хоёулаа <span class="math inline">\(e\)</span> болохыг үзүүлсэн. Тэгвэл дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(x&lt;c_1\)</span> болон <span class="math inline">\(x&gt;c_2\)</span> үед <span class="math display">\[
+\left|\left(1+\frac1x\right)^x-e\right|&lt;\varepsilon.
+\]</span> Иймээс <span class="math inline">\(|x|&gt;\max\{|c_1|,|c_2|\}\)</span> үед энэ үнэлгээ биелж, <span class="math display">\[
+\lim_{x\to\infty}\left(1+\frac1x\right)^x=e.
+\]</span></p>
+<p><strong>Жишээ 22.</strong> <span class="math inline">\(q&gt;1\)</span> үед <span class="math display">\[
+\lim_{x\to+\infty}\frac{x}{q^x}=0.
+\]</span> <span class="math inline">\(n=[x]\)</span> гэж тавибал <span class="math display">\[
+0\le\frac{x}{q^x}&lt;\frac{n+1}{q^n}.
+\]</span> Баруун тал нь <span class="math inline">\((n+1)/q^n\to0\)</span> тул хавчлах теоремоор хязгаар гарна.</p>
+<p><strong>Жишээ 23.</strong> <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span> үед <span class="math display">\[
+\lim_{x\to+\infty}\frac{\log_a x}{x}=0.
+\]</span> <span class="math inline">\(a&gt;1\)</span> бол <span class="math inline">\(t=\log_a x\)</span> гэж орлуулж <span class="math inline">\(x=a^t\)</span> болгоход харьцаа <span class="math inline">\(t/a^t\to0\)</span>. <span class="math inline">\(0&lt;a&lt;1\)</span> бол <span class="math inline">\(t=-\log_a x\)</span> гэж тавьж <span class="math inline">\(x=a^{-t}\)</span> болгоход <span class="math inline">\(-t/(1/a)^t\to0\)</span>.</p>
+</section>
+</section>
+<section id="монотон-функцийн-хязгаар" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="монотон-функцийн-хязгаар"><span class="header-section-number">5.2.4</span> 4. Монотон функцийн хязгаар</h3>
+<p>Тоон олонлог <span class="math inline">\(E\subset\mathbb{R}\)</span> дээр <span class="math inline">\(x_1&lt;x_2\)</span>-оос <span class="math inline">\(f(x_1)&lt;f(x_2)\)</span> гарвал <span class="math inline">\(f\)</span> өсөх, <span class="math inline">\(f(x_1)\le f(x_2)\)</span> гарвал буурдаггүй; эсрэг чиглэлийн тэнцэтгэл бишүүдээр өсдөггүй, буурахыг тодорхойлно. Эдгээрийг монотон функц гэнэ.</p>
+<p><strong>Теорем 6 (монотон функцийн хязгаарын шалгуур).</strong> <span class="math inline">\(i=\inf E\)</span>, <span class="math inline">\(s=\sup E\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f:E\to\mathbb{R}\)</span> буурдаггүй байг. <span class="math inline">\(x\to s\)</span>, <span class="math inline">\(x\in E\)</span> үед хязгаар орших нь <span class="math inline">\(f\)</span> дээрээс хязгаарлагдсан байхтай эквивалент; <span class="math inline">\(x\to i\)</span> үед хязгаар орших нь <span class="math inline">\(f\)</span> доороос хязгаарлагдсан байхтай эквивалент. Мөн <span class="math display">\[
+\lim_{E\ni x\to s}f(x)=\sup_{x\in E\setminus\{s\}}f(x),\qquad
+\lim_{E\ni x\to i}f(x)=\inf_{x\in E\setminus\{i\}}f(x).
+\]</span> Баталгаа. <span class="math inline">\(x\to s\)</span>-ийг авч үзье. Хязгаар оршвол функц суурийн төгсгөлөөс хязгаарлагдана. Буурдаггүй чанараар энэ нь бүх <span class="math inline">\(E\)</span>-д дээрээс хязгаарлагдахыг өгнө: сүүл хэсгийн гаднах цэгийн баруун талд суурийн цэг авч харьцуулна. Эсрэгээр, <span class="math inline">\(f\)</span> дээрээс хязгаарлагдсан бол <span class="math inline">\(A=\sup_{x\in E\setminus\{s\}}f(x)\)</span> төгсгөлөг. Дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д супремумын тодорхойлолтоор <span class="math inline">\(A-\varepsilon&lt;f(x_0)\le A\)</span> байх <span class="math inline">\(x_0&lt;s\)</span> олдоно. Буурдаггүй чанараар <span class="math inline">\(x_0&lt;x\in E\)</span> үед <span class="math inline">\(A-\varepsilon&lt;f(x)\le A\)</span>. Эдгээр <span class="math inline">\(x\)</span> нь <span class="math inline">\(s\)</span>-д дөхөх суурь үүсгэдэг тул хязгаар <span class="math inline">\(A\)</span>. <span class="math inline">\(x\to i\)</span>-ийн баталгаа адил бөгөөд инфимум хэрэглэнэ.</p>
+<section id="асимптотик-төлөвийг-харьцуулах-нь" class="level4" data-number="5.2.4.1">
+<h4 data-number="5.2.4.1" class="anchored" data-anchor-id="асимптотик-төлөвийг-харьцуулах-нь"><span class="header-section-number">5.2.4.1</span> Асимптотик төлөвийг харьцуулах нь</h4>
+<p>Функцийн тухайн цэг эсвэл хязгааргүй орчмын асимптотик төлөвийг илүү энгийн функцээр тодорхойлж болно. Жишээ нь анхны тооны тоолох функц <span class="math inline">\(\pi(x)\)</span>-ийн өсөлтийг <span class="math inline">\(x/\ln x\)</span>-тэй харьцуулдаг; <span class="math inline">\(\sin x/x\to1\)</span> тул <span class="math inline">\(\sin x/x\)</span> нь тэгийн орчимд <span class="math inline">\(1\)</span>-тэй адил; <span class="math inline">\(x\to\infty\)</span> үед <span class="math inline">\(x^2+x+\sin(1/x)\)</span>-ийн гол төлөвийг <span class="math inline">\(x^2\)</span> тодорхойлно.</p>
+<p>Ямар нэг харьцаа базаар <strong>эцсийн мөчөөс</strong> биелнэ гэдэг нь тэр базын нэг элемент дээр бүх цэгт биелнэ гэсэн үг. Функц <span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-тэй харьцуулахад хязгааргүй бага бөгөөд <span class="math display">\[
+f=o(g)
+\]</span> гэж тэмдэглэх нь тухайн базын хангалттай жижиг элемент дээр <span class="math inline">\(f(x)=\alpha(x)g(x)\)</span> байх, энд <span class="math inline">\(\alpha\)</span> базаар хязгааргүй бага гэсэн утгатай. Ялангуяа <span class="math inline">\(f=o(1)\)</span> гэдэг нь <span class="math inline">\(f\)</span> хязгааргүй бага. Суурь зайлшгүй чухал: <span class="math inline">\(x^2=o(x)\)</span> нь <span class="math inline">\(x\to0\)</span> үед, харин <span class="math inline">\(x=o(x^2)\)</span> нь <span class="math inline">\(x\to\infty\)</span> үед үнэн.</p>
+<p>Хэрэв <span class="math inline">\(g\)</span> өөрөө хязгааргүй бага бөгөөд <span class="math inline">\(f=o(g)\)</span> бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-ээс өндөр эрэмбийн хязгааргүй бага гэнэ. Хязгааргүй их функцийн эрэмбийг мөн адил харьцуулна: <span class="math inline">\(x\to0\)</span> үед <span class="math inline">\(1/x^2\)</span> нь <span class="math inline">\(1/x\)</span>-ээс өндөр эрэмбийн хязгааргүй их; <span class="math inline">\(x\to\infty\)</span> үед <span class="math inline">\(x^2\)</span> нь <span class="math inline">\(x\)</span>-ээс өндөр эрэмбийн хязгааргүй их.</p>
+<p><strong>Жишээ 28.</strong> <span class="math inline">\(a&gt;1\)</span>, бүхэл <span class="math inline">\(n\)</span> үед <span class="math display">\[
+x^n=o(a^x)\qquad(x\to+\infty).
+\]</span> <span class="math inline">\(n\le0\)</span> үед энэ шууд харагдана. <span class="math inline">\(n\ge1\)</span> бол <span class="math inline">\(q=\sqrt[n]{a}&gt;1\)</span> гэж тавихад <span class="math display">\[
+\frac{x^n}{a^x}=\left(\frac{x}{q^x}\right)^n\longrightarrow0
+\]</span> болно.</p>
+<p><strong>Жишээ 29.</strong> <span class="math inline">\(a&gt;1\)</span>, <span class="math inline">\(\alpha\in\mathbb R\)</span> үед <span class="math inline">\(x^\alpha=o(a^x)\)</span> (<span class="math inline">\(x\to+\infty\)</span>). <span class="math inline">\(n\in\mathbb N\)</span>, <span class="math inline">\(n&gt;\alpha\)</span> гэж сонговол <span class="math inline">\(x&gt;1\)</span> үед <span class="math display">\[
+0&lt;\frac{x^\alpha}{a^x}&lt;\frac{x^n}{a^x}\longrightarrow0.
+\]</span></p>
+<p><strong>Жишээ 30.</strong> <span class="math inline">\(a&gt;1\)</span>, <span class="math inline">\(\alpha\in\mathbb R\)</span> үед <span class="math display">\[
+a^{-1/x}=o(x^\alpha)\qquad(x\to0+,\ x&gt;0).
+\]</span> <span class="math inline">\(t=1/x\)</span> гэж тавивал <span class="math inline">\(t\to+\infty\)</span> ба <span class="math inline">\(a^{-1/x}/x^\alpha=t^\alpha/a^t\to0\)</span>.</p>
+<p><strong>Жишээ 31.</strong> <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span>, <span class="math inline">\(\alpha&gt;0\)</span> үед <span class="math display">\[
+\log_a x=o(x^\alpha)\qquad(x\to+\infty).
+\]</span> <span class="math inline">\(a&gt;1\)</span> бол <span class="math inline">\(x=a^{t/\alpha}\)</span> гэж тавьж харьцааг <span class="math inline">\(t/(\alpha a^t)\to0\)</span> болгоно. <span class="math inline">\(0&lt;a&lt;1\)</span> бол <span class="math inline">\(x=a^{-t/\alpha}\)</span> гэж тавихад харьцаа <span class="math inline">\(-t/(\alpha(1/a)^t)\to0\)</span>.</p>
+<p><strong>Жишээ 32.</strong> <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span>, <span class="math inline">\(\alpha&gt;0\)</span> үед <span class="math display">\[
+x^\alpha\log_a x=o(1)\qquad(x\to0+,\ x&gt;0).
+\]</span> <span class="math inline">\(t=1/x\)</span> орлуулбал энэ нь <span class="math inline">\(-\log_a t/t^\alpha\to0\)</span> болж, өмнөх жишээнээс батлагдана.</p>
+<p><strong>Тодорхойлолт 23.</strong> <span class="math inline">\(f=O(g)\)</span> базаар гэдэг нь <span class="math inline">\(f(x)=\beta(x)g(x)\)</span> байх, энд <span class="math inline">\(\beta\)</span> тухайн базаар эцсийн мөчөөс хязгаарлагдсан гэсэн үг. <span class="math inline">\(O(1)\)</span> нь эцсийн мөчөөс хязгаарлагдсаныг илтгэнэ.</p>
+<p><strong>Тодорхойлолт 24.</strong> <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span>-г нэг эрэмбийн функц гээд <span class="math inline">\(f\asymp g\)</span> гэж тэмдэглэнэ, хэрэв <span class="math inline">\(f=O(g)\)</span> болон <span class="math inline">\(g=O(f)\)</span> хоёулаа биелбэл. Энэ нь хангалттай ойр базын нэг элемент дээр ямар нэг <span class="math inline">\(c_1,c_2&gt;0\)</span>-д <span class="math display">\[
+c_1|g(x)|\le|f(x)|\le c_2|g(x)|
+\]</span> байхтай эквивалент.</p>
+<p><strong>Тодорхойлолт 25.</strong> Хэрэв базаар <span class="math inline">\(f(x)=\gamma(x)g(x)\)</span> бөгөөд <span class="math inline">\(\gamma(x)\to1\)</span> бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-тэй асимптотикоор эквивалент гээд <span class="math inline">\(f\sim g\)</span> гэж бичнэ. Энэ хамаарал рефлексив, симметр, транзитив.</p>
+<p>Жишээ нь <span class="math inline">\((x^2+x)/x^2\to1\)</span>, тэгэхээр <span class="math inline">\(x^2+x\sim x^2\)</span> (<span class="math inline">\(x\to\infty\)</span>), хэдийгээр абсолют ялгавар нь <span class="math inline">\(|x|\to\infty\)</span>. Мөн <span class="math inline">\(\sin x\sim x\)</span> (<span class="math inline">\(x\to0\)</span>), <span class="math inline">\(\ln(1+x)\sim x\)</span> (<span class="math inline">\(x\to0\)</span>). Иймээс <span class="math display">\[
+\sin x=x+o(x),\qquad \ln(1+x)=x+o(x),\qquad e^x=1+x+o(x)
+\quad(x\to0).
+\]</span></p>
+<p><strong>Хэрэгтэй эквивалентүүд.</strong> <span class="math inline">\(x\to0\)</span> үед <span class="math display">\[
+e^x-1\sim x,\qquad (1+x)^\alpha-1\sim\alpha x\quad(\alpha\ne0).
+\]</span> Түүнчлэн <span class="math inline">\(f\sim\tilde f\)</span> бол нэг үржигдэхүүнийг эквивалентаар сольж болно: <span class="math display">\[
+\lim f(x)g(x)=\lim\tilde f(x)g(x),
+\]</span> хэрэв хоёр талын аль нэг хязгаар оршиж байвал. Харин нийлбэр, ялгаварт эквивалентээр орлуулах нь ерөнхийдөө зөв биш. Жишээлбэл <span class="math inline">\(\sqrt{x^2+x}\sim x\)</span> (<span class="math inline">\(x\to+\infty\)</span>), гэхдээ <span class="math inline">\(\sqrt{x^2+x}-x\to1/2\)</span>, харин орлуулсны дараах ялгавар тэг.</p>
+<p><span class="math inline">\(o(\cdot)\)</span>, <span class="math inline">\(O(\cdot)\)</span> тэмдэглэгээнд нэг базаар дараах дүрмүүд үйлчилнэ: <span class="math display">\[
+o(f)+o(f)=o(f),\qquad O(f)+O(f)=O(f),\qquad o(f)=O(f),
+\]</span> мөн <span class="math inline">\(g\ne0\)</span> үед үржүүлэгчид шилжүүлж болно: <span class="math inline">\(o(f)g=o(fg)\)</span>, <span class="math inline">\(O(f)g=O(fg)\)</span>. Энд тэнцүүгийн тэмдэг нь яг нэг функц гэсэн бус, тухайн асимптотик ангилалд багтана гэсэн утгатай.</p>
+<p>Цаашид байгуулах Тейлорын томьёонуудын үр дүнг урьдчилан бичвэл, <span class="math inline">\(x\to0\)</span> үед <span class="math display">\[
+e^x=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+O(x^{n+1}),
+\]</span> <span class="math display">\[
+\cos x=1-\frac{x^2}{2!}+\cdots+\frac{(-1)^k x^{2k}}{(2k)!}+O(x^{2k+2}),
+\]</span> <span class="math display">\[
+\sin x=x-\frac{x^3}{3!}+\cdots+\frac{(-1)^k x^{2k+1}}{(2k+1)!}+O(x^{2k+3}),
+\]</span> <span class="math display">\[
+\ln(1+x)=x-\frac{x^2}{2}+\cdots+\frac{(-1)^{n-1}x^n}{n}+O(x^{n+1}),
+\]</span> <span class="math display">\[
+(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+O(x^{n+1}).
+\]</span> Жишээ нь <span class="math inline">\(x-\sin x=x^3/3!+O(x^5)\)</span> тул <span class="math inline">\((x-\sin x)/x^3\to1/3!\)</span>.</p>
+<p><strong>Жишээ 44.</strong> <span class="math display">\[
+\lim_{x\to+\infty}x^2\left(\sqrt[7]{\frac{x^3+x}{1+x^3}}-\cos\frac1x\right)=\frac9{14}.
+\]</span> <span class="math inline">\(x\to+\infty\)</span> үед <span class="math display">\[
+\frac{x^3+x}{1+x^3}=\left(1+\frac1{x^2}\right)\left(1+\frac1{x^3}\right)^{-1}=1+\frac1{x^2}+O\!\left(\frac1{x^3}\right),
+\]</span> тэгэхээр <span class="math display">\[
+\sqrt[7]{\frac{x^3+x}{1+x^3}}=1+\frac1{7x^2}+O\!\left(\frac1{x^3}\right),\qquad
+\cos\frac1x=1-\frac1{2x^2}+O\!\left(\frac1{x^4}\right).
+\]</span> Ялгавар нь <span class="math inline">\(\frac9{14x^2}+O(1/x^3)\)</span> тул хязгаар <span class="math inline">\(9/14\)</span>.</p>
+<p><strong>Жишээ 45.</strong> Асимптотик задлалаар <span class="math display">\[
+\lim_{x\to+\infty}\left[e^{-1}\left(1+\frac1x\right)^x\right]^x=e^{-1/2}.
+\]</span> Учир нь <span class="math inline">\(\ln(1+1/x)=1/x-1/(2x^2)+O(1/x^3)\)</span> тул хаалт доторх илтгэгчийг логарифмчлахад <span class="math inline">\(-1/2+O(1/x)\)</span> гарна.</p>
+</section>
+</section>
+<section id="ын-дасгал" class="level3" data-number="5.2.5">
+<h3 data-number="5.2.5" class="anchored" data-anchor-id="ын-дасгал"><span class="header-section-number">5.2.5</span> §2-ын дасгал</h3>
+<ol type="1">
+<li><ol type="a">
+<li><span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span> үед <span class="math inline">\(f(1)=a\)</span>, <span class="math inline">\(f(x_1)f(x_2)=f(x_1+x_2)\)</span>, <span class="math inline">\(f\)</span> тасралтгүй байх нөхцөлийг хангах <span class="math inline">\(\mathbb{R}\)</span> дээр тодорхойлогдсон цор ганц функц оршихыг харуул. (b) <span class="math inline">\(\mathbb{R}_+\)</span> дээр <span class="math inline">\(f(a)=1\)</span>, <span class="math inline">\(f(x_1)+f(x_2)=f(x_1x_2)\)</span>, тасралтгүй байх нөхцөлийг хангах цор ганц функц оршихыг харуул. Санамж: экспоненциал ба логарифмын байгууламжийг ашигла.</li>
+</ol></li>
+<li><ol type="a">
+<li><span class="math inline">\(\varphi:\mathbb{R}\to\mathbb{R}_+\)</span> биекц байгуулж, <span class="math inline">\(\varphi(x+y)=\varphi(x)\varphi(y)\)</span> болохыг харуул. (b) $ (,+)$ болон <span class="math inline">\((\mathbb{R}\setminus\{0\},\cdot)\)</span> бүлгүүд изоморф бишийг батал.</li>
+</ol></li>
+<li>Дараах хязгааруудыг ол: <span class="math display">\[
+\lim_{x\to+0}x^x,\qquad \lim_{x\to+\infty}x^{1/x},\qquad
+\lim_{x\to0}\frac{\log_a(1+x)}x,\qquad
+\lim_{x\to0}\frac{a^x-1}x.
+\]</span></li>
+<li>Тогтмол <span class="math inline">\(c\)</span> олдож <span class="math display">\[
+1+\frac12+\cdots+\frac1n=\ln n+c+o(1)\qquad(n\to\infty)
+\]</span> болохыг харуул. <span class="math inline">\(c=0.57721\ldots\)</span>-г Эйлерийн тогтмол гэнэ. Санамж: <span class="math inline">\(\ln(1+1/n)=1/n+O(1/n^2)\)</span>.</li>
+<li><ol type="a">
+<li>Эерэг гишүүдтэй хоёр цуваанд <span class="math inline">\(a_n\sim b_n\)</span> (<span class="math inline">\(n\to\infty\)</span>) бол цуваанууд хамтдаа нийлнэ эсвэл сарнина гэдгийг харуул. (b) <span class="math inline">\(\sum_{n=1}^{\infty}\sin(1/n^p)\)</span> зөвхөн <span class="math inline">\(p&gt;1\)</span> үед нийлнэ гэдгийг батал.</li>
+</ol></li>
+<li><ol type="a">
+<li><span class="math inline">\(a_n\ge a_{n+1}&gt;0\)</span>, <span class="math inline">\(\sum a_n\)</span> нийлдэг бол <span class="math inline">\(a_n=o(1/n)\)</span>. (b) <span class="math inline">\(b_n=o(1/n)\)</span> үед <span class="math inline">\(b_n=o(a_n)\)</span> байхаар нийлэгч эерэг гишүүнт <span class="math inline">\(\sum a_n\)</span> байгуулж болохыг харуул. (c) Нийлэгч эерэг гишүүнт цуваанаас <span class="math display">\[
+A_n=\sqrt[n]{\sum_{k=n}^{\infty}a_k}-\sqrt[n]{\sum_{k=n+1}^{\infty}a_k}
+\]</span> гэж байгуулсан цуваа нийлж, <span class="math inline">\(a_n=o(A_n)\)</span> болохыг; (d) сарнигч эерэг гишүүнт цуваанд <span class="math display">\[
+A_n=\sqrt[n]{\sum_{k=1}^{n}a_k}-\sqrt[n]{\sum_{k=1}^{n-1}a_k}
+\]</span> (<span class="math inline">\(n\ge2\)</span>) гэж тавихад <span class="math inline">\(\sum A_n\)</span> сарниж, <span class="math inline">\(A_n=o(a_n)\)</span> болохыг харуул. Иймээс бүх цуваанд нийлэлт, сарнилтыг харьцуулж шийдэх нэг универсал жишиг цуваа байхгүй.</li>
+</ol></li>
+<li><ol type="a">
+<li><span class="math inline">\(a_n&gt;0\)</span> үед <span class="math inline">\(\sum\ln a_n\)</span> нийлдэг гэдэг нь <span class="math inline">\(\Pi_n=a_1\cdots a_n\)</span> дараалал тэгээс ялгаатай хязгаартай байхтай эквивалент. (b) <span class="math inline">\(|\alpha_n|&lt;1\)</span> үед <span class="math inline">\(\sum\ln(1+\alpha_n)\)</span> абсолют нийлнэ гэдэг нь <span class="math inline">\(\sum\alpha_n\)</span> абсолют нийлдэгтэй эквивалент болохыг харуул.</li>
+</ol></li>
+<li>Хэсэгчилсэн үржвэр <span class="math inline">\(\Pi_n=\prod_{k=1}^n e_k\)</span> тэгээс ялгаатай төгсгөлөг хязгаартай үед <span class="math inline">\(\prod_{n=1}^{\infty}e_n\)</span> үржвэрийг нийлнэ гэнэ. (a) Нийлэгч үржвэрт <span class="math inline">\(e_n\to1\)</span> болохыг; (b) <span class="math inline">\(e_n&gt;0\)</span> бүх <span class="math inline">\(n\)</span>-д бол үржвэр нийлнэ гэдэг нь <span class="math inline">\(\sum\ln e_n\)</span> нийлдэгтэй эквивалент; (c) <span class="math inline">\(e_n=1+\alpha_n\)</span>, бүх <span class="math inline">\(\alpha_n\)</span> нэг тэмдэгтэй үед үржвэр нийлнэ гэдэг нь <span class="math inline">\(\sum\alpha_n\)</span> нийлдэгтэй эквивалент болохыг харуул.</li>
+<li><ol type="a">
+<li><span class="math inline">\(\prod_{n=1}^{\infty}(1+x^{2n-1})\)</span>-г ол. (b) <span class="math inline">\(\prod_{n=1}^{\infty}\cos(x/2^n)\)</span>-г олж, Виетийн томьёог батал: <span class="math display">\[
+\frac2\pi=\frac{\sqrt2}{2}\cdot\frac{\sqrt{2+\sqrt2}}2\cdot\frac{\sqrt{2+\sqrt{2+\sqrt2}}}2\cdots.
+\]</span></li>
+</ol></li>
+</ol>
+<ol start="3" type="a">
+<li><span class="math inline">\(f(0)=1\)</span>, <span class="math inline">\(f(2x)=\cos^2(x)f(x)\)</span>, <span class="math inline">\(x\to0\)</span> үед <span class="math inline">\(f(x)\to f(0)\)</span> нөхцөлтэй <span class="math inline">\(f\)</span>-г ол.</li>
+</ol>
+<ol start="10" type="1">
+<li><ol type="a">
+<li><span class="math inline">\(b_n/b_{n+1}=1+\beta_n\)</span>, <span class="math inline">\(\sum\beta_n\)</span> абсолют нийлдэг бол <span class="math inline">\(b_n\)</span>-ийн төгсгөлөг хязгаар оршихыг; (b) <span class="math inline">\(a_n/a_{n+1}=1+p/n+\alpha_n\)</span>, <span class="math inline">\(\sum\alpha_n\)</span> абсолют нийлдэг бол <span class="math inline">\(a_n\sim c/n^p\)</span> болохыг; (c) <span class="math inline">\(a_n/a_{n+1}=1+p/n+\alpha_n\)</span> үед Гауссын шалгуураар эерэг гишүүнт цуваа <span class="math inline">\(p&gt;1\)</span>-д абсолют нийлж, <span class="math inline">\(p\le1\)</span>-д сарнихыг харуул.</li>
+</ol></li>
+<li>Эерэг гишүүнтэй дурын <span class="math inline">\(\{a_n\}\)</span> дараалалд <span class="math display">\[
+\lim_{n\to\infty}\left(1+\frac{a_{n+1}}{a_n}\right)^n\ge e
+\]</span> болохыг баталж, үнэлгээ сайжрахгүйг харуул.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Орчуулагчийн тэмдэглэл.</strong> 11-р дасгалын томьёог эх хэвлэлийн дүрстэй тулгахад яг энэ хэлбэрээр хэвлэгдсэн нь батлагдав. Гэвч <span class="math inline">\(a_n=1/(n!)^2\)</span> гэж авбал <span class="math inline">\(\left(1+a_{n+1}/a_n\right)^n=\left(1+1/(n+1)^2\right)^n\to1&lt;e\)</span>. Тиймээс өгүүлбэр эхэд хэвлэгдсэнээрээ буруу байна; эх зохиогч эсвэл хэвлэлийн залруулга олдох хүртэл томьёог дуугүй өөрчлөхгүйгээр энд тэмдэглэв.</p>
+</blockquote>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/02-real-numbers.html" class="pagination-link" aria-label="II бүлэг. Бодит тоо">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/04-continuous-functions.html" class="pagination-link" aria-label="IV бүлэг. Тасралтгүй функцүүд">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Өмнөх үгс – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./index.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./front-matter.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./front-matter.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#анхны-хэвлэлийн-өмнөх-үгөөс" id="toc-анхны-хэвлэлийн-өмнөх-үгөөс" class="nav-link active" data-scroll-target="#анхны-хэвлэлийн-өмнөх-үгөөс"><span class="header-section-number">1.1</span> Анхны хэвлэлийн өмнөх үгөөс</a></li>
+  <li><a href="#хоёр-дахь-хэвлэлийн-өмнөх-үгөөс" id="toc-хоёр-дахь-хэвлэлийн-өмнөх-үгөөс" class="nav-link" data-scroll-target="#хоёр-дахь-хэвлэлийн-өмнөх-үгөөс"><span class="header-section-number">1.2</span> Хоёр дахь хэвлэлийн өмнөх үгөөс</a></li>
+  <li><a href="#долоо-дахь-хэвлэлийн-өмнөх-үгөөс" id="toc-долоо-дахь-хэвлэлийн-өмнөх-үгөөс" class="nav-link" data-scroll-target="#долоо-дахь-хэвлэлийн-өмнөх-үгөөс"><span class="header-section-number">1.3</span> Долоо дахь хэвлэлийн өмнөх үгөөс</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="анхны-хэвлэлийн-өмнөх-үгөөс" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="анхны-хэвлэлийн-өмнөх-үгөөс"><span class="header-section-number">1.1</span> Анхны хэвлэлийн өмнөх үгөөс</h2>
+<p>Ньютон, Лейбниц нарын гурван зууны тэртээх дифференциал ба интеграл тооллын суурийг тавьсан явдал өнөөгийн хэмжүүрээр ч шинжлэх ухаан, ялангуяа математикийн түүхэн дэх хамгийн том үйл явдлын нэг хэвээр байна. Математик анализ, алгебр хоёр сүлэлдэн орчин үеийн математикийн салаалсан модыг тэжээдэг үндсэн үндэс болжээ. Иймээс анализын суурь нь дээд математикийн анхны ойлголтын салшгүй хэсэг бөгөөд энэ сэдвээр янз бүрийн уншигчдад зориулсан олон ном бичигдсэн.</p>
+<p>Энэ ном юуны өмнө үндсэн теоремуудын логикийн хувьд бүрэн баталгааг эзэмшихийг хүсдэг, мөн тэдгээрийн математикийн гаднах хэрэглээг сонирхдог математикийн оюутнуудад зориулагдсан.</p>
+<p><strong>Өгүүлэмжийн арга.</strong> Томоохон сэдэв бүрийг ихэвчлэн индуктив байдлаар авч үзнэ: бодлогын тавилт болон шийдэх тухай чиглүүлэх, эвристик санаанаас үндсэн ойлголт, формаль аппарат руу шилжинэ. Эхэндээ дэлгэрэнгүй тайлбар аажмаар хураангуй болно. Гөлгөр анализын үр ашигтай аргыг онцолж, баталгааг ихээхэн төвөгтэй болгох жижиг хүч нэмэгдүүлэлтээс зайлсхийхийг зорив. Асуудлын мөн чанарыг илүү тодруулах газарт геометрийн тайлбар хэрэглэсэн. Үндсэн текст олон жишээтэй; бараг бүлэг бүрийн төгсгөлд онолын агуулгыг ч өргөжүүлэх бодлогууд бий. Полиа, Сеге нарын сайн туршлагыг даган сонирхолтой математик болон чухал хэрэглээний үр дүнг уншигчид бие даан шийдэх бодлогын цуваа хэлбэрээр өгөхийг хичээв.</p>
+<p><strong>Агуулга.</strong> Курс хоёр ботиор хэвлэгдэнэ. Энэ эхний боть нэг хувьсагчийн функцийн дифференциал ба интеграл тоолол, олон хувьсагчийн функцийн дифференциал тооллыг багтаана. Дифференциал нь хувьсах хэмжигдэхүүний өөрчлөлтийг локал түвшинд дүрслэх шугаман загвар болох үүргийг тодруулна. Дифференциал тооллыг монотон чанар, экстремум зэрэг функциональ хамаарлыг судлахад ашиглахаас гадна бодит үзэгдлийг загварчлах энгийн дифференциал тэгшитгэл бичихэд анализын хэлийг хэрхэн хэрэглэхийг үзүүлнэ.</p>
+<p>Хувьсах масстай биеийн хөдөлгөөн, цөмийн реактор, агаарын даралт, эсэргүүцэлтэй орчин дахь хөдөлгөөн зэрэг бодлогыг авч үзнэ. Шийд нь үндсэн элементар функцүүдэд хүрэх эдгээр жишээнд комплекс тооны хэлийг өргөн хэрэглэж, Эйлерийн томьёог гарган элементар функцүүдийн нэгдмэл холбоог харуулна.</p>
+<p>Интеграл тооллыг зориуд аль болох ойлгомжтой материал дээр, Риманы интегралын хүрээнд өгүүлэв. Ихэнх хэрэглээнд энэ хангалттай. Таталцлын орноос гарахад шаардагдах ажил, дэлхийн хоёрдугаар сансрын хурд зэрэг завсарлагатай интегралд хүрэх хэрэглээ, мөн холбоостой хүндийн хүчний хөдөлгөөн ба дүүжингийн бодлогыг бодоход гардаг эллипсийн функцүүдийг дурдана.</p>
+<p>Олон хувьсагчийн дифференциал тооллыг геометрийн өнцгөөс авч үзнэ. Далд функцийн теоремоос гарах муруй координат, гөлгөр дүрслэлийг локал канон хэлбэрт оруулах (эрэмбийн теорем), функцийн хувьд Морсын лемм болон нөхцөлт экстремумын онолыг судална.</p>
+<p>Тасралтгүй функц ба дифференциал тоололд хамаарах үр дүнг ерөнхий, инвариант хэлбэрээр дараагийн ботид тусгайлан нэгтгэнэ. Хоёр дахь боть олон хувьсагчийн интеграл тооллыг Стоксын ерөнхий Ньютон–Лейбницийн томьёо хүртэл авч үзэхийн зэрэгцээ функцийн цуваа (степен болон Фурьегийн цуваа), параметрээс хамаарах интеграл (суурь шийд, эвхэлт, Фурьегийн хувиргалтыг оролцуулан), асимптотик дэлгэмлийг багтаана.</p>
+<p><strong>Оршил ба бүлгийн бүтэц.</strong> Тусдаа оршил бичээгүй. Эхний дамжааны ихэнх оюутан сургуульд дифференциал, интеграл тоолол болон хэрэглээтэй эхлэн танилцсан байдаг. Үүний оронд эхний хоёр бүлэгт олонлог, функц, логик тэмдэглэгээ болон бодит тооны онолын тухай сургуулийн мэдлэгийг математикийн хувьд бүрэн болгож өргөжүүлнэ. Энэ хэсэг нь анализын формаль суурийг логикийн бүтэцтэй нь судлахыг хүсэх математикийн оюутанд зориулагдсан. Номын үндсэн анализ гуравдугаар бүлгээс эхлэх тул үр ашигтай аргыг хурдан эзэмшихийг хүссэн уншигч эхлээд III бүлгээс уншаад, ойлгомжгүй санагдсан эхний бүлгүүдэд шаардлагатай үедээ буцаж болно.</p>
+<p>Материалыг тасралтгүй дугаарласан бүлгүүдэд хувааж, бүлэг бүрийн §-ийг тухайн бүлгийн дотор дугаарлана; §-ийн дэд хэсгийн дугаарлалт тухайн §-ийн хүрээнд эхэлнэ. Теорем, өгүүлбэр, лемм, тодорхойлолт, жишээг логикийн хувьд ялгаж, иш татахад хялбар болгохын тулд § тус бүрийн дотор дугаарлана.</p>
+<p>Зарим бүлэг сонгодог анализын байгалийн хүрээг өргөтгөнө: I, II бүлэг формаль математик суурийг; хоёрдугаар ботийн зарим бүлэг тасралтгүй байдал, дифференциал ба интеграл тооллыг орчин үеийн өнцгөөс авч үзнэ. Асимптотик анализын үр ашигтай аргуудыг мөн тусгайлан багтаасан. Эдгээр хэсгийг лекцийн хөтөлбөрт хэр хэмжээгээр оруулахыг сонсогчдын бэлтгэлээс хамааран багш шийднэ.</p>
+<p>Энэ курс дифференциал тэгшитгэл, дифференциал геометр, комплекс хувьсагчийн функцийн онол, функциональ анализ зэрэг дараагийн их сургуулийн курсуудтай нягт уялдсан. Хамтран ажилласан үеийн В. И. Арнольдтой хийсэн ярилцлага, ялангуяа С. П. Новиковтой хийсэн олон хэлэлцүүлэг надад тустай байв. Математик анализын тэнхимийн эрхлэгч Н. В. Ефимов, тэнхим болон факультетийн хамт олонд зөвлөгөө, саналаа өгсөнд талархаж байна. Сүүлийн үеийн лекцийн оюутны тэмдэглэлийг ашиглах боломж олгосон эзэд, хэвлэлийн албан ёсны шүүмжлэгч Л. Д. Кудрявцев, В. П. Петренко, С. Б. Стечкин нарт мөн гүнээ талархал илэрхийлье.</p>
+</section>
+<section id="хоёр-дахь-хэвлэлийн-өмнөх-үгөөс" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="хоёр-дахь-хэвлэлийн-өмнөх-үгөөс"><span class="header-section-number">1.2</span> Хоёр дахь хэвлэлийн өмнөх үгөөс</h2>
+<p>Хоёр дахь хэвлэлд эхний хэвлэлийн хэвлэлийн алдааг засахыг оролдохын зэрэгцээ өгүүлэмжид, гол төлөв зарим теоремийн нотолгооны хувилбарт, өөрчлөлт оруулж, ихэвчлэн албан бус шинжтэй шинэ бодлогууд нэмэв. Эхний хэвлэлтэй холбоотой санал, шүүмж өгсөн танил болон танихгүй хамт олон, оюутнуудад талархал илэрхийлье. А. Н. Колмогоров, В. И. Арнольд нарын шүүмж онцгой сонирхолтой, хэрэгтэй байсан.</p>
+<p>Эйлерийн хэлсэн гэх нэг хошигнолыг дурдъя: зассан эхний хэвлэлийн алдааны оронд алга болсон хэвлэлийн эхээс зайлшгүй шинэ алдаанууд төрнө; тэд математик текст уншихыг “сэргээдэг” аж.</p>
+</section>
+<section id="долоо-дахь-хэвлэлийн-өмнөх-үгөөс" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="долоо-дахь-хэвлэлийн-өмнөх-үгөөс"><span class="header-section-number">1.3</span> Долоо дахь хэвлэлийн өмнөх үгөөс</h2>
+<p>Өмнөх хэвлэлээс хойш шинжлэх ухаан урагшилсан: Фермагийн асуудал шийдэгдэж, Пуанкарегийн таамаглал батлагдаж, Хиггсийн бозон нээгдэв. Сонгодог анализын сурах бичигтэй шууд холбоогүй ч энэ хугацаанд зохиогч өөрөө ч суралцаж, олон зүйлээ эргэцүүлэн ойлгож, мэдлэгээ гүнзгийрүүлсэн. Өөр сэдэв ярьж байсан ч нэмэлт мэдлэг тус болдог.</p>
+<p>Орос хэвлэлээс гадна сурах бичиг англи, герман, хятад хэлээр гарсан. Эдгээр хэлээр уншдаг анхааралтай уншигчид алдаа, голдуу тус тусын хэвлэлийн үсгийн алдаа байгааг олж, шинэ хэвлэлд засварлав. Долоо дахь хэвлэлийн гол шинэчлэл нь нэмэлтүүд юм. Эхний ботид нэг нэмэлт — Эйлер–Маклорены томьёо; хоёр дахь ботид гурван нэмэлт — термодинамикийн тайлбартай олон хувьсагчийн функц ба дифференциал хэлбэрүүд, муруй координат дахь орны онолын операторууд, орчин үеийн Ньютон–Лейбницийн томьёо ба математикийн нэгдэл — орсон. Өмнөх бичвэрийг өөрчлөхгүйн тулд нэмэлтүүдийг боть бүрийн төгсгөлд байрлуулав. Эдгээр нь зорилгоосоо хамааран оюутан, багш нарт хэрэгтэй байж болно.</p>
+<p>Математикч, физикч, мөн математикийн гүнзгий сургалттай техникийн дээд сургуулийн инженерүүдэд ном хэрэг болсон нь баярлууштай. Энэ нь математик болон энгийн атлаа утга агуулгатай термодинамикийг хамтад нь авч үзэх нэмэлт бичихэд түлхэц болсон. Өөрөөс нь өмнөх үеийнхний мөрөн дээр зогссон хойч үе илүү өргөн сэтгэж, гүн ойлгож, ихийг чаддагийг харах сайхан.</p>
+<p>Эрдёшийн тухай нэг яриа бий. Өндөр настай болсон хойно нь нэг сэтгүүлч насыг нь асуухад тэр бодлогошроод: “Намайг залуу байхад дэлхий хоёр тэрбум жилийн настай гэж шинжлэх ухаан тогтоосон юм. Одоо дөрвөн тэрбум хагас жилийн настай гэж байна. Тэгэхээр би ойролцоогоор хоёр тэрбум хагас настай юм болов уу” гэж хариулжээ.</p>
+<p>Москва, 2015 он. В. Зорич</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./index.html" class="pagination-link" aria-label="Төслийн тухай">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

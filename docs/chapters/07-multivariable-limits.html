@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/08-multivariable-differential.html" rel="next">
+<link href="../chapters/06-integral.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-multivariable-limits.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#mathbb-rm-олонлог-ба-түүний-дэд-олонлогууд" id="toc-mathbb-rm-олонлог-ба-түүний-дэд-олонлогууд" class="nav-link active" data-scroll-target="#mathbb-rm-олонлог-ба-түүний-дэд-олонлогууд"><span class="header-section-number">9.1</span> §1. <span class="math inline">\(\mathbb R^m\)</span> олонлог ба түүний дэд олонлогууд</a>
+  <ul class="collapse">
+  <li><a href="#mathbb-rm-ба-зай" id="toc-mathbb-rm-ба-зай" class="nav-link" data-scroll-target="#mathbb-rm-ба-зай"><span class="header-section-number">9.1.1</span> 1. <span class="math inline">\(\mathbb R^m\)</span> ба зай</a></li>
+  <li><a href="#нээлттэй-ба-хаалттай-олонлог" id="toc-нээлттэй-ба-хаалттай-олонлог" class="nav-link" data-scroll-target="#нээлттэй-ба-хаалттай-олонлог"><span class="header-section-number">9.1.2</span> 2. Нээлттэй ба хаалттай олонлог</a></li>
+  <li><a href="#нээлттэй-ба-хаалттай-олонлогийн-үйлдлүүд" id="toc-нээлттэй-ба-хаалттай-олонлогийн-үйлдлүүд" class="nav-link" data-scroll-target="#нээлттэй-ба-хаалттай-олонлогийн-үйлдлүүд"><span class="header-section-number">9.1.3</span> 3. Нээлттэй ба хаалттай олонлогийн үйлдлүүд</a></li>
+  <li><a href="#компакт-олонлог" id="toc-компакт-олонлог" class="nav-link" data-scroll-target="#компакт-олонлог"><span class="header-section-number">9.1.4</span> 4. Компакт олонлог</a></li>
+  <li><a href="#нээлттэй-хаалттай-олонлогийн-шинжийн-нотолгоо" id="toc-нээлттэй-хаалттай-олонлогийн-шинжийн-нотолгоо" class="nav-link" data-scroll-target="#нээлттэй-хаалттай-олонлогийн-шинжийн-нотолгоо"><span class="header-section-number">9.1.5</span> Нээлттэй, хаалттай олонлогийн шинжийн нотолгоо</a></li>
+  <li><a href="#хил-ба-хаалтын-тухай" id="toc-хил-ба-хаалтын-тухай" class="nav-link" data-scroll-target="#хил-ба-хаалтын-тухай"><span class="header-section-number">9.1.6</span> Хил ба хаалтын тухай</a></li>
+  <li><a href="#компакт-ба-олон-хэмжээст-параллелепипед" id="toc-компакт-ба-олон-хэмжээст-параллелепипед" class="nav-link" data-scroll-target="#компакт-ба-олон-хэмжээст-параллелепипед"><span class="header-section-number">9.1.7</span> Компакт ба олон хэмжээст параллелепипед</a></li>
+  </ul></li>
+  <li><a href="#олон-хувьсагчийн-функцийн-хязгаар-ба-тасралтгүй-чанар" id="toc-олон-хувьсагчийн-функцийн-хязгаар-ба-тасралтгүй-чанар" class="nav-link" data-scroll-target="#олон-хувьсагчийн-функцийн-хязгаар-ба-тасралтгүй-чанар"><span class="header-section-number">9.2</span> §2. Олон хувьсагчийн функцийн хязгаар ба тасралтгүй чанар</a>
+  <ul class="collapse">
+  <li><a href="#mathbb-rn-утгатай-дүрслэлийн-хязгаар" id="toc-mathbb-rn-утгатай-дүрслэлийн-хязгаар" class="nav-link" data-scroll-target="#mathbb-rn-утгатай-дүрслэлийн-хязгаар"><span class="header-section-number">9.2.1</span> 1. <span class="math inline">\(\mathbb R^n\)</span> утгатай дүрслэлийн хязгаар</a></li>
+  <li><a href="#вектор-утгатай-функцийн-хязгаарын-шалгуур" id="toc-вектор-утгатай-функцийн-хязгаарын-шалгуур" class="nav-link" data-scroll-target="#вектор-утгатай-функцийн-хязгаарын-шалгуур"><span class="header-section-number">9.2.2</span> Вектор утгатай функцийн хязгаарын шалгуур</a></li>
+  <li><a href="#олон-хувьсагчийн-тасралтгүй-функц" id="toc-олон-хувьсагчийн-тасралтгүй-функц" class="nav-link" data-scroll-target="#олон-хувьсагчийн-тасралтгүй-функц"><span class="header-section-number">9.2.3</span> 2. Олон хувьсагчийн тасралтгүй функц</a></li>
+  </ul></li>
+  <li><a href="#координатын-проекц-pi_ixx_i-тасралтгүй.-нэг-хувьсагчийн-тасралтгүй-fx-ийг-хоёр-хувьсагчийн-fxyfx-функц-гэж-үзэхэд-мөн-тасралтгүй.-гэвч-дээрх-эхний-жишээний-функц-эх-цэгээс-бусад-бүх-цэгт-тасралтгүй-боловч-эх-цэгтээ-тасралттай-тэнхлэг-тус-бүрээрээ-тасралтгүй-байх-нь-олон-хувьсагчийн-тасралтгүй-байдлыг-батлахгүй." id="toc-координатын-проекц-pi_ixx_i-тасралтгүй.-нэг-хувьсагчийн-тасралтгүй-fx-ийг-хоёр-хувьсагчийн-fxyfx-функц-гэж-үзэхэд-мөн-тасралтгүй.-гэвч-дээрх-эхний-жишээний-функц-эх-цэгээс-бусад-бүх-цэгт-тасралтгүй-боловч-эх-цэгтээ-тасралттай-тэнхлэг-тус-бүрээрээ-тасралтгүй-байх-нь-олон-хувьсагчийн-тасралтгүй-байдлыг-батлахгүй." class="nav-link" data-scroll-target="#координатын-проекц-pi_ixx_i-тасралтгүй.-нэг-хувьсагчийн-тасралтгүй-fx-ийг-хоёр-хувьсагчийн-fxyfx-функц-гэж-үзэхэд-мөн-тасралтгүй.-гэвч-дээрх-эхний-жишээний-функц-эх-цэгээс-бусад-бүх-цэгт-тасралтгүй-боловч-эх-цэгтээ-тасралттай-тэнхлэг-тус-бүрээрээ-тасралтгүй-байх-нь-олон-хувьсагчийн-тасралтгүй-байдлыг-батлахгүй."><span class="header-section-number">9.3</span> Координатын проекц <span class="math inline">\(\pi_i(x)=x_i\)</span> тасралтгүй. Нэг хувьсагчийн тасралтгүй <span class="math inline">\(f(x)\)</span>-ийг хоёр хувьсагчийн <span class="math inline">\(F(x,y)=f(x)\)</span> функц гэж үзэхэд мөн тасралтгүй. Гэвч дээрх эхний жишээний функц эх цэгээс бусад бүх цэгт тасралтгүй боловч эх цэгтээ тасралттай; тэнхлэг тус бүрээрээ тасралтгүй байх нь олон хувьсагчийн тасралтгүй байдлыг батлахгүй.</a>
+  <ul class="collapse">
+  <li><a href="#холбоост-олонлог-ба-тасралтгүй-функцийн-глобал-шинж" id="toc-холбоост-олонлог-ба-тасралтгүй-функцийн-глобал-шинж" class="nav-link" data-scroll-target="#холбоост-олонлог-ба-тасралтгүй-функцийн-глобал-шинж"><span class="header-section-number">9.3.1</span> 3. Холбоост олонлог ба тасралтгүй функцийн глобал шинж</a></li>
+  <li><a href="#дасгал-ба-бодлого" id="toc-дасгал-ба-бодлого" class="nav-link" data-scroll-target="#дасгал-ба-бодлого"><span class="header-section-number">9.3.2</span> Дасгал ба бодлого</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Олон хүчин зүйлээс хамаарах хэмжигдэхүүнийг <span class="math inline">\(y=f(x_1,\ldots,x_n)\)</span> функцээр дүрсэлнэ. Жишээлбэл, тэгш өнцөгтийн талбай хоёр талын үржвэр; идеал хийн эзлэхүүн <span class="math inline">\(V=RmT/p\)</span> хамаарлаар өгөгдөж болно. Олон хувьсагчийн функцийг судлахдаа тодорхойлогдох муж, орчны геометр, хязгаар ба тасралтгүй чанарыг нэг хувьсагчийн онолтой адил нарийвчлалтай авч үзнэ.</p>
+<section id="mathbb-rm-олонлог-ба-түүний-дэд-олонлогууд" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="mathbb-rm-олонлог-ба-түүний-дэд-олонлогууд"><span class="header-section-number">9.1</span> §1. <span class="math inline">\(\mathbb R^m\)</span> олонлог ба түүний дэд олонлогууд</h2>
+<section id="mathbb-rm-ба-зай" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="mathbb-rm-ба-зай"><span class="header-section-number">9.1.1</span> 1. <span class="math inline">\(\mathbb R^m\)</span> ба зай</h3>
+<p><span class="math inline">\(\mathbb R^m\)</span> гэдэг нь <span class="math inline">\(m\)</span> бодит тооноос тогтсон эрэмбэлэгдсэн бүх <span class="math inline">\((x_1,\ldots,x_m)\)</span> багцын олонлог. Ийм багцыг <span class="math inline">\(x=(x_1,\ldots,x_m)\)</span> цэг гэж нэрлэж, <span class="math inline">\(x_i\)</span>-г <span class="math inline">\(i\)</span>-р координат гэнэ. Евклидийн зайг <span class="math display">\[
+d(x,y)=\sqrt{\sum_{i=1}^m(x_i-y_i)^2}
+\]</span> гэж тодорхойлно. Энэ нь сөрөг биш, тэг байх нь <span class="math inline">\(x=y\)</span>-тэй адил, симметр бөгөөд гурвалжны тэнцэтгэл бишийг хангана. Ийм шинжтэй хос цэгийн функцыг метрик буюу зай гэдэг; метрикээр хангагдсан олонлогийг метрийн орон зай гэнэ.</p>
+<p>Координатын зөрүү ба евклидийн зай дараах байдлаар харилцана: <span class="math display">\[
+|x_i-y_i|\leq d(x,y)\leq\sqrt m\max_i|x_i-y_i|.
+\]</span> Тиймээс <span class="math inline">\(\mathbb R^m\)</span>-д цэгүүдийн зай бага байх нь бүх харгалзах координатын ялгаа зэрэг бага байхтай эквивалент. <span class="math inline">\(m=1\)</span> үед энэ нь бодит шулууны энгийн <span class="math inline">\(|x-y|\)</span> зай болно.</p>
+</section>
+<section id="нээлттэй-ба-хаалттай-олонлог" class="level3" data-number="9.1.2">
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="нээлттэй-ба-хаалттай-олонлог"><span class="header-section-number">9.1.2</span> 2. Нээлттэй ба хаалттай олонлог</h3>
+<p><span class="math inline">\(a\in\mathbb R^m\)</span>, <span class="math inline">\(\delta&gt;0\)</span> үед <span class="math display">\[
+B(a;\delta)=\{x\in\mathbb R^m:d(a,x)&lt;\delta\}
+\]</span> нь төв нь <span class="math inline">\(a\)</span>, радиус нь <span class="math inline">\(\delta\)</span> байх бөмбөлөг буюу <span class="math inline">\(a\)</span>-гийн <span class="math inline">\(\delta\)</span>-орчин. <span class="math inline">\(G\subset\mathbb R^m\)</span> олонлогийн цэг бүрийг өөртөө багтаасан ямар нэг бөмбөлөг <span class="math inline">\(G\)</span>-д бүхэлдээ агуулагдвал <span class="math inline">\(G\)</span>-г нээлттэй гэнэ. Бүх орон зай, хоосон олонлог, бөмбөлөг нээлттэй. Гурвалжны тэнцэтгэл бишээр <span class="math inline">\(d(a,x)&gt;r\)</span> нөхцөлтэй цэгүүдийн олонлог мөн нээлттэй.</p>
+<p><span class="math inline">\(F\)</span> олонлогийн <span class="math inline">\(\mathbb R^m\)</span> дэх гүйцээлт нээлттэй бол <span class="math inline">\(F\)</span>-г хаалттай гэнэ. Хаалттай бөмбөлөг <span class="math display">\[
+\overline B(a;r)=\{x:d(a,x)\leq r\}
+\]</span> хаалттай олонлог болно. Хязгаарлагдсан олонлогийн дотор, гадна, хилийн цэгийг орчны тусламжтай тодорхойлно: <span class="math inline">\(x\)</span>-ийг агуулсан ямар нэг орчин <span class="math inline">\(E\)</span>-д бүхэлдээ багтвал <span class="math inline">\(E\)</span>-ийн дотоод цэг; гүйцээлтэд нь бүхэлдээ багтвал гаднах цэг; аль нь ч биш бол хилийн цэг. Хилийн цэгүүдийн олонлогийг <span class="math inline">\(\partial E\)</span> гэж тэмдэглэнэ.</p>
+<p><span class="math inline">\(E\)</span> олонлогийн цэгүүдэд ойртдог, харин <span class="math inline">\(E\)</span>-д заавал өөрөө байх шаардлагагүй цэгүүдийг <span class="math inline">\(E\)</span>-ийн предель цэг гэнэ. <span class="math inline">\(E\)</span> ба бүх предель цэгийнх нь нэгдлийг хаалт буюу <span class="math inline">\(\overline E\)</span> гэж тэмдэглэнэ. Олонлог хаалттай байх нь бүх предель цэгээ агуулдагтай эквивалент.</p>
+</section>
+<section id="нээлттэй-ба-хаалттай-олонлогийн-үйлдлүүд" class="level3" data-number="9.1.3">
+<h3 data-number="9.1.3" class="anchored" data-anchor-id="нээлттэй-ба-хаалттай-олонлогийн-үйлдлүүд"><span class="header-section-number">9.1.3</span> 3. Нээлттэй ба хаалттай олонлогийн үйлдлүүд</h3>
+<p>Нээлттэй олонлогуудын дурын нэгдэл, төгсгөлөг огтлолцол нээлттэй. Де Морганын хуулиар үүнээс хаалттай олонлогуудын дурын огтлолцол, төгсгөлөг нэгдэл хаалттай болох нь гарна. Сфер нь хаалттай, харин хаалттай бөмбөлөг нь нээлттэй бөмбөлөг ба сфэрийн нэгдэл. Дурын олонлогийн хаалт хаалттай бөгөөд тухайн олонлогийг агуулсан хамгийн бага хаалттай олонлог болно.</p>
+</section>
+<section id="компакт-олонлог" class="level3" data-number="9.1.4">
+<h3 data-number="9.1.4" class="anchored" data-anchor-id="компакт-олонлог"><span class="header-section-number">9.1.4</span> 4. Компакт олонлог</h3>
+<p>Олонлогийг нээлттэй олонлогуудаар бүрхсэн бүрхүүлээс төгсгөлөг дэд бүрхүүл гаргаж авч болдог бол компакт гэнэ. <span class="math inline">\(\mathbb R^m\)</span>-ийн тэгш өнцөгт параллелепипед компакт: үүнийг нээлттэй бүрхсэн боловч аль ч төгсгөлөг хэсэг нь бүрхэхгүй гэж үзвэл параллелепипедийг координатын чиглэл тус бүрээр хоёр хуваахад бүрхэгдэхгүй жижиг хэсэг үргэлж олдоно. Үргэлжилсэн хуваалтаар огтлолцол нь нэг цэг болтлоо агшсан хайрцаг үүсэх ба энэ цэгийг бүрхсэн нээлттэй олонлог нэг агшсан хайрцгийг бүхэлд нь багтааж, зөрчил үүсгэнэ.</p>
+<p>Компакт <span class="math inline">\(K\subset\mathbb R^m\)</span> хаалттай ба хязгаарлагдмал. Эсрэгээр, хаалттай бөгөөд хязгаарлагдмал аливаа олонлог компакт: түүнийг багтаасан параллелепипед компакт, харин компактын хаалттай дэд олонлог компакт байдаг. Иймээс <span class="math display">\[
+K\subset\mathbb R^m\text{ компакт}\quad\Longleftrightarrow\quad K\text{ хаалттай ба хязгаарлагдмал}.
+\]</span> ### Дасгал ба бодлого</p>
+<ol type="1">
+<li><p><span class="math inline">\(E_1,E_2\subset\mathbb R^m\)</span> олонлогуудын зайг <span class="math display">\[
+d(E_1,E_2)=\inf_{x_1\in E_1,\,x_2\in E_2}d(x_1,x_2)
+\]</span> гэж тодорхойл. Огтлолцохгүй, хаалттай боловч хоорондын зай нь тэг хоёр олонлогийн жишээ ол.</p></li>
+<li><ol type="a">
+<li>Дурын <span class="math inline">\(E\subset\mathbb R^m\)</span> олонлогийн хаалт <span class="math inline">\(\overline E\)</span> хаалттай, хилийн цэгүүдийн <span class="math inline">\(\partial E\)</span> олонлог хаалттай болохыг батал. (b) <span class="math inline">\(G\)</span> нээлттэй, <span class="math inline">\(F\)</span> хаалттай бол <span class="math inline">\(G\setminus F\)</span> нээлттэйг харуул.</li>
+</ol></li>
+<li><p><span class="math inline">\(K_1\supset K_2\supset\cdots\supset K_n\supset\cdots\)</span> нь үүрлэсэн компактуудын дараалал бол <span class="math inline">\(\bigcap_{i=1}^{\infty}K_i\ne\varnothing\)</span> болохыг батал.</p></li>
+<li><ol type="a">
+<li><span class="math inline">\(\mathbb R^3\)</span> дэх хоёр хэмжээст сфер болон тойргийн цэг хоорондын зай тогтмол байхаар байрлуулж болох уу? (b) <span class="math inline">\(\mathbb R^k\)</span> дэх <span class="math inline">\(S^m\)</span>, <span class="math inline">\(S^n\)</span> сферүүдийн хувьд ерөнхийлөн авч үзээд ямар <span class="math inline">\(m,n,k\)</span> нөхцөлд боломжтойг тогтоо.</li>
+</ol></li>
+<li><p>Нэгж суурийн <span class="math inline">\(e_i\)</span> векторууд <span class="math inline">\(\mathbb R^m\)</span>-ийн суурь болохыг баталж, дурын векторыг <span class="math inline">\(x=x^ie_i\)</span> байдлаар бич. Метрикийн координатын үнэлгээнээс бөмбөлөг болон тэгш өнцөгт орчны суурийн харилцааг тогтоо.</p></li>
+</ol>
+</section>
+<section id="нээлттэй-хаалттай-олонлогийн-шинжийн-нотолгоо" class="level3" data-number="9.1.5">
+<h3 data-number="9.1.5" class="anchored" data-anchor-id="нээлттэй-хаалттай-олонлогийн-шинжийн-нотолгоо"><span class="header-section-number">9.1.5</span> Нээлттэй, хаалттай олонлогийн шинжийн нотолгоо</h3>
+<p>Нээлттэй олонлогуудын дурын нэгдэл нээлттэй: нэгдлийн нэг цэг аль нэг нээлттэй олонлогт багтах тул түүнийг бүхэлд нь багтаасан бөмбөлөг мөн нэгдэлд багтана. Харин нээлттэй олонлогуудын төгсгөлөг огтлолцолд <span class="math inline">\(x\)</span> цэг байг. Олонлог бүрийн хувьд <span class="math inline">\(x\)</span>-ийг багтаасан бөмбөлөг сонгоод, радиусуудын хамгийн багыг авбал тэр бөмбөлөг огтлолцолд багтана.</p>
+<p>Хаалттай олонлогийн дурын огтлолцол хаалттай, хаалттай олонлогийн төгсгөлөг нэгдэл хаалттай болох нь гүйцээлт авч Де Морганы хуулийг хэрэглэснээс гарна: <span class="math display">\[
+\left(\bigcap_{\alpha\in A}F_\alpha\right)^c=\bigcup_{\alpha\in A}F_\alpha^c,
+\qquad
+\left(\bigcup_{i=1}^nF_i\right)^c=\bigcap_{i=1}^nF_i^c.
+\]</span> Иймд сфер <span class="math inline">\(S(a;r)=\{x:d(a,x)=r\}\)</span> хаалттай. Учир нь түүний гүйцээлт нь <span class="math inline">\(d(a,x)&lt;r\)</span> болон <span class="math inline">\(d(a,x)&gt;r\)</span> нөхцөлтэй нээлттэй олонлогуудын нэгдэл юм.</p>
+</section>
+<section id="хил-ба-хаалтын-тухай" class="level3" data-number="9.1.6">
+<h3 data-number="9.1.6" class="anchored" data-anchor-id="хил-ба-хаалтын-тухай"><span class="header-section-number">9.1.6</span> Хил ба хаалтын тухай</h3>
+<p><span class="math inline">\(E\subset\mathbb R^m\)</span> олонлогийн хувьд <span class="math inline">\(x\)</span> цэг дотоод цэг байхын тулд <span class="math inline">\(x\)</span>-ийг агуулсан орчин <span class="math inline">\(E\)</span>-д багтах ёстой; гаднах цэг байхын тулд түүний орчин гүйцээлтэд нь багтана. Хилийн цэгийн ямар ч орчинд <span class="math inline">\(E\)</span>-ийн цэг ч, <span class="math inline">\(E\)</span>-д үл хамаарах цэг ч байна. Иймээс <span class="math inline">\(r&gt;0\)</span> үед <span class="math inline">\(S(a;r)\)</span> нь нээлттэй болон хаалттай бөмбөлгийн хил. Сфер өөрөө дотоод цэггүй боловч бүх цэг нь хилийн цэг. Нэг цэгээс бусад бүх орон зайгаас тогтсон олонлогт ч тэр цэг хилийн цэг бөгөөд гаднах цэг байхгүй.</p>
+<p><span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн предель цэг гэдэг нь түүний дурын орчинд <span class="math inline">\(E\)</span>-ийн хязгааргүй олон цэг байхыг хэлнэ. <span class="math inline">\(E\)</span> болон бүх предель цэгийн нэгдлийг <span class="math inline">\(\overline E\)</span> гэж тэмдэглэнэ. Жишээ нь, <span class="math display">\[
+\overline{B(a;r)}=B(a;r)\cup S(a;r),\qquad \overline{S(a;r)}=S(a;r).
+\]</span> Олонлог хаалттай байх нь бүх предель цэгээ агуулдагтай эквивалент. Нэг чиглэлд, хаалттай <span class="math inline">\(F\)</span>-д үл хамаарах <span class="math inline">\(x\)</span> цэгийн хувьд нээлттэй <span class="math inline">\(F^c\)</span> нь <span class="math inline">\(x\)</span>-ийн орчин тул <span class="math inline">\(F\)</span>-ийн цэгүүд түүнд ойртож чадахгүй. Нөгөө чиглэлд, <span class="math inline">\(F\)</span> бүх предель цэгээ агуулдаг байг. <span class="math inline">\(x\notin F\)</span> бол <span class="math inline">\(x\)</span>-ийн зарим орчинд <span class="math inline">\(F\)</span>-ийн цөөн тооны <span class="math inline">\(x_1,\ldots,x_n\)</span> цэг л байна. Цэг бүрийг <span class="math inline">\(x\)</span>-ээс тусгаарласан жижиг орчнуудыг огтлолцуулахад <span class="math inline">\(x\)</span>-ийг агуулсан, <span class="math inline">\(F\)</span>-тэй огтлолцохгүй орчин гарна. Тэгэхээр <span class="math inline">\(F^c\)</span> нээлттэй, өөрөөр хэлбэл <span class="math inline">\(F\)</span> хаалттай.</p>
+</section>
+<section id="компакт-ба-олон-хэмжээст-параллелепипед" class="level3" data-number="9.1.7">
+<h3 data-number="9.1.7" class="anchored" data-anchor-id="компакт-ба-олон-хэмжээст-параллелепипед"><span class="header-section-number">9.1.7</span> Компакт ба олон хэмжээст параллелепипед</h3>
+<p><span class="math inline">\(K\subset\mathbb R^m\)</span> компакт гэдэг нь түүнийг бүрхсэн нээлттэй олонлогуудын ямар ч системээс төгсгөлөг бүрхүүл сонгож болдог гэсэн үг. <span class="math inline">\(m\)</span> хэмжээст параллелепипед <span class="math display">\[
+I=\{x\in\mathbb R^m:a_i\leq x_i\leq b_i,\ i=1,\ldots,m\}
+\]</span> компакт байна. Үгүй гэж үзвэл координатын хэрчим бүрийг хувааж, төгсгөлөг бүрхүүлгүй үлдэх дэд параллелепипедийг сонгон үргэлжлүүлнэ. Ингэснээр огтлолцол нь ганц <span class="math inline">\(\xi=(\xi_1,\ldots,\xi_m)\)</span> цэгтэй, диаметр нь тэг рүү тэмүүлэх үүрлэсэн параллелепипедүүд гарна. <span class="math inline">\(\xi\)</span>-г бүрхсэн нээлттэй олонлогийн дотор хангалттай жижиг параллелепипед багтах тул төгсгөлөг бүрхүүлгүй гэсэн таамаглалтай зөрчилдөнө.</p>
+<p>Компакт олонлог хаалттай. Үнэхээр <span class="math inline">\(a\notin K\)</span> байг. <span class="math inline">\(K\)</span>-ийн цэг бүрт <span class="math inline">\(a\)</span>-гийн зарим орчноос үл огтлолцох жижиг орчин авч, эдгээрээр <span class="math inline">\(K\)</span>-г бүрхэнэ. Компакт чанараар төгсгөлөг дэд бүрхүүл олдоно. Тэдгээртэй үл огтлолцох <span class="math inline">\(a\)</span>-гийн орчны төгсгөлөг огтлолцол нь мөн орчин тул <span class="math inline">\(a\)</span>-гийн предель цэг болохыг үгүйсгэнэ.</p>
+<p>Компактын хаалттай дэд олонлог компакт. <span class="math inline">\(F\subset K\)</span> хаалттай байг. <span class="math inline">\(F\)</span>-ийг нээлттэй олонлогуудаар бүрхээд, түүн дээр <span class="math inline">\(F^c\)</span>-ийг нэмбэл <span class="math inline">\(K\)</span>-ийн нээлттэй бүрхүүл болно. Төгсгөлөг дэд бүрхүүлээс <span class="math inline">\(F^c\)</span>-ийг хасахад <span class="math inline">\(F\)</span>-ийн төгсгөлөг бүрхүүл үлдэнэ. Мөн компакт олонлог хязгаарлагдмал: төв нь нэг цэгтэй, радиус нь бүхэл тоогоор өсөх бөмбөлгүүд бүх орон зайг бүрхдэг бөгөөд компакт чанар тэдгээрээс төгсгөлөг бүрхүүл сонгуулна. Иймээс компакт байх шаардлагатай нөхцөл нь хаалттай, хязгаарлагдмал байх. Эсрэг чиглэлд, хязгаарлагдмал <span class="math inline">\(K\)</span>-г компакт параллелепипедэд багтааж, хаалттай дэд олонлогийн компакт чанарыг хэрэглэнэ.</p>
+<hr>
+</section>
+</section>
+<section id="олон-хувьсагчийн-функцийн-хязгаар-ба-тасралтгүй-чанар" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="олон-хувьсагчийн-функцийн-хязгаар-ба-тасралтгүй-чанар"><span class="header-section-number">9.2</span> §2. Олон хувьсагчийн функцийн хязгаар ба тасралтгүй чанар</h2>
+<section id="mathbb-rn-утгатай-дүрслэлийн-хязгаар" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="mathbb-rn-утгатай-дүрслэлийн-хязгаар"><span class="header-section-number">9.2.1</span> 1. <span class="math inline">\(\mathbb R^n\)</span> утгатай дүрслэлийн хязгаар</h3>
+<p><span class="math inline">\(X\)</span> олонлог дээрх <span class="math inline">\(\mathcal B\)</span> суурийн дагуу <span class="math inline">\(f:X\to\mathbb R^n\)</span> дүрслэлийн хязгаар <span class="math inline">\(A\)</span> гэдэг нь <span class="math inline">\(A\)</span>-гийн дурын орчин <span class="math inline">\(V(A)\)</span>-д <span class="math inline">\(f(B)\subset V(A)\)</span> байх суурийн нэг <span class="math inline">\(B\in\mathcal B\)</span> олдоно гэсэн үг. Хязгаар ганц бөгөөд дүрслэл суурийн аль нэг элементийн хүрээнд хязгаарлагдсан байна.</p>
+<p><span class="math inline">\(\mathbb R^n\)</span> дахь <span class="math inline">\(y_k=(y_{k1},\ldots,y_{kn})\)</span> дараалал Кошийн дараалал байх нь координат тус бүрийн <span class="math inline">\(\{y_{ki}\}\)</span> дараалал Кошийн байхтай эквивалент. <span class="math inline">\(\mathbb R\)</span> бүрэн тул координатын хязгаарууд нийлж, <span class="math inline">\(\mathbb R^n\)</span>-д мөн Кошийн шалгуур хүчинтэй: дараалал нийлэх нь фундаменталь байхтай адил. <span class="math inline">\(f:X\to\mathbb R^n\)</span>-ийн <span class="math inline">\(E\subset X\)</span> дээрх хэлбэлзлийг дүрсийн диаметр <span class="math inline">\(\omega(f;E)=\operatorname{diam} f(E)\)</span> гэж тодорхойлно. Суурийн дагуух хязгаарын Кошийн шалгуур ч координатын шалгуураас шууд шилжинэ.</p>
+<p>Функцийн хязгаар хязгааргүй болохыг мөн орчны хэлээр тодорхойлно. <span class="math inline">\(f(x)\to\infty\)</span> гэдэг нь дурын төвтэй бөмбөлөг <span class="math inline">\(B(0;R)\)</span>-ээс дүр нь гарч гарах суурийн нэг орчин олдоно гэсэн үг; өөрөөр хэлбэл тухайн цэгийн орчимд <span class="math inline">\(\|f(x)\|\)</span> дурын хэмжээнээс их болно. Харин <span class="math inline">\(x\to\infty\)</span> гэдэг нь <span class="math inline">\(x\)</span>-ийн норм дурын хэмжээнээс их байхаар суурийн орчин сонгохыг хэлнэ. Координатын проекц <span class="math inline">\(\pi_i(x)=x_i\)</span> олон хувьсагчтай үед хязгааргүйд тэмүүлэхгүй боловч <span class="math display">\[
+f(x)=\sum_{i=1}^m(\pi_i(x))^2=\|x\|^2\longrightarrow\infty\quad(x\to\infty).
+\]</span></p>
+<p>Олон хувьсагчийн функцийг координат бүрийн хязгаарыг тус тусад нь авснаар ерөнхийдөө шинжлэх боломжгүй. Жишээлбэл, <span class="math display">\[
+f(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2},&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0)\end{cases}
+\]</span> функц тэнхлэг бүр дээр тэг боловч <span class="math inline">\(y=x\)</span> шулуугаар ойртоход <span class="math inline">\(1/2\)</span> болно. Иймээс давтан хязгаарууд тэнцүү байсан ч ерөнхий хязгаар байхгүй байж болно. Мөн <span class="math display">\[
+g(x,y)=\begin{cases}\dfrac{x^2-y^2}{x^2+y^2},&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0)\end{cases}
+\]</span> функцийн давтан хязгаарууд эсрэг тэмдэгтэй бөгөөд ерөнхий хязгаар оршихгүй. Харин <span class="math display">\[
+h(x,y)=\begin{cases}\dfrac{x^2y}{x^4+y^2},&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0)\end{cases}
+\]</span> нь дурын шулуун дагуу тэг рүү очих боловч парабол <span class="math inline">\(y=x^2\)</span> дагуу <span class="math inline">\(1/2\)</span> болно. Иймээс бүх шулуун замыг шалгах нь хүртэл ерөнхий хязгаар оршихыг батлахгүй.</p>
+</section>
+<section id="вектор-утгатай-функцийн-хязгаарын-шалгуур" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="вектор-утгатай-функцийн-хязгаарын-шалгуур"><span class="header-section-number">9.2.2</span> Вектор утгатай функцийн хязгаарын шалгуур</h3>
+<p><span class="math inline">\(X\)</span> олонлог дээрх <span class="math inline">\(\mathcal B\)</span> суурийн дагуу <span class="math inline">\(f:X\to\mathbb R^n\)</span> дүрслэл <span class="math inline">\(A\in\mathbb R^n\)</span> хязгаартай гэдэг нь <span class="math inline">\(A\)</span>-гийн дурын орчин <span class="math inline">\(V(A)\)</span> бүрд <span class="math inline">\(f(B)\subset V(A)\)</span> болох суурийн <span class="math inline">\(B\in\mathcal B\)</span> олдоно гэсэн үг. Үүнийг метрикийн хэлээр <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists B\in\mathcal B\;\forall x\in B:\quad d(f(x),A)&lt;\varepsilon
+\]</span> гэж бичиж болно. Ийм хязгаар байвал цорын ганц бөгөөд <span class="math inline">\(f\)</span> суурийн дор хаяж нэг элементийн хүрээнд хязгаарлагдана.</p>
+<p><span class="math inline">\(f=(f_1,\ldots,f_n)\)</span>, <span class="math inline">\(A=(A_1,\ldots,A_n)\)</span> байхад координатын зай болон векторын зай <span class="math display">\[
+|y_i-A_i|\leq d(y,A)\leq\sqrt n\max_{1\leq i\leq n}|y_i-A_i|
+\]</span> гэсэн үнэлгээг хангана. Иймээс <span class="math display">\[
+\lim_{\mathcal B}f(x)=A\quad\Longleftrightarrow\quad
+\lim_{\mathcal B}f_i(x)=A_i\quad(i=1,\ldots,n).
+\]</span> Өөрөөр хэлбэл, <span class="math inline">\(\mathbb R^n\)</span>-д нийлэхийг координат тус бүрээр шалгаж болно.</p>
+<p>Ялангуяа <span class="math inline">\(X=\mathbb N\)</span>, <span class="math inline">\(\mathcal B\)</span> нь төгсгөл рүү чиглэсэн суурь байвал <span class="math inline">\(\mathbb R^n\)</span> дахь цэгүүдийн <span class="math inline">\(\{y_k\}\)</span> дараалал үүснэ. Энэ дараалал Кошийн байх нь координатын дараалал бүр Кошийн байхтай адил. Бодит тооны бүрэн чанараас координат бүрийн хязгаар оршдог тул <span class="math inline">\(\mathbb R^n\)</span> дахь дараалал нийлэх нь Кошийн байхтай эквивалент. Иймээс <span class="math inline">\(\mathbb R^n\)</span> бүрэн метрийн орон зай.</p>
+<p><span class="math inline">\(f:X\to\mathbb R^n\)</span> дүрслэлийн <span class="math inline">\(E\subset X\)</span> дээрх хэлбэлзлийг <span class="math inline">\(\omega(f;E)=\operatorname{diam} f(E)\)</span> гэж авна. Бүрэн чанараас дараах Кошийн шалгуур гарна: <span class="math display">\[
+\exists\lim_{\mathcal B} f(x)\quad\Longleftrightarrow\quad
+\forall\varepsilon&gt;0\;\exists B\in\mathcal B:\ \omega(f;B)&lt;\varepsilon.
+\]</span> Энэ нь бодит утгатай функцийн Кошийн шалгуурын вектор утгатай хувилбар; нотолгоонд <span class="math inline">\(|f(x_1)-f(x_2)|\)</span>-ийн оронд <span class="math inline">\(d(f(x_1),f(x_2))\)</span> хэрэглэнэ.</p>
+<p>Хязгаарын композици мөн хадгалагдана. <span class="math inline">\(f:X\to Y\)</span> нь <span class="math inline">\(\mathcal B_X\)</span> суурийн дагуу <span class="math inline">\(Y\)</span>-ийн <span class="math inline">\(\mathcal B_Y\)</span> суурьт шилжих бөгөөд <span class="math inline">\(g:Y\to\mathbb R^n\)</span> нь <span class="math inline">\(\mathcal B_Y\)</span>-ийн дагуу хязгаартай байг. Тэгвэл <span class="math display">\[
+\lim_{\mathcal B_X}(g\circ f)(x)=\lim_{\mathcal B_Y}g(y).
+\]</span></p>
+<p><span class="math inline">\(E\subset\mathbb R^m\)</span> дээрх <span class="math inline">\(f:E\to\mathbb R^n\)</span> функцэд <span class="math inline">\(a\)</span>-д хязгаар авахыг <span class="math display">\[
+\lim_{E\ni x\to a}f(x)=A
+\]</span> гэж тэмдэглэнэ. Энэ нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д нэг <span class="math inline">\(\delta&gt;0\)</span> олдож, <span class="math inline">\(x\in E\)</span> ба <span class="math inline">\(0&lt;d(x,a)&lt;\delta\)</span> үед <span class="math inline">\(d(f(x),A)&lt;\varepsilon\)</span> байхыг хэлнэ. <span class="math inline">\(x\to\infty\)</span> үед хязгаар авах суурь нь төвтэй бөмбөлгүүдийн гүйцээлтүүдээс бүрдэнэ; <span class="math inline">\(E\)</span> хязгааргүй олонлог бол тэдгээрийг <span class="math inline">\(E\)</span>-тэй огтлолцуулж хэрэглэнэ.</p>
+</section>
+<section id="олон-хувьсагчийн-тасралтгүй-функц" class="level3" data-number="9.2.3">
+<h3 data-number="9.2.3" class="anchored" data-anchor-id="олон-хувьсагчийн-тасралтгүй-функц"><span class="header-section-number">9.2.3</span> 2. Олон хувьсагчийн тасралтгүй функц</h3>
+<p><span class="math inline">\(E\subset\mathbb R^m\)</span>, <span class="math inline">\(f:E\to\mathbb R^n\)</span> байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\in E\)</span> дээр тасралтгүй гэдэг нь <span class="math inline">\(f(a)\)</span>-гийн дурын орчны дүрийн хувьд <span class="math inline">\(a\)</span>-гийн <span class="math inline">\(E\)</span> дэх орчин олдож, түүний дүр бүхэлдээ тухайн орчинд багтахыг хэлнэ. Эквивалент <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> хэлбэр: <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x\in E:\quad d(x,a)&lt;\delta\Longrightarrow d(f(x),f(a))&lt;\varepsilon.
+\]</span> Хэрэв <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн предель цэг бол энэ нь <span class="math inline">\(\lim_{E\ni x\to a}f(x)=f(a)\)</span> гэсэнтэй адил. <span class="math inline">\(f=(f_1,\ldots,f_n)\)</span> дүрслэл тасралтгүй байх нь бүх координатын <span class="math inline">\(f_i\)</span> функц тасралтгүй байхтай эквивалент; иймээс <span class="math inline">\(\mathbb R^n\)</span> дахь зам бол интервалаас <span class="math inline">\(\mathbb R^n\)</span> рүү тасралтгүй дүрслэл юм.</p>
+<p><span class="math inline">\(a\)</span> цэг дээрх хэлбэлзлийг <span class="math display">\[
+\omega(f;a)=\lim_{r\to0+}\operatorname{diam}f(E\cap B(a;r))
+\]</span> гэж тодорхойлно. Тэгвэл <span class="math inline">\(f\)</span> тасралтгүй байх нь <span class="math inline">\(\omega(f;a)=0\)</span> байхтай эквивалент; тасралтгүй дүрслэл тухайн цэгийн орчимд хязгаарлагдмал; тасралтгүй дүрслэлүүдийн нийлмэл мөн тасралтгүй. Бодит утгатай функц тасралтгүй бөгөөд тухайн цэгт эерэг бол ойр орчинд эерэг хэвээр байна. Тасралтгүй функцийн нийлбэр, үржвэр, хуваарь (хуваарь тэг биш үед), абсолют утга болон элементар функцийн нийлмэл нь тодорхойлогдох муждаа тасралтгүй.</p>
+</section>
+</section>
+<section id="координатын-проекц-pi_ixx_i-тасралтгүй.-нэг-хувьсагчийн-тасралтгүй-fx-ийг-хоёр-хувьсагчийн-fxyfx-функц-гэж-үзэхэд-мөн-тасралтгүй.-гэвч-дээрх-эхний-жишээний-функц-эх-цэгээс-бусад-бүх-цэгт-тасралтгүй-боловч-эх-цэгтээ-тасралттай-тэнхлэг-тус-бүрээрээ-тасралтгүй-байх-нь-олон-хувьсагчийн-тасралтгүй-байдлыг-батлахгүй." class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="координатын-проекц-pi_ixx_i-тасралтгүй.-нэг-хувьсагчийн-тасралтгүй-fx-ийг-хоёр-хувьсагчийн-fxyfx-функц-гэж-үзэхэд-мөн-тасралтгүй.-гэвч-дээрх-эхний-жишээний-функц-эх-цэгээс-бусад-бүх-цэгт-тасралтгүй-боловч-эх-цэгтээ-тасралттай-тэнхлэг-тус-бүрээрээ-тасралтгүй-байх-нь-олон-хувьсагчийн-тасралтгүй-байдлыг-батлахгүй."><span class="header-section-number">9.3</span> Координатын проекц <span class="math inline">\(\pi_i(x)=x_i\)</span> тасралтгүй. Нэг хувьсагчийн тасралтгүй <span class="math inline">\(f(x)\)</span>-ийг хоёр хувьсагчийн <span class="math inline">\(F(x,y)=f(x)\)</span> функц гэж үзэхэд мөн тасралтгүй. Гэвч дээрх эхний жишээний функц эх цэгээс бусад бүх цэгт тасралтгүй боловч эх цэгтээ тасралттай; тэнхлэг тус бүрээрээ тасралтгүй байх нь олон хувьсагчийн тасралтгүй байдлыг батлахгүй.</h2>
+<section id="холбоост-олонлог-ба-тасралтгүй-функцийн-глобал-шинж" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="холбоост-олонлог-ба-тасралтгүй-функцийн-глобал-шинж"><span class="header-section-number">9.3.1</span> 3. Холбоост олонлог ба тасралтгүй функцийн глобал шинж</h3>
+<p><span class="math inline">\(E\subset\mathbb R^m\)</span> шугаман холбоост гэдэг нь дурын хоёр цэгийг нь <span class="math inline">\(E\)</span>-ээс гарахгүй тасралтгүй замаар холбож болдог гэсэн үг. Энд товчоор «холбоост» гэдгийг энэ утгаар хэрэглэнэ. Нээлттэй, холбоост олонлогийг муж гэнэ. Бөмбөлөг convex тул холбоост бөгөөд нээлттэй учир муж; тойрог холбоост ч <span class="math inline">\(\mathbb R^2\)</span>-д нээлттэй биш учраас муж биш.</p>
+<p>Компакт <span class="math inline">\(K\)</span> дээр тасралтгүй <span class="math inline">\(f:K\to\mathbb R^n\)</span> жигд тасралтгүй бөгөөд хязгаарлагдмал. Бодит утгатай тасралтгүй функц компактад хамгийн бага, их утгаа авна. Хэрэв муж холбоост бөгөөд тасралтгүй <span class="math inline">\(f\)</span> хоёр цэгт <span class="math inline">\(A,B\)</span> утгууд авбал <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span>-ийн хоорондох бүх утгыг авна: тэдгээр цэгийг холбоосон замын дагуу <span class="math inline">\(f\)</span>-ийг авч үзээд нэг хувьсагчийн завсрын утгын теорем хэрэглэнэ.</p>
+<p>Сфер <span class="math inline">\(S(0;r)=\{x\in\mathbb R^m:\sum_i x_i^2=r^2\}\)</span> нь хаалттай, хязгаарлагдмал тул компакт. <span class="math inline">\(m\geq2\)</span> үед сфер холбоост. Үүнийг ашиглан бөмбөлгийн доторх цэгээс гаднах цэг рүү гарсан аливаа зам хил дээрх сферийг огтлохыг баталж болно.</p>
+</section>
+<section id="дасгал-ба-бодлого" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored"><span class="header-section-number">9.3.2</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p><span class="math inline">\(f\in C(\mathbb R^m;\mathbb R)\)</span> байг. (a) <span class="math inline">\(E_1=\{x:f(x)&lt;c\}\)</span> нээлттэй; (b) <span class="math inline">\(E_2=\{x:f(x)\leq c\}\)</span> ба <span class="math inline">\(E_3=\{x:f(x)=c\}\)</span> хаалттай болохыг батал. (c) <span class="math inline">\(f(x)\to+\infty\)</span> үед <span class="math inline">\(E_2\)</span> ба <span class="math inline">\(E_3\)</span> компакт болохыг үзүүл. (d) дурын <span class="math inline">\(f\)</span>-ийн хувьд <span class="math inline">\(E_4=\{x:\omega(f;x)\geq\varepsilon\}\)</span> хаалттайг нотол.</p></li>
+<li><p><span class="math inline">\(f:\mathbb R^m\to\mathbb R^n\)</span> тасралтгүй байх нь <span class="math inline">\(\mathbb R^n\)</span>-ийн нээлттэй олонлог бүрийн прообраз <span class="math inline">\(\mathbb R^m\)</span>-д нээлттэй байхтай эквивалент болохыг харуул.</p></li>
+<li><h2 id="a-тасралтгүй-дүрслэл-холбоост-олонлогийг-холбоост-олонлогт-дүрсэлдгийг-батал.-b-нийтлэг-цэгтэй-холбоост-олонлогуудын-нэгдэл-холбоост.-c-хагас-сфер-сфер-холбоост-болохыг-үзүүл.-d-mathbb-r-ийн-холбоост-дэд-олонлог-интервал-болохыг-батал.-e-x_0-нь-m-ийн-дотоод-x_1-нь-гадаад-цэг-бол-тэдгээрийг-холбосон-дурын-замын-дүр-m-ийн-хилийг-огтлохыг-нотол." data-number="9.4" class="anchored" data-anchor-id="дасгал-ба-бодлого"><span class="header-section-number">9.4</span> (a) Тасралтгүй дүрслэл холбоост олонлогийг холбоост олонлогт дүрсэлдгийг батал. (b) Нийтлэг цэгтэй холбоост олонлогуудын нэгдэл холбоост. (c) Хагас сфер, сфер холбоост болохыг үзүүл. (d) <span class="math inline">\(\mathbb R\)</span>-ийн холбоост дэд олонлог интервал болохыг батал. (e) <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(M\)</span>-ийн дотоод, <span class="math inline">\(x_1\)</span> нь гадаад цэг бол тэдгээрийг холбосон дурын замын дүр <span class="math inline">\(M\)</span>-ийн хилийг огтлохыг нотол.</h2></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/06-integral.html" class="pagination-link" aria-label="VI бүлэг. Интеграл">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/08-multivariable-differential.html" class="pagination-link" aria-label="VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

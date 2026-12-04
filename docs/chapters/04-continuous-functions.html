@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; IV бүлэг. Тасралтгүй функцүүд – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/05-differential-calculus.html" rel="next">
+<link href="../chapters/03-limit.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-continuous-functions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#функцийн-цэг-дээрх-тасралтгүй-чанар" id="toc-функцийн-цэг-дээрх-тасралтгүй-чанар" class="nav-link active" data-scroll-target="#функцийн-цэг-дээрх-тасралтгүй-чанар"><span class="header-section-number">6.1</span> §1. Функцийн цэг дээрх тасралтгүй чанар</a>
+  <ul class="collapse">
+  <li><a href="#жишээ" id="toc-жишээ" class="nav-link" data-scroll-target="#жишээ"><span class="header-section-number">6.1.1</span> Жишээ</a></li>
+  <li><a href="#тасралтын-цэгүүд" id="toc-тасралтын-цэгүүд" class="nav-link" data-scroll-target="#тасралтын-цэгүүд"><span class="header-section-number">6.1.2</span> Тасралтын цэгүүд</a></li>
+  <li><a href="#тасралтын-цэгийн-төрөл" id="toc-тасралтын-цэгийн-төрөл" class="nav-link" data-scroll-target="#тасралтын-цэгийн-төрөл"><span class="header-section-number">6.1.3</span> Тасралтын цэгийн төрөл</a></li>
+  </ul></li>
+  <li><a href="#тасралтгүй-функцийн-шинжүүд" id="toc-тасралтгүй-функцийн-шинжүүд" class="nav-link" data-scroll-target="#тасралтгүй-функцийн-шинжүүд"><span class="header-section-number">6.2</span> §2. Тасралтгүй функцийн шинжүүд</a>
+  <ul class="collapse">
+  <li><a href="#локал-шинжүүд" id="toc-локал-шинжүүд" class="nav-link" data-scroll-target="#локал-шинжүүд"><span class="header-section-number">6.2.1</span> 1. Локал шинжүүд</a></li>
+  <li><a href="#глобал-шинжүүд" id="toc-глобал-шинжүүд" class="nav-link" data-scroll-target="#глобал-шинжүүд"><span class="header-section-number">6.2.2</span> 2. Глобал шинжүүд</a></li>
+  <li><a href="#ын-дасгал" id="toc-ын-дасгал" class="nav-link" data-scroll-target="#ын-дасгал"><span class="header-section-number">6.2.3</span> §2-ын дасгал</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="функцийн-цэг-дээрх-тасралтгүй-чанар" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="функцийн-цэг-дээрх-тасралтгүй-чанар"><span class="header-section-number">6.1</span> §1. Функцийн цэг дээрх тасралтгүй чанар</h2>
+<p>Тайлбарлавал, <span class="math inline">\(f\)</span> функц <span class="math inline">\(a\)</span> цэг дээр тасралтгүй гэдэг нь аргумент <span class="math inline">\(x\)</span> тухайн цэгт дөхөхөд <span class="math inline">\(f(x)\)</span> утга нь <span class="math inline">\(f(a)\)</span>-д дөхөхийг хэлнэ.</p>
+<p>Эхлээд <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span> цэгийн бүхэл орчимд тодорхойлогдсон байг.</p>
+<p><strong>Тодорхойлолт 0.</strong> <span class="math inline">\(f\)</span> функц <span class="math inline">\(a\)</span> цэг дээр тасралтгүй гэдэг нь <span class="math inline">\(f(a)\)</span>-ийн дурын орчин <span class="math inline">\(V(f(a))\)</span>-д <span class="math inline">\(a\)</span>-ийн орчин <span class="math inline">\(U(a)\)</span> олдож, <span class="math inline">\(f(U(a))\subset V(f(a))\)</span> байхыг хэлнэ. Үүнийг дараах эквивалент хэлбэрээр бичнэ:</p>
+<p><span class="math display">\[
+\forall V(f(a))\;\exists U(a)\quad f(U(a))\subset V(f(a)),
+\]</span> өөрөөр хэлбэл <span class="math inline">\(f(a)\)</span>-ийн дурын орчинд <span class="math inline">\(f\)</span>-ийн дүрс бүхлээрээ багтах <span class="math inline">\(a\)</span>-ийн орчин олдоно. Үүний <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> хэлбэр нь <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x\in\mathbb{R}\quad
+|x-a|&lt;\delta\Longrightarrow|f(x)-f(a)|&lt;\varepsilon.
+\]</span></p>
+<p>Одоо ерөнхий тохиолдлыг авч үзье. <span class="math inline">\(f:E\to\mathbb{R}\)</span>, <span class="math inline">\(E\subset\mathbb{R}\)</span>, <span class="math inline">\(a\in E\)</span> байг.</p>
+<p><strong>Тодорхойлолт 1.</strong> <span class="math inline">\(f\)</span> функц <span class="math inline">\(a\)</span> дээр тасралтгүй гэдэг нь <span class="math inline">\(f(a)\)</span>-ийн дурын орчин <span class="math inline">\(V(f(a))\)</span>-д <span class="math inline">\(a\)</span>-ийн <span class="math inline">\(E\)</span> доторх нэг орчин <span class="math inline">\(U_E(a)\)</span> олдож, <span class="math display">\[
+f(U_E(a))\subset V(f(a))
+\]</span> байхыг хэлнэ. Үүнийг дараах хэлбэрээр бичиж болно: <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists U_E(a)\;\forall x\in U_E(a)\quad|f(x)-f(a)|&lt;\varepsilon,
+\]</span> эсвэл <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists\delta&gt;0\;\forall x\in E\quad
+|x-a|&lt;\delta\Longrightarrow|f(x)-f(a)|&lt;\varepsilon.
+\]</span> Энд <span class="math inline">\(U_E(a)=E\cap U(a)\)</span>.</p>
+<p>Хэрэв <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн тусгаарлагдсан цэг бол <span class="math inline">\(U_E(a)=\{a\}\)</span> гэж сонгож болох тул <span class="math inline">\(f\)</span> тэр цэг дээр автоматаар тасралтгүй. Гол агуулга нь <span class="math inline">\(a\)</span>-г <span class="math inline">\(E\)</span>-ийн хязгаарын цэг гэж үзэхэд оршино. Энэ тохиолдолд <span class="math display">\[
+f\text{ нь }a\text{ дээр тасралтгүй}
+\quad\Longleftrightarrow\quad
+\lim_{E\ni x\to a}f(x)=f(a).
+\]</span></p>
+<p>Иймээс тасралтгүй функцүүд л хязгаарын шилжилттэй солигдож болно: <span class="math display">\[
+\lim_{E\ni x\to a}f(x)=f\!\left(\lim_{E\ni x\to a}x\right)=f(a).
+\]</span> Өөрөөр хэлбэл <span class="math inline">\(a\)</span>-ийн ойролцоох <span class="math inline">\(x\)</span> утгуудад <span class="math inline">\(f\)</span>-г хэрэглэх нь хязгаарт <span class="math inline">\(a\)</span>-д хүрсний дараа <span class="math inline">\(f\)</span>-г хэрэглэхтэй ижил үр дүн өгнө.</p>
+<p>Мөн <span class="math inline">\(a\in E\)</span>-ийн орчнууд өөрсдөө база үүсгэдэг. Иймээс <span class="math inline">\(f\)</span> тасралтгүй байх нь <span class="math inline">\(f\)</span>-ийн энэ бүхэл орчны базаар авах хязгаар оршин байхтай адил: <span class="math display">\[
+f\text{ нь }a\text{ дээр тасралтгүй}
+\quad\Longleftrightarrow\quad
+\exists\lim_{\mathcal{B}_a}f(x).
+\]</span> Хязгаар оршин байвал түүний утга заавал <span class="math inline">\(f(a)\)</span> байна.</p>
+<p><strong>Тодорхойлолт 2.</strong> <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(a\)</span> цэг дээрх хэлбэлзлийг <span class="math display">\[
+\omega(f;a):=\lim_{\delta\to+0}\omega\bigl(f;U_E^\delta(a)\bigr)
+\]</span> гэж тодорхойлно. Энд <span class="math inline">\(U_E^\delta(a)\)</span> нь <span class="math inline">\(E\)</span> доторх <span class="math inline">\(a\)</span>-ийн <span class="math inline">\(\delta\)</span>-орчин, харин <span class="math inline">\(\omega(f;X)=\sup_{x_1,x_2\in X}|f(x_1)-f(x_2)|\)</span>. <span class="math inline">\(\delta\)</span>-г ихэсгэхэд орчныг багасгадаггүй тул <span class="math inline">\(\omega(f;U_E^\delta(a))\)</span> үл буурна; иймээс <span class="math inline">\(\delta\to+0\)</span> үед хэлбэлзлийн хязгаар оршино. Хэрэв <span class="math inline">\(a\)</span>-ийн дурын жижиг орчинд функц хязгааргүй бол хэлбэлзлийг <span class="math inline">\(+\infty\)</span> гэж авна.</p>
+<p>Тэгвэл <span class="math display">\[
+f\text{ нь }a\text{ дээр тасралтгүй}\quad\Longleftrightarrow\quad\omega(f;a)=0.
+\]</span> Учир нь <span class="math inline">\(f\)</span> тасралтгүй бол дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(|f(x)-f(a)|&lt;\varepsilon/2\)</span> байх <span class="math inline">\(a\)</span>-ийн нэг орчин олдоно. Тэр орчинд дурын <span class="math inline">\(x,y\)</span>-д <span class="math inline">\(|f(x)-f(y)|&lt;\varepsilon\)</span>, иймээс хэлбэлзэл тэг. Эсрэгээр, <span class="math inline">\(\omega(f;a)=0\)</span> бол дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д хэлбэлзэл нь <span class="math inline">\(\varepsilon\)</span>-ээс бага байх орчин олдоно. <span class="math inline">\(a\)</span> тэр орчинд багтах учир <span class="math inline">\(|f(x)-f(a)|&lt;\varepsilon\)</span>; энэ нь тасралтгүй байдлын тодорхойлолт.</p>
+<p><strong>Тодорхойлолт 3.</strong> <span class="math inline">\(f:E\to\mathbb{R}\)</span> функц <span class="math inline">\(E\)</span>-ийн цэг бүр дээр тасралтгүй бол <span class="math inline">\(E\)</span> дээр тасралтгүй гэнэ. Ийм функцүүдийн олонлогийг <span class="math inline">\(C(E;\mathbb{R})\)</span>, эсвэл <span class="math inline">\(C(E)\)</span> гэж тэмдэглэнэ.</p>
+<section id="жишээ" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="жишээ"><span class="header-section-number">6.1.1</span> Жишээ</h3>
+<ol type="1">
+<li>Тогтмол функц <span class="math inline">\(f(x)=c\)</span> дурын <span class="math inline">\(E\)</span> дээр тасралтгүй.</li>
+<li><span class="math inline">\(f(x)=x\)</span> бүх <span class="math inline">\(\mathbb{R}\)</span> дээр тасралтгүй, учир нь <span class="math inline">\(|x-x_0|&lt;\varepsilon\)</span> өөрөө шаардлагатай үнэлгээ.</li>
+<li>Олон гишүүнт функцүүд тасралтгүй. Үүнийг нэмэх, үржүүлэхийн хязгаарын дүрмээр гаргана.</li>
+<li><span class="math inline">\(\sin x\)</span>, <span class="math inline">\(\cos x\)</span> функцүүд бүх бодит шулуун дээр тасралтгүй. Жишээлбэл <span class="math display">\[
+|\sin x-\sin x_0|\le|x-x_0|,
+\]</span> учир нь <span class="math inline">\(\sin x-\sin x_0=2\cos((x+x_0)/2)\sin((x-x_0)/2)\)</span>, мөн <span class="math inline">\(|\sin t|\le|t|\)</span>. Косинуст адил үнэлгээ үйлчилнэ.</li>
+<li>Суурь <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span>-тай <span class="math inline">\(a^x\)</span> функц бүх <span class="math inline">\(\mathbb{R}\)</span> дээр тасралтгүй.</li>
+<li><span class="math inline">\(\log_a x\)</span> функц тодорхойлогдох муж <span class="math inline">\(\mathbb{R}_+=(0,\infty)\)</span> дээр тасралтгүй. <span class="math inline">\(a&gt;1\)</span> үед <span class="math inline">\(|\log_a x-\log_a x_0|&lt;\varepsilon\)</span> нөхцөл нь <span class="math display">\[
+x_0a^{-\varepsilon}&lt;x&lt;x_0a^{\varepsilon}
+\]</span> байхтай эквивалент. Иймд орчны радиус <span class="math inline">\(\varepsilon\)</span>-ээс гадна <span class="math inline">\(x_0\)</span>-оос хамаарна.</li>
+<li>Натурал тоон олонлог <span class="math inline">\(\mathbb{N}\)</span>-ийн цэг бүр тусгаарлагдсан тул дурын дараалал <span class="math inline">\(f:\mathbb{N}\to\mathbb{R}\)</span> нь <span class="math inline">\(\mathbb{N}\)</span> дээр тасралтгүй.</li>
+</ol>
+</section>
+<section id="тасралтын-цэгүүд" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="тасралтын-цэгүүд"><span class="header-section-number">6.1.2</span> Тасралтын цэгүүд</h3>
+<p>Тасралтгүй байдлыг илүү сайн ойлгохын тулд функц тасралтгүй биш цэгийн ойролцоо юу болдгийг авч үзье.</p>
+</section>
+<section id="тасралтын-цэгийн-төрөл" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="тасралтын-цэгийн-төрөл"><span class="header-section-number">6.1.3</span> Тасралтын цэгийн төрөл</h3>
+<p><strong>Тодорхойлолт 4.</strong> <span class="math inline">\(f:E\to\mathbb{R}\)</span> функц <span class="math inline">\(a\in E\)</span> дээр тасралттай биш бол <span class="math inline">\(a\)</span>-г <span class="math inline">\(f\)</span>-ийн тасралтын цэг гэнэ. Өөрөөр хэлбэл, <span class="math inline">\(f(a)\)</span>-ийн нэг <span class="math inline">\(V\)</span> орчин олдож, <span class="math inline">\(a\)</span>-ийн дурын <span class="math inline">\(E\)</span>-орчинд <span class="math inline">\(f(x)\notin V\)</span> байх цэг <span class="math inline">\(x\)</span> олдоно. <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> хэлбэрээр тасралтгүй байдлын тодорхойлолтыг үгүйсгэвэл <span class="math display">\[
+\exists\varepsilon&gt;0\;\forall\delta&gt;0\;\exists x\in E\quad
+|x-a|&lt;\delta\;\wedge\;|f(x)-f(a)|&gt;\varepsilon.
+\]</span></p>
+<p><strong>Тодорхойлолт 5.</strong> Тасралтын цэг <span class="math inline">\(a\)</span> дээр <span class="math inline">\(f\)</span>-тэй <span class="math inline">\(a\)</span>-гаас бусад бүх цэгт давхцах, <span class="math inline">\(a\)</span> дээр тасралтгүй <span class="math inline">\(\widetilde f:E\to\mathbb R\)</span> функц олдвол <span class="math inline">\(a\)</span>-г арилгаж болох тасралтын цэг гэнэ. Энэ нь <span class="math inline">\(\lim_{E\ni x\to a}f(x)=A\)</span> хязгаар орших нөхцөлтэй; <span class="math inline">\(f(a)\)</span>-г <span class="math inline">\(A\)</span> болгон солиход тасралт арилна.</p>
+<p><strong>Тодорхойлолт 6.</strong> Боломжтой нэг тал бүрийн хязгаарууд оршиж, тэдгээрийн ядаж нэг нь <span class="math inline">\(f(a)\)</span>-тай тэнцэхгүй тасралтын цэгийг нэгдүгээр төрлийн тасралтын цэг гэнэ. Хэрэв <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн захын цэг бөгөөд зөвхөн нэг талаас мужийн цэгүүд дөхөж чадвал зөвхөн тэр талын хязгаарыг авч үзнэ.</p>
+<p><strong>Тодорхойлолт 7.</strong> Боломжтой нэг талын хязгааруудын ядаж нэг нь оршихгүй тасралтын цэгийг хоёрдугаар төрлийн тасралтын цэг гэнэ. Тиймээс эхний төрлийн биш тасралтын цэг бүр хоёрдугаар төрлийн байна.</p>
+<p><strong>Жишээ 8.</strong> <span class="math inline">\(\operatorname{sgn}x\)</span> функц <span class="math inline">\(0\)</span>-ээс бусад цэгт тасралтгүй; тэг дээрх хэлбэлзэл нь <span class="math inline">\(2\)</span>. Зүүн хязгаар <span class="math inline">\(-1\)</span>, баруун хязгаар <span class="math inline">\(1\)</span>, харин <span class="math inline">\(\operatorname{sgn}0=0\)</span> тул <span class="math inline">\(0\)</span> тасралтын цэг.</p>
+<p><strong>Жишээ 9.</strong> <span class="math inline">\(|\operatorname{sgn}x|\)</span>-ийн <span class="math inline">\(x\to0\)</span> үеийн хязгаар <span class="math inline">\(1\)</span>, харин утга нь <span class="math inline">\(0\)</span>. Иймээс тасралт арилгаж болох бөгөөд <span class="math inline">\(f(0)\)</span>-ийг <span class="math inline">\(1\)</span> болгоход функц <span class="math inline">\(0\)</span> дээр тасралтгүй болно.</p>
+<p><strong>Жишээ 10.</strong> <span class="math inline">\(\sin(1/x)\)</span> нь <span class="math inline">\(x=0\)</span> орчимд хязгааргүй хэлбэлздэг, тиймээс <span class="math inline">\(0\)</span> дээр хоёрдугаар төрлийн тасралттай.</p>
+<p><strong>Жишээ 11 (Дирихлегийн функц).</strong> <span class="math display">\[
+D(x)=\begin{cases}1,&amp;x\in\mathbb{Q},\\0,&amp;x\in\mathbb{R}\setminus\mathbb{Q}.
+\end{cases}
+\]</span> Рационал болон иррационал тоо аль ч интервалд нягт тул <span class="math inline">\(D\)</span> функц бүх бодит цэг дээр хоёрдугаар төрлийн тасралттай. Дирихле (1805–1859) нь Германы математикч бөгөөд Гёттингений их сургуульд Гауссын дараа профессор болсон.</p>
+<p><strong>Жишээ 12 (Риманы функц).</strong> <span class="math display">\[
+R(x)=\begin{cases}1/n,&amp;x=m/n\in\mathbb{Q}\text{ хураагдсан хэлбэрээр},\\0,&amp;x\notin\mathbb{Q}.
+\end{cases}
+\]</span> Рационал тоонуудын хуваарь хязгааргүй өсөхөд <span class="math inline">\(1/n\to0\)</span>. Тогтсон хязгаартай орчинд хуваарь нь өгсөн <span class="math inline">\(N\)</span>-ээс бага рационал тоо төгсгөлөг олон байдаг. Иймээс иррационал <span class="math inline">\(a\)</span> бүр дээр <span class="math inline">\(R(x)\to0=R(a)\)</span> бөгөөд функц тасралтгүй. Харин рационал цэг бүр дээр <span class="math inline">\(R(a)&gt;0\)</span>, ойр иррационал цэгүүдийн дагуу утга <span class="math inline">\(0\)</span> тул тэнд арилгаж болох, нэгдүгээр төрлийн тасралттай. Риман (1826–1866)-ы суурь бүтээлүүд орчин үеийн геометр, анализын томоохон салбаруудын үндэс болсон.</p>
+</section>
+</section>
+<section id="тасралтгүй-функцийн-шинжүүд" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="тасралтгүй-функцийн-шинжүүд"><span class="header-section-number">6.2</span> §2. Тасралтгүй функцийн шинжүүд</h2>
+<p>Функцийн мужийн цэгийн дурын бага орчин дахь төлөвөөр тодорхойлогдох шинжийг локал шинж гэнэ. Тасралтгүй байдал бол локал шинжийн жишээ. Цаашид тасралтгүй функцүүдийн локал үр дагавруудыг авч үзнэ.</p>
+<section id="локал-шинжүүд" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="локал-шинжүүд"><span class="header-section-number">6.2.1</span> 1. Локал шинжүүд</h3>
+<p><strong>Теорем 1.</strong> <span class="math inline">\(f:E\to\mathbb{R}\)</span> нь <span class="math inline">\(a\in E\)</span> дээр тасралтгүй байг. Тэгвэл:</p>
+<ol type="1">
+<li><span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span>-ийн ямар нэг орчинд хязгаарлагдсан.</li>
+<li>Хэрэв <span class="math inline">\(f(a)\ne0\)</span> бол <span class="math inline">\(a\)</span>-ийн ямар нэг орчинд <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(f(a)\)</span>-тай ижил тэмдэгтэй.</li>
+<li><span class="math inline">\(f,g\)</span> тасралтгүй бол <span class="math inline">\(f+g\)</span>, <span class="math inline">\(fg\)</span> тасралтгүй. <span class="math inline">\(g(a)\ne0\)</span> үед <span class="math inline">\(f/g\)</span> мөн тасралтгүй (тодорхойлогдох хангалттай жижиг орчинд).</li>
+<li><span class="math inline">\(f:E\to Y\)</span> нь <span class="math inline">\(a\)</span> дээр тасралтгүй, <span class="math inline">\(g:Y\to\mathbb{R}\)</span> нь <span class="math inline">\(f(a)\)</span> дээр тасралтгүй бол <span class="math inline">\(g\circ f\)</span> нь <span class="math inline">\(a\)</span> дээр тасралтгүй.</li>
+</ol>
+<p>Эдгээр нь тасралтгүй байдлыг орчны базаар авах хязгаарын утга функцийн тухайн цэг дээрх утгатай тэнцүү гэж үзээд, хязгаарын арифметик болон композици хийх дүрмийг хэрэглэснээс гарна. Хуваарийн хувьд <span class="math inline">\(g(a)\ne0\)</span> тул <span class="math inline">\(g(x)\)</span>-ийг тэгээс зайтай байлгах орчин олдоно.</p>
+<p>Үүнээс рационал функцүүд тодорхойлогдсон муж бүрдээ тасралтгүй, тасралтгүй функцүүдийн төгсгөлөг композици тасралтгүй болох нь гарна. Жишээлбэл <span class="math inline">\(e^{\sin^2(\ln|\cos x|)}\)</span> нь <span class="math inline">\(\cos x\ne0\)</span> бүх <span class="math inline">\(x\)</span>-д тасралтгүй.</p>
+</section>
+<section id="глобал-шинжүүд" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="глобал-шинжүүд"><span class="header-section-number">6.2.2</span> 2. Глобал шинжүүд</h3>
+<p>Глобал шинж нь функцийн бүх мужийг хамарсан байдлыг тодорхойлдог.</p>
+<p><strong>Теорем 2 (Больцано–Кошийн завсрын утгын теорем).</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\([a,b]\)</span> хэрчим дээр тасралтгүй бөгөөд <span class="math inline">\(f(a)f(b)&lt;0\)</span> бол <span class="math inline">\(c\in[a,b]\)</span> олдож <span class="math inline">\(f(c)=0\)</span> байна.</p>
+<p>Баталгаа. <span class="math inline">\([a,b]\)</span>-г хоёр хуваая. Хэрэв дундах цэг дээр <span class="math inline">\(f=0\)</span> биш бол төгсгөлдөө эсрэг тэмдэгтэй утгуудтай хоёр хагасын нэгийг сонгож, түүн дээр үйлдлийг давтана. Процесс эцэстээ тэг утгатай цэг дээр хүрэхгүй бол вложсон <span class="math inline">\(I_n=[a_n,b_n]\)</span> хэрчмүүд гарна: төгсгөлүүд дээрх утгууд эсрэг тэмдэгтэй, урт нь <span class="math inline">\((b-a)/2^n\)</span>. Вложсон хэрчмүүдийн леммээр тэдгээрийн цорын ганц нийтлэг <span class="math inline">\(c\)</span> цэг бий. Төгсгөлүүд <span class="math inline">\(a_n,b_n\)</span> хоёулаа <span class="math inline">\(c\)</span>-д тэмүүлнэ. Тасралтгүй байдлаар <span class="math inline">\(f(a_n),f(b_n)\to f(c)\)</span>; харин эхний утгууд сөрөг, хоёр дахь нь эерэг тул <span class="math inline">\(f(c)\le0\)</span> ба <span class="math inline">\(f(c)\ge0\)</span>. Иймээс <span class="math inline">\(f(c)=0\)</span>. Баталгаа дуусав.</p>
+<p>Хэрэв <span class="math inline">\(f\)</span> интервал дээр тасралтгүй, <span class="math inline">\(a,b\)</span> цэгт харгалзан <span class="math inline">\(A,B\)</span> утга авбал <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span>-ийн хоорондох дурын <span class="math inline">\(C\)</span> утгыг мөн авна. Үнэхээр <span class="math inline">\(f-C\)</span>-д теорем 2-ыг хэрэглэнэ.</p>
+<p><strong>Теорем 3 (Вейерштрассын хязгаарлагдмал байдал ба экстремум).</strong> Хэрэв <span class="math inline">\(f\)</span> хэрчим дээр тасралтгүй бол тухайн хэрчим дээр хязгаарлагдсан бөгөөд хамгийн их, хамгийн бага утгаа авна.</p>
+<p>Баталгаа. <span class="math inline">\(E=[a,b]\)</span> байг. Локал шинжээр <span class="math inline">\(x\in E\)</span> бүрийн орчимд <span class="math inline">\(f\)</span> хязгаарлагдана. Эдгээр орчин <span class="math inline">\(E\)</span>-г бүрхэх бөгөөд компактын төгсгөлөг бүрхүүлийн шинжээр төгсгөлөг дэд бүрхүүл сонгож болно. Тэдгээрийн локал хязгааруудын хамгийн бага, ихийг авбал <span class="math inline">\(f\)</span> бүх <span class="math inline">\(E\)</span> дээр хязгаарлагдсан.</p>
+<p>Одоо <span class="math inline">\(M=\sup_{x\in E}f(x)\)</span> гэж тавья. Хэрэв <span class="math inline">\(f(x)&lt;M\)</span> бүх <span class="math inline">\(x\)</span>-д байсан бол <span class="math inline">\(g(x)=1/(M-f(x))\)</span> функц <span class="math inline">\(E\)</span> дээр тасралтгүй. Гэвч супремумын тодорхойлолтоор <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(M\)</span>-д хүссэнээр ойртох тул <span class="math inline">\(g\)</span> хязгааргүй болох бөгөөд энэ нь хэрчим дээрх тасралтгүй функц хязгаарлагдмал гэсэн дөнгөж баталсантай зөрчилдөнө. Иймээс <span class="math inline">\(f(x_M)=M\)</span> байх <span class="math inline">\(x_M\)</span> олдоно. Доод хязгаарт мөн адил <span class="math inline">\(m=\inf_E f\)</span> авч, <span class="math inline">\(1/(f-m)\)</span>-г хэрэглэнэ. Тэгэхээр минимум ч биелнэ. Энэ дүгнэлт дурын интервалд биелэхгүй: <span class="math inline">\((0,1)\)</span> дээр <span class="math inline">\(f(x)=x\)</span> экстремум авахгүй, харин <span class="math inline">\(f(x)=1/x\)</span> хязгааргүй.</p>
+<section id="жигд-тасралтгүй-байдал" class="level4" data-number="6.2.2.1">
+<h4 data-number="6.2.2.1" class="anchored" data-anchor-id="жигд-тасралтгүй-байдал"><span class="header-section-number">6.2.2.1</span> Жигд тасралтгүй байдал</h4>
+<p><strong>Тодорхойлолт 1.</strong> <span class="math inline">\(f:E\to\mathbb{R}\)</span> функц <span class="math inline">\(E\)</span> дээр жигд тасралтгүй гэдэг нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д зөвхөн <span class="math inline">\(\varepsilon\)</span>-ээс хамаарах <span class="math inline">\(\delta&gt;0\)</span> олдож, дурын <span class="math inline">\(x_1,x_2\in E\)</span>-д <span class="math display">\[
+|x_1-x_2|&lt;\delta\quad\Longrightarrow\quad|f(x_1)-f(x_2)|&lt;\varepsilon
+\]</span> байхыг хэлнэ. Жигд тасралтгүй функц тасралтгүй; харин тасралтгүй функц заавал жигд тасралтгүй биш. Жишээ нь <span class="math inline">\(\sin(1/x)\)</span> нь <span class="math inline">\((0,1)\)</span> дээр тасралтгүй боловч <span class="math inline">\(0\)</span> орчимд хурдан хэлбэлздэг тул жигд тасралтгүй биш.</p>
+<p><strong>Жигд тасралтгүй байдлын жишээ.</strong> <span class="math inline">\(1/x\)</span> нь <span class="math inline">\(\mathbb{R}\setminus\{0\}\)</span> дээр, <span class="math inline">\(\log_a x\)</span> нь <span class="math inline">\(\mathbb{R}_+\)</span> дээр жигд тасралтгүй биш; эдгээр функц тэгийн дурын орчинд хязгааргүй. Ерөнхийдөө, функц <span class="math inline">\(x_0\)</span>-ийн дурын орчимд хязгааргүй бол жигд тасралтгүй байж чадахгүй: ямар ч <span class="math inline">\(\delta&gt;0\)</span> үед <span class="math inline">\(x_0\)</span>-ийн <span class="math inline">\(\delta/2\)</span> орчимд дүрсүүдийн ялгаа <span class="math inline">\(1\)</span>-ээс их хоёр цэг сонгож болно.</p>
+<p><span class="math inline">\(x^2\)</span> функц бүх <span class="math inline">\(\mathbb{R}\)</span> дээр жигд тасралтгүй биш. <span class="math inline">\(x_n=\sqrt{n+1}\)</span>, <span class="math inline">\(y_n=\sqrt n\)</span> гэж авбал <span class="math display">\[
+|x_n-y_n|=\frac1{\sqrt{n+1}+\sqrt n}\longrightarrow0,
+\qquad |x_n^2-y_n^2|=1.
+\]</span> Мөн <span class="math inline">\(x_n=\sqrt{\pi(n+1/2)}\)</span>, <span class="math inline">\(y_n=\sqrt{\pi n}\)</span> гэж сонговол <span class="math inline">\(x_n^2-y_n^2=\pi/2\)</span>, тэгэхээр <span class="math inline">\(|\sin(x_n^2)-\sin(y_n^2)|=1\)</span>, харин <span class="math inline">\(|x_n-y_n|\to0\)</span>. Иймээс <span class="math inline">\(\sin(x^2)\)</span> ч бүх <span class="math inline">\(\mathbb{R}\)</span> дээр жигд тасралтгүй биш.</p>
+<p><strong>Теорем 4 (Кантор–Гейне).</strong> Хэрчим дээр тасралтгүй функц жигд тасралтгүй байна. Эх сурвалжийн тэмдэглэлд энэ үр дүнг олон номд Канторын теорем гэж нэрлэдгийг дурдсан тул цаашдын эшлэлд өргөн хэрэглэдэг тэр нэрийг хадгална.</p>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(E=[a,b]\)</span>, <span class="math inline">\(f\in C(E)\)</span> байг. Дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(x\in E\)</span> бүрийн хувьд <span class="math inline">\(U(x)=E\cap(x-\delta(x),x+\delta(x))\)</span> орчин сонгож, <span class="math inline">\(\omega(f;U(x))&lt;\varepsilon\)</span> байлгаж болно. <span class="math inline">\(V(x)=E\cap(x-\delta(x)/2,x+\delta(x)/2)\)</span> гэе. <span class="math inline">\(V(x)\)</span>-үүд <span class="math inline">\(E\)</span>-г бүрхэх бөгөөд компактын төгсгөлөг бүрхүүлийн леммээр <span class="math inline">\(V(x_1),\ldots,V(x_n)\)</span> гэсэн төгсгөлөг дэд бүрхүүл авна. Одоо <span class="math display">\[
+\delta=\min_{1\le i\le n}\frac{\delta(x_i)}2&gt;0
+\]</span> гэж тавья. <span class="math inline">\(x',x''\in E\)</span>, <span class="math inline">\(|x'-x''|&lt;\delta\)</span> байг. Бүрхүүлээс <span class="math inline">\(x'\in V(x_i)\)</span> байх <span class="math inline">\(i\)</span> олдоно. Тэгвэл <span class="math display">\[
+|x''-x_i|\le |x''-x'|+|x'-x_i|&lt;\delta+\frac{\delta(x_i)}2\le\delta(x_i),
+\]</span> иймээс <span class="math inline">\(x',x''\in U(x_i)\)</span>. Тэгэхээр <span class="math display">\[
+|f(x')-f(x'')|\le\omega(f;U(x_i))&lt;\varepsilon.
+\]</span> Энэ <span class="math inline">\(\delta\)</span> бүх <span class="math inline">\(x',x''\in E\)</span>-д нэгэн зэрэг үйлчилнэ. Нотолгоонд хэрчмийн компакт чанар хэрэглэгдсэн; тасралтгүй функц бүх <span class="math inline">\(\mathbb R\)</span> дээр заавал жигд тасралтгүй биш жишээнүүд энэ нөхцөл чухал болохыг харуулна.</p>
+</section>
+<section id="монотон-функцийн-тасралт" class="level4" data-number="6.2.2.2">
+<h4 data-number="6.2.2.2" class="anchored" data-anchor-id="монотон-функцийн-тасралт"><span class="header-section-number">6.2.2.2</span> Монотон функцийн тасралт</h4>
+<p><strong>Өгүүлбэр 2.</strong> Тоон олонлог <span class="math inline">\(X\subset\mathbb R\)</span> дээрх хатуу монотон <span class="math inline">\(f:X\to\mathbb R\)</span> урвуу <span class="math inline">\(f^{-1}:Y\to X\)</span> функцтэй, энд <span class="math inline">\(Y=f(X)\)</span>. <span class="math inline">\(f\)</span> өсөх бол <span class="math inline">\(f^{-1}\)</span> мөн өсөх, <span class="math inline">\(f\)</span> буурах бол урвуу нь мөн буурна.</p>
+<p>Баталгаа. Өсөх үед дурын <span class="math inline">\(x_1,x_2\in X\)</span>-д <span class="math inline">\(x_1&lt;x_2\)</span> гэдэг нь <span class="math inline">\(f(x_1)&lt;f(x_2)\)</span>-той эквивалент. <span class="math inline">\(y_i=f(x_i)\)</span> гэж тавихад энэ нь <span class="math inline">\(y_1&lt;y_2\)</span>-оос <span class="math inline">\(f^{-1}(y_1)&lt;f^{-1}(y_2)\)</span> гарахыг өгнө. Буурах үед тэнцэтгэл бишийн чиглэлийг урвуулахад адил.</p>
+<p><strong>Өгүүлбэр 3.</strong> <span class="math inline">\(f:E\to\mathbb R\)</span> монотон байг. Тэгвэл түүний тасралтын цэг бүр нэгдүгээр төрлийн байна.</p>
+<p>Баталгаа. <span class="math inline">\(f\)</span> буурдаггүй гэж үзье. Тасралтын <span class="math inline">\(a\)</span> цэг нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг тул ядаж нэг талд нь <span class="math inline">\(E\)</span>-ийн цэгүүд <span class="math inline">\(a\)</span>-д дөхнө. <span class="math inline">\(E_a^- =\{x\in E:x&lt;a\}\)</span> дээр <span class="math inline">\(f(x)\le f(a)\)</span>; иймээс хэрэв <span class="math inline">\(a\)</span>-гийн зүүн талд хязгаарын цэг байвал монотон функцийн хязгаарын шалгуураар <span class="math inline">\(f(a-0)=\lim_{E_a^-\ni x\to a}f(x)\)</span> оршино. Баруун талын хязгаар мөн адил оршино. Өсдөггүй тохиолдлыг <span class="math inline">\(-f\)</span>-д хэрэглэнэ. Иймээс боломжтой нэг талын хязгаарууд бүгд байна.</p>
+<p>Буурдаггүй функцэд орших тал бүрийн хувьд <span class="math inline">\(f(a-0)\le f(a)\le f(a+0)\)</span>. Тасралттай байдал алдагдвал ядаж нэг тэнцэтгэл биш хатуу болно. Хатуу завсрын аль нэгэнд функцийн утга байхгүй. Хоёр өөр тасралтын цэгт харгалзах ийм завсрууд монотон чанараар давхцахгүй. Завсар бүрээс рационал тоо сонгож болох тул тасралтын цэгүүд хамгийн ихдээ тоологдоно. Өсдөггүй функцэд чиглэл эсрэг боловч адил нотолгоо хэрэглэнэ.</p>
+<p><strong>Өгүүлбэр 4 (монотон функцийн тасралтын шалгуур).</strong> Хэрчим дээрх монотон <span class="math inline">\(f\)</span> тасралтгүй байх нь түүний дүрс <span class="math inline">\(f([a,b])\)</span> нь <span class="math inline">\(f(a)\)</span>, <span class="math inline">\(f(b)\)</span> төгсгөлтэй хэрчим байхтай эквивалент.</p>
+<p>Үнэхээр, тасралтгүй монотон функц төгсгөлийн утгуудын хоорондох бүх утгыг завсрын утгын теоремоор авна. Эсрэгээр, монотон функц <span class="math inline">\(c\)</span> цэгт тасралттай бол нэг талын хязгаарын аль нэг ба <span class="math inline">\(f(c)\)</span>-ийн хооронд хоосон завсар үүснэ. Монотон чанараар энэ завсар бүхэлдээ <span class="math inline">\(f([a,b])\)</span>-ийн доторх утга байж чадахгүй. Иймээс дүрс нь төгсгөлүүд нь <span class="math inline">\(f(a),f(b)\)</span> байх бүх хэрчим байж чадахгүй.</p>
+<p>Монотон функцийн тасралтын цэг бүрт утгын дүрс авахгүй, хоосон биш завсар харгалзуулж болно. Өөр тасралтын цэгт харгалзах завсруудтай эдгээр нь огтлолцохгүй. Завсар бүрээс нэг рационал тоо сонгоход тасралтын цэгүүдийг рационал тоонуудтай нэг-нэгээр харгалзуулна. Тиймээс монотон функцийн тасралтын цэгүүд хамгийн ихдээ тоологдоно.</p>
+<p><strong>Өгүүлбэр 1.</strong> Хэрчим <span class="math inline">\([a,b]\)</span> дээрх тасралтгүй <span class="math inline">\(f:[a,b]\to\mathbb R\)</span> дүрслэл инъектив байх нь <span class="math inline">\(f\)</span> хатуу монотон байхтай эквивалент.</p>
+<p>Хатуу монотон функц өөр өөр цэгүүдэд өөр утга авдаг тул инъектив. Эсрэг чиглэлд <span class="math inline">\(f\)</span> тасралтгүй, инъектив байг. Хэрэв хатуу монотон биш бол <span class="math inline">\(x_1&lt;x_2&lt;x_3\)</span> цэг олдож, <span class="math inline">\(f(x_2)\)</span> нь <span class="math inline">\(f(x_1)\)</span> ба <span class="math inline">\(f(x_3)\)</span>-ын хооронд байхгүй. Энэ үед завсрын утгын теоремоор <span class="math inline">\([x_2,x_3]\)</span> эсвэл <span class="math inline">\([x_1,x_2]\)</span> завсарт нөгөө захын утгыг дахин авсан цэг олдоно. Энэ нь инъектив чанарт харш. Иймээс <span class="math inline">\(f\)</span> хатуу өсөх эсвэл хатуу буурна.</p>
+<p><strong>Теорем 5 (урвуу функц).</strong> <span class="math inline">\(f:X\to\mathbb R\)</span> нь <span class="math inline">\(X\subset\mathbb R\)</span> дээр хатуу монотон бол <span class="math inline">\(Y=f(X)\)</span> дээр урвуу <span class="math inline">\(f^{-1}:Y\to X\)</span> оршин, <span class="math inline">\(f\)</span>-тэй ижил чиглэлээр монотон байна. Хэрэв <span class="math inline">\(X=[a,b]\)</span> бөгөөд <span class="math inline">\(f\)</span> тасралтгүй бол <span class="math inline">\(Y\)</span> нь төгсгөлүүд нь <span class="math inline">\(f(a),f(b)\)</span> байх хэрчим бөгөөд <span class="math inline">\(f^{-1}\)</span> мөн <span class="math inline">\(Y\)</span> дээр тасралтгүй.</p>
+<p>Хатуу монотон <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y=f(X)\)</span> рүү биекц тул урвуу нь тодорхойлогдоно. <span class="math inline">\(f\)</span> өсөх тохиолдолд <span class="math inline">\(x_1&lt;x_2\)</span> байх нь <span class="math inline">\(f(x_1)&lt;f(x_2)\)</span>-той эквивалент. Үүнээс <span class="math inline">\(f^{-1}\)</span> мөн өсөх нь шууд гарна; буурах тохиолдолд адил.</p>
+<p>Хэрчим дээрх тасралтгүй байдал завсрын бүх утгыг авхуулдаг тул <span class="math inline">\(f([a,b])\)</span> нь <span class="math inline">\(f(a),f(b)\)</span> төгсгөлтэй хэрчим болно. Урвуу <span class="math inline">\(f^{-1}\)</span> нь монотон бөгөөд тасралтгүй: түүний муж нь хэрчим, дүрс нь <span class="math inline">\([a,b]\)</span> хэрчим тул монотон функцийн тасралтын шалгуурыг хэрэглэнэ.</p>
+</section>
+<section id="урвуу-тригонометрийн-функцүүд" class="level4" data-number="6.2.2.3">
+<h4 data-number="6.2.2.3" class="anchored" data-anchor-id="урвуу-тригонометрийн-функцүүд"><span class="header-section-number">6.2.2.3</span> Урвуу тригонометрийн функцүүд</h4>
+<p><span class="math inline">\(\sin x\)</span>-ийн <span class="math inline">\([-\pi/2,\pi/2]\)</span> дээрх хязгаарлалт өсөх, тасралтгүй тул урвуу функц нь <span class="math inline">\(\arcsin y\)</span> бөгөөд <span class="math inline">\([-1,1]\)</span> дээр тасралтгүй, өсөх. <span class="math inline">\(\cos x\)</span>-ийн <span class="math inline">\([0,\pi]\)</span> дээрх хязгаарлалт буурах, тасралтгүй тул урвуу <span class="math inline">\(\arccos y\)</span> нь <span class="math inline">\([-1,1]\)</span> дээр тасралтгүй, буурна. <span class="math inline">\(\tan x\)</span>-ийн <span class="math inline">\((-\pi/2,\pi/2)\)</span> дээрх хязгаарлалт өсөх тасралтгүй биекц; урвуу <span class="math inline">\(\arctan y\)</span> бүх бодит шулуун дээр тодорхойлогдоно. Түүний тасралтгүйг шалгая: <span class="math inline">\(x_0=\arctan y_0\)</span> авч, <span class="math inline">\([x_0-\varepsilon,x_0+\varepsilon]\subset(-\pi/2,\pi/2)\)</span> байхаар <span class="math inline">\(\varepsilon&gt;0\)</span> сонго. Өсөх чанараар <span class="math inline">\(y_0-\delta_1&lt;y&lt;y_0+\delta_2\)</span> үед <span class="math inline">\(x_0-\varepsilon&lt;\arctan y&lt;x_0+\varepsilon\)</span>, энд <span class="math inline">\(\delta_1=y_0-\tan(x_0-\varepsilon)&gt;0\)</span>, <span class="math inline">\(\delta_2=\tan(x_0+\varepsilon)-y_0&gt;0\)</span>. Тэгэхээр <span class="math inline">\(\delta=\min(\delta_1,\delta_2)\)</span> авч <span class="math inline">\(|y-y_0|&lt;\delta\)</span> үед <span class="math inline">\(|\arctan y-\arctan y_0|&lt;\varepsilon\)</span>. Иймээс <span class="math inline">\(\arctan\)</span> тасралтгүй, өсөх. Үүнтэй адил, <span class="math inline">\(\cot x\)</span>-ийн <span class="math inline">\((0,\pi)\)</span> дээрх хязгаарлалт буурч, <span class="math inline">\(+\infty\)</span>-ээс <span class="math inline">\(-\infty\)</span> хүртэл тасралтгүй өөрчлөгдөнө. Иймээс урвуу <span class="math inline">\(\operatorname{arccot} y\)</span> буюу <span class="math inline">\(\operatorname{arcctg}y\)</span> бүх <span class="math inline">\(\mathbb R\)</span> дээр тодорхойлогдож, <span class="math inline">\((0,\pi)\)</span> утгын завсартаа тасралтгүй буурна.</p>
+<p>Урвуу функцийн графикийг нэг координатын хавтгайд зурвал <span class="math inline">\(y=f(x)\)</span>-ийн <span class="math inline">\((x,f(x))\)</span> цэг <span class="math inline">\(x=f^{-1}(y)\)</span>-ийн <span class="math inline">\((y,f^{-1}(y))\)</span> цэгтэй харгалзана. Эдгээр цэг эхний квадрантын биссектрисийн хувьд тэгш хэмтэй тул урвуу функцүүдийн графикууд тэр шулууны хувьд тэгш хэмтэй.</p>
+</section>
+</section>
+<section id="ын-дасгал" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="ын-дасгал"><span class="header-section-number">6.2.3</span> §2-ын дасгал</h3>
+<ol type="1">
+<li><ol type="a">
+<li>Тогтмол функцүүдийн нийлбэр, үржвэр, композици тасралтгүй байхыг шалга. (b) <span class="math inline">\(E_1,E_2\)</span> дээр тус тус тасралтгүй функцийн нийлүүлсэн функц <span class="math inline">\(E_1\cup E_2\)</span> дээр заавал тасралтгүй бишийг жишээгээр харуул. (c) Риманы функц болон <span class="math inline">\(\mathbb{Q}\)</span> дээрх хязгаарлалт нь <span class="math inline">\(\mathbb{Q}\)</span>-ийн тэгээс бусад цэг бүрт тасралттай, эдгээр нь арилгаж болох тасралт болохыг харуул.</li>
+</ol></li>
+<li><span class="math inline">\(f\in C[a,b]\)</span> үед <span class="math display">\[
+m(x)=\min_{a\le t\le x}f(t),\qquad M(x)=\max_{a\le t\le x}f(t)
+\]</span> функцүүд <span class="math inline">\([a,b]\)</span> дээр тасралтгүй болохыг харуул.</li>
+<li><ol type="a">
+<li>Интервал дээрх монотон функцийн урвуу нь тодорхойлогдох муж дээрээ тасралтгүй. (b) Тоологдох олон тасралтын цэгтэй монотон функц байгуул. (c) <span class="math inline">\(f\)</span> тасралтгүй байлаа ч <span class="math inline">\(f^{-1}\)</span> урвуу заавал тасралтгүй бишийн жишээ ол.</li>
+</ol></li>
+<li><ol type="a">
+<li><span class="math inline">\(f,g\in C[a,b]\)</span>, <span class="math inline">\(f(a)&lt;g(a)\)</span>, <span class="math inline">\(f(b)&gt;g(b)\)</span> бол зарим <span class="math inline">\(c\in[a,b]\)</span>-д <span class="math inline">\(f(c)=g(c)\)</span>. (b) <span class="math inline">\([0,1]\)</span>-ийг өөрт нь дүрслэх дурын тасралтгүй <span class="math inline">\(f\)</span> тогтмол цэгтэй. (c) <span class="math inline">\([0,1]\)</span>-ийг өөрт нь дүрслэх, <span class="math inline">\(f\circ g=g\circ f\)</span> нөхцөлтэй хоёр тасралтгүй дүрслэл ерөнхийдөө нийтлэг тогтмол цэггүй байж болохыг, харин шугаман дүрслэлүүд болон олон гишүүнт дүрслэлүүдэд нийтлэг тогтмол цэг байдгийг харуул. (d) <span class="math inline">\(\mathbb{R}\to\mathbb{R}\)</span> болон (e) <span class="math inline">\((0,1)\to(0,1)\)</span> тасралтгүй дүрслэл тогтмол цэггүй байж болох жишээ ол. (f) <span class="math inline">\(f:[0,1]\to[0,1]\)</span>, <span class="math inline">\(f(0)=0\)</span>, <span class="math inline">\(f(1)=1\)</span>, <span class="math inline">\(f\circ f=\operatorname{id}\)</span> бол <span class="math inline">\(f(x)=x\)</span> бүх <span class="math inline">\(x\)</span>-д болохыг харуул.</li>
+</ol></li>
+<li>Хэрчим дээрх тасралтгүй функцийн утгын олонлог өөрөө хэрчим болохыг харуул.</li>
+<li><ol type="a">
+<li><span class="math inline">\(f:[0,1]\to[0,1]\)</span> тасралтгүй, төгсгөлийн цэгүүдээ тогтоож, ямар нэг <span class="math inline">\(n\)</span>-р итераци нь тождествол функц байвал <span class="math inline">\(f\)</span> тождествол болохыг; (b) буурдаггүй тасралтгүй <span class="math inline">\(f:[0,1]\to[0,1]\)</span>-ийн хувьд дурын <span class="math inline">\(x\)</span> тогтмол цэг эсвэл <span class="math inline">\(f^n(x)\)</span> дараалал тогтмол цэг рүү тэмүүлдгийг харуул.</li>
+</ol></li>
+<li><span class="math inline">\(f:[0,1]\to\mathbb{R}\)</span> тасралтгүй, <span class="math inline">\(f(0)=f(1)\)</span> байг. (a) Дурын <span class="math inline">\(n\in\mathbb{N}\)</span>-д график дээр төгсгөлүүдтэй, хэвтээ урт нь <span class="math inline">\(1/n\)</span> хэрчим олдоно. (b) <span class="math inline">\(l\)</span> нь <span class="math inline">\(1/n\)</span> хэлбэргүй бол графикт урт нь <span class="math inline">\(l\)</span> хэвтээ хэрчим багтахгүй ийм функц байгуул.</li>
+<li><span class="math inline">\(f:E\to\mathbb{R}\)</span> функцийн тасралтгүй байдлын модулийг <span class="math display">\[
+\omega(\delta)=\sup_{\substack{x_1,x_2\in E\\|x_1-x_2|&lt;\delta}}|f(x_1)-f(x_2)|\qquad(\delta&gt;0)
+\]</span> гэж тодорхойлъё. (a) <span class="math inline">\(\omega\)</span> үл буурах, сөрөг биш ба <span class="math inline">\(\omega(+0)=\lim_{\delta\to+0}\omega(\delta)\)</span> оршихыг; (b) дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(|x_1-x_2|&lt;\delta\)</span> байхад <span class="math inline">\(|f(x_1)-f(x_2)|&lt;\omega(+0)+\varepsilon\)</span> байх <span class="math inline">\(\delta\)</span> олдохыг; (c) <span class="math inline">\(E\)</span> интервал, хэрчим эсвэл хагас интервал бол <span class="math inline">\(\omega(\delta_1+\delta_2)\le\omega(\delta_1)+\omega(\delta_2)\)</span>; (d) <span class="math inline">\(x\)</span> функцийн модуль <span class="math inline">\(\delta\)</span>, <span class="math inline">\(\sin(x^2)\)</span>-ийн модуль бүх <span class="math inline">\(\delta&gt;0\)</span>-д <span class="math inline">\(2\)</span> болохыг; (e) <span class="math inline">\(f\)</span> жигд тасралтгүй байх нь <span class="math inline">\(\omega(+0)=0\)</span>-тэй эквивалент болохыг харуул.</li>
+</ol>
+<p>Эхэд тасралтгүй байдлын модулийг <span class="math inline">\(\delta\ge0\)</span>-д авч үзэхдээ <span class="math inline">\(\omega(0)=\omega(+0)\)</span> гэж тохирсон. 9. Нэг <span class="math inline">\(X\)</span> дээрх хязгаарлагдсан <span class="math inline">\(f,g\)</span> функцийн зайг <span class="math inline">\(\Delta=\sup_{x\in X}|f(x)-g(x)|\)</span> гэе. <span class="math inline">\(X=[a,b]\)</span>, <span class="math inline">\(f,g\in C[a,b]\)</span> бол энэ дээд зөрөө нэг цэг дээр биелэхийг; ерөнхий хязгаарлагдсан функцэд заавал тийм бишийг харуул. 10. <span class="math inline">\(f:[a,b]\to\mathbb{R}\)</span> хязгаарлагдсан, <span class="math inline">\(P_n\)</span> нь <span class="math inline">\(n\)</span> зэргийн олон гишүүнт байг. <span class="math inline">\(\Delta(P_n)=\sup_{x\in[a,b]}|f(x)-P_n(x)|\)</span>, <span class="math inline">\(E_n(f)=\inf_{P_n}\Delta(P_n)\)</span> гэж тодорхойлбол <span class="math inline">\(\Delta(P_n)=E_n(f)\)</span> хангахыг хамгийн сайн ойролцооллын олон гишүүнт гэнэ. (a) Тогтмол функц хэлбэрийн хамгийн сайн ойролцоолол орших; (b) тогтмол нэг <span class="math inline">\(P_n\)</span>-ийн <span class="math inline">\(\lambda P_n\)</span> хэлбэрийн дундаас хамгийн сайныг сонгож болох; (c) <span class="math inline">\(n\)</span> зэргийн хамгийн сайн ойролцоолол оршвол <span class="math inline">\(n+1\)</span> зэргийнх ч орших; (d) дурын хязгаарлагдсан функцэд дурын <span class="math inline">\(n\ge0\)</span>-д хамгийн сайн ойролцооллын олон гишүүнт оршихыг харуул. 11. Бодит коэффициенттэй сондгой зэргийн олон гишүүнт дор хаяж нэг бодит язгууртайг харуул. (b) <span class="math inline">\(n\)</span> зэргийн <span class="math inline">\(P_n\)</span> олон гишүүнтийн <span class="math inline">\(\operatorname{sgn}P_n(x)\)</span> функц хамгийн ихдээ <span class="math inline">\(n\)</span> тасралтын цэгтэйг; (c) <span class="math inline">\([a,b]\)</span> дээр <span class="math inline">\(x_0&lt;x_1&lt;\cdots&lt;x_{n+1}\)</span> цэгүүд байж, <span class="math inline">\(\operatorname{sgn}\bigl((f(x_i)-P_n(x_i))(-1)^i\bigr)\)</span> нь бүх <span class="math inline">\(i\)</span>-д нэг ижил байвал <span class="math display">\[
+E_n(f)\ge\min_{0\le i\le n+1}|f(x_i)-P_n(x_i)|
+\]</span> болохыг (Валле-Пуссены теорем) харуул. Валле Пуссен (1866–1962) нь Бельгийн математикч, механикч. Энд <span class="math inline">\(E_n(f)\)</span> нь 10-р дасгалд тодорхойлсон хамгийн сайн <span class="math inline">\(n\)</span> зэргийн ойролцооллын алдаа.</p>
+<ol start="12" type="1">
+<li><ol type="a">
+<li>Дурын <span class="math inline">\(n\in\mathbb{N}\)</span>-д <span class="math display">\[
+T_n(x)=\cos(n\arccos x),\qquad -1\le x\le1,
+\]</span> функц <span class="math inline">\(n\)</span> зэргийн алгебрын олон гишүүнт буюу Чебышёвын олон гишүүнт болохыг харуул. (b) <span class="math inline">\(T_1,T_2,T_3,T_4\)</span>-ийг ил тод олон гишүүнт хэлбэрээр бичиж, графикийг зур. (c) <span class="math inline">\([-1,1]\)</span> завсар дахь <span class="math inline">\(T_n\)</span>-ийн язгуурууд болон <span class="math inline">\(|T_n(x)|\)</span> хамгийн их утгаа авах цэгүүдийг ол. (d) <span class="math inline">\(x^n\)</span>-ийн коэффициент нь <span class="math inline">\(1\)</span> байх <span class="math inline">\(n\)</span> зэргийн олон гишүүнтүүдээс тэгээс хамгийн бага хазайх цорын ганц олон гишүүнтийг тодорхойл.</li>
+</ol></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Орчуулагчийн тэмдэглэл.</strong> Эх хэвлэлийн (d)-д хамгийн бага хазайлттай моник олон гишүүнтийг <span class="math inline">\(T_n\)</span> гэж нэрлэсэн боловч <span class="math inline">\(T_n(x)=\cos(n\arccos x)\)</span> нь <span class="math inline">\(n\ge2\)</span> үед моник биш: ахлах коэффициент нь <span class="math inline">\(2^{n-1}\)</span>. Моник олон гишүүнтүүдийн дундах зөв цорын ганц минимум нь <span class="math inline">\(2^{1-n}T_n(x)\)</span> бөгөөд хазайлтын хэмжээ нь <span class="math inline">\(2^{1-n}\)</span>. Тиймээс эхийн алдаатай нэрлэсэн үр дүнг математикийн зөв хэлбэрээр орчуулж, зөрүүг тэмдэглэв.</p>
+</blockquote>
+<ol start="13" type="1">
+<li><p><span class="math inline">\(f\in C[a,b]\)</span> байг. (a) <span class="math inline">\(n\)</span> зэргийн <span class="math inline">\(P_n\)</span> олон гишүүнтийн хувьд <span class="math inline">\(n+2\)</span> ширхэг <span class="math inline">\(x_0&lt;\cdots&lt;x_{n+1}\)</span> цэг олдож, <span class="math display">\[
+f(x_i)-P_n(x_i)=(-1)^i\Delta(P_n)\alpha,\qquad \alpha\in\{-1,1\},
+\]</span> байвал <span class="math inline">\(P_n\)</span> нь <span class="math inline">\(f\)</span>-ийн хамгийн сайн, цор ганц <span class="math inline">\(n\)</span> зэргийн ойролцооллын олон гишүүнт болохыг харуул. Ийм цэгүүдийг Чебышёвын альтернансын цэгүүд гэнэ. (b) Чебышёвын теоремыг батал: <span class="math inline">\(P_n\)</span> нь <span class="math inline">\(f\)</span>-ийн хамгийн сайн ойролцоолол байх нь <span class="math inline">\([a,b]\)</span> дээр дор хаяж <span class="math inline">\(n+2\)</span> альтернансын цэгтэй байхтай эквивалент. (c) тасралттай функцийн хувьд энэ шалгуур ерөнхийдөө биелэхгүйг жишээгээр харуул. (d) <span class="math inline">\(|x|\)</span> функцийг <span class="math inline">\([-1,2]\)</span> дээр тэг болон нэгдүгээр зэргийн олон гишүүнтээр хамгийн сайн ойролцоол.</p></li>
+<li><p><span class="math inline">\(a\in\mathbb{R}\)</span> цэгийн ямар нэг орчимд тэнцүү хоёр функцийг эквивалент гэнэ. Тэдгээрийн эквивалент анги нь <span class="math inline">\(a\)</span> цэг орчмын функцийн локал төлөвийг тодорхойлно. (a) Нэг цэг дээрх функцийн эквивалент ангиудад нэмэх, үржүүлэх үйлдлийг тодорхойл. (b) Тасралтгүй функцийн ангиудад эдгээр үйлдэл хэвээр үлдэхийг харуул. (c) Тасралтгүй функцийн локал ангиуд цагираг үүсгэхийг батал. (d) <span class="math inline">\(a\)</span> цэг дээр тасралтгүй функцийн локал ангиудын цагираг дахь идеалыг ол.</p></li>
+<li><p>Идеал нь бүхэл цагирагаас өөр, өөр ямар ч идеалд багтдаггүй бол максимал идеал гэнэ. <span class="math inline">\(C[a,b]\)</span> тасралтгүй функцүүдийн цагирагийн бүх максимал идеалыг ол.</p></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/03-limit.html" class="pagination-link" aria-label="III бүлэг. Хязгаар">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/05-differential-calculus.html" class="pagination-link" aria-label="V бүлэг. Дифференциал тоолол">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

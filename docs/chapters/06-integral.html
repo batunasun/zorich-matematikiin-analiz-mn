@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; VI бүлэг. Интеграл – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-multivariable-limits.html" rel="next">
+<link href="../chapters/05-differential-calculus.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/06-integral.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#интегралын-тухай-ойлголт" id="toc-интегралын-тухай-ойлголт" class="nav-link active" data-scroll-target="#интегралын-тухай-ойлголт"><span class="header-section-number">8.1</span> §1. Интегралын тухай ойлголт</a>
+  <ul class="collapse">
+  <li><a href="#бодлого-ба-чиглүүлэх-санаа" id="toc-бодлого-ба-чиглүүлэх-санаа" class="nav-link" data-scroll-target="#бодлого-ба-чиглүүлэх-санаа"><span class="header-section-number">8.1.1</span> 1. Бодлого ба чиглүүлэх санаа</a></li>
+  <li><a href="#риманы-интегралын-тодорхойлолт" id="toc-риманы-интегралын-тодорхойлолт" class="nav-link" data-scroll-target="#риманы-интегралын-тодорхойлолт"><span class="header-section-number">8.1.2</span> 2. Риманы интегралын тодорхойлолт</a></li>
+  <li><a href="#интегралчлагдах-функцийн-эхний-шалгуурууд" id="toc-интегралчлагдах-функцийн-эхний-шалгуурууд" class="nav-link" data-scroll-target="#интегралчлагдах-функцийн-эхний-шалгуурууд"><span class="header-section-number">8.1.3</span> 3. Интегралчлагдах функцийн эхний шалгуурууд</a></li>
+  </ul></li>
+  <li><a href="#хэрэв-fabtocd-интегралчлагдах-бөгөөд-gcdtomathbb-r-тасралтгүй-бол-gcirc-f-нь-f-тасралтгүй-цэгүүдэд-тасралтгүй.-тасралтын-цэгүүдийн-олонлог-нь-тэг-хэмжүүртэй-тул-лебегийн-шалгуураар-gcirc-f-интегралчлагдана.-харин-хоёр-интегралчлагдах-функцийн-дурын-композици-заавал-интегралчлагдахгүй.-жишээ-нь-gxoperatornamesgnx-нь-x0-д-тасралттай-f-ийг-12-дээрх-риманы-функцээр-авбал-gfx-дирихлегийн-функц-болно." id="toc-хэрэв-fabtocd-интегралчлагдах-бөгөөд-gcdtomathbb-r-тасралтгүй-бол-gcirc-f-нь-f-тасралтгүй-цэгүүдэд-тасралтгүй.-тасралтын-цэгүүдийн-олонлог-нь-тэг-хэмжүүртэй-тул-лебегийн-шалгуураар-gcirc-f-интегралчлагдана.-харин-хоёр-интегралчлагдах-функцийн-дурын-композици-заавал-интегралчлагдахгүй.-жишээ-нь-gxoperatornamesgnx-нь-x0-д-тасралттай-f-ийг-12-дээрх-риманы-функцээр-авбал-gfx-дирихлегийн-функц-болно." class="nav-link" data-scroll-target="#хэрэв-fabtocd-интегралчлагдах-бөгөөд-gcdtomathbb-r-тасралтгүй-бол-gcirc-f-нь-f-тасралтгүй-цэгүүдэд-тасралтгүй.-тасралтын-цэгүүдийн-олонлог-нь-тэг-хэмжүүртэй-тул-лебегийн-шалгуураар-gcirc-f-интегралчлагдана.-харин-хоёр-интегралчлагдах-функцийн-дурын-композици-заавал-интегралчлагдахгүй.-жишээ-нь-gxoperatornamesgnx-нь-x0-д-тасралттай-f-ийг-12-дээрх-риманы-функцээр-авбал-gfx-дирихлегийн-функц-болно."><span class="header-section-number">8.2</span> Хэрэв <span class="math inline">\(f:[a,b]\to[c,d]\)</span> интегралчлагдах бөгөөд <span class="math inline">\(g:[c,d]\to\mathbb R\)</span> тасралтгүй бол <span class="math inline">\(g\circ f\)</span> нь <span class="math inline">\(f\)</span> тасралтгүй цэгүүдэд тасралтгүй. Тасралтын цэгүүдийн олонлог нь тэг хэмжүүртэй тул Лебегийн шалгуураар <span class="math inline">\(g\circ f\)</span> интегралчлагдана. Харин хоёр интегралчлагдах функцийн дурын композици заавал интегралчлагдахгүй. Жишээ нь <span class="math inline">\(g(x)=|\operatorname{sgn}x|\)</span> нь <span class="math inline">\(x=0\)</span>-д тасралттай; <span class="math inline">\(f\)</span>-ийг <span class="math inline">\([1,2]\)</span> дээрх Риманы функцээр авбал <span class="math inline">\(g(f(x))\)</span> Дирихлегийн функц болно.</a>
+  <ul class="collapse">
+  <li><a href="#ийн-дасгалууд-ба-жишээнүүд" id="toc-ийн-дасгалууд-ба-жишээнүүд" class="nav-link" data-scroll-target="#ийн-дасгалууд-ба-жишээнүүд"><span class="header-section-number">8.2.1</span> 4. §1-ийн дасгалууд ба жишээнүүд</a></li>
+  <li><a href="#дасгал-ба-бодлого" id="toc-дасгал-ба-бодлого" class="nav-link" data-scroll-target="#дасгал-ба-бодлого"><span class="header-section-number">8.2.2</span> Дасгал ба бодлого</a></li>
+  <li><a href="#ийн-эхийн-баталгааны-дэлгэрүүлэлт" id="toc-ийн-эхийн-баталгааны-дэлгэрүүлэлт" class="nav-link" data-scroll-target="#ийн-эхийн-баталгааны-дэлгэрүүлэлт"><span class="header-section-number">8.2.3</span> §1-ийн эхийн баталгааны дэлгэрүүлэлт</a></li>
+  </ul></li>
+  <li><a href="#интегралын-шинж-чанарууд" id="toc-интегралын-шинж-чанарууд" class="nav-link" data-scroll-target="#интегралын-шинж-чанарууд"><span class="header-section-number">8.3</span> §2. Интегралын шинж чанарууд</a>
+  <ul class="collapse">
+  <li><a href="#шугаман-чанар" id="toc-шугаман-чанар" class="nav-link" data-scroll-target="#шугаман-чанар"><span class="header-section-number">8.3.1</span> 1. Шугаман чанар</a></li>
+  <li><a href="#интегралчлах-завсрын-аддитив-чанар" id="toc-интегралчлах-завсрын-аддитив-чанар" class="nav-link" data-scroll-target="#интегралчлах-завсрын-аддитив-чанар"><span class="header-section-number">8.3.2</span> 2. Интегралчлах завсрын аддитив чанар</a></li>
+  <li><a href="#эерэг-чанар-ба-үнэлгээ" id="toc-эерэг-чанар-ба-үнэлгээ" class="nav-link" data-scroll-target="#эерэг-чанар-ба-үнэлгээ"><span class="header-section-number">8.3.3</span> 3. Эерэг чанар ба үнэлгээ</a></li>
+  <li><a href="#интегралын-үнэлгээ-ба-дундаж-утгын-теоремууд" id="toc-интегралын-үнэлгээ-ба-дундаж-утгын-теоремууд" class="nav-link" data-scroll-target="#интегралын-үнэлгээ-ба-дундаж-утгын-теоремууд"><span class="header-section-number">8.3.4</span> 4. Интегралын үнэлгээ ба дундаж утгын теоремууд</a></li>
+  <li><a href="#абелийн-хувиргалт-ба-интегралын-функц" id="toc-абелийн-хувиргалт-ба-интегралын-функц" class="nav-link" data-scroll-target="#абелийн-хувиргалт-ба-интегралын-функц"><span class="header-section-number">8.3.5</span> 5. Абелийн хувиргалт ба интегралын функц</a></li>
+  <li><a href="#хоёрдугаар-дундаж-утгын-теорем" id="toc-хоёрдугаар-дундаж-утгын-теорем" class="nav-link" data-scroll-target="#хоёрдугаар-дундаж-утгын-теорем"><span class="header-section-number">8.3.6</span> 6. Хоёрдугаар дундаж утгын теорем</a></li>
+  <li><a href="#ын-дасгалууд" id="toc-ын-дасгалууд" class="nav-link" data-scroll-target="#ын-дасгалууд"><span class="header-section-number">8.3.7</span> §2-ын дасгалууд</a></li>
+  <li><a href="#ын-теоремын-баталгааны-дэлгэрүүлэлт" id="toc-ын-теоремын-баталгааны-дэлгэрүүлэлт" class="nav-link" data-scroll-target="#ын-теоремын-баталгааны-дэлгэрүүлэлт"><span class="header-section-number">8.3.8</span> §2-ын теоремын баталгааны дэлгэрүүлэлт</a></li>
+  </ul></li>
+  <li><a href="#интеграл-ба-антидериватив" id="toc-интеграл-ба-антидериватив" class="nav-link" data-scroll-target="#интеграл-ба-антидериватив"><span class="header-section-number">8.4</span> §3. Интеграл ба антидериватив</a>
+  <ul class="collapse">
+  <li><a href="#хувьсах-дээд-хязгаартай-интеграл" id="toc-хувьсах-дээд-хязгаартай-интеграл" class="nav-link" data-scroll-target="#хувьсах-дээд-хязгаартай-интеграл"><span class="header-section-number">8.4.1</span> 1. Хувьсах дээд хязгаартай интеграл</a></li>
+  <li><a href="#антидеривативын-оршин-байх-ба-ньютонлейбницийн-томьёо" id="toc-антидеривативын-оршин-байх-ба-ньютонлейбницийн-томьёо" class="nav-link" data-scroll-target="#антидеривативын-оршин-байх-ба-ньютонлейбницийн-томьёо"><span class="header-section-number">8.4.2</span> 2. Антидеривативын оршин байх ба Ньютон–Лейбницийн томьёо</a></li>
+  <li><a href="#тодорхой-интегралд-хэсэгчлэн-интегралчлах-ба-тейлорын-томьёо" id="toc-тодорхой-интегралд-хэсэгчлэн-интегралчлах-ба-тейлорын-томьёо" class="nav-link" data-scroll-target="#тодорхой-интегралд-хэсэгчлэн-интегралчлах-ба-тейлорын-томьёо"><span class="header-section-number">8.4.3</span> 3. Тодорхой интегралд хэсэгчлэн интегралчлах ба Тейлорын томьёо</a></li>
+  <li><a href="#тодорхой-интегралд-хувьсагч-солих" id="toc-тодорхой-интегралд-хувьсагч-солих" class="nav-link" data-scroll-target="#тодорхой-интегралд-хувьсагч-солих"><span class="header-section-number">8.4.4</span> 4. Тодорхой интегралд хувьсагч солих</a></li>
+  <li><a href="#зарим-хэрэглээний-жишээ" id="toc-зарим-хэрэглээний-жишээ" class="nav-link" data-scroll-target="#зарим-хэрэглээний-жишээ"><span class="header-section-number">8.4.5</span> 5. Зарим хэрэглээний жишээ</a></li>
+  <li><a href="#дундажлалт-ба-тоон-интегралчлалын-санаа" id="toc-дундажлалт-ба-тоон-интегралчлалын-санаа" class="nav-link" data-scroll-target="#дундажлалт-ба-тоон-интегралчлалын-санаа"><span class="header-section-number">8.4.6</span> 6. Дундажлалт ба тоон интегралчлалын санаа</a></li>
+  <li><a href="#ын-дасгалууд-1" id="toc-ын-дасгалууд-1" class="nav-link" data-scroll-target="#ын-дасгалууд-1"><span class="header-section-number">8.4.7</span> §3-ын дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#интегралыг-хэрэглээнд-ашиглах-нь" id="toc-интегралыг-хэрэглээнд-ашиглах-нь" class="nav-link" data-scroll-target="#интегралыг-хэрэглээнд-ашиглах-нь"><span class="header-section-number">8.5</span> §4. Интегралыг хэрэглээнд ашиглах нь</a>
+  <ul class="collapse">
+  <li><a href="#чиглэлт-завсрын-аддитив-функц" id="toc-чиглэлт-завсрын-аддитив-функц" class="nav-link" data-scroll-target="#чиглэлт-завсрын-аддитив-функц"><span class="header-section-number">8.5.1</span> 1. Чиглэлт завсрын аддитив функц</a></li>
+  <li><a href="#муруйн-урт" id="toc-муруйн-урт" class="nav-link" data-scroll-target="#муруйн-урт"><span class="header-section-number">8.5.2</span> 2. Муруйн урт</a></li>
+  <li><a href="#муруйт-трапецийн-талбай" id="toc-муруйт-трапецийн-талбай" class="nav-link" data-scroll-target="#муруйт-трапецийн-талбай"><span class="header-section-number">8.5.3</span> 3. Муруйт трапецийн талбай</a></li>
+  <li><a href="#эргүүлэлтийн-биеийн-эзлэхүүн" id="toc-эргүүлэлтийн-биеийн-эзлэхүүн" class="nav-link" data-scroll-target="#эргүүлэлтийн-биеийн-эзлэхүүн"><span class="header-section-number">8.5.4</span> 4. Эргүүлэлтийн биеийн эзлэхүүн</a></li>
+  <li><a href="#ажил-ба-энерги" id="toc-ажил-ба-энерги" class="nav-link" data-scroll-target="#ажил-ба-энерги"><span class="header-section-number">8.5.5</span> 5. Ажил ба энерги</a></li>
+  <li><a href="#ийн-дасгалууд" id="toc-ийн-дасгалууд" class="nav-link" data-scroll-target="#ийн-дасгалууд"><span class="header-section-number">8.5.6</span> §4-ийн дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#завсарлагатай-интеграл" id="toc-завсарлагатай-интеграл" class="nav-link" data-scroll-target="#завсарлагатай-интеграл"><span class="header-section-number">8.6</span> §5. Завсарлагатай интеграл</a>
+  <ul class="collapse">
+  <li><a href="#төгсгөлгүй-завсар-дээрх-интеграл" id="toc-төгсгөлгүй-завсар-дээрх-интеграл" class="nav-link" data-scroll-target="#төгсгөлгүй-завсар-дээрх-интеграл"><span class="header-section-number">8.6.1</span> 1. Төгсгөлгүй завсар дээрх интеграл</a></li>
+  <li><a href="#хязгаар-төгсгөлд-хязгааргүй-болох-жишээ" id="toc-хязгаар-төгсгөлд-хязгааргүй-болох-жишээ" class="nav-link" data-scroll-target="#хязгаар-төгсгөлд-хязгааргүй-болох-жишээ"><span class="header-section-number">8.6.2</span> 2. Хязгаар төгсгөлд хязгааргүй болох жишээ</a></li>
+  <li><a href="#завсарлагатай-интегралын-кошигийн-шалгуур" id="toc-завсарлагатай-интегралын-кошигийн-шалгуур" class="nav-link" data-scroll-target="#завсарлагатай-интегралын-кошигийн-шалгуур"><span class="header-section-number">8.6.3</span> 3. Завсарлагатай интегралын Кошигийн шалгуур</a></li>
+  </ul></li>
+  <li><a href="#завсарлагатай-интеграл-int_aomega-f-абсолют-нийлнэ-гэдэг-нь-int_aomegaf-нийлнэ-гэсэн-үг.-интегралын-абсолют-үнэлгээнээс-абсолют-нийлэлт-нь-нийлэлтийг-дагуулна." id="toc-завсарлагатай-интеграл-int_aomega-f-абсолют-нийлнэ-гэдэг-нь-int_aomegaf-нийлнэ-гэсэн-үг.-интегралын-абсолют-үнэлгээнээс-абсолют-нийлэлт-нь-нийлэлтийг-дагуулна." class="nav-link" data-scroll-target="#завсарлагатай-интеграл-int_aomega-f-абсолют-нийлнэ-гэдэг-нь-int_aomegaf-нийлнэ-гэсэн-үг.-интегралын-абсолют-үнэлгээнээс-абсолют-нийлэлт-нь-нийлэлтийг-дагуулна."><span class="header-section-number">8.7</span> Завсарлагатай интеграл <span class="math inline">\(\int_a^\omega f\)</span> абсолют нийлнэ гэдэг нь <span class="math inline">\(\int_a^\omega|f|\)</span> нийлнэ гэсэн үг. Интегралын абсолют үнэлгээнээс абсолют нийлэлт нь нийлэлтийг дагуулна.</a>
+  <ul class="collapse">
+  <li><a href="#харьцуулалтын-шалгуур-ба-интегралын-шалгуур" id="toc-харьцуулалтын-шалгуур-ба-интегралын-шалгуур" class="nav-link" data-scroll-target="#харьцуулалтын-шалгуур-ба-интегралын-шалгуур"><span class="header-section-number">8.7.1</span> 4. Харьцуулалтын шалгуур ба интегралын шалгуур</a></li>
+  <li><a href="#нөхцөлт-нийлэлт" id="toc-нөхцөлт-нийлэлт" class="nav-link" data-scroll-target="#нөхцөлт-нийлэлт"><span class="header-section-number">8.7.2</span> 5. Нөхцөлт нийлэлт</a></li>
+  <li><a href="#абельдирихлегийн-шалгуур" id="toc-абельдирихлегийн-шалгуур" class="nav-link" data-scroll-target="#абельдирихлегийн-шалгуур"><span class="header-section-number">8.7.3</span> 6. Абель–Дирихлегийн шалгуур</a></li>
+  <li><a href="#хэд-хэдэн-онцгой-цэг-кошигийн-гол-утга" id="toc-хэд-хэдэн-онцгой-цэг-кошигийн-гол-утга" class="nav-link" data-scroll-target="#хэд-хэдэн-онцгой-цэг-кошигийн-гол-утга"><span class="header-section-number">8.7.4</span> 7. Хэд хэдэн онцгой цэг, Кошигийн гол утга</a></li>
+  </ul></li>
+  <li><a href="#ийм-тодорхойлолтоор-логарифмын-интеграл-operatornamelix-ийг-ln-t0-байх-t1-онцгой-цэгээр-дамжуулан-гол-утгаар-бичиж-болно.-5-ын-дасгалууд-интеграл-синус-косинус-френелийн-интегралын-хязгаар-тригонометр-функцийн-жинтэй-завсарлагатай-интегралын-нийлэлт-эллипсийн-интегралын-хувиргалтуудыг-судална." id="toc-ийм-тодорхойлолтоор-логарифмын-интеграл-operatornamelix-ийг-ln-t0-байх-t1-онцгой-цэгээр-дамжуулан-гол-утгаар-бичиж-болно.-5-ын-дасгалууд-интеграл-синус-косинус-френелийн-интегралын-хязгаар-тригонометр-функцийн-жинтэй-завсарлагатай-интегралын-нийлэлт-эллипсийн-интегралын-хувиргалтуудыг-судална." class="nav-link" data-scroll-target="#ийм-тодорхойлолтоор-логарифмын-интеграл-operatornamelix-ийг-ln-t0-байх-t1-онцгой-цэгээр-дамжуулан-гол-утгаар-бичиж-болно.-5-ын-дасгалууд-интеграл-синус-косинус-френелийн-интегралын-хязгаар-тригонометр-функцийн-жинтэй-завсарлагатай-интегралын-нийлэлт-эллипсийн-интегралын-хувиргалтуудыг-судална."><span class="header-section-number">8.8</span> Ийм тодорхойлолтоор логарифмын интеграл <span class="math inline">\(\operatorname{li}(x)\)</span>-ийг <span class="math inline">\(\ln t=0\)</span> байх <span class="math inline">\(t=1\)</span> онцгой цэгээр дамжуулан гол утгаар бичиж болно. §5-ын дасгалууд интеграл синус, косинус, Френелийн интегралын хязгаар, тригонометр функцийн жинтэй завсарлагатай интегралын нийлэлт, эллипсийн интегралын хувиргалтуудыг судална.</a>
+  <ul class="collapse">
+  <li><a href="#ын-шалгууруудын-нотолгоо-жишээний-дэлгэрүүлэлт" id="toc-ын-шалгууруудын-нотолгоо-жишээний-дэлгэрүүлэлт" class="nav-link" data-scroll-target="#ын-шалгууруудын-нотолгоо-жишээний-дэлгэрүүлэлт"><span class="header-section-number">8.8.1</span> §5-ын шалгууруудын нотолгоо, жишээний дэлгэрүүлэлт</a></li>
+  <li><a href="#ын-дасгалууд-2" id="toc-ын-дасгалууд-2" class="nav-link" data-scroll-target="#ын-дасгалууд-2"><span class="header-section-number">8.8.2</span> §5-ын дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="интегралын-тухай-ойлголт" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="интегралын-тухай-ойлголт"><span class="header-section-number">8.1</span> §1. Интегралын тухай ойлголт</h2>
+<section id="бодлого-ба-чиглүүлэх-санаа" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="бодлого-ба-чиглүүлэх-санаа"><span class="header-section-number">8.1.1</span> 1. Бодлого ба чиглүүлэх санаа</h3>
+<p>Шулуун дээр хөдөлж буй цэгийн координатыг <span class="math inline">\(s(t)\)</span>, хурдыг <span class="math inline">\(v(t)=s'(t)\)</span> гэе. <span class="math inline">\([t_0,t]\)</span> завсрыг <span class="math inline">\(t_0&lt;t_1&lt;\cdots&lt;t_n=t\)</span> цэгүүдээр хувааж, <span class="math inline">\(\Delta t_i=t_i-t_{i-1}\)</span> болон <span class="math inline">\(\tau_i\in[t_{i-1},t_i]\)</span> сонговол шилжилтийг <span class="math display">\[
+s(t)-s(t_0)\approx\sum_{i=1}^n v(\tau_i)\Delta t_i
+\]</span> гэж ойролцооно. Хуваалтын хамгийн урт хэсгийн урт <span class="math inline">\(\lambda\)</span> тэг рүү дөхөхөд Риманы нийлбэрийн хязгаар нь шилжилт болно: <span class="math display">\[
+\lim_{\lambda\to0}\sum_{i=1}^n v(\tau_i)\Delta t_i=s(t)-s(t_0).
+\]</span> Энэ нь Ньютон–Лейбницийн томьёоны эхлэл юм.</p>
+<p>Параболын <span class="math inline">\(y=x^2\)</span> муруйн доорх <span class="math inline">\([0,1]\)</span> талбайг тэгш өнцөгтүүдийн нийлбэрээр ойртуулбал мөн адил нийлбэр гарна. Түүний хязгаар <span class="math inline">\(\int_0^1x^2\,dx=1/3\)</span> бөгөөд Архимедийн олсон үр дүнтэй таарна. Ийнхүү интеграл нь интеграл нийлбэрүүдийн хязгаар, харин Ньютон–Лейбницийн томьёо интеграл ба антидеривативыг холбодог.</p>
+</section>
+<section id="риманы-интегралын-тодорхойлолт" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="риманы-интегралын-тодорхойлолт"><span class="header-section-number">8.1.2</span> 2. Риманы интегралын тодорхойлолт</h3>
+<section id="а.-хуваалт" class="level4" data-number="8.1.2.1">
+<h4 data-number="8.1.2.1" class="anchored" data-anchor-id="а.-хуваалт"><span class="header-section-number">8.1.2.1</span> а. Хуваалт</h4>
+<p><span class="math inline">\([a,b]\)</span> завсрын хуваалт гэдэг нь <span class="math inline">\(a=x_0&lt;x_1&lt;\cdots&lt;x_n=b\)</span> төгсгөлөг цэгүүдийн систем. <span class="math inline">\([x_{i-1},x_i]\)</span> хэсгүүд нь хуваалтын хэсгүүд бөгөөд <span class="math display">\[
+\lambda(P)=\max_{1\le i\le n}(x_i-x_{i-1})
+\]</span> тоог хуваалтын параметр гэнэ. Хэсэг тус бүрээс <span class="math inline">\(\xi_i\in[x_{i-1},x_i]\)</span> цэг сонгосон хуваалтыг тэмдэглэсэн хуваалт гэнэ.</p>
+</section>
+<section id="б.-интеграл-нийлбэр" class="level4" data-number="8.1.2.2">
+<h4 data-number="8.1.2.2" class="anchored" data-anchor-id="б.-интеграл-нийлбэр"><span class="header-section-number">8.1.2.2</span> б. Интеграл нийлбэр</h4>
+<p><span class="math inline">\(f\)</span> функцийн тэмдэглэсэн <span class="math inline">\(P\)</span> хуваалтад харгалзах интеграл нийлбэр нь <span class="math display">\[
+\sigma(f;P,\xi)=\sum_{i=1}^nf(\xi_i)\Delta x_i,\qquad \Delta x_i=x_i-x_{i-1}.
+\]</span> Хуваалтын параметр тэг рүү дөхөхөд тэмдэглэсэн цэгүүдийг хэрхэн сонгосноос үл хамааран энэ нийлбэр нэг <span class="math inline">\(I\)</span> тоо руу дөхдөг бол <span class="math inline">\(I\)</span>-г <span class="math inline">\(f\)</span> функцийн <span class="math inline">\([a,b]\)</span> дээрх Риманы интеграл гэнэ: <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists\delta&gt;0:\quad \lambda(P)&lt;\delta\Longrightarrow\left|I-\sum_{i=1}^nf(\xi_i)\Delta x_i\right|&lt;\varepsilon.
+\]</span> Үүнийг <span class="math display">\[
+I=\int_a^bf(x)\,dx=\lim_{\lambda(P)\to0}\sum_{i=1}^nf(\xi_i)\Delta x_i
+\]</span> гэж бичнэ. <span class="math inline">\(a,b\)</span> нь доод, дээд хязгаар; <span class="math inline">\(f\)</span> нь интеграл доорх функц; <span class="math inline">\(f(x)\,dx\)</span> нь интеграл доорх илэрхийлэл болно. Ийм хязгаар оршин байвал <span class="math inline">\(f\)</span>-г <span class="math inline">\([a,b]\)</span> дээр интегралчлагдах функц гэнэ. Эдгээр функцийн олонлогийг <span class="math inline">\(R[a,b]\)</span> гэж тэмдэглэнэ.</p>
+<p>Интеграл нийлбэрийн хязгаар орших нь Кошигийн шалгуураар: дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(\delta&gt;0\)</span> олдож, параметр нь <span class="math inline">\(\delta\)</span>-ээс бага дурын хоёр тэмдэглэсэн хуваалтад харгалзах нийлбэрүүдийн ялгаврын модуль <span class="math inline">\(\varepsilon\)</span>-ээс бага байхтай эквивалент.</p>
+</section>
+</section>
+<section id="интегралчлагдах-функцийн-эхний-шалгуурууд" class="level3" data-number="8.1.3">
+<h3 data-number="8.1.3" class="anchored" data-anchor-id="интегралчлагдах-функцийн-эхний-шалгуурууд"><span class="header-section-number">8.1.3</span> 3. Интегралчлагдах функцийн эхний шалгуурууд</h3>
+<p>Интегралчлагдах функц заавал хязгаарлагдмал байна. Үнэхээр, хязгааргүй функцийн хувьд дурын хуваалтын дор хаяж нэг хэсэгт тэмдэглэсэн цэгийг өөрчлөхөд интеграл нийлбэрийг дурын их болгох боломжтой тул төгсгөлөг хязгаар үүсэхгүй.</p>
+<p>Хязгаарлагдмал <span class="math inline">\(f\)</span> функцийн хэлбэлзлийг <span class="math inline">\(\omega(f;E)=\sup_{x',x''\in E}|f(x')-f(x'')|\)</span> гэж тэмдэглэе. Хэрэв дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д параметр нь хангалттай бага аливаа хуваалтын хувьд <span class="math display">\[
+\sum_{i=1}^n\omega(f;[x_{i-1},x_i])\Delta x_i&lt;\varepsilon
+\]</span> байвал <span class="math inline">\(f\)</span> интегралчлагдана. Үүнийг Кошигийн шалгуураас гаргана: нэг хуваалтыг нөгөөгийн үргэлжлэл болгох замаар хоёр интеграл нийлбэрийн зөрөөг дээрх хэлбэлзлийн нийлбэрээр үнэлж болно.</p>
+<p>Эндээс сегмент дээрх аливаа тасралтгүй функц интегралчлагдана. Учир нь компакт сегмент дээр жигд тасралтгүй тул хангалттай жижиг хэсэг бүр дээрх хэлбэлзэл дурын урьдчилан өгсөн хэмжээнээс бага болно. Мөн сегмент дээрх аливаа монотон функц интегралчлагдана: хэлбэлзлүүдийн нийлбэр телескоп маягаар <span class="math inline">\(|f(b)-f(a)|\)</span>-аар хязгаарлагдана. Монотон функц тасралтын цэг олонтой, бүр тоологдох олон тасралттай байж болох ч энэ нь интегралчлагдахад саад болохгүй.</p>
+<section id="дарбугийн-доод-ба-дээд-нийлбэр" class="level4" data-number="8.1.3.1">
+<h4 data-number="8.1.3.1" class="anchored" data-anchor-id="дарбугийн-доод-ба-дээд-нийлбэр"><span class="header-section-number">8.1.3.1</span> Дарбугийн доод ба дээд нийлбэр</h4>
+<p>Хязгаарлагдмал бодит утгатай <span class="math inline">\(f\)</span>-ийн хувьд <span class="math inline">\(m_i=\inf_{[x_{i-1},x_i]}f\)</span>, <span class="math inline">\(M_i=\sup_{[x_{i-1},x_i]}f\)</span> гэж тавиад <span class="math display">\[
+s(f;P)=\sum_{i=1}^nm_i\Delta x_i,\qquad S(f;P)=\sum_{i=1}^nM_i\Delta x_i
+\]</span> гэж тодорхойлно. Эдгээрийг доод ба дээд Дарбугийн нийлбэр гэнэ. Ямар ч тэмдэглэсэн цэгийн сонголтод <span class="math display">\[
+s(f;P)\leq\sigma(f;P,\xi)\leq S(f;P).
+\]</span> Тэгэхээр <span class="math inline">\(f\)</span> Риманы интегралчлагдах нь доод ба дээд Дарбугийн нийлбэрүүдийн хязгаар оршин, хоорондоо тэнцүү байхтай адил. Тэдгээрийн нийтлэг утга нь <span class="math inline">\(\int_a^bf(x)\,dx\)</span> болно. Хуваалтыг нарийсгахад доод нийлбэр буурахгүй, дээд нийлбэр өсөхгүй.</p>
+<hr>
+</section>
+<section id="риманы-шалгуур-ба-үйлдлүүд" class="level4" data-number="8.1.3.2">
+<h4 data-number="8.1.3.2" class="anchored" data-anchor-id="риманы-шалгуур-ба-үйлдлүүд"><span class="header-section-number">8.1.3.2</span> Риманы шалгуур ба үйлдлүүд</h4>
+<p>Хязгаарлагдмал <span class="math inline">\(f\)</span> функц Риманы интегралчлагдах зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math display">\[
+\lim_{\lambda(P)\to0}\sum_{i=1}^n\omega(f;[x_{i-1},x_i])\Delta x_i=0.
+\]</span> Учир нь энэ нийлбэр дээд ба доод Дарбугийн нийлбэрийн зөрүүтэй тэнцүү. Иймд интегралчлагдах функцүүдийн нийлбэр, тоон үржвэр, модуль, квадрат, мөн хязгаарлагдмал завсарт хязгаарлах нь дахин интегралчлагдана. Хоёр интегралчлагдах функцийн үржвэр мөн интегралчлагдах бөгөөд үүнийг квадратын хувьд шалгаад <span class="math display">\[
+fg=\frac14\big((f+g)^2-(f-g)^2\big)
+\]</span> томьёогоор гаргана.</p>
+</section>
+<section id="лебегийн-шалгуур" class="level4" data-number="8.1.3.3">
+<h4 data-number="8.1.3.3" class="anchored" data-anchor-id="лебегийн-шалгуур"><span class="header-section-number">8.1.3.3</span> Лебегийн шалгуур</h4>
+<p><span class="math inline">\(E\subset\mathbb R\)</span> олонлогийг тэг хэмжүүртэй гэнэ, хэрэв дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(E\)</span>-г нийт уртын нийлбэр нь <span class="math inline">\(\varepsilon\)</span>-ээс бага тоологдох олон интервалаар бүрхэж болдог. Төгсгөлөг эсвэл тоологдох олон тэг хэмжүүртэй олонлогийн нэгдэл мөн тэг хэмжүүртэй; харин урт нь эерэг сегмент тэг хэмжүүртэй биш. Тэг хэмжүүртэй олонлогийн гаднах цэгүүдэд тухайн шинж биелж байвал бараг бүх цэгт биелнэ гэдэг.</p>
+<p>Лебегийн шалгуур: сегмент дээр тодорхойлогдсон функц Риманы интегралчлагдах нь хязгаарлагдмал бөгөөд тасралтын цэгүүдийн олонлог тэг хэмжүүртэй байхтай эквивалент. Үүнийг энд батлахгүй; хэлбэлзлийн шалгуурын утга нь тасралтын цэгүүдийг хамарсан жижиг нийт урттай хэсгүүдийн нөлөө хязгаарлагдмал функцийн хувьд бага байж болохыг тайлбарлана.</p>
+<p>Дирихлегийн функц <span class="math inline">\(D(x)=1\)</span> (<span class="math inline">\(x\in\mathbb Q\)</span>), <span class="math inline">\(D(x)=0\)</span> (<span class="math inline">\(x\notin\mathbb Q\)</span>) нь <span class="math inline">\([0,1]\)</span>-ийн хэсэг бүрт рационал ба иррационал цэгтэй. Тиймээс дурын тэмдэглэсэн хуваалтад цэгүүдийг сонгох замаар интеграл нийлбэрийг <span class="math inline">\(1\)</span> эсвэл <span class="math inline">\(0\)</span> болгож болно; хязгаар байхгүй, функц интегралчлагдахгүй. Харин Риманы функц <span class="math display">\[
+R(x)=\begin{cases}1/n,&amp;x=m/n\text{ үл хураагдах бутархай},\\0,&amp;x\text{ иррационал},\end{cases}
+\]</span> нь иррационал цэг бүрт тасралтгүй, тасралтын цэгүүд нь рационал тоонуудын тоологдох олонлог. Иймээс <span class="math inline">\(R\)</span> интегралчлагдана.</p>
+</section>
+</section>
+</section>
+<section id="хэрэв-fabtocd-интегралчлагдах-бөгөөд-gcdtomathbb-r-тасралтгүй-бол-gcirc-f-нь-f-тасралтгүй-цэгүүдэд-тасралтгүй.-тасралтын-цэгүүдийн-олонлог-нь-тэг-хэмжүүртэй-тул-лебегийн-шалгуураар-gcirc-f-интегралчлагдана.-харин-хоёр-интегралчлагдах-функцийн-дурын-композици-заавал-интегралчлагдахгүй.-жишээ-нь-gxoperatornamesgnx-нь-x0-д-тасралттай-f-ийг-12-дээрх-риманы-функцээр-авбал-gfx-дирихлегийн-функц-болно." class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="хэрэв-fabtocd-интегралчлагдах-бөгөөд-gcdtomathbb-r-тасралтгүй-бол-gcirc-f-нь-f-тасралтгүй-цэгүүдэд-тасралтгүй.-тасралтын-цэгүүдийн-олонлог-нь-тэг-хэмжүүртэй-тул-лебегийн-шалгуураар-gcirc-f-интегралчлагдана.-харин-хоёр-интегралчлагдах-функцийн-дурын-композици-заавал-интегралчлагдахгүй.-жишээ-нь-gxoperatornamesgnx-нь-x0-д-тасралттай-f-ийг-12-дээрх-риманы-функцээр-авбал-gfx-дирихлегийн-функц-болно."><span class="header-section-number">8.2</span> Хэрэв <span class="math inline">\(f:[a,b]\to[c,d]\)</span> интегралчлагдах бөгөөд <span class="math inline">\(g:[c,d]\to\mathbb R\)</span> тасралтгүй бол <span class="math inline">\(g\circ f\)</span> нь <span class="math inline">\(f\)</span> тасралтгүй цэгүүдэд тасралтгүй. Тасралтын цэгүүдийн олонлог нь тэг хэмжүүртэй тул Лебегийн шалгуураар <span class="math inline">\(g\circ f\)</span> интегралчлагдана. Харин хоёр интегралчлагдах функцийн дурын композици заавал интегралчлагдахгүй. Жишээ нь <span class="math inline">\(g(x)=|\operatorname{sgn}x|\)</span> нь <span class="math inline">\(x=0\)</span>-д тасралттай; <span class="math inline">\(f\)</span>-ийг <span class="math inline">\([1,2]\)</span> дээрх Риманы функцээр авбал <span class="math inline">\(g(f(x))\)</span> Дирихлегийн функц болно.</h2>
+<section id="ийн-дасгалууд-ба-жишээнүүд" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="ийн-дасгалууд-ба-жишээнүүд"><span class="header-section-number">8.2.1</span> 4. §1-ийн дасгалууд ба жишээнүүд</h3>
+</section>
+<section id="дасгал-ба-бодлого" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="дасгал-ба-бодлого"><span class="header-section-number">8.2.2</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p>Дарбугийн теорем.</p>
+<ol type="a">
+<li>Ямар ч <span class="math inline">\(P_1,P_2\)</span> хуваалтад <span class="math inline">\(s(f;P_1)\leq S(f;P_2)\)</span> болохыг батал.</li>
+<li><span class="math inline">\(\widetilde P\)</span> нь <span class="math inline">\(P\)</span>-ийн үргэлжлэл байхад шинэ хуваалтын цэг нэмсэн анхны хэсгүүдийн уртын нийлбэрээр <span class="math display">\[
+0\leq S(f;P)-S(f;\widetilde P),\quad
+0\leq s(f;\widetilde P)-s(f;P)
+\]</span> ялгавруудыг нийт хэлбэлзлээр үнэл.</li>
+<li>Доод интеграл <span class="math inline">\(\underline I=\sup_Ps(f;P)\)</span> ба дээд интеграл <span class="math inline">\(\overline I=\inf_PS(f;P)\)</span>-ийг тодорхойлж <span class="math inline">\(\underline I\leq\overline I\)</span>-г батал.</li>
+<li><span class="math inline">\(\underline I=\lim_{\lambda(P)\to0}s(f;P)\)</span>, <span class="math inline">\(\overline I=\lim_{\lambda(P)\to0}S(f;P)\)</span> болохыг үзүүл.</li>
+<li><span class="math inline">\(f\in R[a,b]\)</span> байх нь <span class="math inline">\(\underline I=\overline I\)</span>-тэй эквивалент болохыг батал.</li>
+<li><span class="math inline">\(f\in R[a,b]\)</span> байх нь дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(S(f;P)-s(f;P)&lt;\varepsilon\)</span> байх хуваалт олдохтой эквивалент болохыг харуул.</li>
+</ol></li>
+<li><p>Лебегийн тэг хэмжүүртэй Канторын олонлог.</p>
+<ol type="a">
+<li>II бүлгийн §4-ийн 7-р бодлогод байгуулсан Канторын олонлог тоологдохгүй боловч тэг хэмжүүртэйг батал. Бүх цэгт “цоорхой” боловч тэг хэмжүүргүй Канторын төрлийн олонлог гаргахын тулд байгуулалтыг хэрхэн өөрчлөхийг заа.</li>
+<li><span class="math inline">\([0,1]\)</span> дээр Канторын олонлогийн гадна <span class="math inline">\(0\)</span>, түүн дээр <span class="math inline">\(1\)</span> утга авах функц Риманы интегралчлагдах нь Канторын олонлог тэг хэмжүүртэй байхтай эквивалент болохыг үзүүл.</li>
+<li><span class="math inline">\([0,1]\)</span> дээр үл буурах, тасралтгүй, тогтмол биш бөгөөд Канторын олонлогийн гадна уламжлал нь тэг байх функцийг байгуул.</li>
+</ol></li>
+<li><p>Лебегийн шалгуур.</p>
+<ol type="a">
+<li>Риманы функцийг Лебегийн шалгуур ашиглахгүйгээр интегралчлагдахыг батал.</li>
+<li>Хязгаарлагдмал <span class="math inline">\(f\)</span> интегралчлагдах нь дурын <span class="math inline">\(\varepsilon,\delta&gt;0\)</span>-д хэлбэлзэл нь <span class="math inline">\(\varepsilon\)</span>-ээс их хэсгүүдийн уртын нийлбэр <span class="math inline">\(\delta\)</span>-аас ихгүй байх хуваалт олдохтой эквивалент болохыг харуул.</li>
+<li><span class="math inline">\(f\in R[a,b]\)</span> байх нь хязгаарлагдмал байхын зэрэгцээ, хэлбэлзэл нь <span class="math inline">\(\varepsilon\)</span>-ээс их цэгүүдийн олонлогийг нийт урт нь <span class="math inline">\(\delta\)</span>-аас бага төгсгөлөг олон интервалаар бүрхэж болохтой эквивалент болохыг батал (Дюбуа–Реймоны шалгуур).</li>
+<li>Үүнээс Лебегийн шалгуурыг батал.</li>
+</ol></li>
+<li><p><span class="math inline">\(f,g\in R[a,b]\)</span> бол <span class="math inline">\(\max\{f,g\}\)</span> болон <span class="math inline">\(\min\{f,g\}\)</span> интегралчлагдахыг батал.</p></li>
+<li><ol type="a">
+<li><span class="math inline">\(f,g\in R[a,b]\)</span> бөгөөд бараг бүх цэгт тэнцүү бол интегралууд нь тэнцүү болохыг батал.</li>
+<li><span class="math inline">\(f\in R[a,b]\)</span> байхад <span class="math inline">\(g\)</span> нь хязгаарлагдмал, <span class="math inline">\(f=g\)</span> бараг бүх цэгт боловч Риманы интегралчлагдахгүй байж болох жишээ байгуул.</li>
+</ol></li>
+<li><p>Вектор утгат функц.</p>
+<ol type="a">
+<li>Хөдөлж буй цэгийн эхний радиус-вектор <span class="math inline">\(r_0=r(0)\)</span> ба хурдны вектор <span class="math inline">\(v(t)\)</span> өгөгдөхөд <span class="math inline">\(r(t)\)</span>-г сэргээ.</li>
+<li>Вектор утгат функцийг интегралчлах нь бодит утгат функцүүдийг тус тусад нь интегралчлахад шилжих үү?</li>
+<li>Хэлбэлзлээр илэрхийлсэн Риманы шалгуур вектор утгат функцэд хүчинтэй юу?</li>
+<li>Лебегийн шалгуур вектор утгат функцэд хүчинтэй юу?</li>
+<li>Энэ параграфын ямар ойлголт, үр дүн комплекс утгат функцэд шилжих вэ? Хэрэв <span class="math inline">\(f:[a,b]\to\mathbb R^n\)</span>-ийн координат бүр интегралчлагдах бол <span class="math display">\[
+\int_a^bf(x)\,dx=\left(\int_a^bf^1(x)\,dx,\ldots,\int_a^bf^n(x)\,dx\right)
+\]</span> гэж тодорхойл. Вектор интегралын норм ба скаляр үржвэрийн үнэлгээг шалга.</li>
+</ol></li>
+</ol>
+</section>
+<section id="ийн-эхийн-баталгааны-дэлгэрүүлэлт" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="ийн-эхийн-баталгааны-дэлгэрүүлэлт"><span class="header-section-number">8.2.3</span> §1-ийн эхийн баталгааны дэлгэрүүлэлт</h3>
+<p><strong>Хэлбэлзлийн хангалттай нөхцөлийн баталгаа.</strong> <span class="math inline">\(\widetilde P\)</span> нь <span class="math inline">\(P\)</span>-ийн үргэлжлэл байг. <span class="math inline">\(P\)</span>-ийн <span class="math inline">\(i\)</span>-р хэсгийг дэд хэсгүүдэд хуваасан тэмдэглэгээгээр интеграл нийлбэрүүдийн ялгаврыг <span class="math display">\[
+|\sigma(f;\widetilde P,\widetilde\xi)-\sigma(f;P,\xi)|
+\leq\sum_i\omega(f;\Delta_i)\Delta x_i
+\]</span> гэж үнэлнэ. Учир нь тухайн анхны хэсэгт сонгосон хоёр утгын ялгавар хэлбэлзлээс ихгүй, дэд хэсгүүдийн уртууд нийлээд эх хэсгийн урт болно. Одоо <span class="math inline">\(P',P''\)</span> гэсэн хоёр хангалттай нарийн хуваалтын цэгүүдийн нэгдлээр нийтлэг үргэлжлэл байгуулна. Тус бүрийн нийлбэр энэ нийтлэг үргэлжлэлийн нийлбэрээс <span class="math inline">\(\varepsilon/2\)</span>-оос бага зөрөх тул хоёр нийлбэрийн зөрөө <span class="math inline">\(\varepsilon\)</span>-ээс бага. Кошигийн шалгуураар интегралын хязгаар оршино.</p>
+<p><strong>Тасралтгүй функц.</strong> <span class="math inline">\(f\)</span> компакт сегмент дээр жигд тасралтгүй. Хуваалтын бүх хэсэгт <span class="math inline">\(\omega(f;\Delta_i)&lt;\varepsilon/(b-a)\)</span> байхаар параметрийг сонгоход хэлбэлзлийн нийлбэр <span class="math inline">\(\varepsilon\)</span>-ээс бага. Иймээс <span class="math inline">\(f\)</span> интегралчлагдана.</p>
+<p><strong>Төгсгөлөг олон тасралттай функц.</strong> <span class="math inline">\(f\)</span> хязгаарлагдмал бөгөөд зөвхөн <span class="math inline">\(k\)</span> цэгт тасралттай байг; нийт хэлбэлзэл <span class="math inline">\(C\)</span>-ээс ихгүй. Тасралтын цэг бүрийн эргэн тойронд нийт урт нь дурын бага байхаар жижиг интервал авна. Тэдгээрээс гадуурх хэсгүүдийн төгсгөлөг тооны сегмент бүр дээр <span class="math inline">\(f\)</span> жигд тасралтгүй. Жижиг интервалд харгалзах хэлбэлзлийн нийлбэрийг тэдгээрийн нийт уртаар, үлдсэн хэсгийнхийг жигд тасралтгүйгээр тус тус хязгаарлавал хэлбэлзлийн шалгуур биелнэ.</p>
+<p><strong>Монотон функц.</strong> <span class="math inline">\(f\)</span> үл буурах байг. Аль ч хуваалтад <span class="math display">\[
+\sum_i\omega(f;\Delta_i)\Delta x_i
+\leq\lambda(P)\sum_i(f(x_i)-f(x_{i-1}))
+=\lambda(P)(f(b)-f(a))\longrightarrow0.
+\]</span> Иймд монотон функц интегралчлагдана. Тэр заавал цөөн тасралттай байх албагүй: <span class="math inline">\([0,1]\)</span> дээр <span class="math inline">\(f(x)=1-2^{1-n}\)</span>, <span class="math inline">\(1-2^{1-n}\leq x&lt;1-2^{-n}\)</span> үед, харин <span class="math inline">\(f(1)=1\)</span> гэж тодорхойлоход <span class="math inline">\(x=1-2^{-n}\)</span> цэг бүрт тасралттай ч үл буурна.</p>
+<p><strong>Дарбугийн шалгуур.</strong> <span class="math inline">\(m_i=\inf_{\Delta_i}f\)</span>, <span class="math inline">\(M_i=\sup_{\Delta_i}f\)</span> гэвэл <span class="math inline">\(s(f;P)\leq\sigma(f;P,\xi)\leq S(f;P)\)</span>. <span class="math inline">\(M_i\)</span>-д дурын бага зайтай утга авах цэгийг хэсэг бүрт сонгож болох тул <span class="math inline">\(S(f;P)=\sup_\xi\sigma(f;P,\xi)\)</span>; адил <span class="math inline">\(s(f;P)=\inf_\xi\sigma(f;P,\xi)\)</span>. Иймээс тэмдэглэсэн нийлбэрүүд нэг хязгаартай байх нь доод, дээд нийлбэрийн хязгаар оршин ижил байхтай эквивалент. Түүнчлэн <span class="math inline">\(M_i-m_i=\omega(f;\Delta_i)\)</span> тул Риманы интегралчлагдах зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь хэлбэлзлийн нийлбэр тэг рүү дөхөх явдал.</p>
+<p><strong>Интегралчлагдах функцийн үйлдлүүд.</strong> <span class="math inline">\(\omega(|f|;E)\leq\omega(f;E)\)</span> учраас <span class="math inline">\(|f|\)</span> интегралчлагдана. Хэрэв <span class="math inline">\(|f|\leq C\)</span> бол <span class="math display">\[
+|f^2(x)-f^2(y)|\leq2C|f(x)-f(y)|,
+\]</span> тиймээс <span class="math inline">\(f^2\)</span> интегралчлагдана. Дараа нь <span class="math inline">\(fg=((f+g)^2-(f-g)^2)/4\)</span>-г хэрэглэж үржвэрийн үр дүнг гаргана. Интегралчлагдах функцийн <span class="math inline">\([c,d]\subset[a,b]\)</span> дээрх хязгаарлалтыг авч үзэхдээ тухайн хуваалтыг <span class="math inline">\([a,b]\)</span>-ийн хуваалт болгон өргөтгөж хэлбэлзлийн нийлбэрээр үнэлнэ.</p>
+<p><strong>Тэг хэмжүүртэй олонлогийн шинжүүд.</strong> Нэг цэгийг дурын бага урттай интервалаар бүрхэж болно. Хэрэв <span class="math inline">\(E_n\)</span> бүрийг нийт урт нь <span class="math inline">\(\varepsilon/2^n\)</span>-ээс бага интервалуудаар бүрхвэл <span class="math inline">\(\bigcup_nE_n\)</span>-ийн бүх бүрхүүлийн нийт урт <span class="math inline">\(\varepsilon\)</span>-ээс бага. Иймээс тоологдох олон тэг хэмжүүртэй олонлогийн нэгдэл тэг хэмжүүртэй, мөн түүний дэд олонлог тэг хэмжүүртэй. Харин <span class="math inline">\([a,b]\)</span>-ийг бүрхсэн төгсгөлөг интервалуудын нийт урт <span class="math inline">\(b-a\)</span>-аас бага байж болохгүй: интервалын тоогоор индукцлэхэд хамгийн зүүн захын цэгийг бүрхсэн интервалыг аван, үлдсэн төгсгөлийн сегментэд индукц хэрэглэнэ. Тоологдох бүрхүүлээс компакт чанараар төгсгөлөг дэд бүрхүүл сонгож болно.</p>
+<p>Лебегийн шалгуурын утга нь: хязгаарлагдмал функц тасралтын цэгүүдээс гадуур жижиг хэсэг бүрт бага хэлбэлзэлтэй; тасралтын цэгүүдийг нийт урт нь дурын бага интервалуудаар бүрхэж чадвал тэдгээр хэсгийн хэлбэлзлийн нийлбэр мөн бага байна. Иймээс тасралтын олонлог тэг хэмжүүртэй байх нь интегралчлагдахад хүрэлцэнэ. Эсрэг чиглэл нь хэлбэлзлийн шалгуур ба тэг хэмжүүрийн тодорхойлолтоос гарна. Дирихлегийн функц бүх цэгт тасралттай биш тул интегралчлагдахгүй; Риманы функцийн тасралтын олонлог рационал тоонууд тул тэг хэмжүүртэй, тэгэхээр интегралчлагдана.</p>
+</section>
+</section>
+<section id="интегралын-шинж-чанарууд" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="интегралын-шинж-чанарууд"><span class="header-section-number">8.3</span> §2. Интегралын шинж чанарууд</h2>
+<section id="шугаман-чанар" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="шугаман-чанар"><span class="header-section-number">8.3.1</span> 1. Шугаман чанар</h3>
+<p>Хэрэв <span class="math inline">\(f,g\in R[a,b]\)</span>, <span class="math inline">\(\alpha,\beta\in\mathbb R\)</span> бол <span class="math inline">\(\alpha f+\beta g\)</span> интегралчлагдах бөгөөд <span class="math display">\[
+\int_a^b(\alpha f(x)+\beta g(x))\,dx=\alpha\int_a^bf(x)\,dx+\beta\int_a^bg(x)\,dx.
+\]</span> Учир нь интеграл нийлбэрийн хувьд ижил шугаман хувиргалт биелж, хязгаар авахад энэ чанар хадгалагдана. Иймд интеграл нь <span class="math inline">\(R[a,b]\)</span> вектор орон зай дээрх шугаман функционал юм.</p>
+</section>
+<section id="интегралчлах-завсрын-аддитив-чанар" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="интегралчлах-завсрын-аддитив-чанар"><span class="header-section-number">8.3.2</span> 2. Интегралчлах завсрын аддитив чанар</h3>
+<p>Хэрэв <span class="math inline">\(a&lt;b&lt;c\)</span>, <span class="math inline">\(f\in R[a,c]\)</span> бол түүний <span class="math inline">\([a,b]\)</span> ба <span class="math inline">\([b,c]\)</span> дээрх хязгаарлалтууд интегралчлагдах бөгөөд <span class="math display">\[
+\int_a^cf(x)\,dx=\int_a^bf(x)\,dx+\int_b^cf(x)\,dx.
+\]</span> Үүнийг <span class="math inline">\(b\)</span> цэгийг агуулсан хуваалтууд авч, нийт нийлбэрийг хоёр завсрын нийлбэрт задлан хязгаар авах замаар нотолно.</p>
+<p>Дурын <span class="math inline">\(a,b\)</span> тоонд интегралын тэмдэглэгээг өргөтгөхдөө <span class="math display">\[
+\int_a^bf(x)\,dx=-\int_b^af(x)\,dx,\qquad \int_a^af(x)\,dx=0
+\]</span> гэж тодорхойлно. Ингэснээр завсрын аддитив чанар дарааллын ямар ч үед хүчинтэй болно.</p>
+</section>
+<section id="эерэг-чанар-ба-үнэлгээ" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="эерэг-чанар-ба-үнэлгээ"><span class="header-section-number">8.3.3</span> 3. Эерэг чанар ба үнэлгээ</h3>
+<p>Хэрэв <span class="math inline">\(f(x)\geq0\)</span> бүх <span class="math inline">\(x\in[a,b]\)</span> дээр бол <span class="math display">\[
+\int_a^bf(x)\,dx\geq0.
+\]</span> Иймээс <span class="math inline">\(f\leq g\)</span> бол <span class="math inline">\(\int_a^bf\leq\int_a^bg\)</span>. Мөн <span class="math inline">\(m\leq f(x)\leq M\)</span> үед <span class="math display">\[
+m(b-a)\leq\int_a^bf(x)\,dx\leq M(b-a).
+\]</span> Абсолют утгын хувьд <span class="math display">\[
+\left|\int_a^bf(x)\,dx\right|\leq\int_a^b|f(x)|\,dx.
+\]</span> Эдгээр нь интеграл нийлбэр дээрх харгалзах тэнцэтгэл бишүүдээс шууд гарна. —</p>
+</section>
+<section id="интегралын-үнэлгээ-ба-дундаж-утгын-теоремууд" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="интегралын-үнэлгээ-ба-дундаж-утгын-теоремууд"><span class="header-section-number">8.3.4</span> 4. Интегралын үнэлгээ ба дундаж утгын теоремууд</h3>
+<p><span class="math inline">\(f\in R[a,b]\)</span>, <span class="math inline">\(a\leq b\)</span> үед <span class="math inline">\(|f|\)</span> интегралчлагдах бөгөөд <span class="math display">\[
+\left|\int_a^bf(x)\,dx\right|\leq\int_a^b|f(x)|\,dx.
+\]</span> Хэрэв <span class="math inline">\(|f(x)|\leq C\)</span> бол <span class="math inline">\(\int_a^b|f(x)|\,dx\leq C(b-a)\)</span>. Мөн <span class="math inline">\(f_1(x)\leq f_2(x)\)</span> бүх цэгт биелбэл интегралын монотон чанараар <span class="math inline">\(\int_a^bf_1\leq\int_a^bf_2\)</span>. Ялангуяа <span class="math inline">\(m\leq f\leq M\)</span> үед <span class="math display">\[
+m(b-a)\leq\int_a^bf(x)\,dx\leq M(b-a).
+\]</span> Иймээс зарим <span class="math inline">\(\mu\in[m,M]\)</span>-ийн хувьд <span class="math inline">\(\int_a^bf=\mu(b-a)\)</span>. Хэрэв <span class="math inline">\(f\)</span> тасралтгүй бол завсрын утгын теоремоор <span class="math inline">\(\mu=f(\xi)\)</span> байх <span class="math inline">\(\xi\in[a,b]\)</span> олдоно: <span class="math display">\[
+\int_a^bf(x)\,dx=f(\xi)(b-a).
+\]</span></p>
+<p>Нэгдүгээр дундаж утгын теоремын жинтэй хэлбэр: <span class="math inline">\(f,g\in R[a,b]\)</span>, <span class="math inline">\(m=\inf f\)</span>, <span class="math inline">\(M=\sup f\)</span>, <span class="math inline">\(g\)</span> тэмдэгээ солихгүй бол <span class="math display">\[
+\int_a^bf(x)g(x)\,dx=\mu\int_a^bg(x)\,dx,\qquad \mu\in[m,M].
+\]</span> Хэрэв <span class="math inline">\(f\)</span> тасралтгүй бол <span class="math inline">\(\mu=f(\xi)\)</span> гэж сонгож болно.</p>
+</section>
+<section id="абелийн-хувиргалт-ба-интегралын-функц" class="level3" data-number="8.3.5">
+<h3 data-number="8.3.5" class="anchored" data-anchor-id="абелийн-хувиргалт-ба-интегралын-функц"><span class="header-section-number">8.3.5</span> 5. Абелийн хувиргалт ба интегралын функц</h3>
+<p><span class="math inline">\(A_k=\sum_{i=1}^ka_i\)</span>, <span class="math inline">\(A_0=0\)</span> гэвэл хэсэгчлэн нийлбэрлэх Абелийн хувиргалт <span class="math display">\[
+\sum_{i=1}^na_ib_i=A_nb_n+\sum_{i=1}^{n-1}A_i(b_i-b_{i+1})
+\]</span> байна. Тухайлбал, <span class="math inline">\(m\leq A_k\leq M\)</span>, <span class="math inline">\(b_i\geq0\)</span> ба <span class="math inline">\(b_i\geq b_{i+1}\)</span> үед <span class="math display">\[
+mb_1\leq\sum_{i=1}^na_ib_i\leq Mb_1.
+\]</span> Энэ дискрет үр дүн нь интегралын хоёрдугаар дундаж утгын теоремын нотолгоонд хэрэглэгдэнэ.</p>
+<p>Хэрэв <span class="math inline">\(f\in R[a,b]\)</span> бол <span class="math display">\[
+F(x)=\int_a^xf(t)\,dt
+\]</span> нь <span class="math inline">\([a,b]\)</span> дээр тасралтгүй. Үнэхээр, <span class="math inline">\(f\)</span> хязгаарлагдмал тул <span class="math inline">\(|f|\leq C\)</span>; тэгэхэд <span class="math display">\[
+|F(x)-F(y)|=\left|\int_y^xf(t)\,dt\right|\leq C|x-y|,
+\]</span> тэгэхээр <span class="math inline">\(F\)</span> бүр Липшиц тасралтгүй байна. —</p>
+</section>
+<section id="хоёрдугаар-дундаж-утгын-теорем" class="level3" data-number="8.3.6">
+<h3 data-number="8.3.6" class="anchored" data-anchor-id="хоёрдугаар-дундаж-утгын-теорем"><span class="header-section-number">8.3.6</span> 6. Хоёрдугаар дундаж утгын теорем</h3>
+<p>Хэрэв <span class="math inline">\(f,g\in R[a,b]\)</span>, <span class="math inline">\(g\)</span> үл сөрөг, буурах функц бол зарим <span class="math inline">\(\xi\in[a,b]\)</span>-д <span class="math display">\[
+\int_a^bf(x)g(x)\,dx=g(a)\int_a^\xi f(x)\,dx.
+\]</span> Нотолгооны гол санаа нь <span class="math inline">\(F(x)=\int_a^xf(t)\,dt\)</span> гэж авч, хуваалтын нийлбэрт Абелийн хувиргалт хэрэглэх юм. Эндээс <span class="math inline">\(F\)</span>-ийн хамгийн бага ба их утгаар интегралыг хоёр талаас хавчиж, завсрын утгын теоремоор шаардлагатай <span class="math inline">\(\xi\)</span>-г олно.</p>
+<p>Ерөнхий монотон <span class="math inline">\(g\)</span>-ийн хувьд Боннегийн томьёо буюу интегралын хоёрдугаар дундаж утгын теорем: <span class="math display">\[
+\int_a^bf(x)g(x)\,dx=g(a)\int_a^\xi f(x)\,dx+g(b)\int_\xi^bf(x)\,dx
+\]</span> байх <span class="math inline">\(\xi\in[a,b]\)</span> олдоно.</p>
+</section>
+<section id="ын-дасгалууд" class="level3" data-number="8.3.7">
+<h3 data-number="8.3.7" class="anchored" data-anchor-id="ын-дасгалууд"><span class="header-section-number">8.3.7</span> §2-ын дасгалууд</h3>
+<ol type="1">
+<li><p><span class="math inline">\(f\in R[a,b]\)</span>, <span class="math inline">\(f\geq0\)</span> байг. a) Хэрэв <span class="math inline">\(f\)</span> тасралтгүй цэг <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(f(x_0)&gt;0\)</span> бол <span class="math inline">\(\int_a^bf&gt;0\)</span> болохыг батал. b) <span class="math inline">\(\int_a^bf=0\)</span> бол <span class="math inline">\(f=0\)</span> бараг бүх цэгт болохыг үзүүл.</p></li>
+<li><p><span class="math inline">\(m=\inf_{]a,b[}f\)</span>, <span class="math inline">\(M=\sup_{]a,b[}f\)</span> байг. a) <span class="math inline">\(\int_a^bf=\mu(b-a)\)</span>, <span class="math inline">\(\mu\in[m,M]\)</span> байхыг батал. b) <span class="math inline">\(f\)</span> тасралтгүй бол <span class="math inline">\(\int_a^bf=f(\xi)(b-a)\)</span> байх <span class="math inline">\(\xi\in]a,b[\)</span> олдохыг үзүүл.</p></li>
+<li><p><span class="math inline">\(f\in C[a,b]\)</span>, <span class="math inline">\(f\geq0\)</span>, <span class="math inline">\(M=\max_{[a,b]}f\)</span> байхад <span class="math display">\[
+\lim_{n\to\infty}\left(\int_a^bf^n(x)\,dx\right)^{1/n}=M
+\]</span> болохыг батал.</p></li>
+<li><ol type="a">
+<li><span class="math inline">\(f\in R[a,b]\)</span> бол <span class="math inline">\(|f|^p\in R[a,b]\)</span> бүх <span class="math inline">\(p\geq0\)</span>-д болохыг харуул. b) Сумын Гёльдерийн тэнцэтгэл бишээс <span class="math inline">\(p,q\geq1\)</span>, <span class="math inline">\(1/p+1/q=1\)</span> үед <span class="math display">\[
+\left|\int_a^bf(x)g(x)\,dx\right|\leq\left(\int_a^b|f(x)|^p\,dx\right)^{1/p}\left(\int_a^b|g(x)|^q\,dx\right)^{1/q}
+\]</span> гэсэн Гёльдерийн интеграл тэнцэтгэлийг гарга. c) <span class="math inline">\(p\geq1\)</span> үед интегралын Минковскийн тэнцэтгэл бишийг, харин <span class="math inline">\(0&lt;p&lt;1\)</span> үед <span class="math inline">\(f,g\geq0\)</span> бол эсрэг чиглэлтэйг батал: <span class="math display">\[
+\left(\int_a^b|f(x)+g(x)|^p\,dx\right)^{1/p}\leq\left(\int_a^b|f(x)|^p\,dx\right)^{1/p}+\left(\int_a^b|g(x)|^p\,dx\right)^{1/p},\quad p\geq1,
+\]</span> харин <span class="math inline">\(0&lt;p&lt;1\)</span>, <span class="math inline">\(f,g\geq0\)</span> үед тэмдэг нь эсрэг байна: <span class="math display">\[
+\left(\int_a^b(f+g)^p\,dx\right)^{1/p}\geq\left(\int_a^bf^p\,dx\right)^{1/p}+\left(\int_a^bg^p\,dx\right)^{1/p}.
+\]</span></li>
+</ol></li>
+<li><p><span class="math inline">\(F\)</span> бодит тоон дээр тасралтгүй гүдгэр функц, <span class="math inline">\(\varphi\)</span> тасралтгүй функц байг. <span class="math inline">\(c\ne0\)</span> үед <span class="math display">\[
+F\!\left(\frac1c\int_0^c\varphi(t)\,dt\right)\leq\frac1c\int_0^cF(\varphi(t))\,dt
+\]</span> болохыг шалга. Энэ нь интегралын Йенсений тэнцэтгэл бишийн нэг хэлбэр юм.</p></li>
+</ol>
+</section>
+<section id="ын-теоремын-баталгааны-дэлгэрүүлэлт" class="level3" data-number="8.3.8">
+<h3 data-number="8.3.8" class="anchored" data-anchor-id="ын-теоремын-баталгааны-дэлгэрүүлэлт"><span class="header-section-number">8.3.8</span> §2-ын теоремын баталгааны дэлгэрүүлэлт</h3>
+<p><strong>Шугаман чанар.</strong> <span class="math inline">\(\alpha f+\beta g\)</span>-ийн интеграл нийлбэр <span class="math display">\[
+\sum_i(\alpha f+\beta g)(\xi_i)\Delta x_i
+=\alpha\sum_if(\xi_i)\Delta x_i+\beta\sum_ig(\xi_i)\Delta x_i.
+\]</span> Хуваалтын параметр тэг рүү дөхөхөд баруун тал нь харгалзах интегралуудын шугаман комбинацад дөхнө. Иймд зүүн талын хязгаар оршиж, шугаман чанар биелнэ.</p>
+<p><strong>Аддитив чанар.</strong> <span class="math inline">\(a&lt;b&lt;c\)</span> үед <span class="math inline">\(b\)</span> цэгийг агуулсан <span class="math inline">\([a,c]\)</span>-ийн хуваалтуудыг сонго. Ийм хуваалт тус бүрийн интеграл нийлбэр <span class="math inline">\([a,b]\)</span> болон <span class="math inline">\([b,c]\)</span> дээрх хоёр нийлбэрийн нийлбэртэй тэнцэнэ. Хуваалтын параметр тэг болоход тус тусын интегралд дөхөх тул <span class="math inline">\(\int_a^cf=\int_a^bf+\int_b^cf\)</span>. Чиглэлийг солиход бүх <span class="math inline">\(\Delta x_i\)</span> тэмдэгээ сольдог учир <span class="math inline">\(\int_a^bf=-\int_b^af\)</span> гэж, давхцсан хязгаарт <span class="math inline">\(\int_a^af=0\)</span> гэж тодорхойлно.</p>
+<p><strong>Эерэг чанар ба үнэлгээ.</strong> <span class="math inline">\(f\geq0\)</span> бол бүх интеграл нийлбэр үл сөрөг, иймээс интеграл нь үл сөрөг. <span class="math inline">\(m\leq f\leq M\)</span>-ээс <span class="math inline">\(m\Delta x_i\leq f(\xi_i)\Delta x_i\leq M\Delta x_i\)</span>; нийлбэр авч хязгаарлахад <span class="math inline">\(m(b-a)\leq\int_a^bf\leq M(b-a)\)</span>. Үүнээс <span class="math inline">\(|\int f|\leq\int|f|\)</span> мөн гарна.</p>
+<p><strong>Эхний дундаж утгын теорем.</strong> <span class="math inline">\(m=\inf f\)</span>, <span class="math inline">\(M=\sup f\)</span> ба <span class="math inline">\(b&gt;a\)</span> үед <span class="math inline">\(\mu=(b-a)^{-1}\int_a^bf\)</span> нь <span class="math inline">\([m,M]\)</span> завсарт байна. <span class="math inline">\(f\)</span> тасралтгүй бол завсрын утгын теоремоор <span class="math inline">\(f(\xi)=\mu\)</span> байх цэг олдоно. Хэрэв <span class="math inline">\(g\geq0\)</span> интегралчлагдах бол <span class="math inline">\(m g\leq fg\leq Mg\)</span>, тэгэхээр <span class="math inline">\(\int fg=\mu\int g\)</span> байх <span class="math inline">\(\mu\in[m,M]\)</span> олдоно; <span class="math inline">\(f\)</span> тасралтгүй үед энэ нь <span class="math inline">\(f(\xi)\int g\)</span> болно.</p>
+<p><strong>Абелийн хувиргалт ба Боннегийн томьёо.</strong> <span class="math inline">\(A_k=\sum_{i=1}^ka_i\)</span> гэж тавибал задлан бүлэглэхэд <span class="math display">\[
+\sum_{i=1}^na_ib_i=A_nb_n+\sum_{i=1}^{n-1}A_i(b_i-b_{i+1}).
+\]</span> Иймд <span class="math inline">\(m\leq A_k\leq M\)</span>, <span class="math inline">\(b_i\geq b_{i+1}\geq0\)</span> бол <span class="math inline">\(mb_1\leq\sum_i a_ib_i\leq Mb_1\)</span>. Үүнийг интеграл нийлбэрт хэрэглэж хоёрдугаар дундаж утгын теоремыг гаргана. <span class="math inline">\(F(x)=\int_a^xf\)</span> гэж тавихад <span class="math inline">\(F\)</span> тасралтгүй. <span class="math inline">\(g\)</span> үл сөрөг, буурах үед <span class="math display">\[
+\int_a^bfg=g(a)F(\xi)
+\]</span> байх <span class="math inline">\(\xi\)</span>-г олно. Ерөнхий монотон <span class="math inline">\(g\)</span> үл буурах байг. <span class="math inline">\(G(x)=g(b)-g(x)\)</span> нь үл сөрөг, буурах тул дээрх хэлбэрийг <span class="math inline">\(f,G\)</span>-д хэрэглэнэ: <span class="math display">\[
+\int_a^bfG=G(a)F(\xi).
+\]</span> Харин <span class="math inline">\(\int fG=g(b)\int f-\int fg\)</span> ба <span class="math inline">\(G(a)F(\xi)=g(b)F(\xi)-g(a)F(\xi)\)</span>; энд интегралын аддитив чанарыг хэрэглэвэл <span class="math display">\[
+\int_a^bfg=g(a)\int_a^\xi f+g(b)\int_\xi^bf
+\]</span> гарна. <span class="math inline">\(g\)</span> үл буурах тохиолдолтой адил үл буурах бус (буурах) үед <span class="math inline">\(G(x)=g(x)-g(b)\)</span> гэж тавина.</p>
+</section>
+</section>
+<section id="интеграл-ба-антидериватив" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="интеграл-ба-антидериватив"><span class="header-section-number">8.4</span> §3. Интеграл ба антидериватив</h2>
+<section id="хувьсах-дээд-хязгаартай-интеграл" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="хувьсах-дээд-хязгаартай-интеграл"><span class="header-section-number">8.4.1</span> 1. Хувьсах дээд хязгаартай интеграл</h3>
+<p><span class="math inline">\(f\in R[a,b]\)</span> байхад <span class="math display">\[
+F(x)=\int_a^xf(t)\,dt,\qquad x\in[a,b]
+\]</span> гэж тодорхойлъё. <span class="math inline">\(f\)</span> хязгаарлагдмал тул <span class="math inline">\(|f(t)|\leq C\)</span> байх <span class="math inline">\(C\)</span> олдоно. Интегралын аддитив чанар ба үнэлгээнээс <span class="math display">\[
+|F(x+h)-F(x)|=\left|\int_x^{x+h}f(t)\,dt\right|\leq C|h|
+\]</span> гарна. Иймээс <span class="math inline">\(F\)</span> тасралтгүй байна.</p>
+<p>Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x\)</span> цэгт тасралтгүй бол <span class="math display">\[
+\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)\,dt.
+\]</span> Баруун тал нь завсарт <span class="math inline">\(f\)</span>-ийн дундаж утга бөгөөд <span class="math inline">\(h\to0\)</span> үед тасралтгүй чанараар <span class="math inline">\(f(x)\)</span> рүү дөхнө. Тиймээс <span class="math display">\[
+F'(x)=f(x).
+\]</span> Энэ нь интегралын үндсэн теоремын эхний хэсэг: тасралтгүй функцийн хувьсах дээд хязгаартай интеграл антидериватив болно. —</p>
+</section>
+<section id="антидеривативын-оршин-байх-ба-ньютонлейбницийн-томьёо" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="антидеривативын-оршин-байх-ба-ньютонлейбницийн-томьёо"><span class="header-section-number">8.4.2</span> 2. Антидеривативын оршин байх ба Ньютон–Лейбницийн томьёо</h3>
+<p>Сегмент дээрх тасралтгүй <span class="math inline">\(f\)</span>-ийн хувьд хувьсах дээд хязгаартай интеграл <span class="math inline">\(F(x)=\int_a^xf(t)\,dt\)</span> нь антидериватив болно. Иймээс антидериватив бүр <span class="math display">\[
+F(x)=\int_a^xf(t)\,dt+C
+\]</span> хэлбэртэй. Хязгаарлагдмал, төгсгөлөг тооны тасралтын цэгтэй <span class="math inline">\(f\)</span>-д мөн ерөнхий антидериватив (төгсгөлөг олон цэгээс бусад газарт уламжлал нь <span class="math inline">\(f\)</span> байх тасралтгүй функц) оршин байна.</p>
+<p>Тэгвэл Ньютон–Лейбницийн томьёо: <span class="math display">\[
+\int_a^bf(x)\,dx=F(b)-F(a),
+\]</span> энд <span class="math inline">\(F\)</span> нь <span class="math inline">\(f\)</span>-ийн аль ч антидериватив. Интеграл тооцоолох практик хэрэглээнээс гадна энэ нь интеграл ба дифференциал тооллыг холбодог үндсэн теорем юм.</p>
+</section>
+<section id="тодорхой-интегралд-хэсэгчлэн-интегралчлах-ба-тейлорын-томьёо" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="тодорхой-интегралд-хэсэгчлэн-интегралчлах-ба-тейлорын-томьёо"><span class="header-section-number">8.4.3</span> 3. Тодорхой интегралд хэсэгчлэн интегралчлах ба Тейлорын томьёо</h3>
+<p>Хэрэв <span class="math inline">\(u,v\)</span> функцүүд сегмент дээр тасралтгүй дифференциалчлагдах бол <span class="math display">\[
+\int_a^bu(x)v'(x)\,dx=\left.u(x)v(x)\right|_a^b-\int_a^bv(x)u'(x)\,dx.
+\]</span> Энэ нь үржвэрийн уламжлалын дүрэмд Ньютон–Лейбницийн томьёог хэрэглэснээс гарна.</p>
+<p><span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span> ба <span class="math inline">\(x\)</span>-ийн хооронд <span class="math inline">\(n\)</span> удаа тасралтгүй дифференциалчлагдах үед хэсэгчлэн интегралчлахыг давтан хэрэглэснээр Тейлорын интеграл үлдэгдэлтэй хэлбэр гарна: <span class="math display">\[
+f(x)=\sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac1{(n-1)!}\int_a^xf^{(n)}(t)(x-t)^{n-1}\,dt.
+\]</span> Дундаж утгын теоремоор интеграл үлдэгдэл Лагранжийн хэлбэрт шилжинэ: <span class="math display">\[
+r_{n-1}(a;x)=\frac{f^{(n)}(\xi)}{n!}(x-a)^n
+\]</span> байх <span class="math inline">\(\xi\)</span> нь <span class="math inline">\(a\)</span> ба <span class="math inline">\(x\)</span>-ийн хооронд оршино.</p>
+</section>
+<section id="тодорхой-интегралд-хувьсагч-солих" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="тодорхой-интегралд-хувьсагч-солих"><span class="header-section-number">8.4.4</span> 4. Тодорхой интегралд хувьсагч солих</h3>
+<p><span class="math inline">\(\varphi:[\alpha,\beta]\to[a,b]\)</span> тасралтгүй дифференциалчлагдах, <span class="math inline">\(\varphi(\alpha)=a\)</span>, <span class="math inline">\(\varphi(\beta)=b\)</span> бөгөөд <span class="math inline">\(f\)</span> тасралтгүй байвал <span class="math display">\[
+\int_a^bf(x)\,dx=\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt.
+\]</span> Нотолгоо нь <span class="math inline">\(F\)</span>-ийн антидериватив байдал ба нийлмэл функцийн уламжлалаас шууд гарна. Дифференциал бичлэгээр <span class="math inline">\(x=\varphi(t)\)</span> орлуулга хийхэд <span class="math inline">\(dx=\varphi'(t)\,dt\)</span> гэж хувиргана. —</p>
+<p>Хувьсагч солих томьёоны Риманы интегралд хэрэглэх өргөн хэлбэр нь: <span class="math inline">\(\varphi\)</span> сегментүүдийн хооронд тасралтгүй дифференциалчлагдах, монотон бөгөөд төгсгөлийн цэгүүдийг харгалзуулсан байхад <span class="math inline">\(f\)</span> интегралчлагдах бол <span class="math display">\[
+\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx=\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt.
+\]</span> Төгсгөлийн цэгүүд эсрэг дарааллаар харгалзвал чиглэлт интегралын тэмдэг өөрөө зөв хувирна.</p>
+</section>
+<section id="зарим-хэрэглээний-жишээ" class="level3" data-number="8.4.5">
+<h3 data-number="8.4.5" class="anchored" data-anchor-id="зарим-хэрэглээний-жишээ"><span class="header-section-number">8.4.5</span> 5. Зарим хэрэглээний жишээ</h3>
+<p><span class="math inline">\(x=\sin t\)</span> орлуулгаар <span class="math display">\[
+\int_{-1}^1\sqrt{1-x^2}\,dx=\int_{-\pi/2}^{\pi/2}\cos^2t\,dt=\frac\pi2.
+\]</span> Фурьегийн ортогональ чанарын энгийн жишээнүүд: <span class="math display">\[
+\int_{-\pi}^{\pi}\sin(mx)\cos(nx)\,dx=0,\qquad
+\int_{-\pi}^{\pi}\sin^2(mx)\,dx=\int_{-\pi}^{\pi}\cos^2(nx)\,dx=\pi
+\]</span> (эерэг бүхэл <span class="math inline">\(m,n\)</span>-д). Тэгш функцийн хувьд <span class="math inline">\(\int_{-a}^af=2\int_0^af\)</span>, сондгой функцийн хувьд энэ интеграл тэг. <span class="math inline">\(T\)</span> үет интегралчлагдах функцийн нэг бүтэн үеийн интеграл эхлэх цэгээс үл хамаарна: <span class="math display">\[
+\int_a^{a+T}f(x)\,dx=\int_0^Tf(x)\,dx.
+\]</span></p>
+<p>Элементар антидеривативгүй интегралыг тооцоход Тейлорын ойролцоолол хэрэглэж болно. Жишээлбэл, <span class="math inline">\([0,1]\)</span> дээр <span class="math inline">\(\sin z\)</span>-ийг <span class="math inline">\(z-z^3/3!+z^5/5!\)</span>-аар <span class="math inline">\(10^{-3}\)</span> алдаатай ойролцоолбол <span class="math display">\[
+\int_0^1\sin(x^2)\,dx\approx\int_0^1\left(x^2-\frac{x^6}{3!}+\frac{x^{10}}{5!}\right)dx
+=\frac13-\frac1{3!\,7}+\frac1{5!\,11}\approx0.310,
+\]</span> энд нийт алдаа <span class="math inline">\(2\cdot10^{-3}\)</span>-аас бага. —</p>
+</section>
+<section id="дундажлалт-ба-тоон-интегралчлалын-санаа" class="level3" data-number="8.4.6">
+<h3 data-number="8.4.6" class="anchored" data-anchor-id="дундажлалт-ба-тоон-интегралчлалын-санаа"><span class="header-section-number">8.4.6</span> 6. Дундажлалт ба тоон интегралчлалын санаа</h3>
+<p><span class="math inline">\(f\)</span> функцийн <span class="math inline">\([a,b]\)</span> дээрх интеграл дундаж нь <span class="math display">\[
+\mu=\frac1{b-a}\int_a^bf(x)\,dx.
+\]</span> <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\delta\)</span> радиустай орчинд дундажлах <span class="math display">\[
+F_\delta(x)=\frac1{2\delta}\int_{x-\delta}^{x+\delta}f(t)\,dt
+\]</span> нь интегралчлагдах <span class="math inline">\(f\)</span>-ээс тасралтгүй функцийг үүсгэнэ. Хэрэв <span class="math inline">\(f\)</span> өөрөө тасралтгүй бол <span class="math inline">\(F_\delta\)</span> дифференциалчлагдаж, <span class="math display">\[
+F_\delta'(x)=\frac{f(x+\delta)-f(x-\delta)}{2\delta},\qquad F_\delta(x)\to f(x)\quad(\delta\to0).
+\]</span></p>
+</section>
+<section id="ын-дасгалууд-1" class="level3" data-number="8.4.7">
+<h3 data-number="8.4.7" class="anchored" data-anchor-id="ын-дасгалууд-1"><span class="header-section-number">8.4.7</span> §3-ын дасгалууд</h3>
+<ol type="1">
+<li><p>Интеграл ашиглан хязгаарыг ол:</p>
+<ol type="a">
+<li><span class="math inline">\(\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{(n+k)^2}\)</span>;</li>
+<li><span class="math inline">\(\alpha\geq0\)</span> үед <span class="math display">\[
+\lim_{n\to\infty}\frac{1^\alpha+2^\alpha+\cdots+n^\alpha}{n^{\alpha+1}}
+\]</span> хязгаарыг интегралаар ол.</li>
+</ol></li>
+<li><ol type="a">
+<li>Интервал дээрх тасралтгүй функц бүр антидеривативтайг бат. b) <span class="math inline">\(f\in C^{(1)}[a,b]\)</span> функцийг хоёр үл буурах функцийн ялгавар болгон бич.</li>
+</ol></li>
+<li><p><span class="math inline">\(g\)</span> гөлгөр үед §2-ын хоёрдугаар дундаж утгын теоремыг хэсэгчлэн интегралчилж шууд эхний теоремд шилжүүл.</p></li>
+<li><p>Тогтмол <span class="math inline">\([a,b]\)</span> дээр <span class="math inline">\(f\in C(\mathbb R)\)</span> байг. Дурын <span class="math inline">\(\varepsilon&gt;0\)</span>-д <span class="math inline">\(\delta&gt;0\)</span>-г тийм сонгож, дундажлах жишээнд тодорхойлсон <span class="math inline">\(F_\delta\)</span>-гийн хувьд бүх <span class="math inline">\(x\in[a,b]\)</span> дээр <span class="math inline">\(|F_\delta(x)-f(x)|&lt;\varepsilon\)</span> болохыг батал.</p></li>
+<li><p><span class="math inline">\(x\to+\infty\)</span> үед <span class="math inline">\(\int_1^{x^2}e^t/t\,dt\sim e^{x^2}/x^2\)</span> болохыг бат.</p></li>
+<li><p><span class="math inline">\(f(x)=\int_x^{x+1}\sin t^2\,dt\)</span> үед <span class="math inline">\(x\to\infty\)</span>-д <span class="math display">\[
+f(x)=\frac{\cos x^2}{2x}-\frac{\cos(x+1)^2}{2(x+1)}+O(x^{-2})
+\]</span> болохыг шалгаад, <span class="math inline">\(xf(x)\)</span> ба <span class="math inline">\(x^2f(x)\)</span>-ийн хязгаарыг ол.</p></li>
+<li><p><span class="math inline">\(f:\mathbb R\to\mathbb R\)</span> үет бөгөөд дурын сегмент дээр интегралчлагдах байг. <span class="math inline">\(F(x)=\int_a^x f(t)\,dt\)</span> нь шугаман болон үет функцийн нийлбэрээр бичигдэхийг батал.</p></li>
+<li><p><span class="math inline">\(x&gt;1\)</span>, <span class="math inline">\(n\in\mathbb N\)</span> үед <span class="math display">\[
+P_n(x)=\frac1\pi\int_0^\pi\left(x+\sqrt{x^2-1}\cos\varphi\right)^n\,d\varphi
+\]</span> нь <span class="math inline">\(n\)</span>-р зэргийн полином болохыг баталж, түүнийг <span class="math inline">\(\displaystyle\frac1\pi\int_0^\pi (x-\sqrt{x^2-1}\cos\psi)^{-n}\,d\psi\)</span> хэлбэрээр бич.</p></li>
+<li><p><span class="math inline">\(\xi_1,\ldots,\xi_m\)</span> нь <span class="math inline">\([a,b]\)</span> дахь ялгаатай зангилаанууд байг. Лагранжийн интерполяцийн полиномыг <span class="math display">\[
+L_{m-1}(x)=\sum_{j=1}^mf(\xi_j)\prod_{i\ne j}\frac{x-\xi_i}{\xi_j-\xi_i}
+\]</span> гэж тодорхойлж, <span class="math inline">\(\xi_i=(a+b)/2+(b-a)\theta_i/2\)</span> гэж тавья.</p>
+<ol type="a">
+<li>Интегралчилж <span class="math display">\[
+\int_a^bL_{m-1}(x)\,dx=\frac{b-a}{2}\sum_{j=1}^mc_jf(\xi_j),\quad
+c_j=\int_{-1}^1\prod_{i\ne j}\frac{t-\theta_i}{\theta_j-\theta_i}\,dt
+\]</span> болохыг харуул. Тусгай тохиолдлууд: нэг дундах зангилаанд <span class="math inline">\(\int_a^bL_0=(b-a)f((a+b)/2)\)</span>; хоёр захын зангилаанд <span class="math inline">\(\int_a^bL_1=(b-a)[f(a)+f(b)]/2\)</span>; хоёр зах ба дунд зангилаанд <span class="math inline">\(\int_a^bL_2=(b-a)[f(a)+4f((a+b)/2)+f(b)]/6\)</span>.</li>
+<li><span class="math inline">\(f\in C^{(m)}[a,b]\)</span>, <span class="math inline">\(M_m=\max|f^{(m)}|\)</span>, <span class="math inline">\(\omega_m(x)=\prod_i(x-\xi_i)\)</span> үед <span class="math inline">\(\int_a^bf=\int_a^bL_{m-1}+R_m\)</span> ба <span class="math inline">\(|R_m|\leq M_m/m!\int_a^b|\omega_m(x)|dx\)</span> болохыг үнэл.</li>
+<li>Дээрх гурван томьёонд харгалзах үлдэгдлүүд <span class="math display">\[
+R_1=\frac{f'(\xi_1)}4(b-a)^2,\quad
+R_2=-\frac{f''(\xi_2)}{12}(b-a)^3,\quad
+R_3=-\frac{f^{(4)}(\xi_3)}{2880}(b-a)^5
+\]</span> болохыг батал.</li>
+</ol></li>
+</ol>
+<p>9 (үргэлжлэл). a) Тэгш өнцөгт, трапец, Симпсоны томьёо яг биелэх полиномын хамгийн их зэргийг ол. b) <span class="math inline">\(h=(b-a)/n\)</span>, <span class="math inline">\(x_k=a+hk\)</span>, <span class="math inline">\(y_k=f(x_k)\)</span> үед нийлмэл тэгш өнцөгтийн <span class="math display">\[
+   \int_a^bf=h(y_0+\cdots+y_{n-1})+R_1,\quad R_1=\tfrac12f'(\xi)(b-a)h
+   \]</span> ба нийлмэл трапецын <span class="math display">\[
+   \int_a^bf=\frac h2[(y_0+y_n)+2(y_1+\cdots+y_{n-1})]+R_2,\quad R_2=-\tfrac1{12}f''(\xi)(b-a)h^2
+   \]</span> томьёонуудыг батал. c) <span class="math inline">\(n\)</span> тэгш үед нийлмэл Симпсоны томьёо <span class="math display">\[
+   \int_a^bf=\frac h3[(y_0+y_n)+4(y_1+y_3+\cdots+y_{n-1})+2(y_2+y_4+\cdots+y_{n-2})]+R_3
+   \]</span> бөгөөд <span class="math inline">\(R_3=-f^{(4)}(\xi)(b-a)h^4/180\)</span> болохыг үзүүл. d) <span class="math inline">\(\pi=4\int_0^1dx/(1+x^2)\)</span>-оос гурван томьёогоор <span class="math inline">\(\pi\)</span>-г <span class="math inline">\(10^{-3}\)</span> нарийвчлалтай олж, Симпсоны томьёоны үр ашгийг харьцуул.</p>
+<ol start="10" type="1">
+<li><p>Интеграл үлдэгдэлтэй Тейлорын томьёог <span class="math inline">\(h=x-a\)</span> гэж бичээд дараах хоёр эквивалент хэлбэрийг гарга: <span class="math display">\[
+\frac{h^n}{(n-1)!}\int_0^1 f^{(n)}(a+\tau h)(1-\tau)^{n-1}\,d\tau,
+\qquad
+\frac{h^n}{n!}\int_0^1 f^{(n)}(x-h\sqrt[n]{t})\,dt.
+\]</span></p></li>
+<li><p>Хувьсагч солих томьёоны эхэд буй (9) тэнцэтгэлд солих функц монотон байх нөхцөлийг авч хаяж болохыг батал.</p></li>
+</ol>
+</section>
+</section>
+<section id="интегралыг-хэрэглээнд-ашиглах-нь" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="интегралыг-хэрэглээнд-ашиглах-нь"><span class="header-section-number">8.5</span> §4. Интегралыг хэрэглээнд ашиглах нь</h2>
+<section id="чиглэлт-завсрын-аддитив-функц" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="чиглэлт-завсрын-аддитив-функц"><span class="header-section-number">8.5.1</span> 1. Чиглэлт завсрын аддитив функц</h3>
+<p>Чиглэлтэй завсрын аддитив функц гэдэг нь цэгүүдийн эрэмбэлэгдсэн хос $ (,)$ бүрт <span class="math inline">\(I(\alpha,\beta)\)</span> тоо харгалзуулж, дурын <span class="math inline">\(\alpha,\beta,\gamma\)</span>-д <span class="math display">\[
+I(\alpha,\gamma)=I(\alpha,\beta)+I(\beta,\gamma)
+\]</span> байх функцийг хэлнэ. Эндээс <span class="math inline">\(I(\alpha,\alpha)=0\)</span>, <span class="math inline">\(I(\alpha,\beta)=-I(\beta,\alpha)\)</span>. <span class="math inline">\(F(x)=I(a,x)\)</span> гэж тодорхойлбол <span class="math display">\[
+I(\alpha,\beta)=F(\beta)-F(\alpha).
+\]</span> Эсрэгээр, дурын <span class="math inline">\(F\)</span> функц энэ ялгавраар аддитив функцийг тодорхойлно. Интеграл нь завсрын ийм аддитив функцийн гол жишээ юм. —</p>
+</section>
+<section id="муруйн-урт" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="муруйн-урт"><span class="header-section-number">8.5.2</span> 2. Муруйн урт</h3>
+<p>Орон зайн зам гэдэг нь тоон завсраас <span class="math inline">\(\mathbb R^3\)</span> руу тасралтгүй <span class="math inline">\(t\mapsto\Gamma(t)=(x(t),y(t),z(t))\)</span> дүрслэл. Параметрийн завсрын төгсгөлүүдэд харгалзах цэгүүдийг замын эхлэл, төгсгөл гэнэ; тэдгээр давхцвал зам хаалттай. Замын дүрсийг замын мөр гэнэ. Дүрслэл нэг-нэг утгатай бол энгийн зам, хаалттай бөгөөд нэг-нэг утгатай бол энгийн хаалттай зам буюу муруй гэнэ. Координатууд <span class="math inline">\(C^k\)</span> ангилалд байвал замыг тухайн ангиллынх, харин параметрийн завсрыг төгсгөлөг олон хэсэгт хуваахад хэсэг бүр дээр координатууд <span class="math inline">\(C^1\)</span> байвал хэсэгчлэн гөлгөр гэнэ. Тасралтгүй замын мөр ердийн геометрийн муруй биш байх (жишээ нь Пеаногийн муруйн мөр гурван хэмжээст кубыг бүхэлд нь дүүргэх) боломжтой тул уртын томьёонд гөлгөр чанар шаардагдана.</p>
+<p>Гөлгөр замын уртыг эхлээд аддитив шинж ба хурдны үнэлгээгээр тогтооно. Замын хэсэг бүрийн уртыг интегралчлагдах <span class="math inline">\(|\Gamma'(t)|\)</span>-ээр хязгаарлахад дараах тодорхойлолт гарна: <span class="math display">\[
+\ell_{[a,b]}=\int_a^b|\Gamma'(t)|\,dt=\int_a^b\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,dt.
+\]</span> Хавтгайд <span class="math inline">\(z(t)=0\)</span>, графикийн параметрчлэл <span class="math inline">\(x=t\)</span>, <span class="math inline">\(y=f(t)\)</span> бол <span class="math display">\[
+\ell=\int_a^b\sqrt{1+f'(x)^2}\,dx.
+\]</span> Уртны аддитив чанар ба хурдны доод, дээд утгаар үүсэх завсрын үнэлгээнүүд нийлээд дээрх интегралын томьёог гаргана.</p>
+<p>Тойргийг тригонометрийн параметрчлэлээр өгөхөд урт нь <span class="math inline">\(2\pi R\)</span> гарна. Гэвч сургуулийн тодорхойлолтоор синус, косинус өөрсдөө тойргийн нумын уртад тулгуурладаг учир энэ тооцоонд логикийн тойрог үүсч болохыг эх анхааруулдаг; тойргийг тригонометргүй параметрчилж энэ асуудлыг арилгаж болно.</p>
+<p>Нэгж хагас тойргийн график <span class="math inline">\(y=\sqrt{1-x^2}\)</span>, <span class="math inline">\(-1\leq x\leq1\)</span> үед графикийн уртын томьёогоор <span class="math display">\[
+\ell=\int_{-1}^1\frac{dx}{\sqrt{1-x^2}}
+\]</span> гарна. Интеграл доорх функц захын цэгүүдэд хязгааргүй тул уламжлалт Риманы интеграл биш. Дотроос нь <span class="math inline">\([-1+\delta,1-\delta]\)</span>-ийг авч уртыг тодорхойлоод <span class="math inline">\(\delta\downarrow0\)</span> хязгаар авахад урт оршино. Учир нь <span class="math display">\[
+\int\frac{dx}{\sqrt{1-x^2}}=2\int\sqrt{1-x^2}\,dx-x\sqrt{1-x^2},
+\]</span> тиймээс нэгж хагас тойргийн урт <span class="math inline">\(2\int_{-1}^1\sqrt{1-x^2}\,dx=\pi\)</span>. Үүнийг дараагийн параграфын завсарлагатай интегралаар нарийн тайлбарлана. —</p>
+<p>Гөлгөр муруйн урт зөвшөөрөгдөх параметрчлэл солиход өөрчлөгдөхгүй: параметр солиход хурдны норм ба дифференциал харилцан нөхөж, замын уртын интеграл хэвээр үлдэнэ. Хэсэгчлэн гөлгөр замын уртыг гөлгөр хэсгүүдийн уртын нийлбэрээр тодорхойлно.</p>
+<p><span class="math inline">\(x^2/a^2+y^2/b^2=1\)</span> (<span class="math inline">\(a\geq b&gt;0\)</span>) эллипсийг <span class="math inline">\(x=a\sin\psi\)</span>, <span class="math inline">\(y=b\cos\psi\)</span> гэж параметрчлэвэл периметр нь <span class="math display">\[
+\ell=4a\int_0^{\pi/2}\sqrt{1-k^2\sin^2\psi}\,d\psi=4aE(k),\qquad k^2=1-\frac{b^2}{a^2}.
+\]</span> Энд <span class="math inline">\(E(k)\)</span> нь бүрэн эллипсийн интеграл, ерөнхийдөө элементар функцээр илэрхийлэгдэхгүй.</p>
+</section>
+<section id="муруйт-трапецийн-талбай" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="муруйт-трапецийн-талбай"><span class="header-section-number">8.5.3</span> 3. Муруйт трапецийн талбай</h3>
+<p><span class="math inline">\(y=f(x)\geq0\)</span> муруйн доорх, <span class="math inline">\(a\leq x\leq b\)</span> хэсгийн талбайг тасралт ба багтаасан тэгш өнцөгтүүдийн доод, дээд талбайн хязгаараар тогтооно. Аддитив чанартай тул <span class="math display">\[
+S(a,b)=\int_a^bf(x)\,dx.
+\]</span> Эллипсийн эхний квадрантын талбайг <span class="math inline">\(x=a\sin t\)</span> орлуулгаар олж, симметрээр дөрөв дахин үржүүлэхэд нийт талбай <span class="math display">\[
+S=4\int_0^a b\sqrt{1-\frac{x^2}{a^2}}\,dx=\pi ab
+\]</span> гарна. Тусгай тохиолдол <span class="math inline">\(a=b=R\)</span> нь тойргийн <span class="math inline">\(\pi R^2\)</span> талбай. —</p>
+</section>
+<section id="эргүүлэлтийн-биеийн-эзлэхүүн" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="эргүүлэлтийн-биеийн-эзлэхүүн"><span class="header-section-number">8.5.4</span> 4. Эргүүлэлтийн биеийн эзлэхүүн</h3>
+<p><span class="math inline">\(y=f(x)\geq0\)</span> муруйн доорх трапецийг <span class="math inline">\(x\)</span> тэнхлэгийг тойруулан эргүүлэхэд үүсэх биетийн эзлэхүүн нь цилиндрийн дотор, гаднах эзлэхүүнээр хавчихад <span class="math display">\[
+V=\pi\int_a^bf(x)^2\,dx
+\]</span> болно. Радиус <span class="math inline">\(R\)</span> бөмбөрцгийг <span class="math inline">\(y=\sqrt{R^2-x^2}\)</span> хагас тойргоор үүсгэвэл <span class="math display">\[
+V=\pi\int_{-R}^R(R^2-x^2)\,dx=\frac43\pi R^3.
+\]</span></p>
+</section>
+<section id="ажил-ба-энерги" class="level3" data-number="8.5.5">
+<h3 data-number="8.5.5" class="anchored" data-anchor-id="ажил-ба-энерги"><span class="header-section-number">8.5.5</span> 5. Ажил ба энерги</h3>
+<p>Тогтмол хүч ба шилжилт нэг чиглэлтэй үед ажил нь хүчийг шилжилтээр үржүүлсэнтэй тэнцүү. Өөрчлөгдөх хүчний үед ажлын аддитив чанар, хэсэг тус бүрийн хүчний дундаж утгын хязгаар ашиглан хүч ба хурдны скаляр үржвэрийг замын дагуу интегралчилна.</p>
+<p>Хаттай <span class="math inline">\(k\)</span> пүршийг <span class="math inline">\(x=a\)</span>-аас <span class="math inline">\(x=b\)</span> хүртэл сунгахын тулд хийх ажил: <span class="math display">\[
+A=\int_a^bkx\,dx=\frac{k}{2}(b^2-a^2).
+\]</span> Иймээс <span class="math inline">\(U(x)=kx^2/2\)</span> потенциал энерги болно. Ерөнхий нэг хэмжээст хөдөлгөөний <span class="math inline">\(s''=f(s)\)</span> тэгшитгэлд <span class="math inline">\(U'(s)=-f(s)\)</span> гэж авбал <span class="math display">\[
+\frac{(s')^2}{2}+U(s)=E
+\]</span> энерги хадгалагдана. Үнэхээр <span class="math display">\[
+\frac{dE}{dt}=s's''+U'(s)s'=s'(s''-f(s))=0.
+\]</span> Тэгэхээр <span class="math inline">\(s'=\pm\sqrt{2(E-U(s))}\)</span>, улмаар хөдөлгөөний чиглэлд тохирох тэмдгийг сонгон <span class="math display">\[
+t=C\pm\int\frac{ds}{\sqrt{2(E-U(s))}}
+\]</span> гэж хугацааг байрлалаас илэрхийлнэ. Гөлгөр, үрэлтгүй муруйгаар таталцлын дор гулсаж буй биетэд <span class="math inline">\(s\)</span> нь муруйн дагуух урт, <span class="math inline">\(h(s)\)</span> нь өндөр байг. Эхний хурд тэг, эхний өндөр <span class="math inline">\(h_0\)</span> бол <span class="math display">\[
+\dot s^2=2g(h_0-h(s)),\qquad
+t=\int_{s_0}^s\frac{d\sigma}{\sqrt{2g(h_0-h(\sigma))}}.
+\]</span> Дүүжингийн хувьд <span class="math inline">\(s=R\varphi\)</span>, <span class="math inline">\(h=R(1-\cos\varphi)\)</span>, эхний хазайлт <span class="math inline">\(\varphi_0\)</span> тул <span class="math display">\[
+t=\frac12\sqrt{\frac Rg}\int_{-\varphi_0}^{\varphi}
+\frac{d\psi}{\sqrt{\sin^2(\varphi_0/2)-\sin^2(\psi/2)}}.
+\]</span> Хагас үеийг тооцоод <span class="math inline">\(\sin(\psi/2)/\sin(\varphi_0/2)=\sin\theta\)</span> гэж солиход <span class="math display">\[
+T=4\sqrt{\frac Rg}\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}}
+=4\sqrt{\frac Rg}\,K(k),\qquad k=\sin\frac{\varphi_0}{2}.
+\]</span> Энэ нь Лежандрын бүрэн нэгдүгээр төрлийн эллипсийн интеграл <span class="math inline">\(K(k)\)</span>. Бага далайцад <span class="math inline">\(k\to0\)</span>, <span class="math inline">\(K(0)=\pi/2\)</span> тул <span class="math display">\[
+T\approx2\pi\sqrt{\frac Rg}.
+\]</span> Их далайцтай үед бүрэн эллипсийн интегралын засвар зайлшгүй хэрэгтэй. Энэ жишээнүүд муруйн урт, дүүжингийн хугацааны зарим илэрхийлэлд хязгааргүй интеграл гарч ирдгийг харуулдаг; тэдгээрийг дараагийн §5-д нарийн тодорхойлно. —</p>
+<p>Байрны таталцлын хүчний оронд массын биед хийх ажлыг замын дагуу хүч ба хурдны скаляр үржвэрийг интегралчлах замаар олно. Ньютоны таталцлын потенциал <span class="math inline">\(U(r)=GM/r\)</span> тул <span class="math inline">\(r_0\)</span> зайнаас <span class="math inline">\(r_1\)</span> зайд шилжүүлэхэд таталцлын эсрэг хийх ажил <span class="math display">\[
+A=m\bigl(U(r_0)-U(r_1)\bigr)=GMm\left(\frac1{r_0}-\frac1{r_1}\right).
+\]</span> Дэлхийн гадаргаас хязгааргүй хол зөөхөд <span class="math inline">\(A=mgR\)</span> болно.</p>
+</section>
+<section id="ийн-дасгалууд" class="level3" data-number="8.5.6">
+<h3 data-number="8.5.6" class="anchored" data-anchor-id="ийн-дасгалууд"><span class="header-section-number">8.5.6</span> §4-ийн дасгалууд</h3>
+<ol type="1">
+<li><p>Эхэд өгсөн <span class="math inline">\(F=F(x)\)</span> хүчний графикаас хүчний потенциалын бүдүүвчийг зур. <span class="math inline">\(-F(x)\)</span> хүчний потенциалыг мөн зурж, <span class="math inline">\(x_0\)</span> тэнцвэрийн цэг тогтвортой эсэхийг потенциалын шинжээр тайлбарла.</p></li>
+<li><p>Дэлхийн таталцлын орноос гарах ажилд зориулсан өмнөх жишээг ашиглан дэлхийн хоёрдугаар сансрын хурдыг ол.</p></li>
+<li><p>Математик дүүжингийн хувьд <span class="math inline">\(R\ddot\varphi=-g\sin\varphi\)</span> тэгшитгэлийг гарга. Бага хэлбэлзэл гэж үзэн ойролцоо шийд, үеийг олж, өмнөх интеграл томьёотой харьцуул.</p></li>
+<li><p>Радиус <span class="math inline">\(r\)</span> дугуй хэвтээ хавтгай дээгүүр халтиргаагүй, тогтмол <span class="math inline">\(v\)</span> хурдтай өнхөрнө. Эхэнд дугуйн дээд цэг <span class="math inline">\(A\)</span>-ийн координат <span class="math inline">\((0,2r)\)</span> байг. <span class="math inline">\(A\)</span>-гийн хөдөлгөөн, хурд, циклойд замыг бич; нэг нумын уртыг ол. Циклоид савлуурын үе өндрийн далайцаас хамаарахгүйг интегралын аргаар батал.</p></li>
+<li><p>Харилцан урвуу, тасралтгүй үл сөрөг <span class="math inline">\(y=f(x)\)</span> ба <span class="math inline">\(x=g(y)\)</span> функцүүд тэг дээр тэг байг. (a) Зургаас <span class="math display">\[
+xy\leq\int_0^x f(t)\,dt+\int_0^y g(t)\,dt
+\]</span> гэж гарга. (b) <span class="math inline">\(x,y\geq0\)</span>, <span class="math inline">\(p,q&gt;0\)</span>, <span class="math inline">\(1/p+1/q=1\)</span> үед Юнгийн <span class="math display">\[
+xy\leq\frac{x^p}{p}+\frac{y^q}{q}
+\]</span> тэнцэтгэл бишийг ол. (c) Тэнцэл ямар геометр утгатайг тайлбарла.</p></li>
+<li><p>Буффоны зүүний туршилтад параллель шулуунуудын алхам <span class="math inline">\(h\)</span>, зүүний урт <span class="math inline">\(l&lt;h\)</span> байг. Зүүг санамсаргүй унагахад шулуун огтлох магадлалыг талбайн аргаар олж, <span class="math inline">\(N\)</span> туршилтаас <span class="math inline">\(n\)</span> огтлолт ажиглагдвал <span class="math inline">\(\pi\approx2lN/(hn)\)</span> гэж үнэлэхийг тайлбарла.</p></li>
+</ol>
+</section>
+</section>
+<section id="завсарлагатай-интеграл" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="завсарлагатай-интеграл"><span class="header-section-number">8.6</span> §5. Завсарлагатай интеграл</h2>
+<section id="төгсгөлгүй-завсар-дээрх-интеграл" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="төгсгөлгүй-завсар-дээрх-интеграл"><span class="header-section-number">8.6.1</span> 1. Төгсгөлгүй завсар дээрх интеграл</h3>
+<p><span class="math inline">\(f\)</span> функц <span class="math inline">\([a,+\infty[\)</span> дээр тодорхойлогдож, аливаа төгсгөлөг <span class="math inline">\([a,b]\)</span> сегмент дээр Риманы интегралчлагдах байг. Хэрэв хязгаар оршвол <span class="math display">\[
+\int_a^{+\infty}f(x)\,dx:=\lim_{b\to+\infty}\int_a^bf(x)\,dx
+\]</span> гэж тодорхойлно; хязгаар оршихгүй бол интеграл сарнина.</p>
+<p>Жишээ нь <span class="math display">\[
+\int_1^{+\infty}\frac{dx}{x^\alpha}
+\]</span> нь зөвхөн <span class="math inline">\(\alpha&gt;1\)</span> үед нийлж, утга нь <span class="math inline">\(1/(\alpha-1)\)</span>. <span class="math inline">\(\alpha=1\)</span> үед завсрын интеграл <span class="math inline">\(\ln b\)</span> болж хязгааргүй өснө; <span class="math inline">\(\alpha&lt;1\)</span> үед ч хязгаар төгсгөлөг биш.</p>
+<p>Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\([a,B[\)</span> дээр тодорхойлогдож, <span class="math inline">\(B\)</span>-ээс бусад бүх төгсгөлөг завсарт интегралчлагддаг бол <span class="math display">\[
+\int_a^Bf(x)\,dx:=\lim_{b\to B-0}\int_a^bf(x)\,dx
+\]</span> хязгаар оршин байх үед тодорхойлогдоно. Үүнтэй адил <span class="math display">\[
+\int_A^bf(x)\,dx:=\lim_{a\to A+0}\int_a^bf(x)\,dx,
+\qquad
+\int_{-\infty}^bf(x)\,dx:=\lim_{a\to-\infty}\int_a^bf(x)\,dx.
+\]</span> Эдгээр тодорхойлолт нь интегралын төгсгөлд функц хязгааргүй болох эсвэл завсар өөрөө хязгааргүй үргэлжлэх тохиолдлыг хамарна. —</p>
+</section>
+<section id="хязгаар-төгсгөлд-хязгааргүй-болох-жишээ" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="хязгаар-төгсгөлд-хязгааргүй-болох-жишээ"><span class="header-section-number">8.6.2</span> 2. Хязгаар төгсгөлд хязгааргүй болох жишээ</h3>
+<p>Тэг төгсгөлд онцгой цэгтэй <span class="math display">\[
+\int_0^1\frac{dx}{x^\alpha}
+\]</span> интеграл зөвхөн <span class="math inline">\(\alpha&lt;1\)</span> үед нийлж, утга нь <span class="math inline">\(1/(1-\alpha)\)</span>. Мөн <span class="math inline">\(\int_{-\infty}^0e^x\,dx=1\)</span>. Төгсгөлөг боловч онцгой төгсгөлтэй болон хязгааргүй завсартай тохиолдлыг нэгэн адил авч үзэж, онцгой хил хүртэлх завсрын интегралын хязгаараар тодорхойлно.</p>
+<p>Завсарлагатай интеграл шугаман чанар, завсрын аддитив чанар, монотон орлуулгын томьёог хадгална. Хэсэгчлэн интегралчлах томьёо нь үржвэрийн хил дээрх хязгаар оршин байвал хоёр интеграл хоёулаа зэрэг нийлж эсвэл зэрэг сарних нөхцөлийг өгнө. Онцгой төгсгөлийн өмнөх эхний хэсгийг хасах нь нийлэлтэд нөлөөлөхгүй.</p>
+</section>
+<section id="завсарлагатай-интегралын-кошигийн-шалгуур" class="level3" data-number="8.6.3">
+<h3 data-number="8.6.3" class="anchored" data-anchor-id="завсарлагатай-интегралын-кошигийн-шалгуур"><span class="header-section-number">8.6.3</span> 3. Завсарлагатай интегралын Кошигийн шалгуур</h3>
+<p><span class="math inline">\(f\)</span> локал интегралчлагдах үед <span class="math display">\[
+F(b)=\int_a^bf(x)\,dx
+\]</span> функц хилд төгсгөлөг хязгаартай байх нь завсарлагатай интеграл нийлэхтэй адил. Иймээс Кошигийн шалгуур: <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists B&lt;\omega:\quad b_1,b_2&gt;B\Longrightarrow\left|\int_{b_1}^{b_2}f(x)\,dx\right|&lt;\varepsilon.
+\]</span> Энэ нь <span class="math inline">\(F(b)\)</span> функцийн хязгаар орших Кошигийн шалгуурыг интегралын аддитив чанараар бичсэн хэлбэр юм.</p>
+</section>
+</section>
+<section id="завсарлагатай-интеграл-int_aomega-f-абсолют-нийлнэ-гэдэг-нь-int_aomegaf-нийлнэ-гэсэн-үг.-интегралын-абсолют-үнэлгээнээс-абсолют-нийлэлт-нь-нийлэлтийг-дагуулна." class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="завсарлагатай-интеграл-int_aomega-f-абсолют-нийлнэ-гэдэг-нь-int_aomegaf-нийлнэ-гэсэн-үг.-интегралын-абсолют-үнэлгээнээс-абсолют-нийлэлт-нь-нийлэлтийг-дагуулна."><span class="header-section-number">8.7</span> Завсарлагатай интеграл <span class="math inline">\(\int_a^\omega f\)</span> абсолют нийлнэ гэдэг нь <span class="math inline">\(\int_a^\omega|f|\)</span> нийлнэ гэсэн үг. Интегралын абсолют үнэлгээнээс абсолют нийлэлт нь нийлэлтийг дагуулна.</h2>
+<section id="харьцуулалтын-шалгуур-ба-интегралын-шалгуур" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="харьцуулалтын-шалгуур-ба-интегралын-шалгуур"><span class="header-section-number">8.7.1</span> 4. Харьцуулалтын шалгуур ба интегралын шалгуур</h3>
+<p><span class="math inline">\(f\geq0\)</span> байхад <span class="math inline">\(F(b)=\int_a^bf\)</span> монотон өснө. Тэгэхээр эерэг функцийн завсарлагатай интеграл нийлэх нь <span class="math inline">\(F\)</span> хязгаарлагдмал байхтай адил. Үүнээс интегралын шалгуур гарна: <span class="math inline">\(f\)</span> үл сөрөг, буурах бол <span class="math inline">\(\sum_{n=1}^\infty f(n)\)</span> ба <span class="math inline">\(\int_1^\infty f(x)\,dx\)</span> зэрэг нийлнэ эсвэл зэрэг сарнина. Учир нь <span class="math display">\[
+f(n+1)\leq\int_n^{n+1}f(x)\,dx\leq f(n).
+\]</span> Ингэснээр <span class="math inline">\(\sum n^{-\alpha}\)</span> зөвхөн <span class="math inline">\(\alpha&gt;1\)</span> үед нийлдэг нь интегралын шалгууртай нэг утгатай болно.</p>
+<p>Харьцуулалтын шалгуур: <span class="math inline">\(0\leq f(x)\leq g(x)\)</span> үед <span class="math inline">\(\int_a^\omega g\)</span> нийлбэл <span class="math inline">\(\int_a^\omega f\)</span> нийлнэ; <span class="math inline">\(\int_a^\omega f\)</span> сарнивал <span class="math inline">\(\int_a^\omega g\)</span> сарнина. Хэрэв хоёр үл сөрөг функц хангалттай ойр утгын харьцаатай, тухайлбал <span class="math inline">\(c_1f\leq g\leq c_2f\)</span> (<span class="math inline">\(c_1,c_2&gt;0\)</span>) бол интегралууд зэрэг нийлж эсвэл зэрэг сарнина.</p>
+<p>Жишээ болгон <span class="math inline">\(\int_1^\infty\sqrt{x}/(1+x^2)\,dx\)</span> нь <span class="math inline">\(x^{-3/2}\)</span>-тай адил эрэмбэтэй тул нийлнэ; <span class="math inline">\(\int_1^\infty\cos x/x^2\,dx\)</span> абсолют нийлнэ; <span class="math inline">\(\int_1^\infty e^{-x^2}\,dx\)</span> нь экспоненциалтай харьцуулснаар нийлнэ; <span class="math inline">\(\int_1^\infty dx/\ln x\)</span> сарнина. <span class="math inline">\(\int_0^{\pi/2}\ln(\sin x)\,dx\)</span>, эллипсийн канон интеграл, дүүжингийн хугацааны интеграл зэрэг нь төгсгөлдөө язгуур эсвэл логарифмын өсөлттэй байсан ч нийлж болохыг локал асимптотикоор шалгана.</p>
+</section>
+<section id="нөхцөлт-нийлэлт" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="нөхцөлт-нийлэлт"><span class="header-section-number">8.7.2</span> 5. Нөхцөлт нийлэлт</h3>
+<p>Нийлдэг боловч <span class="math inline">\(\int_a^\omega|f(x)|\,dx\)</span> сарнидаг завсарлагатай интегралыг нөхцөлт нийлнэ гэдэг. Жишээ нь хэсэгчлэн интегралчлахад <span class="math display">\[
+\int_{\pi/2}^{\infty}\frac{\sin x}{x}\,dx=-\int_{\pi/2}^{\infty}\frac{\cos x}{x^2}\,dx
+\]</span> гэж гарна (барын төгсгөлийн хил хязгаарыг авч үзнэ). Баруун тал абсолют нийлдэг тул зүүн интеграл нийлнэ; харин <span class="math inline">\(|\sin x|/x\)</span> интеграл сарнидаг тул энэ нь нөхцөлт нийлэлт болно. —</p>
+</section>
+<section id="абельдирихлегийн-шалгуур" class="level3" data-number="8.7.3">
+<h3 data-number="8.7.3" class="anchored" data-anchor-id="абельдирихлегийн-шалгуур"><span class="header-section-number">8.7.3</span> 6. Абель–Дирихлегийн шалгуур</h3>
+<p><span class="math inline">\(f,g\)</span> локал интегралчлагдах, <span class="math inline">\(g\)</span> монотон байг. <span class="math inline">\(\int_a^\omega f\)</span> нийлж, <span class="math inline">\(g\)</span> хязгаарлагдмал байх; эсвэл <span class="math inline">\(F(b)=\int_a^bf\)</span> хязгаарлагдмал, <span class="math inline">\(g(x)\to0\)</span> байх хоёр нөхцөлийн аль нэг нь биелбэл <span class="math display">\[
+\int_a^\omega f(x)g(x)\,dx
+\]</span> нийлнэ. Үүнийг хоёрдугаар дундаж утгын теорем хэрэглэн Кошигийн шалгуурт хүргэж нотолно. Жишээ нь <span class="math inline">\(\int_{\pi/2}^{\infty}\sin x/x\,dx\)</span> нөхцөлт нийлнэ.</p>
+</section>
+<section id="хэд-хэдэн-онцгой-цэг-кошигийн-гол-утга" class="level3" data-number="8.7.4">
+<h3 data-number="8.7.4" class="anchored" data-anchor-id="хэд-хэдэн-онцгой-цэг-кошигийн-гол-утга"><span class="header-section-number">8.7.4</span> 7. Хэд хэдэн онцгой цэг, Кошигийн гол утга</h3>
+<p>Хоёр төгсгөл хоёулаа онцгой бол дотоод <span class="math inline">\(c\)</span> цэг сонгон хоёр завсарлагатай интегралын нийлбэрээр тодорхойлно; хоёр интеграл хоёулаа тус тусдаа нийлэх ёстой. Дотоод <span class="math inline">\(\omega\)</span> цэг дээр функц хязгааргүй бол <span class="math display">\[
+\int_a^bf(x)\,dx:=\int_a^\omega f(x)\,dx+\int_\omega^bf(x)\,dx
+\]</span> гэж, хоёр тал нь тус бүрдээ нийлэхийг шаардана. Жишээлбэл, <span class="math inline">\(\int_{-1}^1dx/\sqrt{|x|}=4\)</span>, харин <span class="math inline">\(\int_{-1}^1dx/x\)</span> энэ утгаар тодорхойгүй.</p>
+<p>Өөр тодорхойлолт болох Кошигийн гол утгыг дотоод онцгой цэгийн эргэн тойронд тэгш хасалттай хязгаараар өгнө: <span class="math display">\[
+\operatorname{v.p.}\int_a^bf(x)\,dx=\lim_{\delta\to0+}\left(\int_a^{\omega-\delta}f(x)\,dx+\int_{\omega+\delta}^bf(x)\,dx\right).
+\]</span> Тэгэхэд <span class="math inline">\(\operatorname{v.p.}\int_{-1}^1dx/x=0\)</span>, гэхдээ ердийн завсарлагатай интеграл оршихгүй. Хязгааргүй хоёр талд Кошигийн гол утгыг симметр хязгаар <span class="math inline">\(\lim_{R\to\infty}\int_{-R}^Rf(x)\,dx\)</span>-аар тодорхойлно.</p>
+</section>
+</section>
+<section id="ийм-тодорхойлолтоор-логарифмын-интеграл-operatornamelix-ийг-ln-t0-байх-t1-онцгой-цэгээр-дамжуулан-гол-утгаар-бичиж-болно.-5-ын-дасгалууд-интеграл-синус-косинус-френелийн-интегралын-хязгаар-тригонометр-функцийн-жинтэй-завсарлагатай-интегралын-нийлэлт-эллипсийн-интегралын-хувиргалтуудыг-судална." class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="ийм-тодорхойлолтоор-логарифмын-интеграл-operatornamelix-ийг-ln-t0-байх-t1-онцгой-цэгээр-дамжуулан-гол-утгаар-бичиж-болно.-5-ын-дасгалууд-интеграл-синус-косинус-френелийн-интегралын-хязгаар-тригонометр-функцийн-жинтэй-завсарлагатай-интегралын-нийлэлт-эллипсийн-интегралын-хувиргалтуудыг-судална."><span class="header-section-number">8.8</span> Ийм тодорхойлолтоор логарифмын интеграл <span class="math inline">\(\operatorname{li}(x)\)</span>-ийг <span class="math inline">\(\ln t=0\)</span> байх <span class="math inline">\(t=1\)</span> онцгой цэгээр дамжуулан гол утгаар бичиж болно. §5-ын дасгалууд интеграл синус, косинус, Френелийн интегралын хязгаар, тригонометр функцийн жинтэй завсарлагатай интегралын нийлэлт, эллипсийн интегралын хувиргалтуудыг судална.</h2>
+<section id="ын-шалгууруудын-нотолгоо-жишээний-дэлгэрүүлэлт" class="level3" data-number="8.8.1">
+<h3 data-number="8.8.1" class="anchored" data-anchor-id="ын-шалгууруудын-нотолгоо-жишээний-дэлгэрүүлэлт"><span class="header-section-number">8.8.1</span> §5-ын шалгууруудын нотолгоо, жишээний дэлгэрүүлэлт</h3>
+<p><strong>Үндсэн үйлдлүүд.</strong> Завсарлагатай интегралын шугаман чанар нь төгсгөлөг <span class="math inline">\(b\)</span>-д интегралын шугаман чанарыг хэрэглээд, <span class="math inline">\(b\to\omega\)</span> хязгаар авахад гарна. Дурын дотоод <span class="math inline">\(c\)</span> цэг дээр аддитив чанар <span class="math display">\[
+\int_a^bf=\int_a^cf+\int_c^bf
+\]</span> зөвхөн нэг талын хоёр хязгаар тус тусдаа орших үед хүчинтэй. Төгсгөлөг төгсгөлд функц интегралчлагдвал завсарлагатай тодорхойлолтын хязгаар түүнд нийлж, хоёр утга таарна. Гөлгөр, хатуу монотон орлуулга <span class="math inline">\(x=\varphi(t)\)</span>-ийн хувьд эхлээд онцгой цэгээс өмнөх тасархай завсарт ердийн орлуулгын томьёог хэрэглэж, дараа нь хязгаар авна.</p>
+<p><strong>Кошигийн шалгуур ба абсолют нийлэлт.</strong> <span class="math inline">\(F(b)=\int_a^bf\)</span> гэвэл <span class="math inline">\(F(b)\)</span> хязгаартай байх нь завсарлагатай интеграл нийлэхтэй адил. Аддитив чанараас хязгаарын Кошигийн шалгуур яг <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists B&lt;\omega:\quad b_1,b_2&gt;B\Longrightarrow\left|\int_{b_1}^{b_2}f(x)\,dx\right|&lt;\varepsilon
+\]</span> болно. <span class="math inline">\(\left|\int_u^vf\right|\leq\int_u^v|f|\)</span> тул <span class="math inline">\(\int|f|\)</span> нийлбэл <span class="math inline">\(\int f\)</span> абсолют нийлнэ.</p>
+<p><strong>Харьцуулалт ба интегралын шалгуур.</strong> <span class="math inline">\(0\leq f\leq g\)</span> бол төгсгөлөг тасархай интегралууд мөн адил харьцаатай. <span class="math inline">\(\int g\)</span> нийлбэл <span class="math inline">\(\int f\)</span>-ийн монотон өсөх төгсгөлөг интегралууд хязгаарлагдаж нийлнэ; <span class="math inline">\(\int f\)</span> сарнивал <span class="math inline">\(\int g\)</span> ч сарнина. <span class="math inline">\(f\)</span> үл сөрөг, буурах үед <span class="math display">\[
+f(n+1)\leq\int_n^{n+1}f(x)\,dx\leq f(n),
+\]</span> тул <span class="math inline">\(\sum f(n)\)</span> ба <span class="math inline">\(\int_1^\infty f\)</span> зэрэг нийлнэ, эсвэл зэрэг сарнина. Үүнээс <span class="math inline">\(\sum n^{-\alpha}\)</span> зөвхөн <span class="math inline">\(\alpha&gt;1\)</span> үед нийлдэг.</p>
+<p><strong>Нөхцөлт нийлэлт ба Абель–Дирихлегийн санаа.</strong> <span class="math inline">\(A(x)=\int_a^xf\)</span> хязгаарлагдмал, <span class="math inline">\(g\)</span> монотон бөгөөд <span class="math inline">\(g(x)\to0\)</span> бол хэсэгчилсэн интегралчлал эсвэл хоёрдугаар дундаж утгын теоремоор төгсгөлийн бүх үлдэгдэл интегралыг дурын бага болгоно. Иймээс <span class="math inline">\(\int fg\)</span> Кошигийн шалгуур хангаж нийлнэ. Тухайлбал <span class="math inline">\(\int_1^R\sin x\,dx\)</span> жигд хязгаарлагдмал, <span class="math inline">\(1/x\downarrow0\)</span> тул <span class="math inline">\(\int_1^\infty\sin x/x\)</span> нийлнэ. Гэвч <span class="math inline">\(\int_1^\infty|\sin x|/x\)</span> сарнидаг: урт нь тогтмол эерэг дэд интервал бүр дээр <span class="math inline">\(|\sin x|\)</span>-ийн интеграл доороос эерэгээр хязгаарлагдаж, жингийн нийлбэр гармоник цуваатай адил өснө.</p>
+<p><strong>Хэсэгчлэн интегралчлах.</strong> <span class="math inline">\(a\leq x&lt;B\)</span> дээр ердийн томьёо <span class="math display">\[
+\int_a^x u(t)v'(t)\,dt=u(x)v(x)-u(a)v(a)-\int_a^xu'(t)v(t)\,dt
+\]</span> биелнэ. Хоёр интеграл ба хил дээрх үржвэрийн хязгаарууд орших үед <span class="math inline">\(x\to B-\)</span> гэж авч завсарлагатай хувилбарыг гаргана. Ийм аргаар <span class="math inline">\(\int_{\pi/2}^\infty\sin x/x\)</span>-г абсолют нийлдэг <span class="math inline">\(\int_{\pi/2}^\infty\cos x/x^2\)</span>-той холбож болно.</p>
+</section>
+<section id="ын-дасгалууд-2" class="level3" data-number="8.8.2">
+<h3 data-number="8.8.2" class="anchored" data-anchor-id="ын-дасгалууд-2"><span class="header-section-number">8.8.2</span> §5-ын дасгалууд</h3>
+<ol type="1">
+<li><p>Интеграл синус <span class="math inline">\(\operatorname{Si}(x)=\int_0^x\frac{\sin t}{t}\,dt\)</span> бүх бодит <span class="math inline">\(x\)</span>-д тодорхойлогдож, сондгой бөгөөд <span class="math inline">\(x\to+\infty\)</span> үед хязгаартай болохыг батал. <span class="math inline">\(\operatorname{si}(x)=-\int_x^{\infty}\frac{\sin t}{t}\,dt\)</span>-г тодорхойлж, <span class="math inline">\(\operatorname{Si}\)</span>-ээс тогтмол ялгаатайг үзүүл. Интеграл косинус <span class="math inline">\(\operatorname{Ci}(x)=-\int_x^{\infty}\frac{\cos t}{t}\,dt\)</span>-ийн их <span class="math inline">\(x\)</span>-д <span class="math inline">\(\sin x/x\)</span> ойролцооллын алдааг үнэлж, абсолют алдаа <span class="math inline">\(10^{-4}\)</span>-өөс бага байх хүрээг тогтоо.</p></li>
+<li><ol type="a">
+<li><span class="math inline">\(\int_1^{\infty}\frac{\sin x}{x^\alpha}\,dx\)</span> болон <span class="math inline">\(\int_1^{\infty}\frac{\cos x}{x^\alpha}\,dx\)</span> нь яг <span class="math inline">\(\alpha&gt;0\)</span> үед нийлж, яг <span class="math inline">\(\alpha&gt;1\)</span> үед абсолют нийлдгийг батал. (b) Френелийн интегралууд <span class="math display">\[
+C(x)=\frac{1}{\sqrt2}\int_0^{\sqrt\pi x}\cos(t^2)\,dt,\qquad S(x)=\frac{1}{\sqrt2}\int_0^{\sqrt\pi x}\sin(t^2)\,dt
+\]</span> нь <span class="math inline">\(x&gt;0\)</span> дээр гөлгөр бөгөөд <span class="math inline">\(x\to\infty\)</span> үед хязгаартай болохыг үзүүл.</li>
+</ol></li>
+<li><p>Нэгдүгээр төрлийн эллипсийн интеграл <span class="math display">\[
+F(k,\varphi)=\int_0^{\sin\varphi}\frac{dt}{\sqrt{(1-t^2)(1-k^2t^2)}}
+\]</span> -г <span class="math inline">\(F(k,\varphi)=\int_0^\varphi\frac{d\psi}{\sqrt{1-k^2\sin^2\psi}}\)</span> хэлбэрт хувирга. Бүрэн интеграл <span class="math inline">\(K(k)=F(k,\pi/2)\)</span> нь <span class="math inline">\(k\to1-\)</span> үед хязгааргүй өсөхийг батал.</p></li>
+<li><p>Интеграл экспонент <span class="math inline">\(\operatorname{Ei}(x)=\int_{-\infty}^x e^t/t\,dt\)</span> нь <span class="math inline">\(x&lt;0\)</span> үед тодорхойлогдож гөлгөр болохыг шалга. <span class="math inline">\(x\to+\infty\)</span> үед <span class="math display">\[
+-\operatorname{Ei}(-x)=\frac{e^{-x}}{x}\left(1-\frac1x+\frac{2!}{x^2}-\cdots+(-1)^n\frac{n!}{x^n}+o\!\left(\frac1{x^n}\right)\right)
+\]</span> асимптотикийг гаргаж, <span class="math inline">\(\sum_{n=0}^{\infty}(-1)^n n!/x^n\)</span> цуваа ямар ч бодит <span class="math inline">\(x\)</span>-д нийлдэггүйг үзүүл. Мөн <span class="math inline">\(\operatorname{li}(x)\sim x/\ln x\)</span> (<span class="math inline">\(x\to0+\)</span>) болохыг батал.</p></li>
+<li><p>Магадлалын алдааны функц <span class="math display">\[
+\operatorname{erf}(x)=\frac1{\sqrt\pi}\int_{-x}^x e^{-t^2}\,dt
+\]</span> сондгой, бүх бодит тоон дээр гөлгөр бөгөөд хязгаартайг шалга. <span class="math inline">\(\lim_{x\to+\infty}\operatorname{erf}(x)=1\)</span>-ийг ашиглан <span class="math display">\[
+\operatorname{erf}(x)=1-\frac2{\sqrt\pi}e^{-x^2}\left(\frac1{2x}-\frac1{2^2x^3}+\frac{1\cdot3}{2^3x^5}-\frac{1\cdot3\cdot5}{2^4x^7}+o(x^{-7})\right)
+\]</span> асимптотикийг гарга.</p></li>
+<li><p>Хүнд бөөм <span class="math inline">\(x=x(\theta),y=y(\theta)\)</span> параметртэй муруйгаар таталцлын нөлөөнд амарсан байдлаас гулсаг. Эхний цэг <span class="math inline">\(\theta_0\)</span> ба өндөр <span class="math inline">\(y_0\)</span> бол <span class="math display">\[
+t=\pm\int_{\theta_0}^{\theta}\frac{\sqrt{x'(u)^2+y'(u)^2}}{\sqrt{2g(y_0-y(u))}}\,du
+\]</span> болохыг батал; тэмдгийг <span class="math inline">\(t,\theta\)</span>-гийн өсөх чиглэлээр сонго. <span class="math inline">\(y'(\theta_0)\ne0\)</span> үед эхлэх цэгийн онцгой интеграл нийлнэ гэдгийг үзүүл. Циклоидын хотгор нум <span class="math display">\[
+x=R(\theta+\pi+\sin\theta),\qquad y=-R(1+\cos\theta),\quad |\theta|\leq\pi
+\]</span> дээрх хэлбэлзлийн үе эхлэх өндөр <span class="math inline">\(y_0=-R(1+\cos\theta_0)\)</span>-оос үл хамаарч <span class="math inline">\(4\pi\sqrt{R/g}\)</span> болохыг харуул. —</p></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/05-differential-calculus.html" class="pagination-link" aria-label="V бүлэг. Дифференциал тоолол">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-multivariable-limits.html" class="pagination-link" aria-label="VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

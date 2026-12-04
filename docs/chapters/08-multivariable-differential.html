@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-colloquium-exam.html" rel="next">
+<link href="../chapters/07-multivariable-limits.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-multivariable-differential.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#mathbb-rm-вектор-орон-зай" id="toc-mathbb-rm-вектор-орон-зай" class="nav-link active" data-scroll-target="#mathbb-rm-вектор-орон-зай"><span class="header-section-number">10.1</span> §1. <span class="math inline">\(\mathbb R^m\)</span> вектор орон зай</a>
+  <ul class="collapse">
+  <li><a href="#векторын-бүтэц" id="toc-векторын-бүтэц" class="nav-link" data-scroll-target="#векторын-бүтэц"><span class="header-section-number">10.1.1</span> 1. Векторын бүтэц</a></li>
+  <li><a href="#шугаман-дүрслэл-ба-матриц" id="toc-шугаман-дүрслэл-ба-матриц" class="nav-link" data-scroll-target="#шугаман-дүрслэл-ба-матриц"><span class="header-section-number">10.1.2</span> 2. Шугаман дүрслэл ба матриц</a></li>
+  <li><a href="#норм-ба-евклидийн-бүтэц" id="toc-норм-ба-евклидийн-бүтэц" class="nav-link" data-scroll-target="#норм-ба-евклидийн-бүтэц"><span class="header-section-number">10.1.3</span> 3. Норм ба Евклидийн бүтэц</a></li>
+  </ul></li>
+  <li><a href="#дифференциалын-тухай-үндсэн-ойлголт" id="toc-дифференциалын-тухай-үндсэн-ойлголт" class="nav-link" data-scroll-target="#дифференциалын-тухай-үндсэн-ойлголт"><span class="header-section-number">10.2</span> §2. Дифференциалын тухай үндсэн ойлголт</a>
+  <ul class="collapse">
+  <li><a href="#цэг-дэх-дифференциалчлагдах-чанар" id="toc-цэг-дэх-дифференциалчлагдах-чанар" class="nav-link" data-scroll-target="#цэг-дэх-дифференциалчлагдах-чанар"><span class="header-section-number">10.2.1</span> 1. Цэг дэх дифференциалчлагдах чанар</a></li>
+  <li><a href="#хэсэгчилсэн-уламжлал-ба-дифференциал" id="toc-хэсэгчилсэн-уламжлал-ба-дифференциал" class="nav-link" data-scroll-target="#хэсэгчилсэн-уламжлал-ба-дифференциал"><span class="header-section-number">10.2.2</span> 2. Хэсэгчилсэн уламжлал ба дифференциал</a></li>
+  <li><a href="#якобийн-матриц" id="toc-якобийн-матриц" class="nav-link" data-scroll-target="#якобийн-матриц"><span class="header-section-number">10.2.3</span> 3. Якобийн матриц</a></li>
+  <li><a href="#дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" id="toc-дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="nav-link" data-scroll-target="#дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.2.4</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</a></li>
+  </ul></li>
+  <li><a href="#дифференциалчлах-үндсэн-дүрмүүд" id="toc-дифференциалчлах-үндсэн-дүрмүүд" class="nav-link" data-scroll-target="#дифференциалчлах-үндсэн-дүрмүүд"><span class="header-section-number">10.3</span> §3. Дифференциалчлах үндсэн дүрмүүд</a>
+  <ul class="collapse">
+  <li><a href="#шугаман-чанар-үржвэр-ба-ноогдвор" id="toc-шугаман-чанар-үржвэр-ба-ноогдвор" class="nav-link" data-scroll-target="#шугаман-чанар-үржвэр-ба-ноогдвор"><span class="header-section-number">10.3.1</span> 1. Шугаман чанар, үржвэр ба ноогдвор</a></li>
+  <li><a href="#нийлмэл-дүрслэлийн-дифференциал" id="toc-нийлмэл-дүрслэлийн-дифференциал" class="nav-link" data-scroll-target="#нийлмэл-дүрслэлийн-дифференциал"><span class="header-section-number">10.3.2</span> 2. Нийлмэл дүрслэлийн дифференциал</a></li>
+  <li><a href="#векторын-дагуух-уламжлал-ба-градиент" id="toc-векторын-дагуух-уламжлал-ба-градиент" class="nav-link" data-scroll-target="#векторын-дагуух-уламжлал-ба-градиент"><span class="header-section-number">10.3.3</span> 3. Векторын дагуух уламжлал ба градиент</a></li>
+  </ul></li>
+  <li><a href="#эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ." id="toc-эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ." class="nav-link" data-scroll-target="#эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ."><span class="header-section-number">10.4</span> Эхний гурван хэсэгт дифференциалын тодорхойлолт, хэсэгчилсэн уламжлалуудын холбоо, матрицан бичлэг, үндсэн алгебрын дүрэм болон гинжин дүрмийг тогтоолоо. Цааш дифференциал тооллын гол теоремууд ба геометрийн хэрэглээг эхийн дарааллаар үргэлжлүүлнэ.</a>
+  <ul class="collapse">
+  <li><a href="#урвуу-дүрслэлийн-дифференциал" id="toc-урвуу-дүрслэлийн-дифференциал" class="nav-link" data-scroll-target="#урвуу-дүрслэлийн-дифференциал"><span class="header-section-number">10.4.1</span> 4. Урвуу дүрслэлийн дифференциал</a></li>
+  <li><a href="#дасгал-ба-бодлого" id="toc-дасгал-ба-бодлого" class="nav-link" data-scroll-target="#дасгал-ба-бодлого"><span class="header-section-number">10.4.2</span> Дасгал ба бодлого</a></li>
+  </ul></li>
+  <li><a href="#олон-хувьсагчийн-бодит-утгатай-функцийн-дифференциал-тооллын-гол-баримтууд" id="toc-олон-хувьсагчийн-бодит-утгатай-функцийн-дифференциал-тооллын-гол-баримтууд" class="nav-link" data-scroll-target="#олон-хувьсагчийн-бодит-утгатай-функцийн-дифференциал-тооллын-гол-баримтууд"><span class="header-section-number">10.5</span> §4. Олон хувьсагчийн бодит утгатай функцийн дифференциал тооллын гол баримтууд</a>
+  <ul class="collapse">
+  <li><a href="#хэмжээсийн-шинжилгээ" id="toc-хэмжээсийн-шинжилгээ" class="nav-link" data-scroll-target="#хэмжээсийн-шинжилгээ"><span class="header-section-number">10.5.1</span> 1. Хэмжээсийн шинжилгээ</a></li>
+  <li><a href="#олон-хувьсагчийн-дундаж-утгын-теорем" id="toc-олон-хувьсагчийн-дундаж-утгын-теорем" class="nav-link" data-scroll-target="#олон-хувьсагчийн-дундаж-утгын-теорем"><span class="header-section-number">10.5.2</span> 2. Олон хувьсагчийн дундаж утгын теорем</a></li>
+  <li><a href="#дифференциалчлагдах-хангалттай-нөхцөл" id="toc-дифференциалчлагдах-хангалттай-нөхцөл" class="nav-link" data-scroll-target="#дифференциалчлагдах-хангалттай-нөхцөл"><span class="header-section-number">10.5.3</span> 3. Дифференциалчлагдах хангалттай нөхцөл</a></li>
+  <li><a href="#өндөр-эрэмбийн-уламжлал" id="toc-өндөр-эрэмбийн-уламжлал" class="nav-link" data-scroll-target="#өндөр-эрэмбийн-уламжлал"><span class="header-section-number">10.5.4</span> 4. Өндөр эрэмбийн уламжлал</a></li>
+  <li><a href="#олон-хувьсагчийн-тейлорын-томьёо" id="toc-олон-хувьсагчийн-тейлорын-томьёо" class="nav-link" data-scroll-target="#олон-хувьсагчийн-тейлорын-томьёо"><span class="header-section-number">10.5.5</span> 5. Олон хувьсагчийн Тейлорын томьёо</a></li>
+  <li><a href="#локал-экстремумын-шалгуур" id="toc-локал-экстремумын-шалгуур" class="nav-link" data-scroll-target="#локал-экстремумын-шалгуур"><span class="header-section-number">10.5.6</span> 6. Локал экстремумын шалгуур</a></li>
+  <li><a href="#олон-хувьсагчийн-функцийн-геометр-дүрслэл" id="toc-олон-хувьсагчийн-функцийн-геометр-дүрслэл" class="nav-link" data-scroll-target="#олон-хувьсагчийн-функцийн-геометр-дүрслэл"><span class="header-section-number">10.5.7</span> 7. Олон хувьсагчийн функцийн геометр дүрслэл</a></li>
+  <li><a href="#дасгал-ба-бодлого-1" id="toc-дасгал-ба-бодлого-1" class="nav-link" data-scroll-target="#дасгал-ба-бодлого-1"><span class="header-section-number">10.5.8</span> Дасгал ба бодлого</a></li>
+  </ul></li>
+  <li><a href="#далд-функцийн-теорем" id="toc-далд-функцийн-теорем" class="nav-link" data-scroll-target="#далд-функцийн-теорем"><span class="header-section-number">10.7</span> §5. Далд функцийн теорем</a>
+  <ul class="collapse">
+  <li><a href="#скаляр-теоремын-баталгаа-ба-тойргийн-жишээ" id="toc-скаляр-теоремын-баталгаа-ба-тойргийн-жишээ" class="nav-link" data-scroll-target="#скаляр-теоремын-баталгаа-ба-тойргийн-жишээ"><span class="header-section-number">10.7.1</span> Скаляр теоремын баталгаа ба тойргийн жишээ</a></li>
+  <li><a href="#дасгал-ба-бодлого-2" id="toc-дасгал-ба-бодлого-2" class="nav-link" data-scroll-target="#дасгал-ба-бодлого-2"><span class="header-section-number">10.7.2</span> Дасгал ба бодлого</a></li>
+  </ul></li>
+  <li><a href="#далд-функцийн-теоремын-зарим-үр-дагавар" id="toc-далд-функцийн-теоремын-зарим-үр-дагавар" class="nav-link" data-scroll-target="#далд-функцийн-теоремын-зарим-үр-дагавар"><span class="header-section-number">10.8</span> §6. Далд функцийн теоремын зарим үр дагавар</a>
+  <ul class="collapse">
+  <li><a href="#урвуу-дүрслэлийн-теорем" id="toc-урвуу-дүрслэлийн-теорем" class="nav-link" data-scroll-target="#урвуу-дүрслэлийн-теорем"><span class="header-section-number">10.8.1</span> 1. Урвуу дүрслэлийн теорем</a></li>
+  <li><a href="#муруйг-локал-шулуун-болгох" id="toc-муруйг-локал-шулуун-болгох" class="nav-link" data-scroll-target="#муруйг-локал-шулуун-болгох"><span class="header-section-number">10.8.2</span> 2. Муруйг локал шулуун болгох</a></li>
+  <li><a href="#тогтмол-рангийн-теорем" id="toc-тогтмол-рангийн-теорем" class="nav-link" data-scroll-target="#тогтмол-рангийн-теорем"><span class="header-section-number">10.8.3</span> 3. Тогтмол рангийн теорем</a></li>
+  <li><a href="#функцүүдийн-функциональ-хамаарал" id="toc-функцүүдийн-функциональ-хамаарал" class="nav-link" data-scroll-target="#функцүүдийн-функциональ-хамаарал"><span class="header-section-number">10.8.4</span> 4. Функцүүдийн функциональ хамаарал</a></li>
+  <li><a href="#диффеоморфизмыг-энгийн-хувиргалтуудад-задлах" id="toc-диффеоморфизмыг-энгийн-хувиргалтуудад-задлах" class="nav-link" data-scroll-target="#диффеоморфизмыг-энгийн-хувиргалтуудад-задлах"><span class="header-section-number">10.8.5</span> 5. Диффеоморфизмыг энгийн хувиргалтуудад задлах</a></li>
+  <li><a href="#морсын-лемма" id="toc-морсын-лемма" class="nav-link" data-scroll-target="#морсын-лемма"><span class="header-section-number">10.8.6</span> 6. Морсын лемма</a></li>
+  <li><a href="#дасгал-ба-бодлого-3" id="toc-дасгал-ба-бодлого-3" class="nav-link" data-scroll-target="#дасгал-ба-бодлого-3"><span class="header-section-number">10.8.7</span> Дасгал ба бодлого</a></li>
+  </ul></li>
+  <li><a href="#mathbb-rn-дахь-гадаргуу-ба-нөхцөлт-экстремум" id="toc-mathbb-rn-дахь-гадаргуу-ба-нөхцөлт-экстремум" class="nav-link" data-scroll-target="#mathbb-rn-дахь-гадаргуу-ба-нөхцөлт-экстремум"><span class="header-section-number">10.9</span> §7. <span class="math inline">\(\mathbb R^n\)</span> дахь гадаргуу ба нөхцөлт экстремум</a>
+  <ul class="collapse">
+  <li><a href="#гөлгөр-гадаргуу-ба-шүргэгч-орон-зай" id="toc-гөлгөр-гадаргуу-ба-шүргэгч-орон-зай" class="nav-link" data-scroll-target="#гөлгөр-гадаргуу-ба-шүргэгч-орон-зай"><span class="header-section-number">10.9.1</span> 1. Гөлгөр гадаргуу ба шүргэгч орон зай</a></li>
+  <li><a href="#гадаргуугийн-шүргэгч-орон-зай" id="toc-гадаргуугийн-шүргэгч-орон-зай" class="nav-link" data-scroll-target="#гадаргуугийн-шүргэгч-орон-зай"><span class="header-section-number">10.9.2</span> Гадаргуугийн шүргэгч орон зай</a></li>
+  <li><a href="#нөхцөлт-экстремум-ба-лагранжийн-үржүүлэгч" id="toc-нөхцөлт-экстремум-ба-лагранжийн-үржүүлэгч" class="nav-link" data-scroll-target="#нөхцөлт-экстремум-ба-лагранжийн-үржүүлэгч"><span class="header-section-number">10.9.3</span> 2. Нөхцөлт экстремум ба Лагранжийн үржүүлэгч</a></li>
+  <li><a href="#дасгал-ба-бодлого-4" id="toc-дасгал-ба-бодлого-4" class="nav-link" data-scroll-target="#дасгал-ба-бодлого-4"><span class="header-section-number">10.9.4</span> Дасгал ба бодлого</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="mathbb-rm-вектор-орон-зай" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="mathbb-rm-вектор-орон-зай"><span class="header-section-number">10.1</span> §1. <span class="math inline">\(\mathbb R^m\)</span> вектор орон зай</h2>
+<section id="векторын-бүтэц" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="векторын-бүтэц"><span class="header-section-number">10.1.1</span> 1. Векторын бүтэц</h3>
+<p><span class="math inline">\(\mathbb R^m\)</span>-д координат тус бүрээр нэмэх ба бодит тоогоор үржүүлэх үйлдлийг <span class="math display">\[
+(x_1,\ldots,x_m)+(y_1,\ldots,y_m)=(x_1+y_1,\ldots,x_m+y_m),\qquad
+\lambda(x_1,\ldots,x_m)=(\lambda x_1,\ldots,\lambda x_m)
+\]</span> гэж тодорхойлбол бодит тоон дээрх <span class="math inline">\(m\)</span> хэмжээст вектор орон зай болно. <span class="math inline">\(e_i\)</span> нь зөвхөн <span class="math inline">\(i\)</span>-р координат нь нэгж, бусад нь тэг стандарт суурийн вектор байхад дурын <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(x=x^ie_i\)</span> гэж бичиж болно. Эйнштейний нийлбэрийн дүрмээр дээд, доод давтагдсан индексийг сумын тэмдэггүйгээр нийлбэр гэж ойлгоно.</p>
+</section>
+<section id="шугаман-дүрслэл-ба-матриц" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="шугаман-дүрслэл-ба-матриц"><span class="header-section-number">10.1.2</span> 2. Шугаман дүрслэл ба матриц</h3>
+<p><span class="math inline">\(L:X\to Y\)</span> вектор орон зай хоорондын дүрслэл нь <span class="math display">\[
+L(\lambda_1x_1+\lambda_2x_2)=\lambda_1L(x_1)+\lambda_2L(x_2)
+\]</span> байвал шугаман гэнэ. <span class="math inline">\(\mathbb R^m,\mathbb R^n\)</span>-ийн суурь сонгоход <span class="math inline">\(L(e_i)=a_i^j\widetilde e_j\)</span> коэффициентүүд дүрслэлийн матрицыг өгнө. Тэгвэл <span class="math display">\[
+L(h)^j=a_i^j h^i,
+\]</span> өөрөөр хэлбэл матрицаар үржүүлэх нь векторын дүрийг олно. Шугаман дүрслэлийн нийлбэр дахин шугаман, матриц нь харгалзах матрицуудын нийлбэр; дүрслэлийн композицыг матрицуудын үржвэр илэрхийлнэ.</p>
+</section>
+<section id="норм-ба-евклидийн-бүтэц" class="level3" data-number="10.1.3">
+<h3 data-number="10.1.3" class="anchored" data-anchor-id="норм-ба-евклидийн-бүтэц"><span class="header-section-number">10.1.3</span> 3. Норм ба Евклидийн бүтэц</h3>
+<p>Евклидийн нормыг <span class="math display">\[
+\|x\|=\sqrt{(x^1)^2+\cdots+(x^m)^2}
+\]</span> гэж тодорхойлно. Норм сөрөг биш, тэг байх нь вектор тэг байхтай адил, <span class="math inline">\(\|\lambda x\|=|\lambda|\|x\|\)</span>, мөн <span class="math inline">\(\|x+y\|\leq\|x\|+\|y\|\)</span>. Энэ нормоор <span class="math inline">\(\|x-y\|=d(x,y)\)</span> тул <span class="math inline">\(x\to x_0\)</span> гэдэг нь <span class="math inline">\(\|x-x_0\|\to0\)</span> гэсэнтэй адил.</p>
+<p>Вектор утгатай <span class="math inline">\(f,g\)</span>-д <span class="math inline">\(f=o(g)\)</span> болон <span class="math inline">\(f=O(g)\)</span>-г нормын харьцаагаар тодорхойлно. <span class="math inline">\(f=(f^1,\ldots,f^n)\)</span> үед <span class="math display">\[
+|f^j(x)|\leq\|f(x)\|\leq\sum_j|f^j(x)|,
+\]</span> иймээс вектор функцийн эдгээр үнэлгээ координат тус бүрийн үнэлгээтэй эквивалент. Шугаман <span class="math inline">\(L:\mathbb R^m\to\mathbb R^n\)</span> дүрслэлд <span class="math inline">\(\|L(h)\|\leq C\|h\|\)</span> байх тогтмол <span class="math inline">\(C\)</span> орших тул <span class="math inline">\(L\)</span> тасралтгүй, бүр жигд тасралтгүй.</p>
+<p>Скаляр үржвэр нь симметр, шугаман, эерэг тодорхой билинеар хэлбэр. Суурь дахь <span class="math inline">\(g_{ij}=\langle e_i,e_j\rangle\)</span> матрицаар <span class="math display">\[
+\langle x,y\rangle=g_{ij}x^iy^j
+\]</span> гэж бичнэ. Ортонормаль суурьт <span class="math inline">\(g_{ij}=\delta_{ij}\)</span> тул <span class="math inline">\(\langle x,y\rangle=\sum_i x^iy^i\)</span>; ийм координатыг декартын координат гэнэ. <span class="math inline">\(\langle x,x\rangle=\|x\|^2\)</span>, Коши–Буняковскийн тэнцэтгэл бишээс <span class="math inline">\(\langle x,y\rangle=\|x\|\|y\|\cos\varphi\)</span> байх өнцөг <span class="math inline">\(\varphi\)</span> тодорхойлогдоно. Евклидийн орон зай дахь аливаа шугаман функционал <span class="math inline">\(L\)</span> цорын ганц <span class="math inline">\(\xi\)</span> векторын хувьд <span class="math inline">\(L(x)=\langle\xi,x\rangle\)</span> хэлбэртэй.</p>
+</section>
+</section>
+<section id="дифференциалын-тухай-үндсэн-ойлголт" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="дифференциалын-тухай-үндсэн-ойлголт"><span class="header-section-number">10.2</span> §2. Дифференциалын тухай үндсэн ойлголт</h2>
+<section id="цэг-дэх-дифференциалчлагдах-чанар" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="цэг-дэх-дифференциалчлагдах-чанар"><span class="header-section-number">10.2.1</span> 1. Цэг дэх дифференциалчлагдах чанар</h3>
+<p><span class="math inline">\(E\subset\mathbb R^m\)</span>, <span class="math inline">\(f:E\to\mathbb R^n\)</span> байг. <span class="math inline">\(x\in E\)</span> нь <span class="math inline">\(E\)</span>-ийн предель цэг бөгөөд <span class="math display">\[
+f(x+h)-f(x)=L(x)h+\alpha(x;h),\qquad \alpha(x;h)=o(h)\quad(h\to0,\ x+h\in E)
+\]</span> байх шугаман <span class="math inline">\(L(x):\mathbb R^m\to\mathbb R^n\)</span> оршвол <span class="math inline">\(f\)</span>-г <span class="math inline">\(x\)</span> дээр дифференциалчлагдана гэнэ. <span class="math inline">\(h\)</span> нь аргументийн, <span class="math inline">\(f(x+h)-f(x)\)</span> нь функцийн нэмэгдэл. <span class="math inline">\(L(x)\)</span>-г дифференциал буюу уламжлагдах шугаман дүрслэл гээд <span class="math inline">\(df(x)\)</span>, <span class="math inline">\(Df(x)\)</span> эсвэл <span class="math inline">\(f'(x)\)</span> гэж тэмдэглэнэ. Тэгэхээр функцийн өөрчлөлт шугаман үндсэн хэсэг ба түүнээс өндөр эрэмбийн бага үлдэгдэлд задарна.</p>
+<p>Вектор утгатай дүрслэл дифференциалчлагдах нь координатын бүх функц дифференциалчлагдахтай эквивалент. Иймээс бодит утгатай <span class="math inline">\(f:E\to\mathbb R\)</span>-ийн дифференциалыг эхэлж олбол хангалттай.</p>
+</section>
+<section id="хэсэгчилсэн-уламжлал-ба-дифференциал" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="хэсэгчилсэн-уламжлал-ба-дифференциал"><span class="header-section-number">10.2.2</span> 2. Хэсэгчилсэн уламжлал ба дифференциал</h3>
+<p><span class="math inline">\(x=(x^1,\ldots,x^m)\)</span> дотоод цэг байг. Дифференциалчлагдах чанараас <span class="math display">\[
+f(x+h)-f(x)=a_i(x)h^i+o(h)
+\]</span> гарна. Зөвхөн <span class="math inline">\(i\)</span>-р координатыг өөрчилсөн <span class="math inline">\(h=h^ie_i\)</span> үед энэ нь тухайн координатын дагуух нэг хувьсагчийн уламжлалыг өгнө: <span class="math display">\[
+\frac{\partial f}{\partial x^i}(x)=\lim_{h^i\to0}\frac{f(x+h^ie_i)-f(x)}{h^i}=a_i(x).
+\]</span> Үүнийг <span class="math inline">\(i\)</span>-р хувьсагчаар авсан хэсэгчилсэн уламжлал гэнэ. Тэгэхээр дифференциал <span class="math display">\[
+df(x)h=\sum_{i=1}^m\frac{\partial f}{\partial x^i}(x)h^i,
+\qquad
+df(x)=\sum_{i=1}^m\frac{\partial f}{\partial x^i}(x)\,dx^i.
+\]</span> Жишээ нь <span class="math inline">\(f(u,v)=u^3+v^2\sin u\)</span> үед <span class="math display">\[
+\frac{\partial f}{\partial u}=3u^2+v^2\cos u,\qquad \frac{\partial f}{\partial v}=2v\sin u.
+\]</span> Жишээлбэл, <span class="math inline">\(f(x,y,z)=\arctan(xy^2)+e^z\)</span> үед <span class="math display">\[
+f_x=\frac{y^2}{1+x^2y^4},\qquad f_y=\frac{2xy}{1+x^2y^4},\qquad f_z=e^z.
+\]</span></p>
+</section>
+<section id="якобийн-матриц" class="level3" data-number="10.2.3">
+<h3 data-number="10.2.3" class="anchored" data-anchor-id="якобийн-матриц"><span class="header-section-number">10.2.3</span> 3. Якобийн матриц</h3>
+<p><span class="math inline">\(f=(f^1,\ldots,f^n):E\to\mathbb R^n\)</span> дифференциалчлагдах үед координатын дифференциалууд нийлж <span class="math display">\[
+df(x)h=\begin{pmatrix}
+\partial f^1/\partial x^1&amp;\cdots&amp;\partial f^1/\partial x^m\\
+\vdots&amp;&amp;\vdots\\
+\partial f^n/\partial x^1&amp;\cdots&amp;\partial f^n/\partial x^m
+\end{pmatrix}h
+\]</span> болно. Хэсэгчилсэн уламжлалуудын энэ хүснэгтийг Якобийн матриц гэдэг; квадрат тохиолдолд түүний тодорхойлогчийг Якобиан гэж нэрлэх нь бий. Энэ матриц нь дифференциал шугаман дүрслэлийн координатын бичлэг.</p>
+</section>
+<section id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал" class="level3" data-number="10.2.4">
+<h3 data-number="10.2.4" class="anchored" data-anchor-id="дифференциалчлагдах-чанар-тасралтгүй-байдал-ба-хэсэгчилсэн-уламжлал"><span class="header-section-number">10.2.4</span> 4. Дифференциалчлагдах чанар, тасралтгүй байдал ба хэсэгчилсэн уламжлал</h3>
+<p>Дифференциалчлагдах функц тасралтгүй: <span class="math inline">\(L(x)h=O(h)\)</span> тул нэмэгдлийн шугаман хэсэг болон үлдэгдэл хоёулаа тэг рүү очно. Эсрэг нь үнэн биш. Мөн хэсэгчилсэн уламжлалууд оршин байх нь дифференциалчлагдахыг батлахгүй.</p>
+<p>Жишээлбэл, <span class="math inline">\(f(x,y)=xy/(x^2+y^2)\)</span> <span class="math inline">\((x,y)\ne(0,0)\)</span>, <span class="math inline">\(f(0,0)=0\)</span> функцийн хоёр хэсэгчилсэн уламжлал эх цэгт оршин, хоёулаа тэг боловч <span class="math inline">\(y=x\)</span> чиглэлд <span class="math inline">\(f=1/2\)</span> тул функц тасралтгүй ч биш, дифференциалчлагдахгүй. Харин тасралтгүй хэсэгчилсэн уламжлалын хангалттай нөхцөлийг дараагийн хэсгүүдэд батална.</p>
+<p>Эхэд өгсөн өөр жишээ нь <span class="math display">\[
+f(x,y)=\begin{cases}0,&amp;xy=0,\\1,&amp;xy\ne0.\end{cases}
+\]</span> Координатын тэнхлэгүүд дээрх утга нь тэг тул эх цэг дэх хоёр хэсэгчилсэн уламжлал тэг боловч функц эх цэгт тасралттай биш. <span class="math inline">\(xy/(x^2+y^2)\)</span>-ийн жишээнд хэсэгчилсэн уламжлалууд бүх цэгт оршдог ч функц эх цэгт тасралтгүй биш. —</p>
+</section>
+</section>
+<section id="дифференциалчлах-үндсэн-дүрмүүд" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="дифференциалчлах-үндсэн-дүрмүүд"><span class="header-section-number">10.3</span> §3. Дифференциалчлах үндсэн дүрмүүд</h2>
+<section id="шугаман-чанар-үржвэр-ба-ноогдвор" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="шугаман-чанар-үржвэр-ба-ноогдвор"><span class="header-section-number">10.3.1</span> 1. Шугаман чанар, үржвэр ба ноогдвор</h3>
+<p><span class="math inline">\(f_1,f_2:E\to\mathbb R^n\)</span> дифференциалчлагдах бол дурын <span class="math inline">\(\lambda_1,\lambda_2\)</span>-д <span class="math display">\[
+d(\lambda_1f_1+\lambda_2f_2)(x)=\lambda_1df_1(x)+\lambda_2df_2(x).
+\]</span> Бодит утгатай <span class="math inline">\(f,g\)</span>-ийн хувьд <span class="math display">\[
+d(fg)(x)=g(x)\,df(x)+f(x)\,dg(x),
+\]</span> <span class="math inline">\(g(x)\ne0\)</span> үед <span class="math display">\[
+d\left(\frac fg\right)(x)=\frac{g(x)\,df(x)-f(x)\,dg(x)}{g(x)^2}.
+\]</span> Координатаар бичвэл хэсэгчилсэн уламжлал бүрд нэг хувьсагчийн нийлбэр, үржвэр, ноогдворын дүрэм биелнэ. Олон үржигдэхүүний хувьд дифференциал нь нэг нэгээр нь дифференциал авсан гишүүдийн нийлбэр.</p>
+</section>
+<section id="нийлмэл-дүрслэлийн-дифференциал" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="нийлмэл-дүрслэлийн-дифференциал"><span class="header-section-number">10.3.2</span> 2. Нийлмэл дүрслэлийн дифференциал</h3>
+<p><span class="math inline">\(f:X\to Y\)</span>, <span class="math inline">\(g:Y\to\mathbb R^k\)</span> дифференциалчлагдах ба <span class="math inline">\(y=f(x)\)</span> байхад <span class="math display">\[
+d(g\circ f)(x)=dg(y)\circ df(x).
+\]</span> Якобийн матрицаар энэ нь <span class="math display">\[
+J_{g\circ f}(x)=J_g(f(x))J_f(x).
+\]</span> Хэрэв <span class="math inline">\(z=g(y^1,\ldots,y^n)\)</span>, <span class="math inline">\(y^j=f^j(x^1,\ldots,x^m)\)</span> бол гинжин дүрэм: <span class="math display">\[
+\frac{\partial z}{\partial x^i}=\sum_{j=1}^n\frac{\partial g}{\partial y^j}(f(x))\frac{\partial f^j}{\partial x^i}(x).
+\]</span> Энэ нь нэг хувьсагчийн нийлмэл функцийн дүрмийн матрицат ерөнхийлөл.</p>
+<p>Баталгаанд <span class="math inline">\(f(x+h)-f(x)=df(x)h+o(h)=O(h)\)</span> гэж ашиглана. Тэгвэл <span class="math display">\[
+g(f(x+h))-g(f(x))
+=dg(f(x))\bigl(df(x)h+o(h)\bigr)+o\bigl(f(x+h)-f(x)\bigr)
+=\bigl(dg(f(x))\circ df(x)\bigr)h+o(h),
+\]</span> учир нь шугаман дүрслэл <span class="math inline">\(o(h)\)</span>-г <span class="math inline">\(o(h)\)</span> хэвээр хадгалж, <span class="math inline">\(o(O(h))=o(h)\)</span>. Иймээс композици дифференциалчлагдах бөгөөд дифференциал нь хоёр дифференциалын композици. Координатаар <span class="math display">\[
+\partial_i(g^\ell\circ f)(x)=\sum_{j=1}^n\partial_jg^\ell(f(x))\,\partial_if^j(x).
+\]</span></p>
+</section>
+<section id="векторын-дагуух-уламжлал-ба-градиент" class="level3" data-number="10.3.3">
+<h3 data-number="10.3.3" class="anchored" data-anchor-id="векторын-дагуух-уламжлал-ба-градиент"><span class="header-section-number">10.3.3</span> 3. Векторын дагуух уламжлал ба градиент</h3>
+<p><span class="math inline">\(f\)</span> нь цэгт дифференциалчлагдах, <span class="math inline">\(h\)</span> нэгж вектор байг. <span class="math inline">\(h\)</span> чиглэлд чиглэсэн шулууны дагуух уламжлал <span class="math display">\[
+D_hf(x)=df(x)h=\sum_i\frac{\partial f}{\partial x^i}(x)h^i.
+\]</span> Евклидийн скаляр үржвэрийн дагуу градиентыг <span class="math display">\[
+\nabla f(x)=\left(\frac{\partial f}{\partial x^1},\ldots,\frac{\partial f}{\partial x^m}\right)
+\]</span> гэж тодорхойлбол <span class="math inline">\(df(x)h=\langle\nabla f(x),h\rangle\)</span>. Иймээс градиент нь тухайн цэг дэх хамгийн хурдан өсөх чиглэлийг зааж, норм нь чиглэлээр авах уламжлалуудын хамгийн их утгатай тэнцэнэ.</p>
+<p>Үнэхээр, <span class="math inline">\(\|h\|=1\)</span> үед Коши–Буняковскийн тэнцэтгэл бишээс <span class="math inline">\(D_hf(x)\leq\|\nabla f(x)\|\)</span> бөгөөд <span class="math inline">\(\nabla f(x)\ne0\)</span> бол <span class="math inline">\(h=\nabla f(x)/\|\nabla f(x)\|\)</span> чиглэлд тэнцэл биелнэ. Мөн <span class="math inline">\(f(x)=c\)</span> түвшний гадаргуу дээрх гөлгөр зам <span class="math inline">\(x(t)\)</span>-ийн хувьд <span class="math inline">\(f(x(t))=c\)</span> тул <span class="math inline">\(\langle\nabla f(x),x'(0)\rangle=0\)</span>: градиент нь түвшний гадаргууд ортогональ.</p>
+</section>
+</section>
+<section id="эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ." class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ."><span class="header-section-number">10.4</span> Эхний гурван хэсэгт дифференциалын тодорхойлолт, хэсэгчилсэн уламжлалуудын холбоо, матрицан бичлэг, үндсэн алгебрын дүрэм болон гинжин дүрмийг тогтоолоо. Цааш дифференциал тооллын гол теоремууд ба геометрийн хэрэглээг эхийн дарааллаар үргэлжлүүлнэ.</h2>
+<section id="урвуу-дүрслэлийн-дифференциал" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="урвуу-дүрслэлийн-дифференциал"><span class="header-section-number">10.4.1</span> 4. Урвуу дүрслэлийн дифференциал</h3>
+<p><span class="math inline">\(f:U\to V\)</span> харилцан нэг утгатай, урвуу нь <span class="math inline">\(y=f(x)\)</span> орчимд тасралтгүй, <span class="math inline">\(f\)</span> нь <span class="math inline">\(x\)</span> дээр дифференциалчлагдах бөгөөд <span class="math inline">\(df(x)\)</span> шугаман оператор урвуу оператортой байг. Тэгвэл <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(y\)</span> дээр дифференциалчлагдах ба <span class="math display">\[
+d(f^{-1})(y)=[df(x)]^{-1},\qquad J_{f^{-1}}(y)=J_f(x)^{-1}.
+\]</span> Энэ нь нэг хувьсагчийн <span class="math inline">\((f^{-1})'(y)=1/f'(x)\)</span> дүрмийн олон хэмжээст хувилбар.</p>
+</section>
+<section id="дасгал-ба-бодлого" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="дасгал-ба-бодлого"><span class="header-section-number">10.4.2</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p>а) <span class="math inline">\(z=x^2+4y^2\)</span> графикийг зур. б) <span class="math inline">\(f(x,y)=x^2+4y^2\)</span> функцийн түвшнүүдийг дүрсэл. в) Градиентыг олж, тухайн цэгээр дайрах түвшний муруйд ортогональ болохыг шалга. г) <span class="math inline">\((2,1,8)\)</span> цэгээс <span class="math inline">\((0,0,0)\)</span> рүү гадаргуу дээрх хамгийн богино буух замыг санал болго. д) <span class="math inline">\(f(x,y)\)</span>-ийн минимумыг компьютероор олох алгоритм зохио.</p></li>
+<li><p><span class="math inline">\(f(x,y)\)</span> функцийн чиглэлийн уламжлал <span class="math inline">\(D_ef(x)=df(x)e\)</span> болохыг батал. Түвшний гадаргууд градиент ортогональ, хамгийн их чиглэлийн уламжлал <span class="math inline">\(\|\nabla f(x)\|\)</span> болохыг үз.</p></li>
+<li><p>Потенциал вектор орон гэж юу болохыг тодорхойл. а) <span class="math inline">\(f_1=x^2+y^2\)</span>, <span class="math inline">\(f_2=-(x^2+y^2)\)</span>, <span class="math inline">\(f_3=\arctan(x/y)\)</span> (<span class="math inline">\(y&gt;0\)</span>), <span class="math inline">\(f_4=xy\)</span> функцүүдийн градиент талбарыг зур. б) <span class="math inline">\(F(x)=-m r/\|r\|^3\)</span> Ньютоны орны потенциалтай болохыг үз. в) <span class="math inline">\((\xi_i,\eta_i,\zeta_i)\)</span> цэгүүдэд байрласан <span class="math inline">\(m_i\)</span> массуудаас үүсэх орны потенциал <span class="math inline">\(U(x,y,z)=\sum_i m_i/\sqrt{(x-\xi_i)^2+(y-\eta_i)^2+(z-\zeta_i)^2}\)</span> болохыг шалга. г) Цэгэн цэнэгүүдийн Кулоны орны потенциалыг бич.</p></li>
+<li><p>Идеал, үл шахагдах шингэний хувьд: а) даралтын зөрүүнээс жижиг параллелепипедэд үйлчлэх хүч ба хурдатгалыг ойролцоол; б) <span class="math inline">\(\rho a=-\nabla p\)</span> Эйлерийн тэгшитгэлтэй нийцэхийг шалга; в) тогтсон урсгалд Бернуллийн <span class="math inline">\(\frac12\|v\|^2+p/\rho\)</span> хэмжигдэхүүн урсгалын шугам дагуу тогтмол болохыг батал; г) хүндийн хүчийг оруулж <span class="math inline">\(\rho a=-\nabla(gz+p)\)</span> ба <span class="math inline">\(\frac12\|v\|^2+gz+p/\rho\)</span> томьёог гарга; д) далавчны хэлбэрийг тайлбарла; е) радиус <span class="math inline">\(R\)</span>, дүүргэлтийн өндөр <span class="math inline">\(h\)</span>, өнцөг хурд <span class="math inline">\(\omega\)</span>-той эргэх цилиндр сав дахь гадаргууг ол; ж) даралтын томьёог олж хөдөлгөөний тэгшитгэлд шалга; з) цайны навч яагаад ёроолын төвд бөөгнөрөхийг тайлбарла.</p></li>
+<li><p>Үржвэр <span class="math inline">\(x_1\cdots x_m\)</span>-ийн харьцангуй алдаа нь үржигдэхүүнүүдийн харьцангуй алдааны нийлбэртэй ойролцоо болохыг дифференциалын тодорхойлолтоос батал. <span class="math inline">\(d\ln f=df/f\)</span> ашиглан <span class="math inline">\(f_1\cdots f_n/(g_1\cdots g_k)\)</span>-ийн харьцангуй алдааны томьёог гарга.</p></li>
+<li><p>Нэгэн төрлийн функц ба Эйлерийн тэнцэтгэл. а) Гүдгэр муж дахь локал нэгэн төрлийн функц нэгэн төрлийн болохыг батал. б) <span class="math inline">\(G=\mathbb R^2\setminus\{(x,y):x=2,\ y\geq0\}\)</span> дээр <span class="math inline">\(f(x,y)=y^4/x\)</span> (<span class="math inline">\(x&gt;2,y&gt;0\)</span>), бусад тохиолдолд <span class="math inline">\(f(x,y)=y^3\)</span> гэж өгсөн функц локал нэгэн төрлийн боловч бүхэлдээ нэгэн төрлийн биш болохыг шалга. в) <span class="math inline">\(x_1x_2+x_2x_3+\cdots+x_{m-1}x_m\)</span>, <span class="math inline">\(\frac{x_1x_2+x_3x_4}{x_1x_2x_3+x_2x_3x_4}\)</span> болон <span class="math inline">\(|x_1\cdots x_m|^{1/m}\)</span> функцүүдийн нэгэн төрлийн зэргийг ол. г) <span class="math inline">\(f(tx)=t^nf(x)\)</span>-ийг <span class="math inline">\(t\)</span>-ээр дифференциалдаж Эйлерийн тэнцэтгэлийг гарга. д) Эйлерийн тэнцэтгэлээс локал нэгэн төрлийг гарга.</p></li>
+<li><p>Нэгэн төрлийн функц ба хэмжээсийн арга. Үндсэн нэгжүүдийн масштаб өөрчлөгдөхөд физикийн хамаарал хэрхэн хувирахыг авч үз. а) <span class="math inline">\(f(\alpha x)=\varphi(\alpha)f(x)\)</span>-оос <span class="math inline">\(\varphi(\alpha)=\alpha^d\)</span> болохыг үз. б) Хэд хэдэн нэгжид масштабын функц үржвэрийн степен хэлбэртэйг батал. в) Нэгжийн аль нэгний зэрэг тэг байх утгыг тайлбарла. г) Хэмжээсүүдийн хамаарлаас масштаб хувирлын тэгшитгэлийг гарга. д) <span class="math inline">\(n-k\)</span> хэмжээсгүй параметрт бууруулах <span class="math inline">\(\Pi\)</span>-теоремыг шалга. е) Маятникийн үеийн <span class="math inline">\(T=c(\varphi_0)\sqrt{l/g}\)</span> хэлбэрийг гарга. ж) Тойрог замын үе <span class="math inline">\(P=c\sqrt{mr/F}\)</span> болохыг ол. з) Кеплерийн хуулиас <span class="math inline">\(F=Gm_1m_2/r^\alpha\)</span> дахь <span class="math inline">\(\alpha\)</span>-г тогтоо.</p></li>
+</ol>
+</section>
+</section>
+<section id="олон-хувьсагчийн-бодит-утгатай-функцийн-дифференциал-тооллын-гол-баримтууд" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="олон-хувьсагчийн-бодит-утгатай-функцийн-дифференциал-тооллын-гол-баримтууд"><span class="header-section-number">10.5</span> §4. Олон хувьсагчийн бодит утгатай функцийн дифференциал тооллын гол баримтууд</h2>
+<section id="хэмжээсийн-шинжилгээ" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="хэмжээсийн-шинжилгээ"><span class="header-section-number">10.5.1</span> 1. Хэмжээсийн шинжилгээ</h3>
+<p>Физикийн хуулийн тоон хэлбэр сонгосон үндсэн хэмжих нэгжээс зохистой хамаарах ёстой. Хэрэв хамаарал <span class="math inline">\(x_0=f(x_1,\ldots,x_n)\)</span> бөгөөд суурь хэмжигдэхүүний нэгжүүд <span class="math inline">\(\alpha_i\)</span> дахин өөрчлөгдвөл хамаарал <span class="math display">\[
+f(\alpha_1x_1,\ldots,\alpha_nx_n)=\varphi(\alpha_1,\ldots,\alpha_n)f(x_1,\ldots,x_n)
+\]</span> хэлбэрээр хувирна. Дифференциалчлагдах нэг хувьсагчийн масштабын функц степен хэлбэртэй; олон суурь нэгжид <span class="math inline">\(\varphi(\alpha)=\prod_i\alpha_i^{d_i}\)</span>. Тиймээс хэмжээс нь үндсэн нэгжүүдийн степенүүдээр илэрхийлэгдэнэ.</p>
+<p>Байгалийн хэмжээсгүй бүлгүүдийн тоо <span class="math inline">\(n-k\)</span> болох хэмжээсийн <span class="math inline">\(\Pi\)</span>-теорем нь хэмжигдэхүүний хамаарлыг <span class="math inline">\(n-k\)</span> хэмжээсгүй параметрийн функцэд бууруулна. Суурь нэгж тус бүрийг дурын үржүүлэгчээр өөрчилсөн ч физикийн хууль хувиралтай нийцэх ёстой. Эх хэмжигдэхүүнүүд хоорондоо хамааралгүй үед хамаарал хэмжээсгүй параметрүүдээр дамжин илэрнэ; харин эдгээр параметрийн функцийн хэлбэр эсвэл тоон коэффициентийг дан хэмжээсийн шинжилгээ тогтоохгүй.</p>
+<p>Жишээлбэл, дүүжингийн урт <span class="math inline">\(l\)</span>, таталцлын хурдатгал <span class="math inline">\(g\)</span>, эхний хазайлтын өнцөг <span class="math inline">\(\varphi_0\)</span> байхад хугацааны хэмжээстэй үеийг <span class="math display">\[
+T=c(\varphi_0)\sqrt{\frac{l}{g}}
+\]</span> гэж бичих боломжтой; дүүжингийн масс томьёонд орохгүй. Төвийн хүчний хэмжээ <span class="math inline">\(F\)</span>, тойрог замын радиус <span class="math inline">\(r\)</span>, биеийн масс <span class="math inline">\(m\)</span>-ийн хувьд <span class="math display">\[
+P=c\sqrt{\frac{mr}{F}}
+\]</span> байна. Кеплерийн <span class="math inline">\((P_1/P_2)^2=(r_1/r_2)^3\)</span> хуулийг тойрог замын төвийн хүчний <span class="math inline">\(F=Gm_1m_2/r^\alpha\)</span> хэлбэртэй хамтатгахад Ньютоны таталцлын хууль дахь зэрэг <span class="math inline">\(\alpha=2\)</span> болохыг гаргана.</p>
+</section>
+<section id="олон-хувьсагчийн-дундаж-утгын-теорем" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="олон-хувьсагчийн-дундаж-утгын-теорем"><span class="header-section-number">10.5.2</span> 2. Олон хувьсагчийн дундаж утгын теорем</h3>
+<p><span class="math inline">\(f:G\to\mathbb R\)</span> дифференциалчлагдах, <span class="math inline">\([x,x+h]\subset G\)</span> байг. <span class="math inline">\(t\mapsto f(x+th)\)</span> нэг хувьсагчийн функцэд Лагранжийн теорем хэрэглэвэл зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math display">\[
+f(x+h)-f(x)=df(x+\theta h)h=\langle\nabla f(x+\theta h),h\rangle.
+\]</span> Хэрэв <span class="math inline">\(df\)</span> мужийн бүх цэгт тэг бол <span class="math inline">\(f\)</span> эхлээд муж доторх бөмбөлөг бүрт тогтмол байна. Холбоост муж дахь дурын хоёр цэгийг замаар холбож, замын дагуух утга өөрчлөгдөхгүйг үзүүлснээр <span class="math inline">\(f\)</span> бүх муж дээр тогтмол болохыг гаргана. Энэ теорем нь бодит утгатай функцэд хамаарна: олон хэмжээст дүрслэлийн нэмэгдлийг нэг цэг дэх дифференциалаар заавал яг илэрхийлэх боломжгүй.</p>
+</section>
+<section id="дифференциалчлагдах-хангалттай-нөхцөл" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="дифференциалчлагдах-хангалттай-нөхцөл"><span class="header-section-number">10.5.3</span> 3. Дифференциалчлагдах хангалттай нөхцөл</h3>
+<p><span class="math inline">\(f\)</span> функцийн бүх хэсэгчилсэн уламжлал цэгийн орчимд оршин байж, тухайн цэгтээ тасралтгүй бол <span class="math inline">\(f\)</span> тэр цэгт дифференциалчлагдана. Координатыг нэг нэгээр өөрчилж функцийн нэмэгдлийг задлахад тасралтгүй чанарын улмаас хэсэгчилсэн уламжлалын завсрын цэгүүдийн утга тухайн цэгийн утга руу тэмүүлнэ. Иймээс <span class="math display">\[
+f(x+h)-f(x)=\sum_{i=1}^m\frac{\partial f}{\partial x^i}(x)h^i+o(\|h\|).
+\]</span> Тэгэхээр <span class="math inline">\(C^1\)</span> функц дифференциалчлагдах ба дифференциалын матриц нь хэсэгчилсэн уламжлалуудаас бүрдэнэ.</p>
+</section>
+<section id="өндөр-эрэмбийн-уламжлал" class="level3" data-number="10.5.4">
+<h3 data-number="10.5.4" class="anchored" data-anchor-id="өндөр-эрэмбийн-уламжлал"><span class="header-section-number">10.5.4</span> 4. Өндөр эрэмбийн уламжлал</h3>
+<p>Хэсэгчилсэн уламжлалууд өөрсдөө дифференциалчлагдах үед хоёрдугаар эрэмбийн уламжлал гарна. Хоёрдугаар хэсэгчилсэн уламжлалууд тухайн цэгтээ тасралтгүй бол холимог уламжлалуудын дарааллыг сольж болно: <span class="math display">\[
+\frac{\partial^2f}{\partial x^i\partial x^j}=\frac{\partial^2f}{\partial x^j\partial x^i}.
+\]</span> Үүнийг давтан хэрэглэснээр <span class="math inline">\(C^k\)</span> функцийн <span class="math inline">\(k\)</span>-р эрэмбийн уламжлалын индексийн дарааллыг өөрчилж болдог. <span class="math inline">\(k\)</span>-р эрэмбийн дифференциал нь симметр олон шугаман хэлбэр; <span class="math inline">\(d^2f(x)[h,h]\)</span> нь Гессианы квадратиг хэлбэр.</p>
+<p>Зөвхөн хоёр холимог уламжлал тухайн цэгт оршин байна гэдгээс тэдгээр тэнцүү гэж дүгнэж болохгүй. Харин <span class="math inline">\(C^k\)</span> нөхцөлд <span class="math inline">\(k\)</span>-р эрэмбийн уламжлалын индексүүдийг сольж болно.</p>
+</section>
+<section id="олон-хувьсагчийн-тейлорын-томьёо" class="level3" data-number="10.5.5">
+<h3 data-number="10.5.5" class="anchored" data-anchor-id="олон-хувьсагчийн-тейлорын-томьёо"><span class="header-section-number">10.5.5</span> 5. Олон хувьсагчийн Тейлорын томьёо</h3>
+<p><span class="math inline">\(f\)</span> нь <span class="math inline">\(x\)</span> ба <span class="math inline">\(x+h\)</span>-ийг холбосон хэрчимд <span class="math inline">\(n\)</span> удаа тасралтгүй дифференциалчлагдах үед нэг хувьсагчийн <span class="math inline">\(t\mapsto f(x+th)\)</span>-д Тейлорын томьёо хэрэглэж <span class="math display">\[
+f(x+h)=f(x)+df(x)h+\frac1{2!}d^2f(x)[h,h]+\cdots+\frac1{(n-1)!}d^{n-1}f(x)[h^{n-1}]+r_{n-1}(x;h)
+\]</span> гаргана. Интеграл үлдэгдэл нь <span class="math display">\[
+r_{n-1}(x;h)=\frac1{(n-1)!}\int_0^1(1-t)^{n-1}d^nf(x+th)[h^n] \,dt,
+\]</span> харин Лагранжийн хэлбэрт зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math display">\[
+r_{n-1}(x;h)=\frac1{n!}d^nf(x+\theta h)[h^n].
+\]</span> Координатын хэлбэрээр уг томьёоны гол хэсэг нь <span class="math display">\[
+\sum_{k=1}^{n-1}\frac{1}{k!}(h^1\partial_1+\cdots+h^m\partial_m)^k f(x)
+\]</span> байна. Лагранжийн үлдэгдэлд зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math inline">\(r_{n-1}(x;h)=\frac1{n!}d^nf(x+\theta h)[h^n]\)</span>. Харин Пеаногийн хэлбэрт <span class="math inline">\(n\)</span>-р зэрэг хүртэлх нийлбэрийн алдаа <span class="math inline">\(o(\|h\|^n)\)</span> байна. Эдгээр нь <span class="math inline">\(t\mapsto f(x+th)\)</span> нэг хувьсагчийн функцэд Тейлорын томьёо хэрэглэснээс гарна.</p>
+</section>
+<section id="локал-экстремумын-шалгуур" class="level3" data-number="10.5.6">
+<h3 data-number="10.5.6" class="anchored" data-anchor-id="локал-экстремумын-шалгуур"><span class="header-section-number">10.5.6</span> 6. Локал экстремумын шалгуур</h3>
+<p>Дотоод <span class="math inline">\(x_0\)</span> цэгт дифференциалчлагдах бодит функц локал экстремумтай бол <span class="math display">\[
+df(x_0)=0\quad\text{буюу}\quad \nabla f(x_0)=0.
+\]</span> Ийм цэгийг критик цэг гэнэ. Энэ нөхцөл дангаараа хүрэлцэхгүй: <span class="math inline">\(f(x,y)=x^2-y^2\)</span> нь эх цэгт градиент тэгтэй боловч экстремум биш, эмээлийн цэгтэй.</p>
+<p>Хоёрдугаар эрэмбийн Тейлорын томьёонд Гессианы <span class="math inline">\(Q(h)=d^2f(x_0)[h,h]\)</span> квадратиг хэлбэр шийдвэрлэх үүрэгтэй. <span class="math inline">\(Q\)</span> эерэг тодорхой бол <span class="math inline">\(x_0\)</span> хатуу локал минимум; сөрөг тодорхой бол хатуу локал максимум. <span class="math inline">\(Q\)</span> эерэг, сөрөг утга хоёуланг авбал экстремум үгүй. Тодорхой бус үед хоёрдугаар эрэмбийн шалгуур шийдвэрлэхгүй.</p>
+<p>Тейлорын томьёогоор экстремумын хоёрдугаар эрэмбийн шалгуурыг нарийвчилна. Критик цэг <span class="math inline">\(x_0\)</span> дээр <span class="math display">\[
+f(x_0+h)=f(x_0)+\frac12\sum_{i,j=1}^m\frac{\partial^2f}{\partial x^i\partial x^j}(x_0)h^ih^j+o(\|h\|^2).
+\]</span> Хоёрдугаар дифференциалын квадратиг хэлбэр эерэг тодорхой бол хатуу минимум, сөрөг тодорхой бол хатуу максимум үүснэ. Харин хэлбэр эерэг, сөрөг утга хоёуланг авбал дурын жижиг орчинд функцийн утга критик цэгийн утгаас их ч, бага ч байна; экстремум байхгүй.</p>
+<p>Хагас тодорхой квадратиг хэлбэрийн үед шалгуур шийдвэрлэхгүй. Жишээ нь <span class="math inline">\(f(x,y)=x^4+y^4-2x^2=(x^2-1)^2+y^4-1\)</span> функцийн <span class="math inline">\((\pm1,0)\)</span> цэгүүд хатуу минимум боловч Гессиан хагас тодорхой; <span class="math inline">\((0,0)\)</span> дээр мөн хагас тодорхой Гессиан байгаа ч экстремум алга. Иймд өндөр эрэмбийн гишүүд эсвэл функцийн яг хувиргалтыг шалгах шаардлагатай.</p>
+<p>Хоёр хувьсагчийн хувьд Гессианы матрицын тодорхой байдлыг диагональ ба детерминантаар таньж болно: <span class="math inline">\(f_{xx}&gt;0\)</span>, <span class="math inline">\(f_{xx}f_{yy}-f_{xy}^2&gt;0\)</span> бол минимум; эхний нөхцөлд тэмдэг солиход максимум. Детерминант сөрөг бол эмээлийн цэг. Глобал максимум, минимум хайхдаа мужийн хилийн цэгүүдийг мөн шалгана; дотоод критик цэгүүдийг л үзэх нь хангалтгүй.</p>
+<p>Эхэд энэ аргыг <span class="math inline">\(xy\ln(x^2+y^2)\)</span> функцийн критик цэгүүдийг ангилахад хэрэглэж, мөн Гюйгенсийн мөргөлдөөний бодлого болон геометр, физикийн экстремумын бодлогууд руу шилждэг.</p>
+<p>Жишээ болгон <span class="math display">\[
+f(x,y)=xy\ln(x^2+y^2),\qquad (x,y)\ne(0,0)
+\]</span> функцийг авч үзье. Критик цэгүүд нь <span class="math inline">\((0,\pm1)\)</span>, <span class="math inline">\((\pm1,0)\)</span> болон <span class="math inline">\((\pm1/\sqrt{2e},\pm1/\sqrt{2e})\)</span>, <span class="math inline">\((\pm1/\sqrt{2e},\mp1/\sqrt{2e})\)</span>. Эхний дөрвөн цэг экстремум биш; үлдсэн цэгүүдийн тэмдгийн симметр ба Гессианаар <span class="math inline">\((1/\sqrt{2e},1/\sqrt{2e})\)</span>, <span class="math inline">\((-1/\sqrt{2e},-1/\sqrt{2e})\)</span> дээр локал минимум <span class="math inline">\(-1/(2e)\)</span>, харин эсрэг тэмдэгтэй хоёр цэг дээр локал максимум <span class="math inline">\(1/(2e)\)</span> гарна. Абсолют экстремум хайхад тодорхойлогдох мужийн хилийг дотоод критик цэгүүдтэй хамт шалгах ёстой.</p>
+<p><strong>Гюйгенсийн мөргөлдөөний жишээ.</strong> Масс <span class="math inline">\(M\)</span> хурд <span class="math inline">\(V\)</span>-тэй явж буй бөмбөлөг хөдөлгөөнгүй <span class="math inline">\(m\)</span> бөмбөлөгтэй төвийн уян мөргөлдөхөд сүүлийнх нь <span class="math inline">\(2M V/(m+M)\)</span> хурд авна. Завсрын <span class="math inline">\(m_1,\ldots,m_n\)</span> масстай хөдөлгөөнгүй бөмбөлгүүдийг оруулбал эцсийн хурд <span class="math display">\[
+v=2^{n+1}V\frac{m_1}{m+m_1}\frac{m_2}{m_1+m_2}\cdots\frac{m_n}{m_{n-1}+m_n}\frac{M}{m_n+M}.
+\]</span> Үүнийг максимум болгох критик цэгийн тэгшитгэлүүдээс <span class="math inline">\(m,m_1,\ldots,m_n,M\)</span> нь геометр прогресс болж, <span class="math inline">\(q=(M/m)^{1/(n+1)}\)</span> үед <span class="math display">\[
+v_{\max}=\left(\frac{2q}{1+q}\right)^{n+1}V.
+\]</span> Завсрын бөмбөлгийн тоо ихсэхэд хөнгөн бөмбөлөгт дамжих хурд өснө; <span class="math inline">\(m\to0\)</span> үед дээрх хурд <span class="math inline">\(2^{n+1}V\)</span>-д тэмүүлнэ.</p>
+</section>
+<section id="олон-хувьсагчийн-функцийн-геометр-дүрслэл" class="level3" data-number="10.5.7">
+<h3 data-number="10.5.7" class="anchored" data-anchor-id="олон-хувьсагчийн-функцийн-геометр-дүрслэл"><span class="header-section-number">10.5.7</span> 7. Олон хувьсагчийн функцийн геометр дүрслэл</h3>
+<p>Тасралтгүй <span class="math inline">\(z=f(x,y)\)</span> функцийн график <span class="math inline">\(S=\{(x,y,z):(x,y)\in G,\ z=f(x,y)\}\)</span> нь <span class="math inline">\(\mathbb R^3\)</span> дахь гадаргуу. Суурь муж дахь зам <span class="math inline">\((x(t),y(t))\)</span> нь график дээрх <span class="math inline">\((x(t),y(t),f(x(t),y(t)))\)</span> замыг тодорхойлно. <span class="math inline">\(x\)</span> эсвэл <span class="math inline">\(y\)</span>-г тогтмол байлгасан муруйнуудыг гадаргуугийн координатын шугам гэнэ; <span class="math inline">\((x,y)\)</span>-г гадаргуу дээрх муруй координат гэж үзэж болно.</p>
+<p>Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\((x_0,y_0)\)</span> дээр дифференциалчлагдах бол графикийг ойролцоо шүргэх хавтгай <span class="math display">\[
+z=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)
+\]</span> байна. Иймд график дифференциалчлагдах нь тухайн цэгт цорын ганц шүргэгч хавтгай байхтай эквивалент. Хавтгайн нормаль вектор <span class="math inline">\((f_x,f_y,-1)\)</span>; критик цэг дээр энэ нь <span class="math inline">\((0,0,-1)\)</span> тул гадаргуу хэвтээ хавтгайгаар шүргэгдэнэ. Далд <span class="math inline">\(F(x,y,z)=0\)</span> гадаргуугийн хувьд <span class="math inline">\(\nabla F\ne0\)</span> бол <span class="math inline">\(\nabla F\)</span> нормаль бөгөөд шүргэгч хавтгайн тэгшитгэл <span class="math inline">\(\langle\nabla F(x_0),x-x_0\rangle=0\)</span>.</p>
+</section>
+<section id="дасгал-ба-бодлого-1" class="level3" data-number="10.5.8">
+<h3 data-number="10.5.8" class="anchored"><span class="header-section-number">10.5.8</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p><span class="math inline">\(z=f(x,y)\)</span> нь <span class="math inline">\(C^1(G)\)</span> функц байг. а) <span class="math inline">\(f_y\equiv0\)</span> бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(y\)</span>-ээс хамаарахгүй гэж дүгнэж болох уу? б) Энэ дүгнэлт үнэн байхын тулд <span class="math inline">\(G\)</span> мужид ямар нөхцөл тавих вэ?</p></li>
+<li><p>а) <span class="math inline">\(f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}\)</span> (<span class="math inline">\(x^2+y^2\ne0\)</span>), <span class="math inline">\(f(0,0)=0\)</span> функцийн <span class="math inline">\((0,0)\)</span> цэг дэх хоёр холимог уламжлал <span class="math inline">\(f_{xy}=1\)</span>, <span class="math inline">\(f_{yx}=-1\)</span> болохыг шалга. б) Хэрэв <span class="math inline">\(f_x,f_y\)</span> цэгийн орчимд оршиж, холимог уламжлалуудын аль нэг нь орчинд оршин цэгтээ тасралтгүй бол нөгөө нь цэгт оршин, хоёул тэнцүү болохыг батал.</p></li>
+<li><p>Лапласын <span class="math inline">\(\Delta=\sum_{i=1}^m\partial_i^2\)</span> операторын хувьд <span class="math inline">\(m&gt;2\)</span> үед <span class="math inline">\(f(x)=\|x\|^{2-m}\)</span> нь <span class="math inline">\(\mathbb R^m\setminus\{0\}\)</span> дээр гармоник болохыг шалга. <span class="math inline">\(t&gt;0\)</span> үед Гауссын дулааны цөм <span class="math display">\[
+u(x,t)=\frac{1}{(2a\sqrt{\pi t})^m}\exp\!\left(-\frac{\|x\|^2}{4a^2t}\right)
+\]</span> дулаан дамжуулалтын <span class="math inline">\(u_t=a^2\Delta u\)</span> тэгшитгэлийг хангахыг батал.</p></li>
+<li><p>Мультииндекс <span class="math inline">\(\alpha=(\alpha_1,\ldots,\alpha_m)\)</span>-д <span class="math inline">\(|\alpha|=\sum_i\alpha_i\)</span>, <span class="math inline">\(\alpha!=\prod_i\alpha_i!\)</span>, <span class="math inline">\(a^\alpha=\prod_i a_i^{\alpha_i}\)</span> гэж тодорхойл. а) <span class="math inline">\((a_1+\cdots+a_m)^k\)</span>-ийн биномиал задлалыг бич. б) <span class="math inline">\(f\in C^k\)</span> үед чиглэлийн уламжлалын нийлбэрийг мультииндексээр илэрхийл. в) Тейлорын томьёог Лагранжийн, г) интеграл үлдэгдэлтэй хэлбэрээр бич.</p></li>
+<li><p><span class="math inline">\(I^m=\{x\in\mathbb R^m:|x_i|\le c_i\}\)</span>, <span class="math inline">\(I=[a,b]\)</span> байг. а) <span class="math inline">\(f(x,y)\)</span> компакт <span class="math inline">\(I^m\times I\)</span> дээр тасралтгүй бол <span class="math inline">\(y\)</span>-ийн хувьд жигд тасралтгүй болохыг батал. б) <span class="math inline">\(F(x)=\int_a^b f(x,y)\,dy\)</span> тасралтгүйг үз. в) <span class="math inline">\(f\in C(I^m)\)</span> үед <span class="math inline">\(F(x,t)=f(tx)\)</span> нь <span class="math inline">\(I^m\times[-1,1]\)</span> дээр тасралтгүйг шалга. г) Эдгээрээс Хадамарын леммыг батал: <span class="math inline">\(f\in C^1\)</span>, <span class="math inline">\(f(0)=0\)</span> бол тасралтгүй <span class="math inline">\(g_i\)</span> функцүүд олдож <span class="math display">\[
+f(x)=\sum_{i=1}^m x^i g_i(x),\qquad g_i(0)=\partial_i f(0)
+\]</span> болохыг батал.</p></li>
+<li><p>Роллийн теоремын олон хувьсагчийн хувилбарыг батал: хаалттай бөмбөлөгт тасралтгүй, дотор нь дифференциалчлагдах бөгөөд бөмбөлгийн хил дээр тэг функц дотороо дор хаяж нэг критик цэгтэй.</p></li>
+<li><p><span class="math inline">\(f(x,y)=(y-x^2)(y-3x^2)\)</span> эх цэгт экстремумгүй боловч эх цэгээр дайрсан дурын шулуунд хязгаарлахад хатуу локал минимумтай болохыг шалга.</p></li>
+<li><p><strong>Хамгийн бага квадратын арга.</strong> Нягтын нийлбэрийг <span class="math inline">\(\Delta=\sum_{k=1}^n(ax_k+b-y_k)^2\)</span> гэж ав. а) Минимумын нөхцөлөөс <span class="math display">\[
+\begin{cases}[x,x]a+[x,1]b=[x,y],\\[1,x]a+[1,1]b=[1,y]\end{cases}
+\]</span> системийг гарга; энд <span class="math inline">\([x,y]=\sum_kx_ky_k\)</span>. б) <span class="math inline">\(y=\sum_{i=1}^m a_ix_i+b\)</span> загварт гарах системийг бич. в) <span class="math inline">\(y=cx_1^{\alpha_1}\cdots x_m^{\alpha_m}\)</span> загварыг логарифмчлан тааруулах аргыг тайлбарла. г) Температур <span class="math inline">\(T=0,5,10,15,20,25,30\)</span> °C үед зүрхний цохилтын давтамж <span class="math inline">\(R=39,54,74,100,136,182,254\)</span> хувь байв. <span class="math inline">\(R=Ae^{T/b}\)</span> загварт хамгийн сайн тохирох <span class="math inline">\(A,b\)</span>-г ол.</p></li>
+<li><p><strong>Гюйгенсийн мөргөлдөөний бодлого.</strong> Нэг шулууны дагуу дараалан мөргөлдөх, эхэндээ хөдөлгөөнгүй завсрын бөмбөлгүүдийн масс <span class="math inline">\(m&lt;m_1&lt;\cdots&lt;m_n&lt;M\)</span>-ийг сонгон, хөдөлж буй <span class="math inline">\(M\)</span> масстай бөмбөлгөөс хөдөлгөөнгүй <span class="math inline">\(m\)</span> бөмбөлөгт дамжих эцсийн хурдыг хамгийн их болго. Шаардлагатай критик цэгийн тэгшитгэлүүдээс <span class="math inline">\(m,m_1,\ldots,m_n,M\)</span> геометр прогресс үүсэхийг баталж, оновчтой хурд болон <span class="math inline">\(m\to0\)</span> үеийн хязгаарыг ол.</p></li>
+<li><p>а) Гюйгенсийн мөргөлдөөний хурдны функц завсрын массын аль нэг нь хязгааргүй өсөхөд тэг болохыг үз. б) Энэ функц максимумтай бөгөөд цорын ганц критик цэг нь максимум болохыг батал. в) <span class="math inline">\(v_{\max}\)</span> нь <span class="math inline">\(n\)</span>-ээр өсөхийг үзэж, <span class="math inline">\(n\to\infty\)</span> хязгаарыг ол.</p></li>
+<li><p><strong>Тээрмийн оновчтой хурд.</strong> Гангийн гэмтсэн үе <span class="math inline">\(\Delta=\varphi(s)\)</span>, <span class="math inline">\(\varphi\)</span> өсөх бөгөөд <span class="math inline">\(\varphi(s_0)=0\)</span> гэж ав. Урвуу хамаарал <span class="math inline">\(s=\psi(\Delta)\)</span> байг. а) Гэмтсэн үеийг үлдээхгүй хамгийн хурдан горимд тухайн агшны үлдсэн үе <span class="math inline">\(\delta(t)\)</span>-д тохирох <span class="math inline">\(s=\psi(\delta)\)</span>-г сонгохыг тайлбарла. б) <span class="math inline">\(H\)</span> зузаантай үеийг авах хугацаа <span class="math inline">\(t(H)=\int_0^H d\delta/\psi(\delta)\)</span> болохыг гарга. в) <span class="math inline">\(\psi(\Delta)=s_0+\lambda\Delta\)</span> үед <span class="math inline">\(s(t)\)</span>-г ол. г) <span class="math inline">\(t(H)\)</span>-ийн геометр утгыг тайлбарла. д) Хурд шаталж өөрчлөгдөхөд хугацааны алдагдлыг геометрээр илэрхийл. е) <span class="math inline">\(n\)</span> удаа шилжүүлэх оновчтой <span class="math inline">\(0=s_{n+1}&lt;x_n&lt;\cdots&lt;x_1&lt;x_0=H\)</span> цэгүүд <span class="math display">\[
+\frac1{\psi(x_{i+1})}-\frac1{\psi(x_i)}=-\left(\frac1\psi\right)'(x_i)(x_i-x_{i-1})
+\]</span> нөхцөлийг хангаж, завсар бүрт <span class="math inline">\(s=\psi(x_{i+1})\)</span> болохыг батал. ж) Шугаман <span class="math inline">\(\psi\)</span> үед <span class="math inline">\(s_0/\lambda+x_n,\ldots,s_0/\lambda+x_1,s_0/\lambda+H\)</span> геометр прогресс болохыг харуул.</p></li>
+<li><h2 id="а-mathbb-rm-д-муруйн-шүргэгч-координатын-сонголтоос-үл-хамаарахыг-үз.-б-графикийн-шүргэгч-хавтгайг-суурь-координатын-сонголтоос-үл-хамаарахыг-батал.-в-нэг-гадаргууг-хоёр-координатад-графикаар-өгсөн-үед-шүргэгч-хавтгайн-тэгшитгэл-шугаман-координат-солилтод-нийцэхийг-шалга.-г-delta-fsum_ipartial_i2f-оператор-ортогональ-координат-солилтод-инвариант-болохыг-батал." data-number="10.6" class="anchored" data-anchor-id="дасгал-ба-бодлого-1"><span class="header-section-number">10.6</span> а) <span class="math inline">\(\mathbb R^m\)</span>-д муруйн шүргэгч координатын сонголтоос үл хамаарахыг үз. б) Графикийн шүргэгч хавтгайг суурь координатын сонголтоос үл хамаарахыг батал. в) Нэг гадаргууг хоёр координатад графикаар өгсөн үед шүргэгч хавтгайн тэгшитгэл шугаман координат солилтод нийцэхийг шалга. г) <span class="math inline">\(\Delta f=\sum_i\partial_i^2f\)</span> оператор ортогональ координат солилтод инвариант болохыг батал.</h2></li>
+</ol>
+</section>
+</section>
+<section id="далд-функцийн-теорем" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="далд-функцийн-теорем"><span class="header-section-number">10.7</span> §5. Далд функцийн теорем</h2>
+<p><span class="math inline">\(F(x,y)=0\)</span> тэгшитгэл нь геометрийн хувьд олонлогийг өгдөг ч заавал бүхэлд нь <span class="math inline">\(y=f(x)\)</span> график болгохгүй. Нэгж тойргийн <span class="math inline">\(x^2+y^2=1\)</span> холбоо нийт тойрог дээр ганц <span class="math inline">\(y(x)\)</span> функц биш боловч <span class="math inline">\(y_0\ne0\)</span> байх цэг бүрийн орчимд нэг салааг графикаар илэрхийлж болно.</p>
+<p>Скаляр далд функцийн теорем: <span class="math inline">\(F\)</span> нь <span class="math inline">\((x_0,y_0)\in\mathbb R^m\times\mathbb R\)</span>-ийн орчимд <span class="math inline">\(C^p\)</span> (<span class="math inline">\(p\geq1\)</span>), <span class="math inline">\(F(x_0,y_0)=0\)</span>, <span class="math inline">\(F_y(x_0,y_0)\ne0\)</span> байг. Тэгвэл хангалттай жижиг тэгш өнцөгт орчинд <span class="math inline">\(F(x,y)=0\)</span> нь цорын ганц <span class="math inline">\(y=f(x)\)</span> функцтэй эквивалент. <span class="math inline">\(f\)</span> нь <span class="math inline">\(C^p\)</span> бөгөөд <span class="math display">\[
+\frac{\partial f}{\partial x^i}(x)=-\frac{F_{x^i}(x,f(x))}{F_y(x,f(x))}.
+\]</span> Энэ томьёо <span class="math inline">\(F(x,f(x))\equiv0\)</span> тэнцэтгэлийг дифференциалчлахаас гарна. ### Теоремын утга ба баталгааны үндсэн санаа</p>
+<p>Нөхцөлүүд нь зөвхөн <span class="math inline">\(F(x_0,y_0)=0\)</span>-ийг шаардахаас илүүг хэлнэ. <span class="math inline">\(F_y(x_0,y_0)\ne0\)</span> тул уламжлалын тасралтгүй чанараар жижиг орчинд <span class="math inline">\(F_y\)</span> тэмдгээ хадгалж, <span class="math inline">\(y\)</span>-ийн хувьд <span class="math inline">\(F\)</span> хатуу монотон байна. <span class="math inline">\(x=x_0\)</span> дээр <span class="math inline">\(y_0\)</span>-ийн хоёр талд <span class="math inline">\(F\)</span> эсрэг тэмдэгтэй; тасралтгүй чанараар <span class="math inline">\(x\)</span>-ийг ойрхон сонгоход ч энэ хэвээр. Завсрын утгын теоремоор тухайн <span class="math inline">\(x\)</span> бүрт <span class="math inline">\(F(x,y)=0\)</span> шийд орших ба монотон чанараар ганц байна. Ингэснээр орон нутгийн график ба түүний цорын ганц байдал гарна.</p>
+<p>Графикийн тасралтгүй чанарыг ижил тэмдгийн аргументыг <span class="math inline">\(y_0\)</span>-ийн дурын жижиг интервалд давтах замаар тогтооно. <span class="math inline">\(y=f(x)\)</span>, <span class="math inline">\(y+\Delta y=f(x+\Delta x)\)</span> гэж авч дундаж утгын теорем хэрэглээд, нэмэгдлийн харьцаанд хязгаар авахад нэг хувьсагчийн хувилбар <span class="math display">\[
+f'(x)=-\frac{F_x(x,f(x))}{F_y(x,f(x))}
+\]</span> гарна. Олон хувьсагчид хувьсагч бүрээр ижил аргыг хэрэглэн <span class="math display">\[
+\frac{\partial f}{\partial x^i}(x)=-\frac{F_{x^i}(x,f(x))}{F_y(x,f(x))}
+\]</span> болно. Энэ томьёог давтан дифференциаллахад <span class="math inline">\(F\in C^p\)</span> үед <span class="math inline">\(f\in C^p\)</span> болохыг индукцээр гаргана.</p>
+<p>Жишээ нь <span class="math inline">\(F(x,y)=x^2+y^2-1\)</span>. Нэгж тойргийн <span class="math inline">\(F=0\)</span> хэсэг <span class="math inline">\(y_0\ne0\)</span> үед <span class="math inline">\(y\)</span>-г <span class="math inline">\(x\)</span>-ийн функц болгон цорын ганцаар илэрхийлнэ; уламжлал нь <span class="math inline">\(f'(x_0)=-x_0/y_0\)</span>. Харин <span class="math inline">\(y_0=0\)</span> дээр <span class="math inline">\(F_y=0\)</span> тул энэ теорем <span class="math inline">\(y=f(x)\)</span> хэлбэрийг батлахгүй, харин <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(y\)</span>-ийн функцээр илэрхийлэх боломжтой. Жишээ нь тойргийн <span class="math inline">\(y_0\ne0\)</span> цэгийн орчимд <span class="math inline">\(y=\pm\sqrt{1-x^2}\)</span> салаа сонгогдоно; захын <span class="math inline">\((\pm1,0)\)</span> цэгт <span class="math inline">\(F_y=0\)</span> тул энэ тэнхлэгээр шийдэх нөхцөл хангагдахгүй.</p>
+<p>Системийн хувилбарт <span class="math inline">\(F=(F^1,\ldots,F^n):\mathbb R^m\times\mathbb R^n\to\mathbb R^n\)</span>, <span class="math inline">\(F(x_0,y_0)=0\)</span>, харин <span class="math inline">\(y\)</span> хувьсагчдын Якобийн матриц <span class="math inline">\(F_y(x_0,y_0)\)</span> урвуу байг. Тэгвэл ойр орчимд цорын ганц <span class="math inline">\(C^p\)</span> дүрслэл <span class="math inline">\(y=f(x)\)</span> системийг хангаж, <span class="math display">\[
+Df(x)=-[F_y(x,f(x))]^{-1}F_x(x,f(x)).
+\]</span></p>
+<p>Системийн теоремын баталгааг тэгшитгэлийн тоо <span class="math inline">\(n\)</span>-ээр индукцлэн байгуулж болно. <span class="math inline">\(n=1\)</span> үед энэ нь скаляр теорем. Индукцийн алхамд <span class="math inline">\(F_y(x_0,y_0)\)</span> урвуу тул түүний сүүлийн мөрөнд тэг биш элемент байна; хувьсагчдын нэрийг сольж <span class="math inline">\(\partial F^n/\partial y^n\ne0\)</span> гэж авъя. Скаляр теоремоор сүүлийн тэгшитгэлийг <span class="math inline">\(y^n=\widetilde f(x,y^1,\ldots,y^{n-1})\)</span> гэж шийднэ. Үүнийг эхний <span class="math inline">\(n-1\)</span> тэгшитгэлд орлуулж <span class="math inline">\(\Phi^i(x,y^1,\ldots,y^{n-1})=0\)</span> систем үүсгэнэ.</p>
+<p>Гинжин дүрмээр <span class="math inline">\(\partial_{y^j}\Phi^i=F^i_{y^j}+F^i_{y^n}\partial_{y^j}\widetilde f\)</span>. <span class="math inline">\(F^n(x,y',\widetilde f(x,y'))\equiv0\)</span> тул мөн адил тэгшитгэл <span class="math inline">\(i=n\)</span> мөрөнд биелнэ. <span class="math inline">\(F_y\)</span>-ийн детерминантыг мөрийн хувиргалтаар тооцоход <span class="math inline">\(\det F_y=F^n_{y^n}\det(\Phi_{y'})\)</span>. Эхний үржигдэхүүн болон <span class="math inline">\(\det F_y\)</span> тэг биш учир бууруулсан <span class="math inline">\(n-1\)</span> хэмжээст системийн Якобиан урвуу. Индукцийн таамгаар <span class="math inline">\(y^1,\ldots,y^{n-1}\)</span>-ийг <span class="math inline">\(x\)</span>-ээс <span class="math inline">\(C^p\)</span> функцээр олно; дараа нь <span class="math inline">\(\widetilde f\)</span>-д орлуулж <span class="math inline">\(y^n\)</span>-г олно. Ийнхүү системийн шийд локалд цор ганц <span class="math inline">\(y=f(x)\)</span> болно.</p>
+<p>Одоо <span class="math inline">\(F(x,f(x))\equiv0\)</span>-г дифференциалчлахад <span class="math inline">\(F_x+F_yDf=0\)</span>, тэгэхээр <span class="math inline">\(Df=-F_y^{-1}F_x\)</span>. Энэ нь уламжлалын томьёо. Системийн шийдэл ба уламжлалын томьёо батлагдав. Энэ үр дүнгээр коэффициентүүд нь ялгаатай үед олон гишүүнтийн язгуурууд коэффициентээс гөлгөр хамаарах, термодинамикийн хувьсагчдыг нэг нэгээр нь далд функц болгон шийдэх зэрэг үр дагаврыг гаргана.</p>
+<p>Нэг скаляр тэгшитгэл <span class="math inline">\(F(x_1,\ldots,x_m)=0\)</span>-д <span class="math inline">\(\nabla F(x_0)\ne0\)</span> бол ядаж нэг хэсэгчилсэн уламжлал тэг биш. Түүнийг, жишээлбэл, <span class="math inline">\(F_{x_m}(x_0)\ne0\)</span> гэж сонгоход далд функцийн теорем тэгшитгэлийг локалд <span class="math inline">\(x_m=f(x_1,\ldots,x_{m-1})\)</span> болгон шийднэ. Иймээс критик бус түвшний олонлог <span class="math inline">\(m-1\)</span> хэмжээст гадаргуу. <span class="math inline">\(\mathbb R^3\)</span>-д <span class="math inline">\(F_z\ne0\)</span> байвал <span class="math inline">\(z=f(x,y)\)</span> бөгөөд шүргэгч хавтгай <span class="math display">\[
+z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)
+\]</span> хэлбэртэй. <span class="math inline">\(f_x=-F_x/F_z\)</span>, <span class="math inline">\(f_y=-F_y/F_z\)</span>-г орлуулбал хувьсагчдын хувьд симметр хэлбэр <span class="math display">\[
+F_x(x_0)(x-x_0)+F_y(x_0)(y-y_0)+F_z(x_0)(z-z_0)=0
+\]</span> гарна. Ерөнхийдөө <span class="math inline">\(F(x)=0\)</span> гадаргуугийн шүргэгч гиперхавтгай <span class="math inline">\(\langle\nabla F(x_0),x-x_0\rangle=0\)</span>, иймээс градиент нь нормаль.</p>
+<p>Жишээ нь <span class="math inline">\(F(x,y,z)=x^2/a^2+y^2/b^2+z^2/c^2\)</span>. <span class="math inline">\(r&gt;0\)</span> түвшин нь эллипсоид бөгөөд <span class="math inline">\(\nabla F(x_0,y_0,z_0)=(2x_0/a^2,2y_0/b^2,2z_0/c^2)\)</span>. Түүний шүргэгч хавтгайг <span class="math display">\[
+\frac{x_0x}{a^2}+\frac{y_0y}{b^2}+\frac{z_0z}{c^2}=r
+\]</span> гэж бичиж болно.</p>
+<section id="скаляр-теоремын-баталгаа-ба-тойргийн-жишээ" class="level3" data-number="10.7.1">
+<h3 data-number="10.7.1" class="anchored" data-anchor-id="скаляр-теоремын-баталгаа-ба-тойргийн-жишээ"><span class="header-section-number">10.7.1</span> Скаляр теоремын баталгаа ба тойргийн жишээ</h3>
+<p>Хоёр хувьсагчийн тохиолдолд <span class="math inline">\(F_y(x_0,y_0)\ne0\)</span> тул <span class="math inline">\(F\)</span>-ийн тэмдгийг солих шаардлагатай бол <span class="math inline">\(-F\)</span> гэж авч, <span class="math inline">\(F_y&gt;0\)</span> гэж үзэж болно. Орчныг жижигрүүлэн уламжлал эерэг хэвээр байлгаж, төв нь <span class="math inline">\((x_0,y_0)\)</span>, радиус нь <span class="math inline">\(2\beta\)</span> байх дугуй авъя. <span class="math inline">\(y\mapsto F(x_0,y)\)</span> хатуу өсөх ба <span class="math inline">\(F(x_0,y_0)=0\)</span> тул <span class="math display">\[
+F(x_0,y_0-\beta)&lt;0&lt;F(x_0,y_0+\beta).
+\]</span> Тасралтгүй чанараар <span class="math inline">\(\alpha&gt;0\)</span>-г хангалттай бага сонгоход <span class="math inline">\(|x-x_0|\leq\alpha\)</span> үед эдгээр хоёр захын утга эсрэг тэмдэгтэй хэвээр. Тогтсон <span class="math inline">\(x\)</span> бүрт завсрын утгын теорем тэг болох <span class="math inline">\(y\)</span> оршин байгааг, <span class="math inline">\(F_y&gt;0\)</span> монотон чанар түүнийг цор ганц болохыг өгнө. Иймээс тэг олонлог тэгш өнцөгт орчинд <span class="math inline">\(y=f(x)\)</span> график болно.</p>
+<p>Функцийн тасралтгүйг дурын <span class="math inline">\(0&lt;\epsilon&lt;\beta\)</span>-д дээрх тэмдгийн аргументыг <span class="math inline">\(y_0\pm\epsilon\)</span> төгсгөлтэй завсарт давтан хэрэглэх замаар гаргана. <span class="math inline">\(y=f(x)\)</span>, <span class="math inline">\(y+\Delta y=f(x+\Delta x)\)</span> гэж тавиад дундаж утгын теорем хэрэглэвэл зарим <span class="math inline">\(0&lt;\theta&lt;1\)</span>-д <span class="math display">\[
+0=F_x(x+\theta\Delta x,y+\theta\Delta y)\Delta x+F_y(x+\theta\Delta x,y+\theta\Delta y)\Delta y.
+\]</span> <span class="math inline">\(\Delta x\to0\)</span> үед тасралтгүйгээс <span class="math inline">\(\Delta y\to0\)</span>, тэгэхээр <span class="math display">\[
+f'(x)=-\frac{F_x(x,f(x))}{F_y(x,f(x))}.
+\]</span> Баруун тал тасралтгүй тул <span class="math inline">\(f\in C^1\)</span>. Энэ томьёог давтан дифференциаллахад <span class="math inline">\(F\in C^p\)</span> үед <span class="math inline">\(f\in C^p\)</span> болох нь индукцээр гарна. Мөн <span class="math inline">\(F(x,\widetilde f(x))\equiv0\)</span>, <span class="math inline">\(\widetilde f(x_0)=y_0\)</span> нөхцөлтэй тасралтгүй аливаа салаа хангалттай жижиг орчинд цор ганц шийдтэй давхцана.</p>
+<p>Тойрог <span class="math inline">\(F(x,y)=x^2+y^2-1=0\)</span>-д <span class="math inline">\(F_y=2y\)</span>. Тиймээс <span class="math inline">\(y_0\ne0\)</span> цэгт тойргийн жижиг нум <span class="math inline">\(y=\pm\sqrt{1-x^2}\)</span> хэлбэрээр график болж, <span class="math display">\[
+f'(x_0)=-\frac{x_0}{y_0}.
+\]</span> <span class="math inline">\((\pm1,0)\)</span> цэгт энэ нөхцөл биелэхгүй; эдгээрийн орчимд <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(y\)</span>-ийн функц болгон илэрхийлэх нь зохистой. Тэгэхээр <span class="math inline">\(F(x,y)=0\)</span> холбоо бүхэлдээ нэг график байх албагүй: ямар цэгийн орчим, аль хувьсагчаар шийдэхийг сонгох хэрэгтэй. Хэрэв <span class="math inline">\(F(x_0,y_0)=0\)</span> бөгөөд <span class="math inline">\(F_y(x_0,y_0)=0\)</span> бол сонгосон <span class="math inline">\(y\)</span> чиглэлээр теорем хэрэглэх боломжгүй. Энэ нь заавал гадаргуу гажсан гэсэн үг биш: тойргийн <span class="math inline">\((\pm1,0)\)</span> цэг дээр тойрог өөрөө гөлгөр хэвээр, зөвхөн <span class="math inline">\(y\)</span>-г <span class="math inline">\(x\)</span>-ийн функц болгох проекц тохиромжгүй бөгөөд <span class="math inline">\(x\)</span>-г <span class="math inline">\(y\)</span>-ийн функц болгон сонгож болно.</p>
+</section>
+<section id="дасгал-ба-бодлого-2" class="level3" data-number="10.7.2">
+<h3 data-number="10.7.2" class="anchored" data-anchor-id="дасгал-ба-бодлого-2"><span class="header-section-number">10.7.2</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p><span class="math inline">\(F(x,y)=0\)</span> муруйн <span class="math inline">\((x_0,y_0)\)</span> цэгт <span class="math inline">\(F_y\ne0\)</span> байг. (a) далд функцийн теоремоор муруйлтын томьёог гарга; (b) нугаралтын цэгт уламжлалуудын хооронд гарах нөхцөлийг бич; (c) муруйлтыг <span class="math inline">\(F\)</span>-ээр илэрхийл.</p></li>
+<li><p><strong><span class="math inline">\(m\)</span> хувьсагчийн Лежандрын хувиргалт.</strong> <span class="math inline">\(\xi_i=\partial f/\partial x^i\)</span> (<span class="math inline">\(i=1,\ldots,m\)</span>), <span class="math inline">\(f^*(\xi)=\sum_i\xi_ix^i-f(x)\)</span> гэж тодорхойл.</p></li>
+</ol>
+<p>а) Үүнийг <span class="math inline">\(f\)</span>-ийн график дээрх <span class="math inline">\((x,f(x))\)</span> цэгээс шүргэгч хавтгайг тодорхойлох <span class="math inline">\((\xi,f^*(\xi))\)</span> параметрүүдэд шилжих геометр хувиргалт гэж тайлбарла.</p>
+<p>б) <span class="math inline">\(f\in C^2\)</span>, <span class="math inline">\(\det(f_{x^ix^j})\ne0\)</span> үед хувиргалт локал боломжтойг үз.</p>
+<p>в) Олон хувьсагчийн гүдгэр функцийн тодорхойлолтыг хэрэглэн <span class="math inline">\(f^*\)</span> гүдгэр болохыг батал.</p>
+<p>г) <span class="math inline">\(df^*=\sum_i x^i d\xi_i\)</span> тэнцэтгэлийг гаргаж, <span class="math inline">\((f^*)^*(x)=f(x)\)</span> болох буюу хувиргалт өөрийнхөө урвууг тодорхойлдгийг үз.</p>
+<p>д) Дараах тэгш хэмт хэлбэрийг бичиж батал: <span class="math display">\[
+f^*(\xi)+f(x)=\sum_{i=1}^m\xi_i x^i,\qquad \xi=\nabla f(x),\qquad x=\nabla f^*(\xi).
+\]</span></p>
+<p>е) Гессианы матрицын элементүүдийн алгебрын нэмэлтийг <span class="math inline">\(d_{ij}\)</span>, <span class="math inline">\(d^*_{ij}\)</span>, харгалзах тодорхойлогчдыг <span class="math inline">\(d\)</span>, <span class="math inline">\(d^*\)</span> гэе. <span class="math inline">\(d\ne0\)</span> үед <span class="math display">\[
+dd^*=1,\qquad \frac{\partial^2f}{\partial x^i\partial x^j}=\frac{d^*_{ij}}{d^*},\qquad \frac{\partial^2f^*}{\partial\xi_i\partial\xi_j}=\frac{d_{ij}}{d}
+\]</span> болохыг батал.</p>
+<p>ё) <span class="math inline">\(z=f(x,y)\)</span> минимал гадаргуугийн тэгшитгэл <span class="math display">\[
+(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}=0
+\]</span> Лежандрын хувиргалтын дараа <span class="math display">\[
+(1+\eta^2)f^*_{\eta\eta}+2\xi\eta f^*_{\xi\eta}+(1+\xi^2)f^*_{\xi\xi}=0
+\]</span> болохыг шалга.</p>
+<ol start="3" type="1">
+<li><strong>Каноник хувьсагч ба Гамильтоны систем.</strong></li>
+</ol>
+<p>а) Вариацын тооцоонд хэрэглэдэг Эйлер–Лагранжийн систем <span class="math display">\[
+\frac{\partial L}{\partial x}-\frac{d}{dt}\frac{\partial L}{\partial\dot x}=0,\qquad \dot x=\frac{dx}{dt}
+\]</span> өгөгдөв. Эхний тэгшитгэлд <span class="math inline">\(x=x(t)\)</span>, <span class="math inline">\(\dot x=\dot x(t)\)</span> гэдгийг харгалзан хугацааны уламжлалыг дэлгэн бич.</p>
+<p>б) <span class="math inline">\(p=\partial L/\partial\dot x\)</span>, <span class="math inline">\(H=p\dot x-L\)</span> Лежандрын хувиргалтаар <span class="math inline">\((t,x,\dot x,L)\)</span>-ээс <span class="math inline">\((t,x,p,H)\)</span> каноник хувьсагчид шилжихэд систем <span class="math display">\[
+\dot p=-\frac{\partial H}{\partial x},\qquad \dot x=\frac{\partial H}{\partial p}
+\]</span> болохыг үз. Энэ системийг Гамильтоны тэгшитгэл гэнэ.</p>
+<p>в) <span class="math inline">\(L=L(t,x^1,\ldots,x^m,\dot x^1,\ldots,\dot x^m)\)</span> үед <span class="math display">\[
+\frac{\partial L}{\partial x^i}-\frac{d}{dt}\frac{\partial L}{\partial\dot x^i}=0,\qquad \dot x^i=\frac{dx^i}{dt}\quad(i=1,\ldots,m)
+\]</span> байна. Хурдны хувьсагчид ба <span class="math inline">\(L\)</span>-ээр Лежандрын хувиргалт хийж, <span class="math inline">\(p_i=\partial L/\partial\dot x^i\)</span>, <span class="math inline">\(H=\sum_i p_i\dot x^i-L\)</span> гэж тавихад <span class="math display">\[
+\dot p_i=-\frac{\partial H}{\partial x^i},\qquad \dot x^i=\frac{\partial H}{\partial p_i}\quad(i=1,\ldots,m)
+\]</span> болохыг батал.</p>
+<ol start="4" type="1">
+<li><strong>Далд функцийн теоремын өөр баталгаа.</strong> Теоремын нөхцөлийг хангаж, <span class="math inline">\(F_y^i(x,y)\)</span>-г <span class="math inline">\(F_y(x,y)\)</span> матрицын <span class="math inline">\(i\)</span>-р мөр гэе.</li>
+</ol>
+<p>а) <span class="math inline">\((x_i,y_i)\)</span> цэг бүр хангалттай жижиг нэг орчинд байх үед мөрүүд нь <span class="math inline">\(F_y^i(x_i,y_i)\)</span> байх матрицын детерминант тэг биш болохыг батал.</p>
+<p>б) Нэг <span class="math inline">\(x\)</span>-д <span class="math inline">\(F(x,y_1)=F(x,y_2)=0\)</span> байх <span class="math inline">\(y_1,y_2\)</span> олдвол мөр бүрт <span class="math inline">\(F_y^i(x,y_i)(y_2-y_1)=0\)</span> болох завсрын цэг оршин байхыг харуул. Үүнээс <span class="math inline">\(y_1=y_2\)</span> буюу шийд цор ганц болохыг гарга.</p>
+<p>в) <span class="math inline">\(\overline B(y_0;r)\)</span> бөмбөлөг <span class="math inline">\(y\)</span>-ийн мужид багтахад <span class="math inline">\(\|y-y_0\|=r\)</span> дээр <span class="math inline">\(F(x_0,y)\ne0\)</span> болохыг батал.</p>
+<p>г) Компакт сферт <span class="math inline">\(\|F(x_0,y)\|^2\)</span> эерэг минимум <span class="math inline">\(\mu\)</span>-тэй болохыг үз.</p>
+<p>д) Тохирох <span class="math inline">\(\delta&gt;0\)</span> сонгоход <span class="math inline">\(\|x-x_0\|&lt;\delta\)</span>, <span class="math inline">\(\|y-y_0\|=r\)</span> үед <span class="math inline">\(\|F(x,y)\|^2&gt;\mu/2\)</span>, харин <span class="math inline">\(y=y_0\)</span> үед <span class="math inline">\(\|F(x,y_0)\|^2&lt;\mu/2\)</span> болохыг батал.</p>
+<p>е) Тогтмол <span class="math inline">\(x\)</span>-д <span class="math inline">\(\|F(x,y)\|^2\)</span> функц хаалттай бөмбөлөг дээр минимумдаа хүрч, минимум цэг дотоод цэг байхыг харуул. <span class="math inline">\(F_y\)</span> урвуу учир тэнд <span class="math inline">\(F(x,f(x))=0\)</span> болохыг баталж, шийдийн оршин байхыг гарга.</p>
+<p>ж) <span class="math inline">\(\Delta y=f(x+\Delta x)-f(x)\)</span>-ийн хувьд мөр бүрт тохирсон завсрын цэгүүдийг ашиглан <span class="math display">\[
+\Delta y=-\bigl[\widetilde F_y\bigr]^{-1}\widetilde F_x\Delta x
+\]</span> гэж бичиж болохыг үз. Энд <span class="math inline">\(\widetilde F_y\)</span>, <span class="math inline">\(\widetilde F_x\)</span>-ийн мөрүүд нь тухайн тэгшитгэлд хэрэглэх завсрын цэг дээрх уламжлалуудаас бүрдэнэ. Үүнээс <span class="math inline">\(f\)</span> тасралтгүйг дүгнэ.</p>
+<p>з) Дээрх хамаарлаас <span class="math inline">\(\Delta x\to0\)</span> хязгаар авч <span class="math display">\[
+Df(x)=-[F_y(x,f(x))]^{-1}F_x(x,f(x))
+\]</span> болохыг батал.</p>
+<ol start="5" type="1">
+<li>“Хэрэв <span class="math inline">\(f(x,y,z)=0\)</span> бол <span class="math inline">\(\dfrac{\partial z}{\partial y}\dfrac{\partial y}{\partial x}\dfrac{\partial x}{\partial z}=-1\)</span>” гэсэн өгүүлбэрийг авч үз.</li>
+</ol>
+<p>а) Энэ өгүүлбэрт яг ямар нөхцөл, ямар тогтмол хувьсагчтай уламжлалууд хамаарч байгааг нарийн тодорхойл.</p>
+<p>б) Клапейроны <span class="math inline">\(PV/T=\mathrm{const}\)</span> хуулиар шалга; гурван хувьсагчийн ерөнхий <span class="math inline">\(f(x,y,z)=0\)</span> холбоонд үнэн болохыг үз.</p>
+<p>в) <span class="math inline">\(f(x_1,\ldots,x_m)=0\)</span> холбоонд харгалзах ерөнхий циклик үржвэрийн тэнцэтгэлийг бичиж, батал.</p>
+<ol start="6" type="1">
+<li><span class="math inline">\(z^n+c_1z^{n-1}+\cdots+c_n=0\)</span> тэгшитгэлийн язгуурууд хоорондоо ялгаатай үед коэффициентүүдээсээ гөлгөр хамаарахыг далд функцийн теоремоор батал.</li>
+</ol>
+</section>
+</section>
+<section id="далд-функцийн-теоремын-зарим-үр-дагавар" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="далд-функцийн-теоремын-зарим-үр-дагавар"><span class="header-section-number">10.8</span> §6. Далд функцийн теоремын зарим үр дагавар</h2>
+<section id="урвуу-дүрслэлийн-теорем" class="level3" data-number="10.8.1">
+<h3 data-number="10.8.1" class="anchored" data-anchor-id="урвуу-дүрслэлийн-теорем"><span class="header-section-number">10.8.1</span> 1. Урвуу дүрслэлийн теорем</h3>
+<p><span class="math inline">\(f:G\subset\mathbb R^m\to\mathbb R^m\)</span> нь <span class="math inline">\(C^p\)</span> (<span class="math inline">\(p\geq1\)</span>), <span class="math inline">\(y_0=f(x_0)\)</span>, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(G\)</span>-ийн дотоод цэг, <span class="math inline">\(Df(x_0)\)</span> урвуу байг. Тэгвэл <span class="math inline">\(x_0,y_0\)</span>-ийн орчимд <span class="math inline">\(f\)</span> нь <span class="math inline">\(C^p\)</span> диффеоморфизм бөгөөд <span class="math display">\[
+D(f^{-1})(y)=[Df(x)]^{-1},\qquad y=f(x).
+\]</span> Батлахдаа <span class="math inline">\(F(x,y)=f(x)-y\)</span> гэж тавина. <span class="math inline">\(F(x_0,y_0)=0\)</span>, <span class="math inline">\(F_x(x_0,y_0)=Df(x_0)\)</span> урвуу тул далд функцийн теорем <span class="math inline">\(x=g(y)\)</span> локал шийд өгнө. <span class="math inline">\(f(x)=y\)</span>-тэй эквивалент учир <span class="math inline">\(g=f^{-1}\)</span>, дифференциалын томьёо далд функцийн уламжлалаас шууд гарна. Урвуу теорем шугаман алгебрын урвуу матрицын нөхцөлийг гөлгөр дүрслэлийн орон нутгийн хувилбар болгодог.</p>
+<p>Теоремын баталгаа. <span class="math inline">\(F(x,y)=f(x)-y\)</span> гэж тавибал <span class="math inline">\(F(x_0,y_0)=0\)</span> ба <span class="math inline">\(F_x(x_0,y_0)=Df(x_0)\)</span> урвуу. Далд функцийн теоремоор ойр орчимд <span class="math inline">\(f(x)-y=0\)</span> нь цор ганц <span class="math inline">\(x=g(y)\)</span> шийдтэй эквивалент бөгөөд <span class="math display">\[
+Dg(y)=-[F_x(x,y)]^{-1}F_y(x,y)=[Df(x)]^{-1}.
+\]</span> <span class="math inline">\(V\)</span>-г <span class="math inline">\(y_0\)</span>-ийн жижиг орчин, <span class="math inline">\(U=g(V)\)</span> гэж авбал <span class="math inline">\(f:U\to V\)</span> ба <span class="math inline">\(g:V\to U\)</span> харилцан урвуу. <span class="math inline">\(Dg(y)\)</span> хаа сайгүй урвуу тул урвуу дүрслэлийн теоремыг <span class="math inline">\(g\)</span>-д хэрэглэж, <span class="math inline">\(U\)</span> нээлттэй болохыг тогтооно. Иймд <span class="math inline">\(f\)</span> нь <span class="math inline">\(C^p\)</span> диффеоморфизм бөгөөд дээрх дифференциалын томьёо биелнэ. Энэ нь шугаман алгебрт бүхэл орон зайд урвуу байх нөхцөлийн орон нутгийн хувилбар юм.</p>
+<p>Поляр координат <span class="math inline">\(x=\rho\cos\varphi\)</span>, <span class="math inline">\(y=\rho\sin\varphi\)</span>-ийн Якобиан <span class="math inline">\(\rho\)</span>; <span class="math inline">\(\rho&gt;0\)</span> үед локал диффеоморфизм боловч <span class="math inline">\(\varphi\)</span>-ийн үечлэлээс бүхэлдээ нэг утгатай биш, тиймээс аргументын муж сонгоно. <span class="math inline">\(\mathbb R^3\)</span>-ийн сфер координат <span class="math display">\[
+z=\rho\cos\psi,\qquad y=\rho\sin\psi\sin\varphi,\qquad x=\rho\sin\psi\cos\varphi
+\]</span> ба Якобиан <span class="math inline">\(\rho^2\sin\psi\)</span>; <span class="math inline">\(\rho&gt;0\)</span>, <span class="math inline">\(\sin\psi\ne0\)</span> үед локал урвуутай. Ерөнхий <span class="math inline">\(\mathbb R^m\)</span>-д <span class="math display">\[
+x_1=\rho\cos\varphi_1,\quad x_2=\rho\sin\varphi_1\cos\varphi_2,\quad\ldots,\quad x_m=\rho\sin\varphi_1\cdots\sin\varphi_{m-2}\sin\varphi_{m-1},
+\]</span> бөгөөд Якобиан <span class="math display">\[
+\rho^{m-1}\sin^{m-2}\varphi_1\sin^{m-3}\varphi_2\cdots\sin\varphi_{m-2}.
+\]</span> Тэг биш байх муждаа эдгээр координат локал урвуутай. Тогтмол радиус, өнцгийн олонлогууд сфер, хагас хавтгай, конусын гадаргууг локалд координатын хавтгай болгон дүрсэлнэ.</p>
+</section>
+<section id="муруйг-локал-шулуун-болгох" class="level3" data-number="10.8.2">
+<h3 data-number="10.8.2" class="anchored" data-anchor-id="муруйг-локал-шулуун-болгох"><span class="header-section-number">10.8.2</span> 2. Муруйг локал шулуун болгох</h3>
+<p><span class="math inline">\(F(x,y)=0\)</span> муруйн <span class="math inline">\((x_0,y_0)\)</span> цэгт <span class="math inline">\(F_y(x_0,y_0)\ne0\)</span> байг. <span class="math inline">\(\xi=x-x_0\)</span>, <span class="math inline">\(\eta=F(x,y)\)</span> гэж тодорхойлсон хувиргалтын Якобиан <span class="math inline">\(F_y\)</span> тул урвуу теоремоор шинэ координат болно. Шинэ координатад муруй <span class="math inline">\(\eta=0\)</span> шулуун болж локал шулуунжина. Олон хувьсагчийн хувьд <span class="math inline">\(F(x)=F(x_0)\)</span> түвшинг <span class="math inline">\(\xi_m=0\)</span> болгоно. Хэрэв <span class="math inline">\(\varphi=0\Rightarrow\psi=0\)</span> ба <span class="math inline">\(\nabla\varphi\ne0\)</span> бол эдгээр координатад <span class="math inline">\(\psi(\xi',0)=0\)</span>; Хадамарын леммээр <span class="math inline">\(\psi=\theta\varphi\)</span> задрал гарна.</p>
+</section>
+<section id="тогтмол-рангийн-теорем" class="level3" data-number="10.8.3">
+<h3 data-number="10.8.3" class="anchored" data-anchor-id="тогтмол-рангийн-теорем"><span class="header-section-number">10.8.3</span> 3. Тогтмол рангийн теорем</h3>
+<p><span class="math inline">\(f:U\subset\mathbb R^m\to\mathbb R^n\)</span>-ийн ранг <span class="math inline">\(U\)</span> орчимд тогтмол <span class="math inline">\(k\)</span> байг. Координат, бүрэлдэхүүний дугаарыг сольж Якобийн матрицын зүүн дээд <span class="math inline">\(k\times k\)</span> минор хаа сайгүй тэг биш гэж үзэж болно. Эхний <span class="math inline">\(k\)</span> дүрийн координат ба үлдсэн эх координатыг <span class="math display">\[
+u^i=f^i(x)\quad(i\le k),\qquad u^i=x_i\quad(i&gt;k)
+\]</span> гэж тодорхойлъё. Эдгээрийн Якобианы детерминант сонгосон минор тул урвуу дүрслэлийн теоремоор <span class="math inline">\(u=\phi(x)\)</span> локал координатын систем болно. <span class="math inline">\(g=f\circ\phi^{-1}\)</span> гэж тавибал <span class="math display">\[
+y^i=u^i\quad(i\le k),\qquad y^j=g^j(u)\quad(j&gt;k).
+\]</span> <span class="math inline">\(Dg\)</span>-ийн ранг мөн <span class="math inline">\(k\)</span>. Харин эхний <span class="math inline">\(k\)</span> мөрөнд эхний <span class="math inline">\(k\)</span> багана нэгж матриц, бусад багана тэг тул ранг <span class="math inline">\(k\)</span> хэвээр байхын тулд <span class="math inline">\(j&gt;k\)</span>, <span class="math inline">\(i&gt;k\)</span> үед <span class="math inline">\(\partial g^j/\partial u^i=0\)</span>. Координатын орчмыг гүдгэр бөмбөлөг болгон багасгахад интегралчлан <span class="math inline">\(g^j\)</span> нь <span class="math inline">\(u^{k+1},\ldots,u^m\)</span>-ээс хамаарахгүйг авна. Тэгэхээр <span class="math inline">\(y^j=g^j(u^1,\ldots,u^k)\)</span>.</p>
+<p>Одоо дүрийн координатыг <span class="math display">\[
+v^i=y^i\quad(i\le k),\qquad v^j=y^j-g^j(y^1,\ldots,y^k)\quad(j&gt;k)
+\]</span> гэж сольё. Энэ хувиргалт урвуу дүрслэлтэй (блок гурвалжин Якобиан, диагональ нь нэгж матриц). Иймд эх ба дүрийн координатыг тохируулсны дараа <span class="math inline">\(f\)</span>-ийн локал каноник хэлбэр <span class="math display">\[
+(u^1,\ldots,u^m)\longmapsto(u^1,\ldots,u^k,0,\ldots,0)
+\]</span> болно. Түүний дүр локалд <span class="math inline">\(k\)</span> хэмжээст гадаргуу; <span class="math inline">\(k=m=n\)</span> үед энэ нь урвуу дүрслэлийн теорем.</p>
+</section>
+<section id="функцүүдийн-функциональ-хамаарал" class="level3" data-number="10.8.4">
+<h3 data-number="10.8.4" class="anchored" data-anchor-id="функцүүдийн-функциональ-хамаарал"><span class="header-section-number">10.8.4</span> 4. Функцүүдийн функциональ хамаарал</h3>
+<p>Гөлгөр <span class="math inline">\(f^i(x)\)</span> (<span class="math inline">\(i=1,\ldots,n\)</span>) функцүүдийг <span class="math inline">\(x_0\)</span>-ийн орчимд функциональ хамааралгүй гэдэг нь <span class="math inline">\(y_0=f(x_0)\)</span>-ийн орчимд тодорхойлогдсон дурын тасралтгүй <span class="math inline">\(\Phi(y^1,\ldots,y^n)\)</span>-ийн хувьд <span class="math display">\[
+\Phi(f^1(x),\ldots,f^n(x))\equiv0
+\]</span> байх нь зөвхөн <span class="math inline">\(\Phi\equiv0\)</span> үед биелэхийг хэлнэ. Хэрэв ранг нь <span class="math inline">\(x_0\)</span>-ийн орчимд тогтмол <span class="math inline">\(k\)</span> бол:</p>
+<ol type="1">
+<li><span class="math inline">\(k=n\)</span> үед <span class="math inline">\(f^1,\ldots,f^n\)</span> функциональ хамааралгүй.</li>
+<li><span class="math inline">\(k&lt;n\)</span> үед дугаарлалтыг тохируулж эхний <span class="math inline">\(k\)</span> функц рангийг хэрэгжүүлнэ гэж авч болно. Тэгвэл бусад функц локалд <span class="math display">\[
+f^j(x)=g^j(f^1(x),\ldots,f^k(x)),\qquad j=k+1,\ldots,n
+\]</span> хэлбэртэй, энд <span class="math inline">\(g^j\)</span> нь гөлгөр.</li>
+</ol>
+<p>Үнэхээр, <span class="math inline">\(k=n\)</span> үед урвуу дүрслэлийн теоремоор <span class="math inline">\(f\)</span> локал диффеоморфизм тул дүр нь <span class="math inline">\(y_0\)</span>-ийн бүтэн орчныг агуулна. Тэгэхээр <span class="math inline">\(\Phi(f(x))=0\)</span> нь <span class="math inline">\(\Phi(y)=0\)</span>-г тэр орчинд шаардана. <span class="math inline">\(k&lt;n\)</span> үед тогтмол рангийн теоремоос үлдсэн дүрийн координат эхний <span class="math inline">\(k\)</span> координатын гөлгөр функц болох нь гарна. Иймээс системийн функциональ хамаарлуудыг <span class="math display">\[
+\Phi_j(y)=y^j-g^j(y^1,\ldots,y^k)=0\quad(j&gt;k)
+\]</span> гэж илэрхийлж болно.</p>
+</section>
+<section id="диффеоморфизмыг-энгийн-хувиргалтуудад-задлах" class="level3" data-number="10.8.5">
+<h3 data-number="10.8.5" class="anchored" data-anchor-id="диффеоморфизмыг-энгийн-хувиргалтуудад-задлах"><span class="header-section-number">10.8.5</span> 5. Диффеоморфизмыг энгийн хувиргалтуудад задлах</h3>
+<p><span class="math inline">\(g:U\to\mathbb R^m\)</span> диффеоморфизмын координатад зөвхөн нэг координат өөрчлөгдөж, бусад нь хэвээр үлдвэл <span class="math inline">\(g\)</span>-г энгийн диффеоморфизм гэнэ. Өөрөөр хэлбэл зарим <span class="math inline">\(j\)</span>-д <span class="math display">\[
+y^i=x_i\quad(i\ne j),\qquad y^j=g^j(x^1,\ldots,x^m).
+\]</span> Дурын локал диффеоморфизм <span class="math inline">\(f:G\to\mathbb R^m\)</span>-ийг цэг бүрийн орчимд энгийн диффеоморфизмуудын нийлмэл болгон бичиж болно.</p>
+<p>Баталгааг өөрчлөгдөж буй координатын тоогоор индукцлэе. Хэрэв ганц координат өөрчлөгдвөл өгүүлбэр тодорхойлолтоор үнэн. <span class="math inline">\(f\)</span> зөвхөн эхний <span class="math inline">\(k\)</span> координатыг өөрчилдөг гэж үзье: <span class="math display">\[
+y^i=f^i(x)\ (i\le k),\qquad y^i=x_i\ (i&gt;k).
+\]</span> <span class="math inline">\(Df\)</span> урвуу тул эхний <span class="math inline">\(k\)</span> координатын Якобианы минор тэг биш. Үүнээс тохирох <span class="math inline">\((k-1)\)</span> эрэмбийн минор тэг биш; координатыг сольж үүнийг зүүн дээд минор гэж авч болно. Одоо <span class="math display">\[
+u^i=f^i(x)\ (i&lt;k),\qquad u^k=x_k,\qquad u^i=x_i\ (i&gt;k)
+\]</span> гэсэн <span class="math inline">\(g\)</span> хувиргалтын Якобиан энэ минор тул тэг биш. Урвуу дүрслэлийн теоремоор <span class="math inline">\(g\)</span> локал диффеоморфизм. <span class="math inline">\(h=f\circ g^{-1}\)</span> гэж тавихад эхний <span class="math inline">\(k-1\)</span> гаралтын координат <span class="math inline">\(u^1,\ldots,u^{k-1}\)</span>, харин <span class="math inline">\(k\)</span>-р координат л өөрчлөгдөнө; бусад координат хэвээр. Иймд <span class="math inline">\(h\)</span> энгийн, харин <span class="math inline">\(g\)</span> индукцийн таамгаар <span class="math inline">\(k-1\)</span> координат өөрчилдөг энгийн хувиргалтуудын нийлмэл. <span class="math inline">\(f=h\circ g\)</span> тул индукц батлагдана.</p>
+</section>
+<section id="морсын-лемма" class="level3" data-number="10.8.6">
+<h3 data-number="10.8.6" class="anchored" data-anchor-id="морсын-лемма"><span class="header-section-number">10.8.6</span> 6. Морсын лемма</h3>
+<p><span class="math inline">\(x_0\)</span> нь <span class="math inline">\(f\in C^3(G;\mathbb R)\)</span> функцийн үл дорой критик цэг байг. Өөрөөр хэлбэл <span class="math inline">\(Df(x_0)=0\)</span>, харин Гессианы детерминант тэг биш. Тэгвэл <span class="math inline">\(x_0\)</span>-ийн орчимд координат солих <span class="math inline">\(C^1\)</span> диффеоморфизм олдож, шинэ <span class="math inline">\(y\)</span> координатад <span class="math display">\[
+(f\circ g)(y)=f(x_0)-\bigl((y^1)^2+\cdots+(y^r)^2\bigr)+\bigl((y^{r+1})^2+\cdots+(y^m)^2\bigr)
+\]</span> болно. Энд <span class="math inline">\(r\)</span> нь сөрөг квадратын тоо.</p>
+<p>Баталгаанд Хадамарын леммийг хэрэглэнэ. <span class="math inline">\(h\in C^p(U;\mathbb R)\)</span>, <span class="math inline">\(h(0)=0\)</span>, <span class="math inline">\(U\)</span> нь тэгийг агуулсан гүдгэр орчин байг. Шулууны дагуу интегралчлахад <span class="math display">\[
+h(x)=\int_0^1 Dh(tx)x\,dt=\sum_{i=1}^m x_i h_i(x),\qquad h_i(x)=\int_0^1\frac{\partial h}{\partial x_i}(tx)\,dt.
+\]</span> Иймд <span class="math inline">\(h_i\in C^{p-1}\)</span> ба <span class="math inline">\(h_i(0)=\partial_i h(0)\)</span>. Одоо <span class="math inline">\(x_0=0\)</span>, <span class="math inline">\(f(x_0)=0\)</span> гэж шилжүүлэн үзье. <span class="math inline">\(Df(0)=0\)</span> учир леммийг эхлээд <span class="math inline">\(f\)</span>-д, дараа нь гарсан коэффициент бүрд хэрэглэвэл <span class="math display">\[
+f(x)=\sum_{i,j=1}^m x_i x_j h_{ij}(x),\qquad h_{ij}=h_{ji},\qquad h_{ij}(0)=\frac{\partial^2f}{\partial x_i\partial x_j}(0).
+\]</span> Тэгэхээр <span class="math inline">\((h_{ij}(0))\)</span> үл дорой. Симметр квадратиг хэлбэрийг шугаман хувиргалтаар диагональ болгож, үлдсэн блокоос тэг биш диагональ коэффициент сонгож болно. Индукцийн алхамд өмнөх <span class="math inline">\(r-1\)</span> квадратыг салгасан бол үлдсэн хэсэг <span class="math display">\[
+\pm(u^1)^2\pm\cdots\pm(u^{r-1})^2+\sum_{i,j=r}^m u_i u_j H_{ij}(u),\qquad H_{ij}=H_{ji}
+\]</span> хэлбэртэй. Координатыг шугаман сольж <span class="math inline">\(H_{rr}(0)\ne0\)</span> болгоно; хангалттай бага орчимд <span class="math inline">\(H_{rr}\)</span> тэмдгээ хадгална. <span class="math inline">\(\psi(u)=\sqrt{|H_{rr}(u)|}\)</span> гэж тавиад <span class="math display">\[
+v_i=u_i\ (i\ne r),\qquad v_r=\psi(u)\left(u_r+\sum_{i&gt;r}u_i\frac{H_{ir}(u)}{H_{rr}(u)}\right)
+\]</span> гэж сольё. Энэ хувиргалтын Якобиан тэг дээр <span class="math inline">\(\psi(0)\ne0\)</span>, тиймээс урвуу дүрслэлийн теоремоор локал координат мөн. <span class="math inline">\(u_r\)</span> агуулсан гишүүдийг квадрат гүйцээхэд <span class="math display">\[
+u_r^2H_{rr}+2u_r\sum_{i&gt;r}u_iH_{ir}
+=\operatorname{sgn}(H_{rr})v_r^2-\frac{1}{H_{rr}}\left(\sum_{i&gt;r}u_iH_{ir}\right)^2.
+\]</span> Үлдсэн гишүүд шинэ коэффициентүүдэд шингэх бөгөөд үлдсэн блокийн хэмжээ нэгээр багасна. Индукцээр бүх координатыг квадрат хэлбэрт оруулж леммийг батална. Сөрөг квадратын тоо нь критик цэгийн индекс.</p>
+</section>
+<section id="дасгал-ба-бодлого-3" class="level3" data-number="10.8.7">
+<h3 data-number="10.8.7" class="anchored" data-anchor-id="дасгал-ба-бодлого-3"><span class="header-section-number">10.8.7</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p><span class="math inline">\(\mathbb R^m\)</span>-д декарт координатаас сфер координат руу шилжих Якобианыг ол.</p></li>
+<li><p>а) Критик бус <span class="math inline">\(F\)</span>-ийн түвшинг локал шинэ координатад <span class="math inline">\(\xi_m=0\)</span> болгон шулуунжуул. б) <span class="math inline">\(\varphi,\psi\in C^k(D)\)</span>, <span class="math inline">\(\varphi=0\Rightarrow\psi=0\)</span>, <span class="math inline">\(\nabla\varphi\ne0\)</span> үед <span class="math inline">\(\psi=\theta\varphi\)</span>, <span class="math inline">\(\theta\in C^{k-1}\)</span> болохыг батал.</p></li>
+<li><p>Коши–Риманы тэгшитгэл хангах гөлгөр <span class="math inline">\(f:\mathbb R^2\to\mathbb R^2\)</span>-ийн Якобиан тэг байх нь <span class="math inline">\(Df=0\)</span>-тэй эквивалент болохыг үз. <span class="math inline">\(Df\ne0\)</span> үед урвуу дүрслэл оршин, урвуу дүрслэл мөн Коши–Риманы нөхцөл хангахыг батал.</p></li>
+<li><p>Функцүүдийн хамаарал. а) <span class="math inline">\(\pi_i(x)=x_i\)</span> функцүүд локал хамааралгүйг үз. б) <span class="math inline">\(\pi_1,\ldots,\pi_m,f\)</span> систем хамааралтайг харуул. в) Ранг <span class="math inline">\(k&lt;m\)</span> системийг локалд хамааралгүй <span class="math inline">\(m\)</span> функц хүртэл гүйцээ. г) Ранг <span class="math inline">\(m\)</span> систем локал координат болох, дурын <span class="math inline">\(\phi\)</span> функцийг эдгээр координатаар бичихийг батал. д) <span class="math inline">\(f^1,\ldots,f^k\)</span>-ийн ранг <span class="math inline">\(k\)</span>, харин <span class="math inline">\(f^1,\ldots,f^m,\phi\)</span>-ийн ранг мөн <span class="math inline">\(k\)</span> бол локалд <span class="math inline">\(\phi=F(f^1,\ldots,f^k)\)</span> болохыг үз.</p></li>
+<li><p>Гөлгөр <span class="math inline">\(f:\mathbb R^m\to\mathbb R^n\)</span> дүрслэлийн ранг доороос хагас тасралтгүй болохыг батал: <span class="math inline">\(x_0\)</span>-ийн орчимд <span class="math inline">\(\operatorname{rang}f(x)\geq\operatorname{rang}f(x_0)\)</span>.</p></li>
+<li><p>а) <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span> функцэд Морсын леммыг шууд батал. б) Леммыг <span class="math inline">\(x^3\)</span>, <span class="math inline">\(x\sin(1/x)\)</span>, <span class="math inline">\(e^{-1/x^2}\sin^2(1/x)\)</span>, <span class="math inline">\(x^3-3xy^2\)</span>, <span class="math inline">\(x^2\)</span> жишээнд эх цэг дээр хэрэглэх боломжийг тогтоо. в) <span class="math inline">\(C^3\)</span> функцийн үл дорой критик цэг тусгаарлагдсан болохыг батал. г) Морсын каноник хэлбэр дэх сөрөг квадратын тоо координатын солилтоос хамаарахгүйг үз.</p></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="mathbb-rn-дахь-гадаргуу-ба-нөхцөлт-экстремум" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="mathbb-rn-дахь-гадаргуу-ба-нөхцөлт-экстремум"><span class="header-section-number">10.9</span> §7. <span class="math inline">\(\mathbb R^n\)</span> дахь гадаргуу ба нөхцөлт экстремум</h2>
+<section id="гөлгөр-гадаргуу-ба-шүргэгч-орон-зай" class="level3" data-number="10.9.1">
+<h3 data-number="10.9.1" class="anchored" data-anchor-id="гөлгөр-гадаргуу-ба-шүргэгч-орон-зай"><span class="header-section-number">10.9.1</span> 1. Гөлгөр гадаргуу ба шүргэгч орон зай</h3>
+<p>Гөлгөр замын дүрс өөрөө шугам мэт байх албагүй; тогтмол дүрслэлийн дүрс бүр гадаргуу болохгүй. Харин <span class="math inline">\(f:G\subset\mathbb R^k\to\mathbb R^n\)</span> гөлгөр дүрслэлийн ранг бүх <span class="math inline">\(t\in G\)</span> дээр <span class="math inline">\(k\)</span> байвал дүрслэл локалд нэг-нэг. Үнэхээр, рангийг хэрэгжүүлэх координатуудыг эхний <span class="math inline">\(k\)</span> гэж дугаарлавал урвуу дүрслэлийн теоремоор параметр <span class="math inline">\(t^1,\ldots,t^k\)</span>-г дүрийн <span class="math inline">\(x^1,\ldots,x^k\)</span> координатаар илэрхийлж болно. Тиймээс дүрийн локал хэсэг график болдог. Гэвч дүрслэл нийт муждаа нэг-нэг биш байж болно; зам олон дахин огтлолцох боломжтой. Иймээс гадаргууг зөвхөн регуляр параметрчлэлийн дүр гэж тодорхойлох нь хангалтгүй, орчны цэг бүрийн орчмын хэлбэрийг шаардана.</p>
+<p><strong>Тодорхойлолт.</strong> <span class="math inline">\(S\subset\mathbb R^n\)</span>-ийг <span class="math inline">\(k\)</span> хэмжээст гөлгөр гадаргуу буюу <span class="math inline">\(k\)</span> хэмжээст дэд олон янз байдал гэнэ гэдэг нь дурын <span class="math inline">\(x_0\in S\)</span>-д орчны <span class="math inline">\(U(x_0)\)</span> ба <span class="math inline">\(U(x_0)\)</span>-г стандарт куб <span class="math display">\[
+I^n=\{t\in\mathbb R^n:|t_i|&lt;1,\ i=1,\ldots,n\}
+\]</span> руу дүрслэх диффеоморфизм <span class="math inline">\(\phi\)</span> олдож, <span class="math inline">\(\phi(S\cap U(x_0))\)</span> нь <span class="math inline">\(t_{k+1}=\cdots=t_n=0\)</span> нөхцөлтэй кубын хэсэгтэй давхцахыг хэлнэ. Гадаргуугийн гөлгөрийн зэрэг нь энэ диффеоморфизмын гөлгөрийн зэргээр хэмжигдэнэ. Стандарт куб болон координатын стандарт байрлал сонгосон нь зөвхөн хэвшүүлэлт юм: дурын жижиг кубыг шугаман диффеоморфизмаар стандарт куб болгоно.</p>
+<p><strong>Жишээ 1.</strong> Бүх <span class="math inline">\(\mathbb R^n\)</span> өөрөө <span class="math inline">\(C^\infty\)</span> ангиллын <span class="math inline">\(n\)</span> хэмжээст гадаргуу. Үүнийг <span class="math inline">\(\xi_i=(2/\pi)\arctan x_i\)</span> (<span class="math inline">\(i=1,\ldots,n\)</span>) хувиргалтаар стандарт кубт дүрсэлж болно.</p>
+<p><strong>Жишээ 2.</strong> <span class="math inline">\(x_{k+1}=\cdots=x_n=0\)</span> нөхцөлөөр өгөгдсөн <span class="math inline">\(k\)</span> хэмжээст шугаман дэд огторгуй нь <span class="math inline">\(\mathbb R^n\)</span>-ийн дэд олон янз байдал.</p>
+<p><strong>Жишээ 3.</strong> Ранг нь <span class="math inline">\(n-k\)</span> байх <span class="math inline">\(n-k\)</span> шугаман тэгшитгэлийн шийдийн олонлог <span class="math inline">\(k\)</span> хэмжээст хавтгай. Тухайлбал, шийдлийн хувьсагчдаас гаднах <span class="math inline">\(n-k\)</span> координатын коэффициентын минор үл дорой байхаар дугаарлаж болно. Тэгвэл <span class="math display">\[
+t_i=x_i\quad(i\le k),\qquad t_i=\sum_{j=1}^n a_{i-k,j}x_j\quad(i&gt;k)
+\]</span> гэсэн үл дорой шугаман координатын хувиргалтад тэгшитгэлүүд <span class="math inline">\(t_{k+1}=\cdots=t_n=0\)</span> болно.</p>
+<p><strong>Жишээ 4.</strong> <span class="math inline">\(x_n=f(x_1,\ldots,x_{n-1})\)</span> гөлгөр функцийн график <span class="math inline">\((n-1)\)</span> хэмжээст гадаргуу. Шинэ координатыг <span class="math inline">\(t_i=x_i\)</span> (<span class="math inline">\(i&lt;n\)</span>), <span class="math inline">\(t_n=x_n-f(x_1,\ldots,x_{n-1})\)</span> гэж авбал график <span class="math inline">\(t_n=0\)</span> болно.</p>
+<p><strong>Жишээ 5.</strong> <span class="math inline">\(x^2+y^2=1\)</span> тойрог <span class="math inline">\(\mathbb R^2\)</span>-ийн нэг хэмжээст дэд олон янз байдал. Өмнөх §-д үзсэн поляр координатад тойргийн тэгшитгэл <span class="math inline">\(\rho=1\)</span>.</p>
+<p><strong>Жишээ 6.</strong> <span class="math inline">\(F^1(x)=\cdots=F^{n-k}(x)=0\)</span> системийн Якобийн ранг <span class="math inline">\(n-k\)</span> байг. Тухайн цэг дээр <span class="math inline">\(x_{k+1},\ldots,x_n\)</span>-ээр авсан минор үл дорой гэж дугаарлаж болно. Тэгвэл <span class="math display">\[
+t_i=x_i\quad(i\le k),\qquad t_i=F^{i-k}(x)\quad(i&gt;k)
+\]</span> хувиргалтын Якобиан үл дорой тул урвуу дүрслэлийн теоремоор локал координат болно. Систем шинэ координатад <span class="math inline">\(t_{k+1}=\cdots=t_n=0\)</span> болж, шийдийн олонлог <span class="math inline">\(k\)</span> хэмжээст гөлгөр гадаргуу байна.</p>
+<p><strong>Жишээ 7.</strong> <span class="math inline">\(E=\{(x,y):x^2-y^2=0\}\)</span> нь огтлолцсон хоёр шулуунаас тогтох бөгөөд эх цэг дээрээ нэг хэмжээст дэд олон янз байдал биш. Харин эхийг хассан <span class="math inline">\(E\setminus\{0\}\)</span> нь хоорондоо үл огтлолцох дөрвөн цацрагаас тогтсон, холбоост биш боловч тодорхойлолтыг хангах нэг хэмжээст гадаргуу. Иймээс гадаргуу заавал холбоост байх албагүй.</p>
+<p><strong>Жишээ 8.</strong> <span class="math inline">\(f:G\subset\mathbb R^k\to\mathbb R^n\)</span> дүрслэл <span class="math inline">\(t_0\)</span>-д ранг <span class="math inline">\(k\)</span> байвал өмнөх локал графикийн аргументаар <span class="math inline">\(f(U(t_0))\)</span> нь хангалттай жижиг орчинд <span class="math inline">\(\mathbb R^n\)</span>-ийн <span class="math inline">\(k\)</span> хэмжээст гадаргуу болно. Энэ нь регуляр параметрчлэлээс гарах дүрийг орон нутгийн дэд олон янз байдал болгодог.</p>
+</section>
+<section id="гадаргуугийн-шүргэгч-орон-зай" class="level3" data-number="10.9.2">
+<h3 data-number="10.9.2" class="anchored" data-anchor-id="гадаргуугийн-шүргэгч-орон-зай"><span class="header-section-number">10.9.2</span> Гадаргуугийн шүргэгч орон зай</h3>
+<p>Гадаргуу <span class="math inline">\(S\)</span>-ийг <span class="math inline">\(F^1(x)=\cdots=F^r(x)=0\)</span> тэгшитгэлүүд өгч, <span class="math inline">\(DF(x_0)\)</span>-ийн ранг <span class="math inline">\(r\)</span> байг. Далд функцийн теоремын дагуу тохирох координатад <span class="math inline">\(S\)</span> локал график бөгөөд шинэ координатын сүүлийн <span class="math inline">\(r\)</span> бүрэлдэхүүн нь <span class="math inline">\(F^1,\ldots,F^r\)</span> байна. <span class="math inline">\(S\)</span> дээрх гөлгөр муруй <span class="math inline">\(x(t)\)</span>, <span class="math inline">\(x(0)=x_0\)</span> байхад <span class="math inline">\(F(x(t))\equiv0\)</span>-ийг уламжлахад <span class="math display">\[
+DF(x_0)x'(0)=0.
+\]</span> Эсрэгээр, энэ шугаман тэгшитгэлийг хангах дурын векторыг локал графикийн параметрийн шулуун замын хурд болгон авч, гадаргуу дээрх муруйгаар хэрэгжүүлж болно. Иймээс шүргэгч орон зай нь гадаргуу дээрх муруйн хурдны векторуудын олонлог бөгөөд <span class="math display">\[
+T_{x_0}S=\ker DF(x_0).
+\]</span> Нэг <span class="math inline">\(F(x)=0\)</span> тэгшитгэлд <span class="math inline">\(T_{x_0}S=\{h:\langle\nabla F(x_0),h\rangle=0\}\)</span>, тэгэхээр <span class="math inline">\(\nabla F(x_0)\)</span> нь нормаль вектор.</p>
+<p>Параметрчлэлээр тодорхойлбол, <span class="math inline">\(x=x(t)\)</span> нь <span class="math inline">\(S\)</span>-ийн локал параметрчлэл, <span class="math inline">\(x(0)=x_0\)</span>, <span class="math inline">\(Dx(0)\)</span>-ийн ранг <span class="math inline">\(k\)</span> байг. Тэгвэл <span class="math inline">\(S\)</span>-д <span class="math inline">\(x_0\)</span> цэг дээр шүргэх аффин хавтгайг <span class="math display">\[
+x-x_0=Dx(0)t
+\]</span> гэж тодорхойлно. Өөрөөр хэлбэл параметрийн орон зайгаас шүргэгч орон зай руу очих шугаман дүрслэл <span class="math inline">\(t\mapsto Dx(0)t\)</span> байна. Хэрэв график <span class="math inline">\(x=(u,f(u))\)</span> бол энэ нь <span class="math inline">\(u-u_0=t\)</span>, <span class="math inline">\(v-v_0=Df(u_0)t\)</span>; хоёр дахь тэгшитгэл нь графикийн шүргэгч хавтгайн ердийн хэлбэр.</p>
+<p>Энэ тодорхойлолт параметрчлэлийн сонголтоос үл хамаарна: нэг гадаргууг өөр параметрээр өгсөн бол параметрийн хоорондох шилжилтийн Якобиан үл дорой бөгөөд гинжин дүрмээр хоёр шүргэгч дүрслэлийн дүр ижил байна. Мөн шүргэгч орон зай нь яг <span class="math inline">\(S\)</span> дээр орших гөлгөр муруйн хурдны векторуудаас тогтоно. Нэг чиглэлд, <span class="math inline">\(F(x(t))\equiv0\)</span> тул уламжлахад <span class="math inline">\(DF(x_0)x'(0)=0\)</span>. Эсрэг чиглэлд, <span class="math inline">\(DF(x_0)\xi=0\)</span> гэж үзье. Минор үл доройг координат сольж сүүлийн <span class="math inline">\(n-k\)</span> координатаар сонговол далд функцийн теоремоор гадаргууг <span class="math inline">\(v=f(u)\)</span> гэж бичнэ. <span class="math inline">\(\xi=(\xi_u,\xi_v)\)</span>-ийн эхний <span class="math inline">\(k\)</span> координатыг ашиглан <span class="math inline">\(u(t)=u_0+t\xi_u\)</span>, <span class="math inline">\(v(t)=f(u_0+t\xi_u)\)</span> гэж зам байгуулъя. Энэ зам <span class="math inline">\(S\)</span> дээр оршино, <span class="math inline">\(x(0)=x_0\)</span>. Дифференциалчлахад үүсэх хурд нь <span class="math inline">\(DF(x_0)\tilde\xi=0\)</span>-г хангах бөгөөд сүүлийн блокийн минор урвуу учир уг хурдны сүүлийн координатууд цор ганц; тэгэхээр <span class="math inline">\(\tilde\xi=\xi\)</span>. Иймд <span class="math inline">\(\xi\)</span>-г гадаргуу дээрх муруйн хурд болгон хэрэгжүүлж чадна.</p>
+</section>
+<section id="нөхцөлт-экстремум-ба-лагранжийн-үржүүлэгч" class="level3" data-number="10.9.3">
+<h3 data-number="10.9.3" class="anchored" data-anchor-id="нөхцөлт-экстремум-ба-лагранжийн-үржүүлэгч"><span class="header-section-number">10.9.3</span> 2. Нөхцөлт экстремум ба Лагранжийн үржүүлэгч</h3>
+<p>Тейлорын томьёогоор гаргасан ердийн экстремумын нөхцөлүүдэд аргумент орчны бүх чиглэлээр өөрчлөгдөх боломжтой. Харин нөхцөлт экстремумд аргумент зөвхөн тодорхой олонлог дээр хөдөлнө. Жишээ нь периметр <span class="math inline">\(2p\)</span> тогтмол тэгш өнцөгтийн талууд <span class="math inline">\(x,y\)</span> гэвэл талбай <span class="math inline">\(\sigma(x,y)=xy\)</span>, холбоо нь <span class="math inline">\(x+y=p\)</span>. Иймд <span class="math inline">\(\sigma\)</span>-гийн экстремумыг бүх <span class="math inline">\(\mathbb R^2\)</span>-д бус, энэ холбоог хангах муруй дээр хайна.</p>
+<p><span class="math inline">\(f:D\subset\mathbb R^n\to\mathbb R\)</span> нь <span class="math inline">\(C^1\)</span>, харин <span class="math inline">\(S\subset D\)</span> гөлгөр <span class="math inline">\(k\)</span> хэмжээст гадаргуу байг. <span class="math inline">\(f|_S\)</span> нь <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(S\)</span> дээрх хязгаарлалт. <span class="math inline">\(x_0\in S\)</span>-г локал минимум гэдэг нь <span class="math inline">\(S\)</span>-ийн хангалттай жижиг <span class="math inline">\(U_S(x_0)\)</span> орчинд <span class="math inline">\(f(x)\ge f(x_0)\)</span> байхыг, максимумыг урвуу тэнцэтгэлээр тодорхойлно; хатуу экстремумд <span class="math inline">\(x\ne x_0\)</span> үед тэнцэтгэл хатуу байна. <span class="math inline">\(S\)</span>-г <span class="math inline">\(F^1=\cdots=F^m=0\)</span> өгч, эдгээрийн ранг <span class="math inline">\(m\)</span> байвал <span class="math inline">\(S\)</span>-ийн хэмжээ <span class="math inline">\(n-m\)</span>.</p>
+<p><strong>Теорем (нөхцөлт экстремумын шаардлагатай нөхцөл).</strong> <span class="math inline">\(x_0\in S\)</span> нь <span class="math inline">\(f\)</span>-ийн критик цэг биш бөгөөд <span class="math inline">\(f|_S\)</span>-ийн локал экстремум байг. <span class="math inline">\(N=\{x:f(x)=f(x_0)\}\)</span> түвшний гадаргууны шүргэгч орон зайг <span class="math inline">\(T_{x_0}N\)</span>, <span class="math inline">\(S\)</span>-ийнхийг <span class="math inline">\(T_{x_0}S\)</span> гэвэл <span class="math display">\[
+T_{x_0}S\subset T_{x_0}N.
+\]</span></p>
+<p>Үнэхээр, дурын <span class="math inline">\(\xi\in T_{x_0}S\)</span>-д <span class="math inline">\(x(0)=x_0\)</span>, <span class="math inline">\(x'(0)=\xi\)</span> байх <span class="math inline">\(S\)</span> дээрх гөлгөр муруйг авъя. <span class="math inline">\(f|_S\)</span> экстремумтай тул нэг хувьсагчийн <span class="math inline">\(t\mapsto f(x(t))\)</span> функц <span class="math inline">\(t=0\)</span>-д экстремумтай, иймээс <span class="math display">\[
+0=\left.\frac{d}{dt}f(x(t))\right|_{t=0}=Df(x_0)\xi.
+\]</span> <span class="math inline">\(f\)</span>-ийн критик биш тул энэ нь <span class="math inline">\(N\)</span> түвшний гадаргуугийн шүргэгч орон зайн тэгшитгэл. Иймээс <span class="math inline">\(\xi\in T_{x_0}N\)</span>.</p>
+<p>Хэрэв <span class="math inline">\(S\)</span>-г <span class="math inline">\(F^i(x)=0\)</span> холбоонууд өгвөл <span class="math inline">\(T_{x_0}S\)</span> нь <span class="math inline">\(DF^i(x_0)\xi=0\)</span> (<span class="math inline">\(i=1,\ldots,m\)</span>) системийн шийдүүдээс тогтоно. Дээрх шаардлагатай нөхцөлөөс <span class="math inline">\(Df(x_0)\xi=0\)</span> нь энэ системийн үр дагавар. Шугаман алгебраар энэ нь градиентуудын хооронд <span class="math display">\[
+\nabla f(x_0)=\sum_{i=1}^m\lambda_i\nabla F^i(x_0),\qquad F^i(x_0)=0
+\]</span> хамаарал байхтай адил. Энэ бол Лагранжийн үржүүлэгчийн шаардлагатай нөхцөл; <span class="math inline">\(x_0\)</span>-д <span class="math inline">\(f\)</span> өөрөө критик байвал мөн сэжигтэй цэг тул тусад нь шалгана.</p>
+<p>Лагранжийн функцийг <span class="math display">\[
+L(x,\lambda)=f(x)-\sum_{i=1}^m\lambda_iF^i(x)
+\]</span> гэж байгуулбал түүний критик цэгийн тэгшитгэлүүд <span class="math display">\[
+\frac{\partial L}{\partial x^j}=\frac{\partial f}{\partial x^j}-\sum_{i=1}^m\lambda_i\frac{\partial F^i}{\partial x^j}=0\quad(j=1,\ldots,n),\qquad
+\frac{\partial L}{\partial\lambda_i}=-F^i(x)=0\quad(i=1,\ldots,m)
+\]</span> нь дээрх үржүүлэгчийн нөхцөл ба холбоонуудтай яг адил. Тиймээс боломжит экстремумыг <span class="math inline">\(L\)</span>-ийн критик цэгүүдээс хайж болно. Хэрэв <span class="math inline">\(\nabla F^i(x_0)\)</span>-үүд шугаман хамааралгүй бол <span class="math inline">\(\lambda_i\)</span>-үүд цор ганц. Заримдаа эхлээд <span class="math inline">\(x_0\)</span>-г олоод үржүүлэгчийг тооцох шаардлагагүй байдаг.</p>
+<p>Энэ нөхцөлийн геометр утга нь тухайн цэгт <span class="math inline">\(f\)</span>-ийн түвшний гадаргуу ба хязгаарлалтын гадаргуу шүргэлцэх явдал. Шүргэлцэл дангаараа экстремум батлахгүй. Жишээлбэл, <span class="math inline">\(S\)</span>-г <span class="math inline">\(y=x^3\)</span>, харин <span class="math inline">\(f(x,y)=y\)</span> гэж авбал эх цэгт түвшний шугам ба <span class="math inline">\(S\)</span> шүргэлцэнэ, гэхдээ <span class="math inline">\(f|_S=x^3\)</span> экстремумгүй.</p>
+<p>Нөхцөлт хоёрдугаар эрэмбийн шалгуурт эхлээд Лагранжийн шаардлагатай тэгшитгэлээр <span class="math inline">\((x_0,\lambda)\)</span>-г олно. Дараа нь <span class="math inline">\(L\)</span>-ийн Гессианы квадратиг хэлбэрийг зөвхөн шүргэгч орон зайн векторуудад хязгаарлана: <span class="math display">\[
+Q(\xi)=d_x^2L(x_0,\lambda)[\xi,\xi],\qquad \xi\in T_{x_0}S=\ker DF(x_0).
+\]</span> Энэ хэлбэр шүргэгч орон зай дээр эерэг тодорхой бол <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(f|_S\)</span>-ийн хатуу локал минимум; сөрөг тодорхой бол хатуу локал максимум. Эерэг, сөрөг утга хоёуланг авбал экстремум байхгүй. Хязгаарлалтаас хамаарахгүйгээр орчны бүх чиглэлд Гессианыг шалгах нь буруу байж болно; хориотой чиглэлийн муруйлт хязгаарласан гадаргуу дээрх зан төлөвийг шийдэхгүй.</p>
+<p>Хангалттай нөхцөлийг локал параметрчлэл <span class="math inline">\(x=\phi(u)\)</span> дээр батална. <span class="math inline">\(L=f-\sum_i\lambda_iF^i\)</span>-г байгуулбал <span class="math inline">\(dL(x_0)=0\)</span>, мөн <span class="math inline">\(L|_S=f|_S\)</span>. Иймээс <span class="math inline">\(f\circ\phi\)</span>-ийн хоёрдугаар дифференциал <span class="math display">\[
+d^2(f\circ\phi)(u_0)[v,v]=d_x^2L(x_0,\lambda)[D\phi(u_0)v,D\phi(u_0)v].
+\]</span> Баруун талын аргумент шүргэгч вектор учир Лагранжийн функцийн Гессианыг зөвхөн <span class="math inline">\(T_{x_0}S\)</span> дээр шалгана. Энэ хязгаарлалт эерэг/сөрөг тодорхой бол Тейлорын томьёогоор хатуу минимум/максимум; хоёр тэмдэгтэй бол экстремумгүй.</p>
+<p>Жишээ нь <span class="math inline">\(f(x,y,z)=x^2-y^2+z^2\)</span>-ийг <span class="math inline">\(2x-y-3=0\)</span> хавтгай дээр авч үзье. Лагранжийн системээс нэр дэвшигч <span class="math inline">\(p=(2,1,0)\)</span> гарна. Шүргэгч нөхцөл <span class="math inline">\(2\xi_1-\xi_2=0\)</span> учир <span class="math display">\[
+Q(\xi)=\xi_1^2-\xi_2^2+\xi_3^2=-3\xi_1^2+\xi_3^2.
+\]</span> Энэ нь хоёр тэмдэгтэй тул <span class="math inline">\(p\)</span> нөхцөлт экстремум биш. Харин <span class="math inline">\(z=0\)</span> хавтгай дээрх шулуун <span class="math inline">\(2x-y-3=0\)</span>-д хязгаарлавал адил шүргэгч хэлбэр <span class="math inline">\(-3\xi_1^2\)</span> болж, нэр дэвшигч хатуу локал максимум болно.</p>
+<p><strong>Эллипс дээрх жишээ.</strong> <span class="math inline">\(0&lt;a&lt;b\)</span> үед <span class="math inline">\(S:\ x^2/a^2+y^2/b^2=1\)</span> эллипс дээр <span class="math inline">\(f=x^2+y^2\)</span>-ийг авч үзье. Лагранжийн функц <span class="math display">\[
+L=x^2+y^2-\lambda\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}-1\right)
+\]</span> ба критик цэгийн тэгшитгэлээс <span class="math display">\[
+(x,y,\lambda)=(\pm a,0,a^2),\qquad(0,\pm b,b^2)
+\]</span> гарна. <span class="math inline">\(\tfrac12d^2L[\xi,\xi]=(1-\lambda/a^2)\xi_1^2+(1-\lambda/b^2)\xi_2^2\)</span>. <span class="math inline">\((\pm a,0)\)</span> дээр шүргэгч чиглэл <span class="math inline">\(\xi=(0,\xi_2)\)</span> тул хэлбэр <span class="math inline">\((1-a^2/b^2)\xi_2^2&gt;0\)</span>; энд хатуу (мөн глобал) минимум, <span class="math inline">\(\min_S f=a^2\)</span>. <span class="math inline">\((0,\pm b)\)</span> дээр шүргэгч чиглэл <span class="math inline">\(\xi=(\xi_1,0)\)</span> бөгөөд хэлбэр <span class="math inline">\((1-b^2/a^2)\xi_1^2&lt;0\)</span>; энд хатуу (мөн глобал) максимум, <span class="math inline">\(\max_Sf=b^2\)</span>.</p>
+<p>Энэ жишээ Лагранжийн функцийг хэрэглэх шалтгааныг харуулна. <span class="math inline">\(S\)</span> дээр <span class="math inline">\(L=f\)</span> бөгөөд шүргэгч чиглэлд <span class="math inline">\(df=0\)</span> боловч орчны бүх чиглэлд <span class="math inline">\(dL=0\)</span>; ингэснээр Тейлорын хоёрдугаар эрэмбийн задралд нэмэлт шугаман гишүүн гарахгүй. Харин <span class="math inline">\(f\)</span>-ийн Гессиан <span class="math inline">\(\tfrac12d^2f[\xi,\xi]=\xi_1^2+\xi_2^2\)</span> бүх цэгт эерэг тодорхой ч эллипс дээрх <span class="math inline">\((0,\pm b)\)</span> нь максимум. Зөв шалгуур нь <span class="math inline">\(f\)</span>-ийн Гессиан дангаараа биш, <span class="math inline">\(L\)</span>-ийн Гессианыг зөвхөн шүргэгч орон зайд хязгаарласан хэлбэр юм. Гурван хэмжээст эллипсоидод хамгийн богино/урт тэнхлэгүүдийн үзүүрт минимум/максимум, завсрын тэнхлэгийн үзүүрт эмээлийн цэг үүснэ.</p>
+<p>Симметр матриц <span class="math inline">\(A=(a_{ij})\)</span>, <span class="math inline">\(a_{ij}=a_{ji}\)</span>-ийн <span class="math inline">\(q(x)=\sum_{i,j=1}^n a_{ij}x_ix_j\)</span> квадратиг хэлбэрийг нэгж сфер <span class="math inline">\(S=\{x:\sum_i x_i^2=1\}\)</span> дээр экстремумчилъя. <span class="math inline">\(L=q-\lambda(\sum_i x_i^2-1)\)</span> гэвэл шаардлагатай нөхцөл <span class="math display">\[
+\sum_{j=1}^n a_{ij}x_j=\lambda x_i\quad(i=1,\ldots,n),\qquad \sum_i x_i^2=1
+\]</span> буюу <span class="math inline">\(Ax=\lambda x\)</span>. Эхний тэгшитгэлүүдийг <span class="math inline">\(x_i\)</span>-ээр үржүүлж нэмэхэд <span class="math inline">\(q(x)=\lambda\)</span> гарна. Сфер компакт тул <span class="math inline">\(q\)</span> максимумдаа хүрнэ; тэгэхээр симметр бодит матриц дор хаяж нэг бодит өөрийн утга, өөрийн вектортой. Тэр өөрийн векторын ортогональ нэмэлт дэд огторгуй <span class="math inline">\(A\)</span>-д инвариант тул хязгаарлалтад нь давтан хэрэглэж ортонормаль өөрийн векторын суурь байгуулна.</p>
+<p>Эдгээр шаардлагатай нөхцөл өөрийн вектор бүр экстремум гэсэн үг биш. Хэрэв эллипсоидын гол хагас тэнхлэгүүд ялгаатай бол завсрын урттай тэнхлэгийн үзүүр дээрх <span class="math inline">\(q|_S\)</span>-ийн ойр орчимд утга нь түүнээс их, бага хоёулаа байна: тухайн тэнхлэг ба хамгийн урт тэнхлэгээр тогтох хавтгай дахь огтлолд нэг төрлийн зан төлөв, хамгийн богино тэнхлэгийн хавтгай дахь огтлолд эсрэг зан төлөв гарна. Тийм цэг экстремум биш боловч өөрийн вектор тул Лагранжийн шаардлагатай системийг хангана.</p>
+<p>Хэрэв <span class="math inline">\(\lambda&gt;0\)</span> бол <span class="math inline">\(t=x/\sqrt\lambda\)</span> гэж тавихад <span class="math inline">\(x^TAx=\lambda\)</span> түвшин <span class="math inline">\(t^TAt=1\)</span> болж, нэгж сферийн <span class="math inline">\(|x|=1\)</span> нөхцөл <span class="math inline">\(|t|^2=1/\lambda\)</span> болно. Иймээс квадрик эллипсоид байвал <span class="math inline">\(1/\sqrt\lambda\)</span> нь түүний хагас тэнхлэгийн урт. Энэ жишээ шаардлагатай нөхцөл нэр дэвшигчийг олдог ч хангалттай бишийг тод харуулна.</p>
+<p><strong>Гурван хэмжээст эллипсоидын жишээ.</strong> <span class="math inline">\(0&lt;a&lt;b&lt;c\)</span> ба <span class="math display">\[
+S:\quad\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\qquad f=x^2+y^2+z^2
+\]</span> байг. Лагранжийн шаардлагатай нөхцөлөөс критик цэгүүд <span class="math display">\[
+(\pm a,0,0;\lambda=a^2),\qquad(0,\pm b,0;\lambda=b^2),\qquad(0,0,\pm c;\lambda=c^2)
+\]</span> гарна. <span class="math inline">\(\tfrac12d^2L[\xi,\xi]=(1-\lambda/a^2)\xi_1^2+(1-\lambda/b^2)\xi_2^2+(1-\lambda/c^2)\xi_3^2\)</span>. Эдгээр цэг бүрийн шүргэгч хавтгайд хязгаарлахад: <span class="math display">\[
+\begin{array}{ll}
+(\pm a,0,0):&amp;(1-a^2/b^2)\xi_2^2+(1-a^2/c^2)\xi_3^2&gt;0,\\
+(0,\pm b,0):&amp;(1-b^2/a^2)\xi_1^2+(1-b^2/c^2)\xi_3^2\ \text{хоёр тэмдэгтэй},\\
+(0,0,\pm c):&amp;(1-c^2/a^2)\xi_1^2+(1-c^2/b^2)\xi_2^2&lt;0.
+\end{array}
+\]</span> Иймээс <span class="math inline">\(\min_S f=a^2\)</span> богино тэнхлэгийн үзүүрт, <span class="math inline">\(\max_S f=c^2\)</span> урт тэнхлэгийн үзүүрт авна; дунд тэнхлэгийн $ (0,b,0)$ цэгүүд экстремум биш.</p>
+<p>Эх бүлгийн жишээ, дасгалд гадаргуугийн шүргэгч хавтгай, нормаль, үл дорой квадратиг хэлбэрийн экстремум, сфер дээрх квадратиг хэлбэр, детерминантын Хадамарын тэнцэтгэл биш, физикийн оптик ба потенциалын бодлого хэрэглэгдэнэ.</p>
+</section>
+<section id="дасгал-ба-бодлого-4" class="level3" data-number="10.9.4">
+<h3 data-number="10.9.4" class="anchored" data-anchor-id="дасгал-ба-бодлого-4"><span class="header-section-number">10.9.4</span> Дасгал ба бодлого</h3>
+<ol type="1">
+<li><p><strong>Зам ба гадаргуу.</strong> а) <span class="math inline">\(C^1\)</span> замын дүр өөрөө <span class="math inline">\(\mathbb R^2\)</span>-ын дэд олон янз байдал биш байж болох жишээ гарга; харин график нь <span class="math inline">\(\mathbb R^3\)</span>-ын нэг хэмжээст гөлгөр гадаргуу гэдгийг батал. б) <span class="math inline">\(k\)</span> хэмжээст муж дээрх <span class="math inline">\(C^1\)</span> дүрслэлийн график <span class="math inline">\(\mathbb R^k\times\mathbb R^n\)</span>-д <span class="math inline">\(k\)</span> хэмжээст гадаргуу бөгөөд проекц нь дүрслэлийн дүртэй давхцахыг үз. в) Нэг гадаргуугийн хоёр регуляр параметрчлалын координатын шилжилт гөлгөр болохыг батал.</p></li>
+<li><p><strong><span class="math inline">\(\mathbb R^n\)</span> дахь сфер.</strong> а) <span class="math inline">\(S^2\)</span> дээр өмнөх бүлгийн сфер координатын ажиллах хамгийн том мужийг заа. б) <span class="math inline">\(S^{m-1}\)</span> дээрх өнцгийн координатын хамгийн том мужийг ол. в) Сферийг нэг координатын карт буюу нэг диффеоморф дүрслэлээр бүхэлд нь өгөх боломжтой эсэхийг хэлэлц. г) Дэлхийн атласт шаардлагатай хамгийн цөөн картын тоог ол. д) Сферийн геодезийн зайнуудыг нэг ижил масштабаар хадгалах хавтгай карт байж болох уу? е) Өнцөг хадгалдаг локал хавтгай карт байдгийг стереографик проекцоор үз.</p></li>
+<li><p><strong>Шүргэгч орон зай.</strong> а) <span class="math inline">\(T_{x_0}S\)</span> нь <span class="math inline">\(\mathbb R^n\)</span>-ийн координатын сонголтоос үл хамаарахыг шууд тооцоогоор шалга. б) <span class="math inline">\(f:D\to D'\)</span> диффеоморфизм <span class="math inline">\(S\)</span>-ийг <span class="math inline">\(S'\)</span> рүү дүрсэлбэл <span class="math inline">\(Df(x_0)\)</span> нь <span class="math inline">\(T_{x_0}S\)</span>-г <span class="math inline">\(T_{f(x_0)}S'\)</span>-д изоморф дүрсэлдгийг батал. в) <span class="math inline">\(f\in C^1\)</span>, <span class="math inline">\(f(S)\subset S'\)</span> үед <span class="math inline">\(Df(x_0)(T_{x_0}S)\subset T_{f(x_0)}S'\)</span> болохыг үз. г) Гадаргууг шүргэгч хавтгайд нь ортогональ проекцлох дүрслэл шүргэлцэх цэгийн орчимд нэг утгатайг батал. д) <span class="math inline">\(\xi\in T_{x_0}S\)</span>, <span class="math inline">\(\|\xi\|=1\)</span> чиглэл бүрт шүргэгч хавтгай дахь <span class="math inline">\(x-x_0=t\xi\)</span> шулуунд гадаргуу дээрх огтлолцохгүй гөлгөр муруй харгалзах, хурд нь <span class="math inline">\(t=0\)</span> дээр <span class="math inline">\(\xi\)</span> болохыг үз; <span class="math inline">\((t,\xi)\)</span> нь локал поляр координатын үүрэгтэй.</p></li>
+<li><p><span class="math inline">\(F\in C^1(\mathbb R^n)\)</span> критик цэггүй бөгөөд <span class="math inline">\(S=\{x:F(x)=0\}\)</span> компакт гадаргуу байг; <span class="math inline">\(\eta(x)=\nabla F(x)\)</span>. а) <span class="math inline">\(x\mapsto x+t\eta(x)\)</span> дүрслэл бага <span class="math inline">\(|t|\)</span>-д биектив, дүр нь гөлгөр гадаргуу болохыг батал. б) <span class="math inline">\(F(x)=t\)</span> түвшин компакт гадаргуу болох, өмнөх дүрсний гадаргуу түүнд <span class="math inline">\(O(t)\)</span> зайд ойр байхыг үз. в) Нэгж нормаль <span class="math inline">\(n(x)=\eta(x)/\|\eta(x)\|\)</span>-аар шилжүүлэхэд өөр өөр бага <span class="math inline">\(t\)</span>-д гарсан гадаргуу огтлолцохгүйг батал. г) <span class="math inline">\(S\)</span>-ийн хангалттай нарийн орчны цэгүүд ба <span class="math inline">\((t,x)\in(-\delta,\delta)\times S\)</span> хосуудын хооронд нэг-нэг харгалзаа тогтож, локал координатад <span class="math inline">\((t,t_1,\ldots,t_k)\)</span> нь орчны координат болохыг үз. д) <span class="math inline">\(x+t n(x)\)</span>-ийн хувьд <span class="math inline">\(x\)</span> нь <span class="math inline">\(S\)</span> дээрх хамгийн ойр цэг болж, эдгээр шилжилт гадаргуугаас <span class="math inline">\(|t|\)</span> зайтай цэгүүдийн олонлог болохыг харуул.</p></li>
+<li><p>а) Тогтмол <span class="math inline">\(p\in\mathbb R^n\)</span>-ээс <span class="math inline">\(S\)</span>-ийн цэг <span class="math inline">\(x\)</span> хүртэлх <span class="math inline">\(d_p(x)=\|p-x\|^2\)</span> функц экстремумтай бол <span class="math inline">\(p-x\)</span> нь <span class="math inline">\(S\)</span>-д ортогональ болохыг үз. б) <span class="math inline">\(q\in S\)</span>-д <span class="math inline">\(d_p\)</span> үл дорой критиктэй болгох <span class="math inline">\(p\)</span> цэгүүд нормаль шулуун дээр хамгийн ихдээ <span class="math inline">\(k\)</span> ширхэг байдгийг батал. в) Хавтгай дахь муруйн хувьд ийм цэг нь <span class="math inline">\(q\)</span> дээрх муруйлтын төв болохыг харуул.</p></li>
+<li><p><span class="math inline">\(f(x,y)=xy\)</span>-ийн түвшний муруй болон <span class="math inline">\(x^2+y^2=1\)</span> нэгж тойргийг зурж, <span class="math inline">\(f\)</span>-ийн тойрог дээрх бүх критик цэг ба экстремумыг бүрэн ангил.</p></li>
+<li><p><span class="math inline">\(f(x,y)=x^2-y\)</span> ба <span class="math display">\[
+F(x,y)=\begin{cases}x^2-y+e^{-1/x^2}\sin(1/x),&amp;x\ne0,\\x^2-y,&amp;x=0\end{cases}
+\]</span> гэж ав. а) <span class="math inline">\(f\)</span>-ийн түвшний шугам ба <span class="math inline">\(S=\{F=0\}\)</span>-г зур. б) <span class="math inline">\(f|_S\)</span>-ийн экстремумыг судал. в) <span class="math inline">\(f\)</span>-ийн хоёрдугаар дифференциал шүргэгч орон зай дээр тодорхой байх нь Лагранжийн функцийг ашигласан хангалттай нөхцөлийг орлож чадахгүйг үз. г) <span class="math inline">\((0,0)\)</span> нь <span class="math inline">\(f\)</span>-ийн критик цэг мөн эсэх, Тейлорын хоёрдугаар гишүүн дангаараа зан төлөвийг тогтоох эсэхийг шалга. д) <span class="math inline">\(F=2x^2+y\)</span>, <span class="math inline">\(f=x^2+y\)</span> жишээн дээр муруйн хязгаарлалттай экстремум ба шүргэгч дээрх экстремум ялгаатай байж болохыг харуул. е) <span class="math inline">\(F=x^2-y^3\)</span>, <span class="math inline">\(f=y\)</span> жишээгээр онцгой цэгт <span class="math inline">\(dL=0\)</span> шийдгүй байсан ч экстремум үүсэж болохыг үз; <span class="math inline">\(\widetilde L=\lambda_0f+\lambda F\)</span>-д <span class="math inline">\(\lambda_0=0\)</span> байхыг зөвшөөр.</p></li>
+<li><p>Эерэг тодорхой <span class="math inline">\(g_{ij}u^iu^j\)</span> хэлбэрийн нөхцөлд <span class="math inline">\(h_{ij}u^iu^j\)</span> квадратиг хэлбэрийг экстремумчлах бодлогыг өмнөх жишээтэй адил аргаар бод.</p></li>
+<li><p><span class="math inline">\(A=[a_{ij}]\)</span> матрицын <span class="math inline">\(i\)</span>-р мөрийн нормын квадрат <span class="math inline">\(H_i&gt;0\)</span> тогтмол байг. а) <span class="math inline">\(\det^2A\)</span> максимумдаа мөрүүд хос хосоороо ортогональ байхыг үз. б) <span class="math inline">\(\det^2A=\det A\det A^T\)</span>-г ашиглан <span class="math inline">\(\max_A\det^2A=H_1\cdots H_n\)</span> болохыг батал. в) Хадамарын <span class="math inline">\(\det^2(a_{ij})\leq\prod_{j=1}^n\sum_{i=1}^n a_{ij}^2\)</span> тэнцэтгэл бишийг батал. г) Геометр утгыг тайлбарла.</p></li>
+<li><p>а) Эхний жишээний <span class="math inline">\(f\)</span>-ийн түвшний гадаргуу ба <span class="math inline">\(S\)</span> хавтгайг зурж үр дүнг тайлбарла. б) Дараагийн жишээний <span class="math inline">\(f\)</span>-ийн түвшний шугам ба <span class="math inline">\(S\)</span> шулууг зурж дүгнэлтийг тайлбарла.</p></li>
+<li><p>Хоёр орчны зааг хавтгай байх үед Фермагийн зарчмаас Снеллийн хугарлын хууль гардаг. Зааг дурын гөлгөр гадаргуу байхад энэ хууль хэвээр үйлчлэх эсэхийг судал.</p></li>
+<li><p>а) Потенциал хүчний оронд тэнцвэрийн байрлал потенциалын критик цэг байх; хатуу минимум тогтвортой, локал максимум тогтворгүй тэнцвэр өгөхийг шалга. б) Идеал холбоосоор хязгаарлагдсан цэгийн тэнцвэрийг нөхцөлт экстремумын бодлого болгон бич. в) Лагранжийн шаардлагатай нөхцөл дэх градиентын задрал ба үржүүлэгчдийн физик утгыг тайлбарла. г) Энэ тайлбараас Лагранжийн аргын үндэслэлийг гарга.</p></li>
+</ol>
+<hr>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-multivariable-limits.html" class="pagination-link" aria-label="VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-colloquium-exam.html" class="pagination-link" aria-label="Коллоквиумын бодлого ба шалгалтын асуулт">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

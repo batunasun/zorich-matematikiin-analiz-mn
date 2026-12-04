@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Сэдэвчилсэн индекс – Математик анализ — I боть</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/17-name-index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-subject-index.html">Сэдэвчилсэн индекс</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Математик анализ — I боть</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өмнөх үгс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Төслийн тухай</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-general-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">I бүлэг. Математикийн зарим ерөнхий ойлголт ба тэмдэглэгээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">II бүлэг. Бодит тоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-limit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">III бүлэг. Хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IV бүлэг. Тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-differential-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">V бүлэг. Дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">VI бүлэг. Интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-multivariable-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">VII бүлэг. Олон хувьсагчийн функц, тэдгээрийн хязгаар ба тасралтгүй чанар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-multivariable-differential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">VIII бүлэг. Олон хувьсагчийн функцийн дифференциал тоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-colloquium-exam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Коллоквиумын бодлого ба шалгалтын асуулт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-appendix-intro-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Нэмэлт 1. Математик анализ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix-numerical-roots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Нэмэлт 2. Тэгшитгэл бодох тоон аргын эхлэл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-appendix-legendre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Нэмэлт 3. Лежандрын хувиргалт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-appendix-stieltjes-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Нэмэлт 4. Риман–Стилтьесийн интеграл, дельта-функц ба ерөнхий функц</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-appendix-euler-maclaurin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэмэлт 5. Эйлер–Маклорены томьёо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-appendix-implicit-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Нэмэлт 6. Далд функцийн теоремын өөр нотолгоо</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ном зүй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-name-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Нэрийн индекс</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-subject-index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Сэдэвчилсэн индекс</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Сэдэвчилсэн индекс</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Эхийн хуудасны дугаар. Индексийг эхийн дарааллаар хэсэгчлэн нэмж байна.</p>
+<ul>
+<li>Абсолют утга (тооны), үзнэ үү: бодит тооны модуль</li>
+<li>Интегралын аддитив чанар — 322</li>
+<li>Архимедийн аксиом, үзнэ үү: Архимедийн зарчим
+<ul>
+<li>Хязгааргүй их тооны аксиом — 26</li>
+<li>Сонголтын аксиом — 27</li>
+<li>Ялгаруулалтын аксиом — 25</li>
+<li>Дедекиндийн аксиом — 60</li>
+<li>Дэд олонлогийн олонлогийн аксиом — 26</li>
+<li>Тасралтгүй чанарын аксиом — 34, 60</li>
+<li>Нэгдлийн аксиом — 26</li>
+<li>Эзлэхүүний аксиом — 25</li>
+<li>Хосын аксиом — 26</li>
+<li>Орлуулалтын аксиом — 27</li>
+<li>Бүрэн чанарын (тасралтгүй чанарын) аксиом — 34, 39, 48, 50, 60, 62–63, 65, 68</li>
+<li>Цермелогийн аксиом — 27</li>
+</ul></li>
+<li>Бодит тооны аксиомын систем — 32, 48, 63
+<ul>
+<li>Категорич — 35</li>
+<li>Зөрчилгүй — 35</li>
+<li>Олонлогийн онол — 6, 25, 27</li>
+<li>Цермело–Френкелийн систем — 27</li>
+</ul></li>
+<li>Евклидийн алгоритм — 61, 97</li>
+<li>Альтернант — 158</li>
+<li>Комплекс тооны аргумент — 246
+<ul>
+<li>Функцийн аргумент — 10</li>
+</ul></li>
+<li>Асимптот — 235
+<ul>
+<li>Босоо — 235</li>
+<li>Хэвтээ — 235</li>
+<li>Налуу — 235</li>
+</ul></li>
+<li>Функцийн асимптотик шинж — 127, 210</li>
+<li>Атомын реактор — 270, 272–273</li>
+<li>Суурь (фильтрийн суурь) — 117, 119
+<ul>
+<li>Хуваалтын олонлог дахь — 307</li>
+</ul></li>
+<li>Суурь — 395
+<ul>
+<li>Ортонормаль — 399</li>
+</ul></li>
+<li>Биекц — 15</li>
+<li>Дифференциал бином — 302
+<ul>
+<li>Ньютоны бином — 61, 194, 207</li>
+</ul></li>
+<li>Шүргэгч вектор — 436–437, 484
+<ul>
+<li>Нормаль вектор — 435, 437</li>
+</ul></li>
+<li>Ортогональ векторууд — 399</li>
+<li>Комплекс тооны аргументийн салаа — 246</li>
+<li>Дэлбэрэлт — 272–273</li>
+<li>Оруулалт — 15</li>
+<li>Шулууны урт болгох — 462–463</li>
+<li>Гессиан — 457, 472, 500</li>
+<li>Градиент — 409, 411–412</li>
+<li>Тоон олонлогийн дээд хязгаар (мажорант) — 39
+<ul>
+<li>Доод хязгаар (минорант) — 39</li>
+<li>Хамгийн бага дээд хязгаар — 40</li>
+<li>Хамгийн их доод хязгаар — 40</li>
+</ul></li>
+<li>Тоон олонлогийн дээд (доод) зааг — 40–41</li>
+<li>Функцийн график — 20–21, 155, 232–233, 235, 240
+<ul>
+<li>Олон хувьсагчтай функцийн — 433–434</li>
+</ul></li>
+<li>Бүлэг — 33
+<ul>
+<li>Абелийн — 33, 44</li>
+<li>Нэмэх үйлдлийн — 33</li>
+<li>Коммутатив — 33</li>
+<li>Үржүүлэх үйлдлийн — 34</li>
+</ul></li>
+<li>Хуваагч — 45
+<ul>
+<li>Хамгийн их ерөнхий — 61</li>
+<li>Тэгийн — 63</li>
+</ul></li>
+<li>Олонлогийн диаметр — 383, 386</li>
+<li>Диффеоморфизм — 459, 469
+<ul>
+<li>Энгийн — 469</li>
+</ul></li>
+<li>Буулгалтын дифференциал — 400, 403</li>
+<li>Функцийн дифференциал — 165–166, 171, 178
+<ul>
+<li>Олон хувьсагчтай функцийн — 400–403</li>
+</ul></li>
+<li>Уламжлал ба арифметик үйлдлүүд — 178, 180, 257, 405–406
+<ul>
+<li>Функцийн нийлмэлийн — 181–183, 407</li>
+<li>Далд функцийн — 189, 196</li>
+<li>Урвуу функцийн — 184–185, 412–413</li>
+<li>Зэргийн цувааны — 258</li>
+</ul></li>
+<li>Муруйн урт — 13, 351–354
+<ul>
+<li>Замын урт — 349–351, 353</li>
+<li>Тоон завсрын урт — 51</li>
+<li>Эллипсийн урт — 354–355</li>
+</ul></li>
+<li>Олонлогийн гүйцээлт — 8</li>
+<li>Үргэлжилсэн бутархай — 96
+<ul>
+<li>Тохирох — 96–97</li>
+<li>Хамгийн энгийн — 263, 291</li>
+<li>Гинжин — 96–97</li>
+</ul></li>
+<li>Евклидийн бүтэц — 398</li>
+<li>Бодит тооны олонлог дахь нэгж — 33, 37, 39
+<ul>
+<li>Үржүүлэх бүлгийн нэгж — 33</li>
+<li>Хуурмаг нэгж — 244</li>
+</ul></li>
+<li>Хат — 277, 283, 357</li>
+<li>Функцүүдийн хамаарал — 468, 475</li>
+<li>Бюффоны бодлого — 363
+<ul>
+<li>Гюйгенсийн бодлого — 432–433, 441</li>
+<li>Кеплерийн бодлого (хоёр бие) — 160</li>
+<li>Окунийн бодлого — 506</li>
+</ul></li>
+<li>Бернуллийн хууль — 415
+<ul>
+<li>Кеплерийн хууль — 419</li>
+<li>Клапейроны хууль — 269, 459</li>
+<li>Ньютоны хууль — 160, 197, 273, 414, 419</li>
+<li>Омын хууль — 23</li>
+<li>Хугарлын хууль — 221, 501</li>
+<li>Хурд нэмэх хууль — 190–191, 193</li>
+<li>Снеллийн хууль — 221, 501</li>
+</ul></li>
+<li>Замын параметрчлэлийг солих — 353
+<ul>
+<li>Зөвшөөрөгдөх солилт — 353</li>
+<li>Тодорхойгүй интеграл дахь хувьсагч солих — 289</li>
+<li>Тодорхой интеграл дахь хувьсагч солих — 338</li>
+</ul></li>
+<li>Комплекс тооны талбарын алгебрын битүү чанар — 259–260, 262</li>
+<li>Олонлогийн битүүрэл — 382, 384</li>
+<li>Завсрын интегралын үндсэн утга — 375</li>
+<li>Функцийн утга — 10, 20
+<ul>
+<li>Дундаж утга — 343</li>
+</ul></li>
+<li>Бөгжийн идеал — 159
+<ul>
+<li>Тасралтгүй функцүүдийн бөгжийн — 159</li>
+<li>Хамгийн их — 159</li>
+</ul></li>
+<li>Изоморфизм — 35, 135</li>
+<li>Критик цэгийн индекс — 476</li>
+<li>Алдааны магадлалын интеграл — 377</li>
+<li>Гауссын интеграл — 374</li>
+<li>Гиперэллиптик интеграл — 299</li>
+<li>Дарбугийн дээд (доод) интеграл — 320</li>
+<li>Тодорхойгүй интеграл — 285, 287–289</li>
+<li>Хязгааргүй интеграл — 363–364
+<ul>
+<li>Сарних — 364</li>
+<li>Хэд хэдэн онцгой цэгтэй — 373</li>
+<li>Нийлэх — 363
+<ul>
+<li>Абсолют нийлэлттэй — 368</li>
+<li>Нөхцөлт нийлэлттэй — 372</li>
+</ul></li>
+</ul></li>
+<li>Тодорхой интеграл — 305–307</li>
+<li>Вектор утгатай функцийн интеграл — 321</li>
+<li>Риманы интеграл — 306–307</li>
+<li>Хувьсах дээд хязгаартай интеграл — 333</li>
+<li>Френелийн интеграл — 303, 342, 376</li>
+<li>Эйлерийн интеграл — 371</li>
+<li>Эйлер–Пуассоны интеграл — 303, 374</li>
+<li>Эллиптик интеграл — 299–300, 302–303, 354, 371
+<ul>
+<li>Хоёрдугаар төрлийн — 300, 354
+<ul>
+<li>Бүтэн — 355</li>
+</ul></li>
+<li>Нэгдүгээр төрлийн — 300, 360, 376
+<ul>
+<li>Бүтэн — 360, 377</li>
+</ul></li>
+<li>Гуравдугаар төрлийн — 300</li>
+</ul></li>
+<li>Интегралчлах — 284–285, 305
+<ul>
+<li>Хувьсагч солих аргаар — 289, 338</li>
+<li>Хэсэгчлэн интегралчлах — 289, 336</li>
+</ul></li>
+<li>Бодит тоон интервал — 51</li>
+<li>Инъекц — 15</li>
+<li>Итерац — 17, 29, 156</li>
+<li>Канторын олонлог — 71, 320</li>
+<li>Кардинал тоо (кардинал) — 24–25</li>
+<li>Шүргэгч — 164, 169–172, 200, 226, 443, 481
+<ul>
+<li>Шүргэгч хавтгай — 435–437, 443, 450, 482</li>
+<li>Шүргэгч шулуун, үзнэ үү: шүргэгч</li>
+</ul></li>
+<li>Шүргэгч буулгалт — 400, 464, 482
+<ul>
+<li>Шүргэгч огторгуй — 400, 481–484, 498</li>
+</ul></li>
+<li>Бүх нийтийн квантор — 6, 28
+<ul>
+<li>Оршихуйн квантор — 6, 28</li>
+</ul></li>
+<li>Цэг дэх функцийн хэлбэлзэл — 141, 390
+<ul>
+<li>Олонлог дээрх — 121, 141, 310, 386</li>
+</ul></li>
+<li>Хэлбэлзэл — 277
+<ul>
+<li>Гармоник — 279, 282</li>
+<li>Намдах — 280</li>
+<li>Дүүжингийн — 359–360, 362, 372, 377, 419</li>
+</ul></li>
+<li>Тасралтгүй функцийн бөгж — 159
+<ul>
+<li>Тасралтгүй функцийн ростокийн бөгж — 159</li>
+</ul></li>
+<li>Компакт — 149, 382
+<ul>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дахь — 382–384, 392</li>
+</ul></li>
+<li>Харьцааны композици — 21
+<ul>
+<li>Буулгалтуудын композици — 16, 122, 146, 181, 183, 320, 387, 397, 407</li>
+</ul></li>
+<li>Континуум — 70</li>
+<li>Декарт координат — 399
+<ul>
+<li>Муруй шугаман — 433–434</li>
+<li>Туйлын — 461–462
+<ul>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дахь — 462</li>
+</ul></li>
+<li>Бөмбөрцөг координат — 462</li>
+</ul></li>
+<li>Цэгийн координат — 49, 378</li>
+<li>Олон гишүүнтийн язгуур — 157, 259–260, 262
+<ul>
+<li>Давхар язгуур — 216, 263</li>
+<li>Арифметик <span class="math inline">\(n\)</span>-зэргийн язгуур — 62, 109
+<ul>
+<li>Комплекс тооноос авах — 247</li>
+</ul></li>
+</ul></li>
+<li>Гипербол косинус — 186
+<ul>
+<li>Интеграл косинус — 291</li>
+</ul></li>
+<li>Гипербол котангенс — 188</li>
+<li>Хатны коэффициент — 277, 283, 357
+<ul>
+<li>Ашигт үйлийн коэффициент — 281</li>
+</ul></li>
+<li>Олон гишүүнтийн язгуурын давталт — 263</li>
+<li>Муруй — 349
+<ul>
+<li>Параметрчилсэн — 349</li>
+<li>Энгийн битүү — 349</li>
+<li>Рационал параметртэй — 301</li>
+</ul></li>
+<li>Муруйн муруйлт — 242–243</li>
+<li>Функц интегралчлагдах Дарбугийн шалгуур — 320
+<ul>
+<li>Дюбуа-Реймоны шалгуур — 321</li>
+<li>Дарааллын хязгаар орших Кошийн шалгуур — 78, 248, 386</li>
+<li>Функцийн хязгаар орших Кошийн шалгуур — 121, 386</li>
+<li>Хязгааргүй интеграл нийлэх Кошийн шалгуур — 368</li>
+<li>Цуваа нийлэх Кошийн шалгуур — 88, 248</li>
+<li>Функц интегралчлагдах Лебегийн шалгуур — 317–318, 321</li>
+<li>Монотон функц тасралтгүй байх шалгуур — 154</li>
+<li>Сильвестрийн шалгуур — 430</li>
+</ul></li>
+<li>Монотон дарааллын хязгаар орших шалгуур — 80
+<ul>
+<li>Функцийн хязгаар орших — 126</li>
+</ul></li>
+<li>Эерэг гишүүнтэй цуваа нийлэх шалгуур — 90</li>
+<li>Зэргийн цувааны нийлэлтийн дугуй — 249–250</li>
+<li>Адамарын лемм — 439, 472</li>
+<li>Больцано–Вейерштрассын лемм — 83, 87</li>
+<li>Морсын лемм — 472–473</li>
+<li>Хамгийн их заагийн тухай лемм — 41, 48</li>
+<li>Компактууд үүрлэсэн байх тухай лемм — 384</li>
+<li>Завсрууд үүрлэсэн байх тухай лемм — 65–66</li>
+<li>Төгсгөлөг бүрхүүлтийн лемм — 66–67</li>
+<li>Хязгаарын цэгийн лемм — 66–67</li>
+<li>Фермагийн лемм — 198–199</li>
+<li>Интегралын шугаман чанар — 321</li>
+<li>Геодезик шугам — 13
+<ul>
+<li>Урсгалын шугам — 415</li>
+<li>Түвшний шугам — 414, 444</li>
+</ul></li>
+<li>Логарифм — 113, 116, 177, 183–184, 266
+<ul>
+<li>Интеграл логарифм — 291, 303, 376</li>
+<li>Натурал логарифм — 113, 266</li>
+</ul></li>
+<li>Логарифмын масштаб — 184</li>
+<li>Максимум — 40, 63, 148, 392, 432
+<ul>
+<li>Локал — 198, 219–220, 427–428, 501</li>
+<li>Нөхцөлт — 487, 492</li>
+</ul></li>
+<li>Мантисс — 64</li>
+<li>Критик масс — 272</li>
+<li>Якобийн матриц — 404, 406–407, 428</li>
+<li>Дүүжин — 359–360, 362, 372, 419
+<ul>
+<li>Циклоид дүүжин — 362, 377</li>
+</ul></li>
+<li>Градиентийн арга — 412
+<ul>
+<li>Дуусгах арга — 306</li>
+<li>Эйлерийн олон өнцөгт шугамын арга — 276</li>
+<li>Лагранжийн үржигдэхүүний арга — 488–489, 501</li>
+<li>Хамгийн бага квадратын арга — 440</li>
+<li>Тодорхойгүй коэффициентийн арга — 264, 276</li>
+<li>Остроградскийн арга — 300</li>
+<li>Хэмжээсийн арга — 417–418</li>
+</ul></li>
+<li>Метрик — 379–380, 393
+<ul>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дахь — 379, 385</li>
+</ul></li>
+<li>Минимум — 40, 63, 148, 392, 432
+<ul>
+<li>Локал — 198, 219–220, 427–428, 501</li>
+<li>Нөхцөлт — 487, 492</li>
+</ul></li>
+<li>Лагранжийн олон гишүүнт — 215, 345</li>
+<li>Лежандрын олон гишүүнт — 344
+<ul>
+<li>Хамгийн сайн ойролцоо утгын — 157–158</li>
+<li>Тейлорын — 203, 208–210</li>
+<li>Чебышёвын — 158</li>
+<li>Эрмитийн — 216</li>
+</ul></li>
+<li>Олонлог — 4–5, 25
+<ul>
+<li>Хязгааргүй — 24</li>
+<li>Битүү — 380, 382–384</li>
+<li>Инвариант — 23</li>
+<li>Индуктив — 26, 42, 61</li>
+<li>Интегралчлагдах функцүүдийн — 308, 316</li>
+<li>Канторын — 71, 320</li>
+<li>Төгсгөлөг — 24</li>
+<li>Тэг хэмжүүртэй — 317–318, 320</li>
+<li>Хязгааргүй хүрээтэй — 51, 387</li>
+<li>Тоолж боломгүй — 70</li>
+<li>Хязгаарлагдмал — 40, 383–384
+<ul>
+<li>Дээрээс (доороос) хязгаарлагдсан — 39</li>
+</ul></li>
+<li>Нээлттэй — 380–382, 392, 394</li>
+<li>Хоосон — 10, 25</li>
+<li>Өөр олонлогтой ижил чадалтай — 23–24</li>
+<li>Холбоост — 392, 394
+<ul>
+<li>Шулууны дагуу холбоост — 391</li>
+</ul></li>
+<li>Тоологдох — 68–69</li>
+<li>Тогтвортой — 23</li>
+</ul></li>
+<li>Бодит тооны загвар — 35, 53, 60, 63</li>
+<li>Бодит тооны модуль — 52</li>
+<li>Векторын модуль (урт), мөн үзнэ үү: векторын норм — 245</li>
+<li>Комплекс тооны модуль — 245–246</li>
+<li>Функцийн тасралтгүй байдлын модуль — 156–157</li>
+<li>Интегралын монотон чанар — 325</li>
+<li>Морфизм — 11</li>
+<li>Континуумын чадал — 70–71
+<ul>
+<li>Олонлогийн чадал — 24–25, 70</li>
+</ul></li>
+<li>Мультииндекс — 438</li>
+<li>Адамарын тэнцэтгэл биш — 501</li>
+<li>Бернуллийн тэнцэтгэл биш — 61, 82, 222</li>
+<li>Гёльдерийн тэнцэтгэл биш — 222, 230, 332</li>
+<li>Иенсений тэнцэтгэл биш — 228–229, 333</li>
+<li>Коши–Буняковскийн тэнцэтгэл биш — 332</li>
+<li>Минковскийн тэнцэтгэл биш — 223, 332, 379</li>
+<li>Гурвалжны тэнцэтгэл биш — 52, 223, 379–380, 397
+<ul>
+<li>Тоон гурвалжны тэнцэтгэл биш — 52</li>
+</ul></li>
+<li>Шварцын тэнцэтгэл биш — 332</li>
+<li>Юнгийн тэнцэтгэл биш — 222, 242, 363</li>
+<li>Векторын норм — 397, 399</li>
+<li>Замын дүр — 349, 353</li>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дэх муж — 392</li>
+<li>Харьцааны утгын муж — 18
+<ul>
+<li>Функцийн утгын муж — 11</li>
+</ul></li>
+<li>Харьцааны тодорхойлогдох муж — 18
+<ul>
+<li>Функцийн тодорхойлогдох муж — 10</li>
+</ul></li>
+<li>Дүр — 14, 20</li>
+<li>Олонлогуудын нэгдэл — 7, 10</li>
+<li>Эргэлтийн биеийн эзлэхүүн — 356</li>
+<li>Функцийн хязгаарлалт, үзнэ үү: функцийн нарийсгал</li>
+<li>Цэгийн орчин — 51, 66, 99, 381, 387
+<ul>
+<li>Цоолсон орчин — 99, 387</li>
+</ul></li>
+<li>Шүргэлцсэн тойрог — 243</li>
+<li>Оператор — 11
+<ul>
+<li>Лапласын оператор — 438, 443</li>
+<li>Шилжилтийн оператор — 13</li>
+</ul></li>
+<li>Ассоциатив үйлдэл — 16, 33–34
+<ul>
+<li>Дистрибутив үйлдэл — 34</li>
+<li>Дифференциалчлах үйлдэл — 178</li>
+<li>Коммутатив үйлдэл — 33–34</li>
+<li>Логик үйлдэл — 4, 10, 27</li>
+<li>Олонлог дээрх үйлдэл — 7, 10</li>
+<li>Нэмэх үйлдэл — 32, 34</li>
+<li>Үржүүлэх үйлдэл — 33–34</li>
+</ul></li>
+<li>Гарагуудын тойрог зам — 283</li>
+<li>Логарифмын суурь — 113</li>
+<li>Тооллын системийн суурь — 57</li>
+<li>Функцийг дундажлах, үзнэ үү: функцийн дундаж утга</li>
+<li>Тейлорын томьёоны үлдэгдэл гишүүн — 203–204, 207, 210, 346
+<ul>
+<li>Интеграл хэлбэрийн — 336–337, 425–426, 439, 472</li>
+<li>Кошийн хэлбэрийн — 204, 338</li>
+<li>Лагранжийн хэлбэрийн — 204, 210, 215–216, 338, 426, 439</li>
+<li>Пеаногийн хэлбэрийн — 210, 426</li>
+</ul></li>
+<li>Шугаман осциллятор — 277, 282–283
+<ul>
+<li>Хавтгайн — 283</li>
+</ul></li>
+<li>Координатын тэнхлэг — 49
+<ul>
+<li>Тоон шулуун — 49</li>
+</ul></li>
+<li>Харьцаа — 4, 18–19
+<ul>
+<li>Антисимметр — 20–21</li>
+<li>Оруулалтын — 6–7, 19, 62</li>
+<li>Тэнцэтгэл бишийн — 20, 34, 37</li>
+<li>Эрэмбийн — 20, 34, 50</li>
+<li>Шугаман эрэмбийн — 20, 34, 50</li>
+<li>Хэсэгчилсэн эрэмбийн — 20, 34, 62</li>
+<li>Тэнцлийн — 7, 19</li>
+<li>Ижил чадлын — 24</li>
+<li>Рефлексив — 19</li>
+<li>Симметр — 19</li>
+<li>Транзитив — 19, 21</li>
+<li>Транспонирлосон — 21</li>
+<li>Функционал — 20–21</li>
+<li>Эквивалентын — 19, 22–23</li>
+</ul></li>
+<li>Буулгалт — 10–11, 384, мөн үзнэ үү: функц
+<ul>
+<li>Биектив — 15, 22</li>
+<li>Харилцан нэг утгатай — 15</li>
+<li>Инъектив — 15, 22</li>
+<li>Шүргэгч — 400, 464, 482</li>
+<li>Шугаман — 165, 171, 396–398, 406, 413, 461</li>
+<li>Тасралтгүй — 138–140, 389–390, 392</li>
+<li>Урвуу — 15, 17, 185, 412, 460–461
+<ul>
+<li>Зүүн (баруун) урвуу — 22</li>
+</ul></li>
+<li>Хязгаарлагдмал — 103, 385, 392</li>
+<li>Тогтмол — 103</li>
+<li>Жигд тасралтгүй — 149, 391–392</li>
+<li>Сюръектив — 15, 22</li>
+<li>Адилтгал — 17</li>
+<li>Эцсийн хэсэгт хязгаарлагдмал — 103, 385</li>
+</ul></li>
+<li>Биеийн уналт — 273</li>
+<li>Эрэмбэлэгдээгүй хос — 9, 26
+<ul>
+<li>Эрэмбэлэгдсэн хос — 9, 26</li>
+</ul></li>
+<li>Хуваалтын параметр — 306</li>
+<li>Муруйн параметрчлэл — 353, 359
+<ul>
+<li>Натурал параметрчлэл — 359</li>
+</ul></li>
+<li>Антидериватив — 284–285, 288–289, 333–334
+<ul>
+<li>Ерөнхийлсөн — 334–335</li>
+<li>Рационал функцийн — 293, 295</li>
+</ul></li>
+<li>Каноник хувьсагч — 458</li>
+<li>Олонлогуудын огтлолцол — 7, 10</li>
+<li>Цувааны гишүүдийг сэлгэх — 89, 250</li>
+<li>Дүүжингийн хэлбэлзлийн үе — 359–360, 362, 372, 377
+<ul>
+<li>Эргэлтийн үе — 283</li>
+<li>Хагас задралын үе — 271, 281</li>
+<li>Функцийн үе — 178, 254, 341</li>
+</ul></li>
+<li>Шүргэгч хавтгай — 435–437, 443, 450, 482
+<ul>
+<li>Гадаргууд татсан шүргэгч хавтгай — 437, 450, 482–484</li>
+<li>Комплекс хавтгай — 245</li>
+</ul></li>
+<li>Муруй трапецын талбай — 355–356
+<ul>
+<li>Эллипсийн талбай — 355</li>
+</ul></li>
+<li>Гадаргуу — 434, 450, 476–477, 482, 487
+<ul>
+<li>Хамгийн бага гадаргуу — 457</li>
+</ul></li>
+<li>Цацрагийн шингээлт — 282</li>
+<li>Абсолют алдаа — 54–55, 73, 183–184
+<ul>
+<li>Харьцангуй алдаа — 54–55, 183–184, 416</li>
+</ul></li>
+<li>Дэд олонлог — 7, 26
+<ul>
+<li>Хоосон — 7, 25</li>
+<li>Өөрийн — 7</li>
+</ul></li>
+<li>Дэд дараалал — 83</li>
+<li>Эйлерийн орлуулалт — 298, 301</li>
+<li>Алгебр талбар — 34
+<ul>
+<li>Архимедийн — 63</li>
+<li>Вектор талбар — 414</li>
+<li>Потенциал талбар — 414, 501</li>
+<li>Эрэмбэлэгдсэн — 63</li>
+</ul></li>
+<li>Хагас интервал — 51</li>
+<li>Шүргэлцлийн эрэмбэ — 169–170</li>
+<li>Тооны зэрэг — 57, 64</li>
+<li>Дараагийн элемент — 26</li>
+<li>Дараалал — 53, 65, 72–73
+<ul>
+<li>Үүрлэсэн компактуудын — 384</li>
+<li>Олонлогуудын үүрлэсэн — 65, 67</li>
+<li>Завсруудын үүрлэсэн — 65, 67, 78</li>
+<li>Өсөх — 80</li>
+<li>Кошийн — 78, 248, 386</li>
+<li>Монотон — 80</li>
+<li>Үл өсөх — 80</li>
+<li>Буурахгүй — 80</li>
+<li>Хязгаарлагдмал — 75
+<ul>
+<li>Дээрээс (доороос) хязгаарлагдсан — 80</li>
+</ul></li>
+<li>Тогтмол — 74</li>
+<li>Сарних — 73</li>
+<li>Нийлэх — 73</li>
+<li>Буурах — 80</li>
+<li>Эцсийн хэсэгт тогтмол — 74</li>
+<li>Фундаменталь — 78, 248, 386</li>
+<li>Тоон — 53</li>
+<li>Олонлогийн элементүүдийн — 65</li>
+</ul></li>
+<li>Хугацааны тогтмол — 282
+<ul>
+<li>Таталцлын тогтмол — 54</li>
+<li>Планкийн тогтмол — 54</li>
+<li>Эйлерийн тогтмол — 135</li>
+</ul></li>
+<li>Вектор талбарын потенциал — 412, 414, 501
+<ul>
+<li>Ньютоны потенциал — 361, 415</li>
+<li>Хүчний потенциал — 357, 359, 361–362, 414–415</li>
+</ul></li>
+<li>Бараг хаа сайгүй — 318, 321, 332</li>
+<li>Лопиталийн дүрэм — 230–231</li>
+<li>Интегралын дээд (доод) хязгаар — 308, 324, 333
+<ul>
+<li>Функцүүдийн композици — 122, 386</li>
+<li>Буулгалтын хязгаар — 385</li>
+<li>Сууриар авах хязгаар — 117, 119–120</li>
+<li>Дарааллын хязгаар — 73–74, 78, 102
+<ul>
+<li>Дээд (доод) хязгаар — 84–86</li>
+<li>Хэсэгчилсэн хязгаар — 85–86</li>
+</ul></li>
+<li>Функцийн хязгаар — 99–100, 102–103, 105–107, 119, 121</li>
+</ul></li>
+<li>Хувиргалт — 11
+<ul>
+<li>Абелийн — 328</li>
+<li>Галилейн — 12, 23, 190–191, 193</li>
+<li>Хугацааны — 23</li>
+<li>Инволюц — 242, 456</li>
+<li>Лежандрын — 242, 456–458</li>
+<li>Шугаман — 396–397</li>
+<li>Лоренцын — 12, 23, 192–193</li>
+</ul></li>
+<li>Интеграл нийлэх Абель–Дирихлегийн шинж — 373
+<ul>
+<li>Цуваа нийлэх Вейерштрассын шинж — 91</li>
+<li>Цуваа нийлэх Гауссын шинж — 137</li>
+<li>Цуваа нийлэх Даламберын шинж — 93, 207</li>
+<li>Нөхцөлт экстремумын хангалттай нөхцөл — 492</li>
+<li>Экстремумын хангалттай нөхцөл — 219–220, 428</li>
+<li>Цуваа нийлэх интеграл шинж — 369</li>
+<li>Цуваа нийлэх Кошийн шинж — 92, 94</li>
+<li>Функц монотон байх шинж — 201, 217–218</li>
+<li>Шаардлагатай (хангалттай) нөхцөл — 2</li>
+<li>Цуваа нийлэх шаардлагатай нөхцөл — 88</li>
+<li>Нөхцөлт экстремумын шаардлагатай нөхцөл — 487, 489, 491, 501</li>
+<li>Экстремумын шаардлагатай нөхцөл — 198–199, 218, 427</li>
+<li>Функц тогтмол байх шинж — 202, 217–218</li>
+</ul></li>
+<li>Архимедийн зарчим — 48, 63, 68
+<ul>
+<li>Больцано–Вейерштрассын зарчим — 66–68</li>
+<li>Борель–Лебегийн зарчим — 66, 68</li>
+<li>Дээд заагийн зарчим — 41, 62</li>
+<li>Коши–Канторын зарчим — 65, 68</li>
+<li>Математик индукцийн зарчим — 42</li>
+<li>Фермагийн зарчим — 221, 501</li>
+</ul></li>
+<li>Аргументийн нэмэгдэл — 165–166, 400</li>
+<li>Функцийн нэмэгдэл — 165–166, 400</li>
+<li>Геометр прогресс — 88</li>
+<li>Хуваалтыг үргэлжлүүлэх — 309–310</li>
+<li>Функцийг үргэлжлүүлэх — 11</li>
+<li>Проекцлох — 12</li>
+<li>Проекц — 9, 391
+<ul>
+<li>Стереографик — 498</li>
+</ul></li>
+<li>Хязгааргүй үржвэр — 136</li>
+<li>Олонлогуудын декарт үржвэр — 9, 26, 29
+<ul>
+<li>Шууд үржвэр — 9, 26, 29</li>
+</ul></li>
+<li>Цувааны үржвэр — 250–251</li>
+<li>Скаляр үржвэр — 398–399</li>
+<li>Уламжлал — 165, 167, 257, 400
+<ul>
+<li>Өндөр эрэмбийн — 193</li>
+<li>Логарифм уламжлал — 183–184</li>
+<li>Нэг талын — 242</li>
+<li>Векторын дагуух — 410</li>
+<li>Чиглэлийн дагуух — 411</li>
+<li>Комплекс хувьсагчтай функцийн — 257</li>
+<li>Хэсэгчилсэн — 402
+<ul>
+<li>Өндөр эрэмбийн — 422–424</li>
+</ul></li>
+</ul></li>
+<li>Олон хэмжээст завсар — 382</li>
+<li>Тоон завсар — 51
+<ul>
+<li>Хязгааргүй — 51</li>
+</ul></li>
+<li>Урьд дүр — 14–15, 21</li>
+<li>Вектор огторгуй — 316, 322, 395
+<ul>
+<li>Евклидийн — 399</li>
+<li>Шүргэгч — 400, 481–484, 498</li>
+<li><span class="math inline">\(n\)</span> бөөмт системийн конфигурацын — 14</li>
+<li>Метрик — 379
+<ul>
+<li>Бүрэн — 122, 386</li>
+</ul></li>
+<li><span class="math inline">\(n\)</span> бөөмт системийн фазын — 14</li>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> — 378–379, 386, 395</li>
+<li><span class="math inline">\(R[a,b]\)</span> — 308, 315–316, 321</li>
+</ul></li>
+<li>Итерацын процесс — 17</li>
+<li>Зам — 349, 390, 414, 436, 476, 497
+<ul>
+<li>Гөлгөр — 349</li>
+<li>Битүү — 349</li>
+<li>Хэсэгчлэн гөлгөр — 349</li>
+<li>Энгийн — 349
+<ul>
+<li>Битүү — 349</li>
+</ul></li>
+</ul></li>
+<li>Ажил — 356
+<ul>
+<li>Гарах ажил — 361–362</li>
+</ul></li>
+<li>Олонлогуудын тэнцэл — 7</li>
+<li>Функцүүдийн тэнцэл — 11</li>
+<li>Муруйлтын радиус — 243
+<ul>
+<li>Критик радиус — 272</li>
+</ul></li>
+<li>Зэргийн цувааны нийлэлтийн радиус — 249</li>
+<li>Завсрын хуваалт — 306
+<ul>
+<li>Тэмдэглэсэн цэгүүдтэй — 307</li>
+</ul></li>
+<li>Диффеоморфизмыг энгийн диффеоморфизмуудын композици болгон задлах — 469–470</li>
+<li>Олон гишүүнтийг үржигдэхүүнд задлах — 262
+<ul>
+<li>Тейлорын томьёогоор — 195, 203, 207</li>
+</ul></li>
+<li>Рационал бутархайг энгийн бутархайн нийлбэрт задлах — 263–264, 291</li>
+<li>Функцийг Тейлорын цуваанд задлах — 205–207, 214, 259
+<ul>
+<li>Тейлорын томьёогоор задлах, үзнэ үү: Тейлорын томьёо</li>
+</ul></li>
+<li>Гадаргуугийн хэмжээст чанар — 476–478</li>
+<li>Физик хэмжигдэхүүний хэмжээст чанар — 417–418</li>
+<li>Төгсгөлөг ялгавар — 216</li>
+<li>Олонлогуудын ялгавар — 8</li>
+<li>Буулгалтын ранг — 464, 476
+<ul>
+<li>Функцийн системийн ранг — 476</li>
+</ul></li>
+<li>Цацраг идэвхт задрал — 270, 281</li>
+<li>Функцийг дэлгэрүүлэх, үзнэ үү: функцийг үргэлжлүүлэх</li>
+<li>Зай (метрик) — 379
+<ul>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дахь — 379</li>
+<li>Олонлогуудын хоорондох — 384</li>
+<li>Тоон тэнхлэгийн цэгүүдийн хоорондох — 51–52</li>
+</ul></li>
+<li>Функцийн росток — 158</li>
+<li>Цуваа — 87–88
+<ul>
+<li>Гармоник — 89</li>
+<li>Сарних — 88</li>
+<li>Зэргийн — 207, 249–250, 258–259</li>
+<li>Нийлэх — 88, 248
+<ul>
+<li>Абсолют нийлэлттэй — 90, 248, 250–251</li>
+</ul></li>
+<li>Тейлорын — 207, 259</li>
+<li>Тоон — 87</li>
+</ul></li>
+<li>Тасралтгүй функцийн глобал шинж — 147, 392
+<ul>
+<li>Локал шинж — 145, 158, 390</li>
+</ul></li>
+<li>Тухайн суурьт эцсийн хэсэгт биелэх шинж — 120, 127–128, 130</li>
+<li>Парабол тольны шинж — 174</li>
+<li>Огтлогч шулуун — 169–170</li>
+<li>Логик тэмдэг — 1, 4, 6</li>
+<li>Их <span class="math inline">\(O\)</span> тэмдэглэгээ — 130, 132–133</li>
+<li>Бага <span class="math inline">\(o\)</span> тэмдэглэгээ — 128, 132–133</li>
+<li>Гипербол синус — 186, 253
+<ul>
+<li>Интеграл синус — 291</li>
+<li>Тригонометр синус — 107, 253</li>
+</ul></li>
+<li>Тооллын систем — 56, 60, 64
+<ul>
+<li>Байрлалын — 56, 60</li>
+</ul></li>
+<li>Гамильтоны тэгшитгэлийн систем — 458
+<ul>
+<li>Коши–Риманы систем — 475</li>
+<li>Эйлер–Лагранжийн систем — 457–458</li>
+</ul></li>
+<li>Хамааралтай функцийн систем — 468, 475
+<ul>
+<li>Хамааралгүй систем — 468, 475</li>
+</ul></li>
+<li>Хоёрдугаар сансрын хурд — 362</li>
+<li>Агшин зуурын хурд — 161–163, 171–173, 180</li>
+<li>Гэрлийн хурд — 12, 54, 191, 221</li>
+<li>Давхарга — 21</li>
+<li>Арифметик дундаж — 98, 230, 240
+<ul>
+<li>Гармоник дундаж — 89, 98, 240</li>
+<li>Геометр дундаж — 230, 240</li>
+<li>Интеграл дундаж — 343</li>
+<li>Квадрат дундаж — 98, 240</li>
+<li><span class="math inline">\(p\)</span>-эрэмбийн дундаж — 98, 240</li>
+</ul></li>
+<li>Евклидийн бүтэц — 398</li>
+<li>Математик өгүүлбэрийн логик бүтэц — 27</li>
+<li>Функцийн нарийсгал — 11</li>
+<li>Дарбугийн дээд (доод) нийлбэр — 313, 320</li>
+<li>Интеграл нийлбэр — 305, 307
+<ul>
+<li>Дээд (доод) — 313</li>
+</ul></li>
+<li>Цувааны нийлбэр — 88
+<ul>
+<li>Хэсэгчилсэн нийлбэр — 88</li>
+</ul></li>
+<li>Бөмбөрцөг — 381, 393–394, 498</li>
+<li>Хязгааргүй интегралын нийлэлт — 363
+<ul>
+<li>Абсолют — 368</li>
+<li>Нөхцөлт — 372</li>
+</ul></li>
+<li>Дарааллын нийлэлт — 73</li>
+<li>Цувааны нийлэлт — 88
+<ul>
+<li>Абсолют — 90–91, 248</li>
+</ul></li>
+<li>Сюръекц — 15</li>
+<li>Үнэн хүснэгт — 4</li>
+<li>Антидеривативын хүснэгт (тодорхойгүй интегралын хүснэгт) — 287</li>
+<li>Уламжлалын хүснэгт — 188</li>
+<li>Гипербол тангенс — 188</li>
+<li>Абелийн теорем — 250</li>
+<li>Алгебрын үндсэн теорем — 260, 262</li>
+<li>Арифметикийн үндсэн теорем — 45</li>
+<li>Завсрын утгын тухай Больцано–Кошийн теорем — 147</li>
+<li>Валле-Пуссены теорем — 158</li>
+<li>Вейерштрассын теорем — 80
+<ul>
+<li>Хамгийн их утгын тухай — 148</li>
+</ul></li>
+<li>Дарбугийн теорем — 215, 320</li>
+<li>Дедекиндийн теорем — 60, 62</li>
+<li>Канторын теорем — 24–25, 70
+<ul>
+<li>Жигд тасралтгүй байдлын тухай — 150</li>
+</ul></li>
+<li>Кантор–Гейнийн теорем — 150</li>
+<li>Кошийн теорем — 202</li>
+<li>Лагранжийн теорем — 200–201, 210</li>
+<li>Лиувиллийн теорем — 62</li>
+<li>Төгсгөлөг нэмэгдлийн теорем — 200–201, 420</li>
+<li>Далд функцийн теорем — 443, 445, 452, 458–459</li>
+<li>Рангын теорем — 464</li>
+<li>Дундаж утгын теорем — 201, 419–420
+<ul>
+<li>Интегралын хоёрдугаар дундаж утгын теорем — 328, 331, 344, 373</li>
+<li>Интегралын нэгдүгээр дундаж утгын теорем — 326, 344</li>
+</ul></li>
+<li>Роллийн теорем — 199, 440</li>
+<li>Харьцуулах теорем (хязгааргүй интегралд) — 370
+<ul>
+<li>Харьцуулах теорем (цуваанд) — 90–91</li>
+</ul></li>
+<li>Хэмжээсийн онолын теорем (<span class="math inline">\(\Pi\)</span>-теорем) — 418–419</li>
+<li>Чебышёвын теорем — 158</li>
+<li>Шрёдер–Бернштейний теорем — 24, 29</li>
+<li>Нэгэн төрлийн функцийн Эйлерийн адилтгал — 417</li>
+<li>Топологи — 100</li>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дахь цэг — 378
+<ul>
+<li>Гадаад цэг — 381</li>
+<li>Дотоод цэг — 381</li>
+<li>Хилийн цэг — 381</li>
+<li>Критик цэг — 428, 501
+<ul>
+<li>Доройтсон — 500</li>
+<li>Доройтоогүй — 472, 476</li>
+<li>Эмээл цэг — 436</li>
+</ul></li>
+<li>Локал максимумын цэг — 198, 218–220, 427, 430</li>
+<li>Локал минимумын цэг — 198, 218–220, 427, 430</li>
+<li>Тогтсон цэг — 23, 156</li>
+<li>Нугаралтын цэг — 227–228, 456</li>
+<li>Хязгаарын цэг — 66–67, 382</li>
+<li>Тасралтын цэг — 142–143
+<ul>
+<li>Хоёрдугаар төрлийн — 144</li>
+<li>Монотон функцийн тасралтын цэг — 152–153</li>
+<li>Нэгдүгээр төрлийн — 144</li>
+<li>Арилгаж болох тасралтын цэг — 143</li>
+</ul></li>
+<li>Суурин цэг — 428, 501</li>
+<li>Чебышёвын альтернансын цэг — 158</li>
+</ul></li>
+<li>Муруй трапец — 355–356</li>
+<li>Векторуудын хоорондох өнцөг — 399
+<ul>
+<li>Муруйнуудын хоорондох өнцөг — 498</li>
+</ul></li>
+<li>Интерполяцын зангилаа — 216, 345</li>
+<li>Шугаман эрэмбэлэлт — 34, 50
+<ul>
+<li>Хэсэгчилсэн эрэмбэлэлт — 34, 62</li>
+</ul></li>
+<li>Дифференциал тэгшитгэл — 164, 267, 270–275, 277, 279, 303
+<ul>
+<li>Гармоник хэлбэлзлийн дифференциал тэгшитгэл — 277, 279, 282</li>
+<li>Хувьсагч салгаж болох тэгшитгэл — 304</li>
+<li>Лапласын тэгшитгэл — 438</li>
+<li>Дулаан дамжуулалтын тэгшитгэл — 438</li>
+<li>Эйлерийн (гидродинамикийн) тэгшитгэл — 412, 415</li>
+</ul></li>
+<li>Функцийн түвшин — 414, 450, 487, 491</li>
+<li>Агшин зуурын хурдатгал — 160–162, 173, 177, 195, 243</li>
+<li>Шаардлагатай (хангалттай) нөхцөл — 2</li>
+<li>Функц гүдгэр байх нөхцөл — 224–226</li>
+<li>Олон хувьсагчтай функц дифференциалчлагдах нөхцөл — 401–402, 421</li>
+<li>Интегралчлагдах хангалттай нөхцөл — 310–312
+<ul>
+<li>Шаардлагатай нөхцөл — 309</li>
+<li>Шаардлагатай ба хангалттай нөхцөл — 314–315, 318, 320–321</li>
+</ul></li>
+<li>Функц монотон байх нөхцөл — 201, 217–218</li>
+<li>Функцийн экстремумын нөхцөл — 218–220
+<ul>
+<li>Олон хувьсагчтай функцийн экстремумын нөхцөл — 427–428</li>
+</ul></li>
+<li>Функцийг дундажлах — 343–344</li>
+<li>Комплекс тоог бичих алгебр хэлбэр — 246
+<ul>
+<li>Тригонометр хэлбэр — 246</li>
+</ul></li>
+<li>Барометрийн томьёо — 269–270, 281</li>
+<li>Боннегийн томьёо — 331</li>
+<li>Виетийн томьёо — 137</li>
+<li>Тодорхойгүй интегралд хувьсагч солих томьёо — 289
+<ul>
+<li>Тодорхой интегралд — 338–339</li>
+</ul></li>
+<li>Тодорхойгүй интегралд хэсэгчлэн интегралчлах томьёо — 289
+<ul>
+<li>Хязгааргүй интегралд — 367</li>
+<li>Тодорхой интегралд — 336</li>
+</ul></li>
+<li>Лагранжийн интерполяцын томьёо — 215–216
+<ul>
+<li>Эрмитийн интерполяцын томьёо — 216</li>
+</ul></li>
+<li>Квадратурын томьёо — 345–346
+<ul>
+<li>Параболын — 345–346</li>
+<li>Тэгш өнцөгтийн — 345–346</li>
+<li>Симпсоны — 345–346</li>
+<li>Трапецын — 345–346</li>
+</ul></li>
+<li>Коши–Адамарын томьёо — 249</li>
+<li>Лейбницийн томьёо — 194</li>
+<li>Маклорены томьёо — 204</li>
+<li>Мещерскийн томьёо — 268</li>
+<li>Муаврын томьёо — 247, 254</li>
+<li>Ньютон–Лейбницийн томьёо — 305, 335</li>
+<li>Остроградскийн томьёо — 300–301</li>
+<li>Тейлорын томьёо — 195, 203, 210, 425, 428, 438
+<ul>
+<li>Олон хувьсагчтай функцийн — 425, 428, 472
+<ul>
+<li>Мультииндекс тэмдэглэгээгээр бичсэн — 438–439</li>
+</ul></li>
+<li>Локал — 208, 210, 426</li>
+<li>Интеграл үлдэгдэл гишүүнтэй — 336–337, 425, 439, 472</li>
+<li>Кошийн хэлбэрийн үлдэгдэл гишүүнтэй — 204, 338</li>
+<li>Лагранжийн хэлбэрийн үлдэгдэл гишүүнтэй — 204, 210, 216, 338, 426, 439</li>
+<li>Пеаногийн хэлбэрийн үлдэгдэл гишүүнтэй — 210, 426</li>
+</ul></li>
+<li>Циолковскийн томьёо — 268</li>
+<li>Эйлерийн томьёо — 252</li>
+<li>Функционал — 11, 13, 322</li>
+<li>Функц — 10–11, 18, 20
+<ul>
+<li>Чиглэлт завсарт нэмэх чанартай — 324, 347–348</li>
+<li>Цэгтээ аналитик — 208, 259</li>
+<li>Өөр функцтэй асимптотик ижил эрэмбийн — 130
+<ul>
+<li>Өөр функцтэй асимптотик эквивалент — 130</li>
+</ul></li>
+<li>Хязгааргүй их — 128
+<ul>
+<li>Илүү өндөр эрэмбийн хязгааргүй их — 128</li>
+</ul></li>
+<li>Хязгааргүй бага — 104, 106, 120, 128
+<ul>
+<li>Илүү өндөр эрэмбийн — 128</li>
+<li>Өөр функцтэй харьцуулсан — 128</li>
+</ul></li>
+<li>Хотгор — 224</li>
+<li>Өсөх — 126</li>
+<li>Гүдгэр — 224
+<ul>
+<li>Дээш (доош) гүдгэр — 224</li>
+</ul></li>
+<li>Гармоник — 438</li>
+<li>Гипербол — 186, 188</li>
+<li>Дирихлегийн — 144, 319–320</li>
+<li>Цэгтээ дифференциалчлагдах — 165–166</li>
+<li>Интегралчлагдах — 308</li>
+<li>Комплекс хувьсагчтай — 255</li>
+</ul></li>
+<li>Комплекс хувьсагчтай дифференциалчлагдах функц — 257
+<ul>
+<li>Тасралтгүй — 257</li>
+</ul></li>
+<li>Лагранжийн функц — 488–489, 492, 496</li>
+<li>Логарифм функц — 109, 113, 116–117</li>
+<li>Локал нэгэн төрлийн функц — 416–417</li>
+<li>Олон хувьсагчтай функц — 378
+<ul>
+<li>Дифференциалчлагдах — 400</li>
+<li>Тасралтгүй — 389</li>
+</ul></li>
+<li>Монотон функц — 126
+<ul>
+<li>Үл өсөх — 126</li>
+<li>Цэгтээ тасралтгүй — 138–139, 389–390</li>
+<li>Олонлог дээр тасралтгүй — 141, 390</li>
+<li>Буурахгүй — 126</li>
+<li>Далд функц — 189, 196, 443, 445, 451–452, 458</li>
+<li>Урвуу функц — 15, 17, 151–152, 154–155, 184, 412, 460</li>
+<li>Хязгаарлагдмал — 103, 385
+<ul>
+<li>Дээрээс (доороос) хязгаарлагдсан — 103</li>
+</ul></li>
+<li>Нэгэн төрлийн — 416–417</li>
+<li>Үет — 178, 254, 341, 344</li>
+<li>Илэрхийлэгч — 109, 113, 117</li>
+<li>Тогтмол — 103</li>
+<li>Жигд тасралтгүй — 149–150, 391–392</li>
+<li>Риманы — 145, 156, 319–320</li>
+<li>Хүчний — 414</li>
+<li>Зэргийн — 109, 117</li>
+<li>Хатуу гүдгэр — 224</li>
+<li>Тригонометр — 350–351, 353</li>
+<li>Буурах — 126</li>
+<li>Эцсийн хэсэгт хязгаарлагдмал — 103, 120, 130, 385
+<ul>
+<li>Эцсийн хэсэгт тогтмол — 103, 120</li>
+</ul></li>
+<li>Олонлогийн индикатор — 13</li>
+<li>Экспоненциал — 113, 176, 252, 274–276</li>
+<li><span class="math inline">\(\operatorname{sgn}\)</span> (тэмдэг) — 100</li>
+</ul></li>
+<li>Муруйлтын төв — 243, 500</li>
+<li>Циклойд — 362, 377</li>
+<li>Комплекс тооны бодит хэсэг — 245</li>
+<li>Тооны бутархай хэсэг — 49</li>
+<li>Комплекс тооны хуурмаг хэсэг — 245</li>
+<li>Интегралын рационал хэсэг — 300–301</li>
+<li>Тооны бүхэл хэсэг — 49</li>
+<li>Фибоначчийн тоонууд — 97</li>
+<li>Алгебр тоо — 47, 62, 69–70</li>
+<li>Бодит тоо — 32</li>
+<li>Реал тоо — 32</li>
+<li>Иррационал тоо — 46, 62, 70–71</li>
+<li>Кардинал тоо — 24–25</li>
+<li>Комплекс тоо — 244–245</li>
+<li>Натурал тоо — 26, 41–42
+<ul>
+<li>Фон Нейманы тодорхойлолтоор — 26, 30</li>
+</ul></li>
+<li>Сөрөг тоо — 39</li>
+<li>Эерэг тоо — 39</li>
+<li>Анхны тоо — 45</li>
+<li>Рационал тоо — 45, 62, 69</li>
+<li>Хосмог тоо — 245</li>
+<li>Трансцендент тоо — 47, 62, 70</li>
+<li>Бүхэл тоо — 44</li>
+<li><span class="math inline">\(e\)</span> тоо — 82, 95–96, 123–125, 254, 274–276</li>
+<li><span class="math inline">\(\pi\)</span> тоо — 47, 137, 254, 346, 350, 352</li>
+<li>Тоон шулуун — 50</li>
+<li>Бөмбөлөг — 380
+<ul>
+<li>Битүү — 380</li>
+<li>Нээлттэй — 380</li>
+</ul></li>
+<li>Функцүүдийн асимптотик эквивалент — 130</li>
+<li>Экспонент — 113, 176, 274–276
+<ul>
+<li>Интеграл экспонент — 303, 377</li>
+<li>Комплекс экспонент — 252–254, 277–278</li>
+</ul></li>
+<li>Экстремум — 198, 218–220
+<ul>
+<li>Нөхцөлт — 476, 486–487, 492</li>
+<li>Олон хувьсагчтай функцийн — 427–428, 430</li>
+</ul></li>
+<li>Нэгж элемент — 33, 37
+<ul>
+<li>Максимал (минимал) — 40</li>
+<li>Олонлогийн элемент — 5–6</li>
+<li>Хамгийн их (бага) — 40</li>
+<li>Нейтрал — 33</li>
+<li>Тэг — 33, 36</li>
+<li>Урвуу — 33, 37</li>
+<li>Эсрэг — 33, 36</li>
+</ul></li>
+<li>Кинетик энерги — 14, 283, 357, 359
+<ul>
+<li>Бүтэн энерги — 14, 283, 357–358</li>
+<li>Потенциал энерги — 14, 283, 357, 359</li>
+</ul></li>
+<li>Якобиан — 404
+<ul>
+<li><span class="math inline">\(\mathbb{R}^m\)</span> дахь туйлын координатад шилжих Якобиан — 461–463</li>
+</ul></li>
+</ul>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/17-name-index.html" class="pagination-link" aria-label="Нэрийн индекс">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Нэрийн индекс</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
