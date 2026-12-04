@@ -853,6 +853,15 @@ T\approx2\pi\sqrt{\frac Rg}.
 <p>Байрны таталцлын хүчний оронд массын биед хийх ажлыг замын дагуу хүч ба хурдны скаляр үржвэрийг интегралчлах замаар олно. Ньютоны таталцлын потенциал <span class="math inline">\(U(r)=GM/r\)</span> тул <span class="math inline">\(r_0\)</span> зайнаас <span class="math inline">\(r_1\)</span> зайд шилжүүлэхэд таталцлын эсрэг хийх ажил <span class="math display">\[
 A=m\bigl(U(r_0)-U(r_1)\bigr)=GMm\left(\frac1{r_0}-\frac1{r_1}\right).
 \]</span> Дэлхийн гадаргаас хязгааргүй хол зөөхөд <span class="math inline">\(A=mgR\)</span> болно.</p>
+<p>Энэ потенциалын томьёог траекторийн дагуух ажлаас гаргаж болно. <span class="math inline">\(r(t)=(x(t),y(t),z(t))\)</span> нь биетийн байрлал, <span class="math inline">\(v(t)=r'(t)\)</span> хурд байг. Дэлхийн төв координатын эхэд байвал таталцлын хүч <span class="math display">\[
+F(r)=-\frac{GMm}{|r|^3}r
+\]</span> гэж бичигдэнэ. Таталцлын эсрэг хийсэн ажлын хурд нь <span class="math inline">\(-\langle F(r(t)),v(t)\rangle\)</span>, иймээс <span class="math display">\[
+A(a,b)=GMm\int_a^b\frac{r(t)\cdot r'(t)}{|r(t)|^3}\,dt
+=GMm\left(\frac1{|r(a)|}-\frac1{|r(b)|}\right).
+\]</span> Ийм ажил траекторийн хэлбэрээс хамаарахгүй, зөвхөн эхлэл ба төгсгөлийн төвөөс зайгаар тодорхойлогдоно. <span class="math inline">\(U(r)=GM/r\)</span> гэж авбал энэ нь <span class="math inline">\(m[U(r_0)-U(r_1)]\)</span>. Дэлхийн гадаргаас (<span class="math inline">\(r=R\)</span>) хязгааргүйд хүргэхэд <span class="math inline">\(GM=gR^2\)</span> тул <span class="math inline">\(A=mgR\)</span>.</p>
+<p>Дүүжингийн тооцоонд <span class="math inline">\(k=\sin(\varphi_0/2)\)</span>, <span class="math inline">\(K(k)=\int_0^{\pi/2}(1-k^2\sin^2\theta)^{-1/2}\,d\theta\)</span> гэж тэмдэглэснээр <span class="math display">\[
+T=4\sqrt{\frac Rg}\,K(k).
+\]</span> Бага далайцад <span class="math inline">\(k\approx0\)</span>, <span class="math inline">\(K(0)=\pi/2\)</span>, тэгээд <span class="math inline">\(T\approx2\pi\sqrt{R/g}\)</span>. Завсрын интегралуудын хязгаар доорх функц хязгааргүй байдаг тул энэ хариуг зөв утгаар тайлбарлахад §5-ын завсарлагатай интеграл шаардлагатай.</p>
 </section>
 <section id="ийн-дасгалууд" class="level3" data-number="8.5.6">
 <h3 data-number="8.5.6" class="anchored" data-anchor-id="ийн-дасгалууд"><span class="header-section-number">8.5.6</span> §4-ийн дасгалууд</h3>
