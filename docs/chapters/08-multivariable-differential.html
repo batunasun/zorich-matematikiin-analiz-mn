@@ -1086,28 +1086,31 @@ f^j(x)=g^j(f^1(x),\ldots,f^k(x)),\qquad j=k+1,\ldots,n
 y^i=x_i\quad(i\ne j),\qquad y^j=g^j(x^1,\ldots,x^m).
 \]</span> Дурын локал диффеоморфизм <span class="math inline">\(f:G\to\mathbb R^m\)</span>-ийг цэг бүрийн орчимд энгийн диффеоморфизмуудын нийлмэл болгон бичиж болно.</p>
 <p>Баталгааг өөрчлөгдөж буй координатын тоогоор индукцлэе. Хэрэв ганц координат өөрчлөгдвөл өгүүлбэр тодорхойлолтоор үнэн. <span class="math inline">\(f\)</span> зөвхөн эхний <span class="math inline">\(k\)</span> координатыг өөрчилдөг гэж үзье: <span class="math display">\[
-y^i=f^i(x)\ (i\le k),\qquad y^i=x_i\ (i&gt;k).
+y^i=f^i(x)\ (i\le k),\qquad y^i=x_i\ (i&gt;k).\tag{16}
 \]</span> <span class="math inline">\(Df\)</span> урвуу тул эхний <span class="math inline">\(k\)</span> координатын Якобианы минор тэг биш. Үүнээс тохирох <span class="math inline">\((k-1)\)</span> эрэмбийн минор тэг биш; координатыг сольж үүнийг зүүн дээд минор гэж авч болно. Одоо <span class="math display">\[
-u^i=f^i(x)\ (i&lt;k),\qquad u^k=x_k,\qquad u^i=x_i\ (i&gt;k)
+u^i=f^i(x)\ (i&lt;k),\qquad u^k=x_k,\qquad u^i=x_i\ (i&gt;k).\tag{17}
 \]</span> гэсэн <span class="math inline">\(g\)</span> хувиргалтын Якобиан энэ минор тул тэг биш. Урвуу дүрслэлийн теоремоор <span class="math inline">\(g\)</span> локал диффеоморфизм. <span class="math inline">\(h=f\circ g^{-1}\)</span> гэж тавихад эхний <span class="math inline">\(k-1\)</span> гаралтын координат <span class="math inline">\(u^1,\ldots,u^{k-1}\)</span>, харин <span class="math inline">\(k\)</span>-р координат л өөрчлөгдөнө; бусад координат хэвээр. Иймд <span class="math inline">\(h\)</span> энгийн, харин <span class="math inline">\(g\)</span> индукцийн таамгаар <span class="math inline">\(k-1\)</span> координат өөрчилдөг энгийн хувиргалтуудын нийлмэл. <span class="math inline">\(f=h\circ g\)</span> тул индукц батлагдана.</p>
 </section>
 <section id="морсын-лемма" class="level3" data-number="10.6.6">
 <h3 data-number="10.6.6" class="anchored" data-anchor-id="морсын-лемма"><span class="header-section-number">10.6.6</span> 6. Морсын лемма</h3>
-<p><span class="math inline">\(x_0\)</span> нь <span class="math inline">\(f\in C^3(G;\mathbb R)\)</span> функцийн үл дорой критик цэг байг. Өөрөөр хэлбэл <span class="math inline">\(Df(x_0)=0\)</span>, харин Гессианы детерминант тэг биш. Тэгвэл <span class="math inline">\(x_0\)</span>-ийн орчимд координат солих <span class="math inline">\(C^1\)</span> диффеоморфизм олдож, шинэ <span class="math inline">\(y\)</span> координатад <span class="math display">\[
-(f\circ g)(y)=f(x_0)-\bigl((y^1)^2+\cdots+(y^r)^2\bigr)+\bigl((y^{r+1})^2+\cdots+(y^m)^2\bigr)
-\]</span> болно. Энд <span class="math inline">\(r\)</span> нь сөрөг квадратын тоо.</p>
-<p>Баталгаанд Хадамарын леммийг хэрэглэнэ. <span class="math inline">\(h\in C^p(U;\mathbb R)\)</span>, <span class="math inline">\(h(0)=0\)</span>, <span class="math inline">\(U\)</span> нь тэгийг агуулсан гүдгэр орчин байг. Шулууны дагуу интегралчлахад <span class="math display">\[
-h(x)=\int_0^1 Dh(tx)x\,dt=\sum_{i=1}^m x_i h_i(x),\qquad h_i(x)=\int_0^1\frac{\partial h}{\partial x_i}(tx)\,dt.
-\]</span> Иймд <span class="math inline">\(h_i\in C^{p-1}\)</span> ба <span class="math inline">\(h_i(0)=\partial_i h(0)\)</span>. Одоо <span class="math inline">\(x_0=0\)</span>, <span class="math inline">\(f(x_0)=0\)</span> гэж шилжүүлэн үзье. <span class="math inline">\(Df(0)=0\)</span> учир леммийг эхлээд <span class="math inline">\(f\)</span>-д, дараа нь гарсан коэффициент бүрд хэрэглэвэл <span class="math display">\[
-f(x)=\sum_{i,j=1}^m x_i x_j h_{ij}(x),\qquad h_{ij}=h_{ji},\qquad h_{ij}(0)=\frac{\partial^2f}{\partial x_i\partial x_j}(0).
-\]</span> Тэгэхээр <span class="math inline">\((h_{ij}(0))\)</span> үл дорой. Симметр квадратиг хэлбэрийг шугаман хувиргалтаар диагональ болгож, үлдсэн блокоос тэг биш диагональ коэффициент сонгож болно. Индукцийн алхамд өмнөх <span class="math inline">\(r-1\)</span> квадратыг салгасан бол үлдсэн хэсэг <span class="math display">\[
-\pm(u^1)^2\pm\cdots\pm(u^{r-1})^2+\sum_{i,j=r}^m u_i u_j H_{ij}(u),\qquad H_{ij}=H_{ji}
-\]</span> хэлбэртэй. Координатыг шугаман сольж <span class="math inline">\(H_{rr}(0)\ne0\)</span> болгоно; хангалттай бага орчимд <span class="math inline">\(H_{rr}\)</span> тэмдгээ хадгална. <span class="math inline">\(\psi(u)=\sqrt{|H_{rr}(u)|}\)</span> гэж тавиад <span class="math display">\[
-v_i=u_i\ (i\ne r),\qquad v_r=\psi(u)\left(u_r+\sum_{i&gt;r}u_i\frac{H_{ir}(u)}{H_{rr}(u)}\right)
-\]</span> гэж сольё. Энэ хувиргалтын Якобиан тэг дээр <span class="math inline">\(\psi(0)\ne0\)</span>, тиймээс урвуу дүрслэлийн теоремоор локал координат мөн. <span class="math inline">\(u_r\)</span> агуулсан гишүүдийг квадрат гүйцээхэд <span class="math display">\[
-u_r^2H_{rr}+2u_r\sum_{i&gt;r}u_iH_{ir}
-=\operatorname{sgn}(H_{rr})v_r^2-\frac{1}{H_{rr}}\left(\sum_{i&gt;r}u_iH_{ir}\right)^2.
-\]</span> Үлдсэн гишүүд шинэ коэффициентүүдэд шингэх бөгөөд үлдсэн блокийн хэмжээ нэгээр багасна. Индукцээр бүх координатыг квадрат хэлбэрт оруулж леммийг батална. Сөрөг квадратын тоо нь критик цэгийн индекс.</p>
+<p><strong>Тодорхойлолт 4.</strong> <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(f\in C^{(2)}(U;\mathbb R)\)</span> функцийн критик цэг байг. Хэрэв Гессиан <span class="math inline">\(\bigl(f_{x^ix^j}(x_0)\bigr)\)</span>-ы детерминант тэг биш бол <span class="math inline">\(x_0\)</span>-г үл дорой критик цэг гэнэ. Критик цэгт Тейлорын томьёо <span class="math display">\[
+f(x)-f(x_0)=\frac12\sum_{i,j=1}^m f_{x^ix^j}(x_0)(x^i-x_0^i)(x^j-x_0^j)+o(\|x-x_0\|^2).\tag{18}
+\]</span> байна. <strong>Морсын лемм.</strong> <span class="math inline">\(f\in C^{(3)}(G;\mathbb R)\)</span> функцийн <span class="math inline">\(x_0\)</span> үл дорой критик цэг байг. Тэгвэл координатыг локал <span class="math inline">\(C^{(1)}\)</span> диффеоморфизмээр солиход <span class="math display">\[
+(f\circ g)(y)-f(x_0)=-(y^1)^2-\cdots-(y^r)^2+(y^{r+1})^2+\cdots+(y^m)^2.
+\]</span> Баталгааны гол хэрэгсэл нь дараах Хадамарын лемм.</p>
+<p><strong>Хадамарын лемм.</strong> <span class="math inline">\(h\in C^{(p)}(U;\mathbb R)\)</span> (<span class="math inline">\(p\ge1\)</span>), <span class="math inline">\(h(0)=0\)</span>, <span class="math inline">\(U\)</span> нь <span class="math inline">\(0\in\mathbb R^m\)</span>-ийг агуулсан гүдгэр орчин байг. Шулууны дагуу интегралчлахад <span class="math display">\[
+h(x)=\int_0^1Dh(tx)x\,dt=\sum_{i=1}^m x_i h_i(x),\qquad h_i(x)=\int_0^1\frac{\partial h}{\partial x_i}(tx)\,dt.\tag{19}
+\]</span> Иймээс <span class="math inline">\(h_i\in C^{(p-1)}\)</span> ба <span class="math inline">\(h_i(0)=\partial_i h(0)\)</span>; энэ нь Тейлорын томьёоны интеграл үлдэгдлийн өөр бичлэг юм. Одоо шилжилт, тогтмол нэмэхээр <span class="math inline">\(x_0=0\)</span>, <span class="math inline">\(f(x_0)=0\)</span> гэж үзье. <span class="math inline">\(Df(0)=0\)</span> тул (19)-ийг эхлээд <span class="math inline">\(f\)</span>-д, дараа нь гарсан <span class="math inline">\(h_i\)</span> функц бүрд хэрэглэвэл <span class="math display">\[
+f(x)=\sum_{i,j=1}^m x_i x_j h_{ij}(x),\qquad h_{ij}=h_{ji}.\tag{20}
+\]</span> Тейлорын томьёогоор <span class="math inline">\(h_{ij}(0)=\frac12 f_{x^ix^j}(0)\)</span> гэж сонгож болно. Иймд <span class="math inline">\((h_{ij}(0))\)</span> үл дорой симметр матриц. Шугаман координатын хувиргалтаар квадратиг хэлбэрийг диагональ болгож эхний квадратыг салгая. Ерөнхий индукцийн алхамд өмнөх <span class="math inline">\(r-1\)</span> квадратыг салгасан бол үлдсэн хэсэг <span class="math display">\[
+\pm(u^1)^2\pm\cdots\pm(u^{r-1})^2+\sum_{i,j=r}^m u^i u^j H_{ij}(u),\qquad H_{ij}=H_{ji}.\tag{21}
+\]</span> хэлбэртэй. <span class="math inline">\(r=1\)</span> үед энэ нь (20)-оос шууд харагдана. <span class="math inline">\(r\)</span>-р үлдсэн блок үл дорой тул түүний координатыг шугаман сольж <span class="math inline">\(H_{rr}(0)\ne0\)</span> болгоно. Орчныг багасгаснаар <span class="math inline">\(H_{rr}\)</span> тэмдгээ хадгална. Дараах хувиргалтыг авъя: <span class="math display">\[
+v_i=u_i\ (i\ne r),\qquad v_r=\sqrt{|H_{rr}(u)|}\left(u^r+\sum_{i&gt;r}u^i\frac{H_{ir}(u)}{H_{rr}(u)}\right).\tag{22}
+\]</span> Энэ хувиргалтын Якобиан <span class="math inline">\(u=0\)</span> дээр <span class="math inline">\(\sqrt{|H_{rr}(0)|}\ne0\)</span> тул урвуу дүрслэлийн теоремоор <span class="math inline">\(v\)</span> локал координат болно. (21)-ийн <span class="math inline">\(u^r\)</span> агуулсан гишүүд <span class="math display">\[
+(u^r)^2H_{rr}+2\sum_{i&gt;r}u^ru^iH_{ir}\tag{23}
+\]</span> байна. (22)-ыг орлуулж эдгээрийг <span class="math display">\[
+\operatorname{sgn}(H_{rr})v_r^2-\frac{1}{H_{rr}}\left(\sum_{i&gt;r}u^iH_{ir}\right)^2\tag{24}
+\]</span> гэж бичнэ. Хоёр дахь гишүүн үлдсэн хувьсагчдын квадратиг хэлбэрт шингэж, үлдсэн үл дорой блокийн хэмжээ нэгээр багасна. Индукцээр бүх квадратыг салгаж Морсын леммийг батална. Сөрөг квадратын тоо нь критик цэгийн индекс.</p>
 </section>
 <section id="дасгал-ба-бодлого-3" class="level3" data-number="10.6.7">
 <h3 data-number="10.6.7" class="anchored" data-anchor-id="дасгал-ба-бодлого-3"><span class="header-section-number">10.6.7</span> Дасгал ба бодлого</h3>
