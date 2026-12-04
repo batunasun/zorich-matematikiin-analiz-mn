@@ -372,20 +372,32 @@ window.Quarto = {
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="бодлого-ба-чиглүүлэх-санаа"><span class="header-section-number">7.1.1</span> 1. Бодлого ба чиглүүлэх санаа</h3>
 <p>Ньютоны механикийн хоёр биеийн бодлогоор дифференциал тооллын хэрэгцээг харъя. Од <span class="math inline">\(M\)</span>-ийн таталцлын оронд гараг <span class="math inline">\(m\)</span> хэрхэн хөдөлдгийг тайлбарлахын тулд хавтгай хөдөлгөөний координатыг <span class="math inline">\(x(t),y(t)\)</span> функцээр дүрсэлнэ. Ньютон (1642–1727) нь сонгодог механикийн үндсэн хуулиудыг томьёолж, бүх ертөнцийн таталцлыг нээсэн физикч, математикч байв. Түүнийг орчин үеийнхэн нь Английн үндэсний баатар мэт хүндэтгэж, булшны чулуун дээр нь “энд Ньютоны мөнх бус хэсэг оршиж байна” хэмээн бичжээ. Кеплер (1571–1630) гарагийн хөдөлгөөний хуулиудыг нээсэн Германы одон оронч юм. Ньютоны хөдөлгөөний хууль <span class="math display">\[
 m\mathbf a=\mathbf F
+\tag{1}
 \]</span> ба бүх ертөнцийн таталцлын хууль <span class="math display">\[
 \mathbf F=-G\frac{mM}{|\mathbf r|^3}\mathbf r
+\tag{2}
 \]</span> нь хүчийг хурдатгалтай холбож, бүх ертөнцийн таталцлын хууль нь хүчийг байрлалтай холбодог. Таталцлын хүчийг координатаар илэрхийлэх амархан; харин хурдатгал буюу хурдыг координатын өөрчлөлтөөс тооцох хэрэгтэй. Хэрэв <span class="math inline">\(m\ll M\)</span> бол одны төвд эхтэй координатын системийг инерциал гэж үзэж болно. Таталцлын хүчний чиглэл нь <span class="math inline">\(\mathbf r\)</span>-ийн эсрэг тул түүний вектор хэлбэрт хасах тэмдэг орно.</p>
-<p>Чөлөөт бие инерцээрээ тогтмол хурдтай шулуун хөдөлнө. Ийм жигд шулуун хөдөлгөөн нь тухайн агшны хурдыг хэмжих эталон болно. Жигд хөдөлгөөнд <span class="math inline">\(t=0\)</span> ба <span class="math inline">\(t=1\)</span> үеийн байрлалыг <span class="math inline">\(\mathbf r(0)\)</span>, <span class="math inline">\(\mathbf r(1)\)</span> гэвэл нэгж хугацааны шилжилт <span class="math inline">\(\mathbf v=\mathbf r(1)-\mathbf r(0)\)</span> бөгөөд бүх <span class="math inline">\(t\)</span>-д <span class="math inline">\(\mathbf r(t)-\mathbf r(0)=\mathbf v t\)</span>. Энэ шулуун хөдөлгөөн хурдыг хэмжих энгийн жишиг. Бодит хөдөлгөөний <span class="math inline">\(t_0\)</span> агшинд хурд тодорхой, ойр агшнуудад өөрчлөлт нь бага гэж үзэх эвристик санаа нь жигд хөдөлгөөний энэ загвараар шилжилтийг шугаман ойролцоо илэрхийлэхэд хүргэнэ. Одоо үүнийг хязгаарын хэлээр тодорхойлох гэж байна. Иймд доорх шугаман задаргаа эхэндээ хурдыг тодорхойлсон баримт биш, түүнийг тодорхойлох шаардлагыг илэрхийлнэ: <span class="math display">\[
+<p>Чөлөөт бие инерцээрээ тогтмол хурдтай шулуун хөдөлнө. Ийм жигд шулуун хөдөлгөөн нь тухайн агшны хурдыг хэмжих эталон болно. Жигд хөдөлгөөнд <span class="math inline">\(t=0\)</span> ба <span class="math inline">\(t=1\)</span> үеийн байрлалыг <span class="math inline">\(\mathbf r(0)\)</span>, <span class="math inline">\(\mathbf r(1)\)</span> гэвэл нэгж хугацааны шилжилт <span class="math inline">\(\mathbf v=\mathbf r(1)-\mathbf r(0)\)</span> бөгөөд бүх <span class="math inline">\(t\)</span>-д <span class="math display">\[
+\mathbf r(t)-\mathbf r(0)=\mathbf v t.
+\tag{3}
+\]</span> Энэ шулуун хөдөлгөөн хурдыг хэмжих энгийн жишиг. Бодит хөдөлгөөний <span class="math inline">\(t_0\)</span> агшинд хурд тодорхой, ойр агшнуудад өөрчлөлт нь бага гэж үзэх эвристик санаа нь жигд хөдөлгөөний энэ загвараар шилжилтийг шугаман ойролцоо илэрхийлэхэд хүргэнэ. Хүч хязгаартай бол хурдатгал хязгаартай. Ямар нэг <span class="math inline">\(P(t)\)</span> хэмжигдэхүүний өөрчлөлтийн хурд <span class="math inline">\([0,t]\)</span> дээр <span class="math inline">\(c\)</span>-ээс хэтрэхгүй бол <span class="math inline">\(|P(t)-P(0)|\le ct\)</span>; иймээс богино хугацаанд хэмжигдэхүүн бага өөрчлөгдөж, <span class="math inline">\(P(t)\)</span> тасралтгүй байна. Тэгэхээр <span class="math inline">\(t_0\)</span>-д ойр агшнуудын хурд <span class="math inline">\(\mathbf v(t_0)\)</span>-д ойр, хөдөлгөөн нь тухайн агшны жигд шулуун хөдөлгөөнтэй улам сайн ойртох ёстой. Одоо үүнийг хязгаарын хэлээр илэрхийлье. Тухайн агшны хурд <span class="math inline">\(\mathbf v(t_0)\)</span>-аар жигд хөдөлгөөнтэй харьцуулахад зөрөөний вектор нь үндсэн шилжилтээс өндөр эрэмбээр бага байх ёстой: <span class="math display">\[
+\mathbf r(t)-\mathbf r(t_0)=\mathbf v(t_0)(t-t_0)+o\!\bigl(\mathbf v(t_0)(t-t_0)\bigr).
+\tag{4}
+\]</span> Хэрэв <span class="math inline">\(\mathbf v(t_0)\ne0\)</span> бол үлдэгдлийг <span class="math inline">\(o(t-t_0)\)</span> гэж бичиж болно. Харин <span class="math inline">\(\mathbf v(t_0)=0\)</span> тохиолдлыг ч хамруулахын тулд <span class="math display">\[
 \mathbf r(t)-\mathbf r(t_0)=\mathbf v(t_0)(t-t_0)+o(t-t_0)
-\]</span> гэж бичигдэнэ. Энд <span class="math inline">\(o(t-t_0)\)</span> нь <span class="math inline">\(t\to t_0\)</span> үед <span class="math inline">\(t-t_0\)</span>-оос хурдан тэг рүү тэмүүлэх үлдэгдэл вектор. Тэгвэл агшин зуурын хурд <span class="math display">\[
+\tag{5}
+\]</span> <span class="math display">\[
 \mathbf v(t_0)=\lim_{t\to t_0}\frac{\mathbf r(t)-\mathbf r(t_0)}{t-t_0}
+\tag{6}
 \]</span> байна. Векторын хязгаарыг координат тус бүрээр авна: <span class="math display">\[
 \mathbf v(t_0)=\left(\lim_{t\to t_0}\frac{x(t)-x(t_0)}{t-t_0},\;\lim_{t\to t_0}\frac{y(t)-y(t_0)}{t-t_0}\right).
 \]</span> Хэрэв <span class="math inline">\(\mathbf v(t_0)\ne0\)</span> бол <span class="math display">\[
 \mathbf r-\mathbf r(t_0)=\mathbf v(t_0)(t-t_0)
+\tag{7}
 \]</span> нь траекторийн тухайн цэг дэх шүргэгч шулууныг өгнө. Хурдны өөрчлөлтийн хурд нь хурдатгал тул механикийн бодлого эцэстээ координатын функцүүдийн уламжлалыг олох асуудалд шилжинэ. Төвийн таталцлын орны хувьд <span class="math inline">\(|\mathbf r|^2=x(t)^2+y(t)^2\)</span> учраас Ньютоны хууль координатын хэлээр <span class="math display">\[
 \ddot x(t)=-GM\frac{x(t)}{(x(t)^2+y(t)^2)^{3/2}},\qquad
 \ddot y(t)=-GM\frac{y(t)}{(x(t)^2+y(t)^2)^{3/2}}
+\tag{8}
 \]</span> болно. Энэ бол тухайн гарагийн хөдөлгөөнийг тодорхойлох дифференциал тэгшитгэлийн систем. Одоогоор бид өгсөн <span class="math inline">\(x(t),y(t)\)</span> хос энэ тэгшитгэлийг хангаж байгаа эсэхийг шалгаж чадна; шийдийг олох, шинжлэх нь дифференциал тэгшитгэлийн онолд хамаарна.</p>
 </section>
 <section id="цэг-дээр-дифференциалчлагдах-функц" class="level3" data-number="7.1.2">
