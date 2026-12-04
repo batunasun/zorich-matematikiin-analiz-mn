@@ -498,7 +498,7 @@ $$
 | Функц $f(x)$ | Уламжлал $f'(x)$ | Нөхцөл |
 |---|---:|---|
 | $C$ | $0$ | $x\in\mathbb R$ |
-| $x^\alpha$ | $\alpha x^{\alpha-1}$ | $\alpha\in\mathbb R$ бол $x>0$ |
+| $x^\alpha$ | $\alpha x^{\alpha-1}$ | $\alpha\in\mathbb R$ бол $x>0$; $\alpha\in\mathbb N$ бол $x\in\mathbb R$ |
 | $a^x$ | $a^x\ln a$ | $a>0$ |
 | $\log_a|x|$ | $1/(x\ln a)$ | $x\ne0$, $a>0$, $a\ne1$ |
 | $\sin x$ | $\cos x$ | $x\in\mathbb R$ |
