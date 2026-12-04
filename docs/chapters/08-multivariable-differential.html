@@ -690,10 +690,35 @@ f(x+h)-f(x)=\sum_{i=1}^m\partial_i f(x)h^i+\sum_{i=1}^m\alpha_i h^i
 </section>
 <section id="өндөр-эрэмбийн-уламжлал" class="level3" data-number="10.3.3">
 <h3 data-number="10.3.3" class="anchored" data-anchor-id="өндөр-эрэмбийн-уламжлал"><span class="header-section-number">10.3.3</span> 3. Өндөр эрэмбийн уламжлал</h3>
-<p>Хэсэгчилсэн уламжлалууд өөрсдөө дифференциалчлагдах үед хоёрдугаар эрэмбийн уламжлал гарна. Хоёрдугаар хэсэгчилсэн уламжлалууд тухайн цэгтээ тасралтгүй бол холимог уламжлалуудын дарааллыг сольж болно: <span class="math display">\[
-\frac{\partial^2f}{\partial x^i\partial x^j}=\frac{\partial^2f}{\partial x^j\partial x^i}.
-\]</span> Үүнийг давтан хэрэглэснээр <span class="math inline">\(C^k\)</span> функцийн <span class="math inline">\(k\)</span>-р эрэмбийн уламжлалын индексийн дарааллыг өөрчилж болдог. <span class="math inline">\(k\)</span>-р эрэмбийн дифференциал нь симметр олон шугаман хэлбэр; <span class="math inline">\(d^2f(x)[h,h]\)</span> нь Гессианы квадратиг хэлбэр.</p>
-<p>Зөвхөн хоёр холимог уламжлал тухайн цэгт оршин байна гэдгээс тэдгээр тэнцүү гэж дүгнэж болохгүй. Харин <span class="math inline">\(C^k\)</span> нөхцөлд <span class="math inline">\(k\)</span>-р эрэмбийн уламжлалын индексүүдийг сольж болно.</p>
+<p>Хэрэв <span class="math inline">\(f:G\to\mathbb R\)</span> функцийн <span class="math inline">\(\partial_i f\)</span> хэсэгчилсэн уламжлал <span class="math inline">\(x_j\)</span> хувьсагчаар уламжлалчлагдвал гарсан <span class="math inline">\(\partial_j(\partial_i f)\)</span>-г хоёрдугаар эрэмбийн хэсэгчилсэн уламжлал гэж нэрлэж <span class="math inline">\(\partial_{ji}f\)</span> буюу <span class="math inline">\(\frac{\partial^2f}{\partial x_j\partial x_i}\)</span> гэж тэмдэглэнэ. Индексийн дараалал уламжлал авсан дарааллыг заана.</p>
+<p><strong>Теорем 3 (холимог уламжлалууд).</strong> <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(\partial_{ij}f\)</span> ба <span class="math inline">\(\partial_{ji}f\)</span> уламжлалууд <span class="math inline">\(G\)</span> мужийн цэг бүрт оршин байг. Хоёулаа тасралтгүй байх <span class="math inline">\(x\in G\)</span> цэг бүрт <span class="math display">\[
+\partial_{ij}f(x)=\partial_{ji}f(x).
+\]</span> <strong>Баталгаа.</strong> <span class="math inline">\(x\)</span>-ийн орчимд, <span class="math inline">\(G\)</span>-д багтах гүдгэр бөмбөлөг авна. Бичлэгийг хялбарчлахын тулд өөрчлөгдөж буй хоёр координатыг <span class="math inline">\(x_1,x_2\)</span> гэж нэрлэе. Бага <span class="math inline">\(h=(h_1,h_2)\)</span>-д <span class="math display">\[
+F(h_1,h_2)=f(x_1+h_1,x_2+h_2)-f(x_1+h_1,x_2)-f(x_1,x_2+h_2)+f(x_1,x_2)
+\]</span> гэж тавья. <span class="math inline">\(\varphi(t)=f(x_1+th_1,x_2+h_2)-f(x_1+th_1,x_2)\)</span> гэж үзээд Лагранжийн теоремыг эхлээд <span class="math inline">\(t\)</span>-д, дараа нь <span class="math inline">\(x_2\)</span> чиглэлд хэрэглэвэл зарим <span class="math inline">\(0&lt;\theta_1,\theta_2&lt;1\)</span>-д <span class="math display">\[
+F(h_1,h_2)=\partial_{21}f(x_1+\theta_1h_1,x_2+\theta_2h_2)h_1h_2.\tag{2}
+\]</span> Харин <span class="math inline">\(\widetilde\varphi(t)=f(x_1+h_1,x_2+th_2)-f(x_1,x_2+th_2)\)</span> гэж эсрэг дарааллаар хэрэглэвэл зарим <span class="math inline">\(0&lt;\widetilde\theta_1,\widetilde\theta_2&lt;1\)</span>-д <span class="math display">\[
+F(h_1,h_2)=\partial_{12}f(x_1+\widetilde\theta_1h_1,x_2+\widetilde\theta_2h_2)h_1h_2.\tag{3}
+\]</span> Иймд <span class="math inline">\(h_1h_2\ne0\)</span> үед <span class="math display">\[
+\partial_{21}f(x_1+\theta_1h_1,x_2+\theta_2h_2)
+=\partial_{12}f(x_1+\widetilde\theta_1h_1,x_2+\widetilde\theta_2h_2).\tag{4}
+\]</span> <span class="math inline">\(h\to0\)</span> үед хоёр дахь эрэмбийн хэсэгчилсэн уламжлалууд <span class="math inline">\(x\)</span> дээр тасралтгүй тул (4)-ийн хоёр тал тус тус <span class="math inline">\(\partial_{21}f(x)\)</span>, <span class="math inline">\(\partial_{12}f(x)\)</span>-д тэмүүлнэ. Тэгэхээр эдгээр утга тэнцүү. <span class="math inline">\(\square\)</span></p>
+<p>Нэмэлт нөхцөлгүйгээр хоёр уламжлал нэг цэгт хоёулаа оршин байна гэдгээс тэнцүү гэж дүгнэж болохгүй (энэ параграфын төгсгөлийн 2-р бодлогыг үз).</p>
+<p><span class="math inline">\(C^{(k)}(G;\mathbb R)\)</span> буюу товчоор <span class="math inline">\(C^{(k)}(G)\)</span> гэдгийг <span class="math inline">\(G\)</span> мужид <span class="math inline">\(k\)</span> хүртэлх бүх эрэмбийн хэсэгчилсэн уламжлал оршин бөгөөд тасралтгүй байх функцүүдийн олонлог гэж тэмдэглэе. Теорем 3-аас дараах дүгнэлт гарна.</p>
+<p><strong>Дүгнэлт 1.</strong> Хэрэв <span class="math inline">\(f\in C^{(k)}(G)\)</span> бол <span class="math inline">\(k\)</span>-р эрэмбийн <span class="math inline">\(\partial_{i_1\cdots i_k}f(x)\)</span> уламжлалын утга дифференциалчилсан дарааллын <span class="math inline">\(i_1,\ldots,i_k\)</span> индексүүдийн дурын сэлгэлтээс үл хамаарна.</p>
+<p>Үүнийг эрэмбээр нь индукцлэн баталъя. <span class="math inline">\(k=2\)</span> тохиолдол теорем 3-аас гарна. <span class="math inline">\(n\)</span> хүртэл үнэн гэж үзье. <span class="math inline">\(n+1\)</span>-р эрэмбийн уламжлалд эхний индексийг үлдээж, үлдсэн индексүүдийг индукцийн таамгаар дурын дарааллаар сольж болно. Иймээс эхний хоёр индексийг хооронд нь сольж болохыг шалгахад хангалттай. Энэ солилцоо нь <span class="math inline">\(\partial_{i_3\cdots i_{n+1}}f\)</span> функцэд теорем 3-ыг хэрэглэснээр зөвтгөгдөнө; шаардлагатай уламжлалууд <span class="math inline">\(C^{(n+1)}\)</span> нөхцөлөөр тасралтгүй. Бүх дараалсан хоёр индексийг солиход дурын сэлгэлт гардаг тул индукцээр дүгнэлт батлагдана. <span class="math inline">\(\square\)</span></p>
+<p><strong>Жишээ 1.</strong> <span class="math inline">\(f=f(x^1,\ldots,x^m)\in C^{(k)}(G)\)</span> бөгөөд <span class="math inline">\([x,x+h]\subset G\)</span> байг. <span class="math inline">\(\varphi(t)=f(x+th)\)</span> гэж <span class="math inline">\(0\leq t\leq1\)</span> дээр тодорхойлъё. Тэгвэл <span class="math inline">\(\varphi\in C^{(k)}[0,1]\)</span>. Хоёр хувьсагчийн үед гинжин дүрмээр <span class="math display">\[
+\begin{aligned}
+\varphi'(t)&amp;=\partial_1f(x+th)h^1+\partial_2f(x+th)h^2,\\
+\varphi''(t)&amp;=\partial_{11}f(x+th)(h^1)^2+2\partial_{12}f(x+th)h^1h^2+\partial_{22}f(x+th)(h^2)^2.
+\end{aligned}
+\]</span> Энд хоёр холимог уламжлалыг солиход дүгнэлт 1-ийг ашиглав. Операторын бичлэгээр <span class="math display">\[
+\varphi'(t)=(h^1\partial_1+h^2\partial_2)f(x+th),\qquad
+\varphi''(t)=(h^1\partial_1+h^2\partial_2)^2f(x+th).
+\]</span> Индукцээр, ерөнхий <span class="math inline">\(m\)</span> хувьсагчид <span class="math display">\[
+\varphi^{(k)}(t)=\sum_{i_1,\ldots,i_k=1}^m h^{i_1}\cdots h^{i_k}\,\partial_{i_1\cdots i_k}f(x+th)
+=(h^1\partial_1+\cdots+h^m\partial_m)^k f(x+th).\tag{5–6}
+\]</span> Эхний нийлбэрт <span class="math inline">\(i_1,\ldots,i_k\)</span> индекс тус бүр <span class="math inline">\(1,\ldots,m\)</span> утга авна.</p>
 </section>
 <section id="олон-хувьсагчийн-тейлорын-томьёо" class="level3" data-number="10.3.4">
 <h3 data-number="10.3.4" class="anchored" data-anchor-id="олон-хувьсагчийн-тейлорын-томьёо"><span class="header-section-number">10.3.4</span> 4. Олон хувьсагчийн Тейлорын томьёо</h3>
