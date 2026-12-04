@@ -306,32 +306,46 @@ window.Quarto = {
 
 <section id="тэгшитгэлийг-үл-хөдлөх-цэгээр-бодох-нь" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="тэгшитгэлийг-үл-хөдлөх-цэгээр-бодох-нь"><span class="header-section-number">17.1</span> Тэгшитгэлийг үл хөдлөх цэгээр бодох нь</h2>
-<p>Энэ хавсралт VIII бүлгийн §5-д өгсөн далд функцийн теоремоос өөр, үл хөдлөх цэгийн зарчимд тулгуурласан нотолгоог үзүүлнэ. Эхлээд <span class="math inline">\(f(x)=0\)</span> тэгшитгэлийг хэрхэн бодохыг эргэн санацгаая. Тасралтгүй <span class="math inline">\(f\)</span> сегментийн хоёр төгсгөлд эсрэг тэмдэгтэй бол завсрын утгын теоремоор язгуур оршино; сегментийг давтан хоёр хувааж язгуурыг ойролцоолж болно. Гөлгөр, гүдгэр функцийн язгуурт Ньютоны шүргэгчийн арга илүү хурдан: <span class="math display">\[
+<p>Энэ хавсралт VIII бүлгийн §5-д өгсөн далд функцийн теоремоос өөр, үл хөдлөх цэгийн зарчимд тулгуурласан нотолгоог үзүүлнэ. Нотолгоо нь санааны хувьд энгийн, нийтлэг боловч суралцагчдаас сурах бичгийн II ботийн эхэнд үзүүлсэн зарим ерөнхий математик ойлголтыг мэддэг байхыг шаарддаг. Гэхдээ аргын нийтлэг чанарыг алдагдуулахгүйгээр танил орон зайн энгийн жишээгээр харуулж болно. Эхлээд <span class="math inline">\(f(x)=0\)</span> тэгшитгэлийг хэрхэн бодохыг эргэн санацгаая. Тасралтгүй <span class="math inline">\(f\)</span> сегментийн хоёр төгсгөлд эсрэг тэмдэгтэй бол завсрын утгын теоремоор язгуур оршино; сегментийг давтан хоёр хувааж язгуурыг ойролцоолж болно. Гөлгөр, гүдгэр функцийн язгуурт Ньютоны шүргэгчийн арга илүү хурдан: <span class="math display">\[
 x_{n+1}=x_n-(f'(x_n))^{-1}f(x_n).
+\tag{1}
 \]</span> <span class="math inline">\(x^2-a=0\)</span>, <span class="math inline">\(a&gt;0\)</span> тохиолдолд <span class="math display">\[
 x_{n+1}=\frac12\left(x_n+\frac{a}{x_n}\right)
 \]</span> болно. <span class="math inline">\(\sqrt2\)</span>-ыг энэ аргаар хүссэн нарийвчлалтай олж, алхам бүрд зөв орны тоо хэрхэн нэмэгдэж байгааг ажигла.</p>
-<p>Ньютоны итерацийг <span class="math inline">\(x_{n+1}=g(x_n)\)</span>, <span class="math inline">\(g(x)=x-(f'(x))^{-1}f(x)\)</span> гэж бичиж болно. Тэгвэл язгуур нь <span class="math inline">\(g\)</span>-ийн үл хөдлөх цэг. Үүнтэй адил <span class="math inline">\(f(x)=0\)</span>-ийг <span class="math inline">\(\lambda f(x)=0\)</span>-оор, дараа нь <span class="math inline">\(x=x+\lambda f(x)\)</span>-оор сольж болох тул олон тэгшитгэл бодох арга үл хөдлөх цэгийн итерацид бууна.</p>
+<p>Ньютоны итерацийг <span class="math display">\[
+x_{n+1}=g(x_n),\qquad g(x)=x-(f'(x))^{-1}f(x)
+\tag{2}
+\]</span> гэж бичиж болно. Тэгвэл язгуур нь <span class="math inline">\(g\)</span>-ийн үл хөдлөх цэг: <span class="math display">\[
+x=g(x).
+\tag{3}
+\]</span> Үүнтэй адил <span class="math inline">\(f(x)=0\)</span>-ийг <span class="math inline">\(\lambda f(x)=0\)</span>-оор, дараа нь <span class="math inline">\(x=x+\lambda f(x)\)</span>-оор сольж болох тул олон тэгшитгэл бодох арга үл хөдлөх цэгийн итерацид бууна.</p>
 <p>Хэрэв авч үзэж буй мужид <span class="math inline">\(|g'(x)|\leq q&lt;1\)</span> бол <span class="math display">\[
-|x_{n+1}-x_n|\leq q^n|x_1-x_0|,
-\qquad
+|x_{n+1}-x_n|\leq q^n|x_1-x_0|.
+\tag{4}
+\]</span> <span class="math display">\[
 |x_{n+m}-x_n|\leq\frac{q^n}{1-q}|x_1-x_0|.
+\tag{5}
 \]</span> Иймээс <span class="math inline">\((x_n)\)</span> Коши дараалал бөгөөд хязгаар нь <span class="math inline">\(g\)</span>-ийн үл хөдлөх цэг болно. Алдааны үнэлгээ: <span class="math display">\[
 |x-x_n|\leq\frac{q^n}{1-q}|x_1-x_0|.
+\tag{6}
 \]</span> Хэд хэдэн <span class="math inline">\(y=g(x)\)</span> муруй, <span class="math inline">\(y=x\)</span> диагональ зурж, <span class="math inline">\(x_{n+1}=g(x_n)\)</span> итерацийг шаталсан диаграммаар үзүүл.</p>
 </section>
 <section id="бүрэн-метр-орон-зай-дахь-үл-хөдлөх-цэг" class="level2" data-number="17.2">
 <h2 data-number="17.2" class="anchored" data-anchor-id="бүрэн-метр-орон-зай-дахь-үл-хөдлөх-цэг"><span class="header-section-number">17.2</span> Бүрэн метр орон зай дахь үл хөдлөх цэг</h2>
 <p>Эдгээр тооцоог Кошийн шалгуур биелдэг, өөрөөр хэлбэл Коши дараалал бүр нийлэх бүрэн метр орон зайд ерөнхийлж болно. <span class="math inline">\(\mathbb R\)</span> стандарт метрикийн хувьд бүрэн; хаалттай интервал, бүрэн орон зайн хаалттай бөмбөлөг мөн бүрэн. Харин <span class="math inline">\(\mathbb R\)</span> эсвэл хаалттай интервалаас цэг хасвал үр дүн бүрэн биш байж болно.</p>
+<p>Дасгал: <span class="math inline">\(\mathbb R^n\)</span>, <span class="math inline">\(\mathbb C\)</span>, <span class="math inline">\(\mathbb C^n\)</span> орон зайн бүрэн чанарыг шалга. Бүрэн <span class="math inline">\((X,d)\)</span> метр орон зайн <span class="math inline">\(B(a,r)=\{x\in X\mid d(a,x)\leq r\}\)</span> хаалттай бөмбөлөг нь <span class="math inline">\(X\)</span>-ээс индуцэлсэн метрикийн хувьд бүрэн болохыг батал.</p>
 <p><span class="math inline">\(g:(X,d_X)\to(X,d_X)\)</span> дүрслэлийг агшаагч гэнэ, хэрэв ямар нэг <span class="math inline">\(0\leq q&lt;1\)</span>-д <span class="math display">\[
 d(g(x'),g(x''))\leq q\,d(x',x'')
 \]</span> бүх <span class="math inline">\(x',x''\in X\)</span> дээр биелдэг бол. Бүрэн метр орон зайг өөрт нь дүрслэх агшаагч <span class="math inline">\(g\)</span> цор ганц үл хөдлөх цэгтэй бөгөөд <span class="math inline">\(x_{n+1}=g(x_n)\)</span> итераци дурын <span class="math inline">\(x_0\)</span>-оос эхлэн түүн рүү нийлнэ. Алдааны үнэлгээ өмнөхтэй адил: <span class="math display">\[
 d(x,x_n)\leq\frac{q^n}{1-q}d(x_1,x_0).
+\tag{6'}
 \]</span></p>
 <p>Энэ зарчмыг анхны утгын бодлогод хэрэглэе. <span class="math inline">\(y'=f(x,y)\)</span>, <span class="math inline">\(y(x_0)=y_0\)</span>-г Ньютон–Лейбницийн томьёогоор <span class="math display">\[
-y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt
+y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt.
+\tag{7}
 \]</span> интеграл тэгшитгэл болгон бичнэ. Баруун тал функцэд үйлчилдэг дүрслэл; шийд нь түүний үл хөдлөх цэг. Жишээ нь <span class="math inline">\(y'=y\)</span>, <span class="math inline">\(y(0)=1\)</span> үед <span class="math display">\[
 y(x)=1+\int_0^xy(t)\,dt.
+\tag{8}
 \]</span> <span class="math inline">\(y_0(x)\equiv0\)</span>-оос эхэлсэн Пикарын давталт <span class="math inline">\(y_1=1\)</span>, <span class="math inline">\(y_2=1+x\)</span>, <span class="math inline">\(y_3=1+x+x^2/2\)</span>, ерөнхийдөө <span class="math display">\[
 y_n(x)=1+x+\frac{x^2}{2!}+\cdots+\frac{x^{n-1}}{(n-1)!}
 \]</span> гэж үргэлжилж, <span class="math inline">\(e^x\)</span> рүү нийлэхийг ажигла. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(y\)</span>-ийн хувьд Липшицийн нөхцөл <span class="math inline">\(\|f(x,y_1)-f(x,y_2)\|\leq M\|y_1-y_2\|\)</span> хангаж байвал интеграл дүрслэл богино хангалттай интервал дээр агшаагч болж, ерөнхий тохиолдлын шийдийг ижил аргаар гаргаж болно. Пикар энэ аргаар дифференциал тэгшитгэлийн шийдийг байгуулсан; Банах агшаагчийн үл хөдлөх цэгийн зарчмыг ерөнхий хэлбэрээр томьёолсон.</p>
@@ -341,29 +355,43 @@ y_n(x)=1+x+\frac{x^2}{2!}+\cdots+\frac{x^{n-1}}{(n-1)!}
 <p><span class="math inline">\(X,Y,Z\)</span> нь нормчлогдсон орон зай, <span class="math inline">\(Y\)</span> нь нормоос үүсэх метрикийн хувьд бүрэн байг. <span class="math inline">\(F:W\to Z\)</span> дүрслэл <span class="math inline">\(W\subset X\times Y\)</span> орчны тодорхойлогдож, <span class="math inline">\((x_0,y_0)\)</span> дээр <span class="math inline">\(F\)</span> ба <span class="math inline">\(F'_y\)</span> тасралтгүй, <span class="math inline">\(F'_y(x_0,y_0):Y\to Z\)</span> урвуу оператортой бөгөөд тэр урвуу операторын норм төгсгөлөг байг. Хэрэв <span class="math display">\[
 F(x_0,y_0)=0,
 \]</span> бол <span class="math inline">\(x_0\)</span> ба <span class="math inline">\(y_0\)</span>-ийн орчин <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span> олдож, <span class="math inline">\(U\times V\subset W\)</span> байх ба <span class="math inline">\(f:U\to V\)</span> функц <span class="math inline">\(x_0\)</span> дээр тасралтгүй, түүнчлэн <span class="math display">\[
-F(x,y)=0\quad\Longleftrightarrow\quad y=f(x)
+F(x,y)=0\quad\Longleftrightarrow\quad y=f(x).
+\tag{9}
 \]</span> <span class="math inline">\(U\times V\)</span> дотор биелнэ. Өөрөөр хэлбэл, <span class="math inline">\(F(x,y)=0\)</span> олонлогийн ойр орчмын хэсэг нь <span class="math inline">\(y=f(x)\)</span> график байна.</p>
 </section>
 <section id="үл-хөдлөх-цэгийн-аргаар-нотлох-нь" class="level2" data-number="17.4">
 <h2 data-number="17.4" class="anchored" data-anchor-id="үл-хөдлөх-цэгийн-аргаар-нотлох-нь"><span class="header-section-number">17.4</span> Үл хөдлөх цэгийн аргаар нотлох нь</h2>
 <p>Координатын эхийг <span class="math inline">\((x_0,y_0)=(0,0)\)</span> гэж шилжүүлье. Тогтмол <span class="math inline">\(x\)</span> бүрт <span class="math inline">\(F(x,y)=0\)</span>-ийг <span class="math inline">\(y\)</span>-ийн хувьд бодохдоо <span class="math display">\[
-g_x(y)=y-(F'_y(0,0))^{-1}F(x,y)
+g_x(y)=y-(F'_y(0,0))^{-1}F(x,y).
+\tag{10}
 \]</span> дүрслэлийн үл хөдлөх цэгийг хайя. Учир нь <span class="math inline">\(F(x,y)=0\)</span> нь <span class="math inline">\(g_x(y)=y\)</span>-той эквивалент. Түүний <span class="math inline">\(y\)</span>-ийн уламжлал <span class="math display">\[
-D_yg_x(y)=E-(F'_y(0,0))^{-1}F'_y(x,y)
-\]</span> байна. <span class="math inline">\(F'_y\)</span> нь <span class="math inline">\((0,0)\)</span> дээр тасралтгүй тул <span class="math inline">\(x,y\)</span> хангалттай ойр байхад <span class="math inline">\(\|D_yg_x(y)\|&lt;1/2\)</span> гэж авч болно; тэгэхэд <span class="math inline">\(g_x\)</span> тухайн бөмбөлөг дээр агшаагч.</p>
+D_yg_x(y)=E-(F'_y(0,0))^{-1}F'_y(x,y).
+\tag{11}
+\]</span> байна. <span class="math inline">\(F'_y\)</span> нь <span class="math inline">\((0,0)\)</span> дээр тасралтгүй тул <span class="math inline">\(x,y\)</span> хангалттай ойр байхад <span class="math inline">\(\|D_yg_x(y)\|&lt;1/2.\)</span> <span class="math display">\[
+\left\|D_yg_x(y)\right\|&lt;\frac12.
+\tag{12}
+\]</span> гэж авч болно; тэгэхэд <span class="math inline">\(g_x\)</span> тухайн бөмбөлөг дээр агшаагч.</p>
 <p>Ямар ч <span class="math inline">\(0&lt;\varepsilon&lt;\Delta\)</span>-д <span class="math inline">\(\delta&gt;0\)</span>-г сонгож, <span class="math inline">\(\|x\|&lt;\delta\)</span> үед <span class="math inline">\(\|g_x(0)\|&lt;\varepsilon/2\)</span> болгоно. Агшаалтын үнэлгээнээс <span class="math inline">\(\|y\|\leq\varepsilon\)</span> үед <span class="math display">\[
 \|g_x(y)\|\leq\|g_x(y)-g_x(0)\|+\|g_x(0)\|&lt;\frac12\varepsilon+\frac12\varepsilon=\varepsilon.
-\]</span> Тиймээс <span class="math inline">\(g_x\)</span> хаалттай бөмбөлгийг өөрт нь дүрсэлж, тэр бөмбөлөг бүрэн тул агшаагчийн зарчмаар цор ганц үл хөдлөх цэг <span class="math inline">\(y=f(x)\)</span> байна. Энэ нь <span class="math inline">\(F(x,f(x))=0\)</span> шийд. Нэг бөмбөлөг дотор өөр шийд байхгүй. <span class="math inline">\(\varepsilon\)</span>-ийг хүссэнээр багасгаж болох учир <span class="math inline">\(f(0)=0\)</span> ба <span class="math inline">\(f\)</span> нь <span class="math inline">\(0\)</span> дээр тасралтгүй.</p>
+\]</span> Тиймээс <span class="math inline">\(g_x\)</span> хаалттай бөмбөлгийг өөрт нь дүрсэлж, тэр бөмбөлөг бүрэн тул агшаагчийн зарчмаар цор ганц үл хөдлөх цэг <span class="math inline">\(y=f(x)\)</span> байна. Энэ нь <span class="math inline">\(F(x,f(x))=0\)</span> шийд.</p>
+<p><span class="math display">\[
+(F(x,y)=0,\quad \|x\|&lt;\delta,\quad \|y\|&lt;\varepsilon)\quad\Longleftrightarrow\quad y=f(x),\quad \|x\|&lt;\delta.
+\tag{13}
+\]</span> Нэг бөмбөлөг дотор өөр шийд байхгүй. <span class="math inline">\(\varepsilon\)</span>-ийг хүссэнээр багасгаж болох учир <span class="math inline">\(f(0)=0\)</span> ба <span class="math inline">\(f\)</span> нь <span class="math inline">\(0\)</span> дээр тасралтгүй.</p>
 <p>Энэ байгууламж нь функц тасралтгүй болохыг зөвхөн оршихоор нь батлаад зогсохгүй, <span class="math inline">\(x\)</span>-ийн жижиг оролтод харгалзах <span class="math inline">\(y\)</span>-ийн шийдийг тоон итерациар ойролцоо олох аргыг өгнө.</p>
 </section>
 <section id="далд-функцийн-дифференциал-чанар" class="level2" data-number="17.5">
 <h2 data-number="17.5" class="anchored" data-anchor-id="далд-функцийн-дифференциал-чанар"><span class="header-section-number">17.5</span> Далд функцийн дифференциал чанар</h2>
 <p>Хэрэв <span class="math inline">\(F\)</span> нь <span class="math inline">\((x_0,y_0)\)</span> дээр дифференциалчлагдах бол далд функц мөн <span class="math inline">\(x_0\)</span> дээр дифференциалчлагдах бөгөөд <span class="math display">\[
 f'(x_0)=-(F'_y(x_0,y_0))^{-1}F'_x(x_0,y_0).
+\tag{14}
 \]</span> Үүнийг <span class="math inline">\(F(x,f(x))=0\)</span>-ийн дифференциалаас гаргаж болно. Учир нь <span class="math display">\[
 F'_x(x_0,y_0)h+F'_y(x_0,y_0)f'(x_0)h=0.
 \]</span> Үлдэгдлийн нотолгоонд <span class="math inline">\(F\)</span>-ийн дифференциалчлагдах чанарыг хэрэглэж, <span class="math inline">\(f(x)\to f(0)\)</span> гэдгийг өмнөх алхмаас ашигласнаар далд функцийн өсөлт <span class="math inline">\(x\)</span>-ийн өсөлттэй шугаман эрэмбэтэй болохыг эхлээд тогтооно.</p>
-<p>Хэрэв <span class="math inline">\(F'_x,F'_y\)</span> орчиндоо тасралтгүй бол <span class="math inline">\(f'\)</span>-ийн дээрх томьёо мөн тасралтгүй функцүүдийн композици тул <span class="math inline">\(f\in C^1\)</span>. Үүнтэй адил <span class="math inline">\(F\in C^k\)</span> бол индукцээр <span class="math inline">\(f\in C^k\)</span>: <span class="math inline">\(f'\)</span>-ийн илэрхийлэлд <span class="math inline">\(f\)</span>-ийн уламжлалын зөвхөн бага эрэмбүүд ордог тул дахин уламжилж болно. Матрицын урвуу авах дүрслэл урвуу матрицтай цэгийн орчинд тодорхойлогдож, гөлгөр байдаг гэдгийг энд хэрэглэнэ.</p>
+<p>Хэрэв <span class="math inline">\(F'_x,F'_y\)</span> орчиндоо тасралтгүй бол <span class="math inline">\(f'\)</span>-ийн дээрх томьёо мөн тасралтгүй функцүүдийн композици тул <span class="math inline">\(f\in C^1\)</span>. Үнэхээр (14)-ийг ойролцоох шийдийн цэгүүдэд хэрэглэвэл <span class="math display">\[
+f'(x)=-(F'_y(x,f(x)))^{-1}F'_x(x,f(x)).
+\tag{14'}
+\]</span> Үүнтэй адил <span class="math inline">\(F\in C^k\)</span> бол индукцээр <span class="math inline">\(f\in C^k\)</span>: <span class="math inline">\(f'\)</span>-ийн илэрхийлэлд <span class="math inline">\(f\)</span>-ийн уламжлалын зөвхөн бага эрэмбүүд ордог тул дахин уламжилж болно. Матрицын урвуу авах дүрслэл тухайн матрицын орчинд тодорхойлогдохын тулд тэр орчны матрицууд урвуу байх шаардлагатайг анхаар. Урвуу матрицтай матрицуудын олонлог нээлттэй; <span class="math inline">\(A\mapsto A^{-1}\)</span> дүрслэл энэ олонлог дээр тасралтгүй, дифференциалчлагдах, цаашлаад хязгааргүй олон удаа дифференциалчлагдана. Иймээс (14)-ийн баруун талын илэрхийлэл орчинд утгатай бөгөөд индукцийн алхамд хэрэглэж болно.</p>
 <p>Дасгал: ерөнхий томьёогоор далд функцийн хоёрдугаар дифференциалыг гарга. <span class="math inline">\(x,y,z\)</span> нь бодит эсвэл комплекс скаляр байх үед томьёог хялбарчил. Мөн <span class="math inline">\(F\)</span>-ийн Тейлорын коэффициентүүд өгөгдсөн үед тодорхойгүй коэффициентын аргаар далд функцийн Тейлорын цувааг ол.</p>
 </section>
 <section id="дасгалууд" class="level2" data-number="17.6">
