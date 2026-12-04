@@ -404,40 +404,64 @@ m\mathbf a=\mathbf F
 <h3 data-number="7.1.2" class="anchored" data-anchor-id="цэг-дээр-дифференциалчлагдах-функц"><span class="header-section-number">7.1.2</span> 2. Цэг дээр дифференциалчлагдах функц</h3>
 <p><strong>Тодорхойлолт 01.</strong> <span class="math inline">\(f:E\to\mathbb R\)</span> функцийн муж <span class="math inline">\(E\subset\mathbb R\)</span>-д <span class="math inline">\(a\)</span> нь хуримтлалын цэг байг. Хэрэв ямар нэг <span class="math inline">\(A\in\mathbb R\)</span>-ийн хувьд <span class="math display">\[
 f(x)-f(a)=A(x-a)+o(x-a),\qquad x\to a,\ x\in E,
+\tag{9}
 \]</span> гэж бичиж болох бол <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(a\)</span> цэг дээр дифференциалчлагдана гэнэ. Энэ нь тухайн цэгийн ойролцоо функцийн өөрчлөлтийг шугаман функцээр, <span class="math inline">\(x-a\)</span>-тай харьцуулахад үлэмж бага алдаатайгаар илэрхийлж байна.</p>
 <p><strong>Тодорхойлолт 02.</strong> Дээрх задаргаан дахь <span class="math inline">\(A(x-a)\)</span> шугаман функцийг <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(a\)</span> цэг дэх дифференциал гэнэ. Коэффициент <span class="math inline">\(A\)</span> цор ганц. Үнэхээр задаргааг <span class="math inline">\(x-a\)</span>-д хувааж хязгаар авахад <span class="math display">\[
 A=\lim_{E\ni x\to a}\frac{f(x)-f(a)}{x-a}.
 \]</span></p>
-<p><strong>Тодорхойлолт 1.</strong> Энэ хязгаар оршвол түүнийг <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(a\)</span> цэг дээрх уламжлал гээд <span class="math inline">\(f'(a)\)</span> гэж тэмдэглэнэ. Иймээс дифференциалчлагдах ба уламжлал орших нь эквивалент бөгөөд дифференциалын коэффициент <span class="math inline">\(A=f'(a)\)</span>.</p>
+<p><strong>Тодорхойлолт 1.</strong> Энэ хязгаар оршвол түүнийг <span class="math inline">\(f\)</span> функцийн <span class="math inline">\(a\)</span> цэг дээрх уламжлал гээд <span class="math inline">\(f'(a)\)</span> гэж тэмдэглэнэ. Иймээс дифференциалчлагдах ба уламжлал орших нь эквивалент бөгөөд дифференциалын коэффициент <span class="math inline">\(A=f'(a)\)</span>. <span class="math display">\[
+f'(a)=\lim_{E\ni x\to a}\frac{f(x)-f(a)}{x-a}
+\tag{10}
+\]</span> Мөн <span class="math display">\[
+f(x)-f(a)=f'(a)(x-a)+o(x-a),\qquad x\to a,\ x\in E.
+\tag{11}
+\]</span></p>
 <p><strong>Тодорхойлолт 2.</strong> <span class="math inline">\(x\in E\)</span> цэг дээр аргументийн нэмэгдлийг <span class="math inline">\(h\)</span> гэвэл <span class="math display">\[
 \Delta x(h)=(x+h)-x=h,\qquad \Delta f(x;h)=f(x+h)-f(x)
 \]</span> гэж тэмдэглэнэ. <span class="math inline">\(f\)</span> нь <span class="math inline">\(x\)</span> дээр дифференциалчлагдах бол <span class="math display">\[
 f(x+h)-f(x)=A(x)h+\alpha(x;h),\qquad \alpha(x;h)=o(h),\quad h\to0,\quad x+h\in E.
+\tag{12}
 \]</span> Энд <span class="math inline">\(h\mapsto A(x)h\)</span> нь <span class="math inline">\(h\)</span>-ийн хувьд шугаман. Заримдаа <span class="math inline">\(\Delta x\)</span>, <span class="math inline">\(\Delta f(x)\)</span> гэж нэмэгдлийн функцуудыг өөрсдийг нь тэмдэглэсэн мэт товчилдог ч нарийн утгаар эдгээр нь <span class="math inline">\(h\)</span>-ээс хамаарсан функц юм.</p>
 <p><strong>Тодорхойлолт 3.</strong> Тодорхойлолт 2 дахь <span class="math inline">\(h\mapsto A(x)h\)</span> шугаман функцийг <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(x\)</span> цэг дээрх дифференциал гээд <span class="math inline">\(df(x)\)</span> эсвэл <span class="math inline">\(Df(x)\)</span> гэж тэмдэглэнэ. Тэгвэл <span class="math display">\[
 df(x)(h)=A(x)h,\qquad \Delta f(x;h)-df(x)(h)=o(h).
+\tag{13}
 \]</span> Дифференциал нь функцийн нэмэгдлийн гол шугаман хэсэг; үлдэгдэл нь аргументийн нэмэгдэлтэй харьцуулахад үлэмж бага.</p>
 <p>Нэг хувьсагчийн үед <span class="math inline">\(f(x)=x\)</span> тождествол функцийн уламжлал <span class="math inline">\(1\)</span>, тэгэхээр <span class="math inline">\(dx(h)=h\)</span> тул аргументийн дифференциал түүний нэмэгдэлтэй тэнцэнэ. Иймээс <span class="math display">\[
+df(x)(h)=f'(x)dx(h)
+\tag{14}
+\]</span> <span class="math display">\[
+df(x)=f'(x)dx
+\tag{15}
+\]</span> <span class="math display">\[
 \frac{df(x)(h)}{dx(h)}=f'(x).
+\tag{16}
 \]</span> Ийм учраас уламжлалыг Лейбницийн тэмдэглэгээгээр <span class="math inline">\(\dfrac{df}{dx}\)</span> гэж мөн бичдэг. Энэ нь <span class="math inline">\(df(x)\)</span> ба <span class="math inline">\(dx\)</span>-ийг <span class="math inline">\(h\)</span>-ийн функц гэж үзэхэд тэдгээрийн харьцаа тогтмол <span class="math inline">\(f'(x)\)</span> байна гэсэн үг. Лагранж (1736–1813) нь Францын нэрт математикч, механикч бөгөөд уламжлалын <span class="math inline">\(f'(x)\)</span> тэмдэглэгээг дэлгэрүүлсэн. Цаг хугацааны функцийн уламжлалд механикт <span class="math inline">\(\dot{\varphi}(t)\)</span> тэмдэглэгээг хэрэглэнэ.</p>
 </section>
 <section id="шүргэгч-шулуун-уламжлал-ба-дифференциалын-геометр-утга" class="level3" data-number="7.1.3">
 <h3 data-number="7.1.3" class="anchored" data-anchor-id="шүргэгч-шулуун-уламжлал-ба-дифференциалын-геометр-утга"><span class="header-section-number">7.1.3</span> 3. Шүргэгч шулуун, уламжлал ба дифференциалын геометр утга</h3>
-<p>Функцийг <span class="math inline">\(x_0\)</span> орчимд хамгийн сайн тогтмолоор ойртуулахад <span class="math inline">\(c_0=\lim_{x\to x_0}f(x)\)</span> байх ёстой. Үүнээс дараагийн алхам нь <span class="math display">\[
+<p>Функцийг <span class="math inline">\(x_0\)</span> орчимд хамгийн сайн тогтмолоор ойртуулахад <span class="math inline">\(c_0=\lim_{x\to x_0}f(x)\)</span> байх ёстой. Үүнээс дараагийн алхам нь Эхлээд хамгийн сайн тогтмол ойролцоолол нь: <span class="math display">\[
+f(x)=c_0+o(1),\qquad x\to x_0
+\tag{17}
+\]</span> Үүнээс шугаман ойролцооллыг хайя: <span class="math display">\[
 f(x)=c_0+c_1(x-x_0)+o(x-x_0),\qquad x\to x_0
-\]</span> байхаар шугаман ойролцоолол хайх юм. Хэрэв <span class="math inline">\(f\)</span> цэг дээр тасралтгүй, дифференциалчлагдах бол <span class="math inline">\(c_0=f(x_0)\)</span>, <span class="math inline">\(c_1=f'(x_0)\)</span> бөгөөд <span class="math display">\[
+\tag{18}
+\]</span> гэж бичигдэнэ. <span class="math display">\[
 f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0).
+\tag{21}
 \]</span> Иймээс графикт хамгийн сайн шугаман ойролцоо шулуун нь <span class="math display">\[
 y-f(x_0)=f'(x_0)(x-x_0)
+\tag{22}
 \]</span> байна.</p>
 <p><strong>Өгүүлбэр 1 (хамгийн сайн шугаман ойролцоолол).</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй байг. Тэгвэл <span class="math display">\[
 f(x)=c_0+c_1(x-x_0)+o(x-x_0),\qquad x\to x_0,
 \]</span> байх нь <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(x_0\)</span> дээр дифференциалчлагдахтай адил бөгөөд коэффициентүүд цор ганц: <span class="math inline">\(c_0=f(x_0)\)</span>, <span class="math inline">\(c_1=f'(x_0)\)</span>.</p>
 <p>Үнэхээр хязгаарт шилжвэл <span class="math inline">\(c_0=\lim_{x\to x_0}f(x)=f(x_0)\)</span>. Дараа нь <span class="math inline">\(x-x_0\)</span>-д хуваахад <span class="math inline">\(c_1=\lim_{x\to x_0}(f(x)-f(x_0))/(x-x_0)=f'(x_0)\)</span>. Иймээс тухайн хэлбэрийн цор ганц шугаман ойролцоолол нь <span class="math display">\[
 \varphi(x)=f(x_0)+f'(x_0)(x-x_0).
+\tag{20}
 \]</span> Өөр ямар ч <span class="math inline">\(c_0+c_1(x-x_0)\)</span> функцтэй харьцуулсан ялгавар нь <span class="math inline">\(o(x-x_0)\)</span> болохгүй. Тиймээс энэ нь үлдэгдэл нь <span class="math inline">\(x-x_0\)</span>-оос өндөр эрэмбээр тэг рүү тэмүүлэх утгаар хамгийн сайн шугаман ойролцоолол юм.</p>
 <p>Ерөнхийд нь <span class="math inline">\(n\)</span> зэргийн <span class="math display">\[
 P_n(x_0;x)=c_0+c_1(x-x_0)+\cdots+c_n(x-x_0)^n
+\tag{19}
 \]</span> олон гишүүнтээр <span class="math inline">\(f(x)=P_n(x_0;x)+o((x-x_0)^n)\)</span> гэж ойртуулахыг хүсвэл коэффициентүүдийг дарааллаар цор ганцаар олно: <span class="math display">\[
 c_0=\lim_{E\ni x\to x_0}f(x),\qquad
 c_k=\lim_{E\ni x\to x_0}\frac{f(x)-\sum_{j=0}^{k-1}c_j(x-x_0)^j}{(x-x_0)^k}\quad(1\le k\le n).
