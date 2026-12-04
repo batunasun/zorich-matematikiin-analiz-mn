@@ -764,9 +764,21 @@ f(x_0+h)=f(x_0)+\frac12\sum_{i,j=1}^m\frac{\partial^2f}{\partial x^i\partial x^j
 <p>Хагас тодорхой квадратиг хэлбэрийн үед шалгуур шийдвэрлэхгүй. Жишээ нь <span class="math inline">\(f(x,y)=x^4+y^4-2x^2=(x^2-1)^2+y^4-1\)</span> функцийн <span class="math inline">\((\pm1,0)\)</span> цэгүүд хатуу минимум боловч Гессиан хагас тодорхой; <span class="math inline">\((0,0)\)</span> дээр мөн хагас тодорхой Гессиан байгаа ч экстремум алга. Иймд өндөр эрэмбийн гишүүд эсвэл функцийн яг хувиргалтыг шалгах шаардлагатай.</p>
 <p>Хоёр хувьсагчийн хувьд Гессианы матрицын тодорхой байдлыг диагональ ба детерминантаар таньж болно: <span class="math inline">\(f_{xx}&gt;0\)</span>, <span class="math inline">\(f_{xx}f_{yy}-f_{xy}^2&gt;0\)</span> бол минимум; эхний нөхцөлд тэмдэг солиход максимум. Детерминант сөрөг бол эмээлийн цэг. Глобал максимум, минимум хайхдаа мужийн хилийн цэгүүдийг мөн шалгана; дотоод критик цэгүүдийг л үзэх нь хангалтгүй.</p>
 <p>Эхэд энэ аргыг <span class="math inline">\(xy\ln(x^2+y^2)\)</span> функцийн критик цэгүүдийг ангилахад хэрэглэж, мөн Гюйгенсийн мөргөлдөөний бодлого болон геометр, физикийн экстремумын бодлогууд руу шилждэг.</p>
-<p>Жишээ болгон <span class="math display">\[
+<p>Жишээ 4. Дараах функцийг авч үзье: <span class="math display">\[
 f(x,y)=xy\ln(x^2+y^2),\qquad (x,y)\ne(0,0)
-\]</span> функцийг авч үзье. Критик цэгүүд нь <span class="math inline">\((0,\pm1)\)</span>, <span class="math inline">\((\pm1,0)\)</span> болон <span class="math inline">\((\pm1/\sqrt{2e},\pm1/\sqrt{2e})\)</span>, <span class="math inline">\((\pm1/\sqrt{2e},\mp1/\sqrt{2e})\)</span>. Эхний дөрвөн цэг экстремум биш; үлдсэн цэгүүдийн тэмдгийн симметр ба Гессианаар <span class="math inline">\((1/\sqrt{2e},1/\sqrt{2e})\)</span>, <span class="math inline">\((-1/\sqrt{2e},-1/\sqrt{2e})\)</span> дээр локал минимум <span class="math inline">\(-1/(2e)\)</span>, харин эсрэг тэмдэгтэй хоёр цэг дээр локал максимум <span class="math inline">\(1/(2e)\)</span> гарна. Абсолют экстремум хайхад тодорхойлогдох мужийн хилийг дотоод критик цэгүүдтэй хамт шалгах ёстой.</p>
+\]</span> <span class="math display">\[
+f_x=y\ln(x^2+y^2)+\frac{2x^2y}{x^2+y^2},\qquad
+f_y=x\ln(x^2+y^2)+\frac{2xy^2}{x^2+y^2}.
+\]</span> Критик цэгийн системээс <span class="math inline">\((0,\pm1)\)</span>, <span class="math inline">\((\pm1,0)\)</span>, мөн <span class="math display">\[
+\left(\pm\frac1{\sqrt{2e}},\pm\frac1{\sqrt{2e}}\right),\qquad
+\left(\pm\frac1{\sqrt{2e}},\mp\frac1{\sqrt{2e}}\right)
+\]</span> гарна. Функц аргумент тус бүрээрээ сондгой тул координатын тэнхлэг дээрх эхний дөрвөн критик цэг экстремум биш. Харин хоёр координатын тэмдгийг зэрэг солиход функцийн утга өөрчлөгдөхгүй тул үлдсэн цэгүүдийн нэгийг шалгахад бусдын шинж гарна. Хоёрдугаар уламжлалууд: <span class="math display">\[
+\begin{aligned}
+f_{xx}&amp;=\frac{6xy}{x^2+y^2}-\frac{4x^3y}{(x^2+y^2)^2},\\
+f_{xy}&amp;=\ln(x^2+y^2)+2-\frac{4x^2y^2}{(x^2+y^2)^2},\\
+f_{yy}&amp;=\frac{6xy}{x^2+y^2}-\frac{4xy^3}{(x^2+y^2)^2}.
+\end{aligned}
+\]</span> <span class="math inline">\((1/\sqrt{2e},1/\sqrt{2e})\)</span> дээр Гессианы квадратиг хэлбэрийн матриц <span class="math inline">\(\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}\)</span> тул хатуу локал минимум бөгөөд <span class="math inline">\(f=-1/(2e)\)</span>. Иймээс сөрөг хос <span class="math inline">\(( -1/\sqrt{2e},-1/\sqrt{2e})\)</span> дээр мөн <span class="math inline">\(-1/(2e)\)</span> утгатай локал минимум. Эсрэг тэмдэгтэй хоёр цэг дээр матриц <span class="math inline">\(\begin{pmatrix}-2&amp;0\\0&amp;-2\end{pmatrix}\)</span>, тэгэхээр хатуу локал максимум ба <span class="math inline">\(f=1/(2e)\)</span>. Абсолют экстремум хайхад тодорхойлогдох мужийн хилийг дотоод критик цэгүүдтэй хамт судлах хэрэгтэй.</p>
 <p><strong>Гюйгенсийн мөргөлдөөний жишээ.</strong> Масс <span class="math inline">\(M\)</span> хурд <span class="math inline">\(V\)</span>-тэй явж буй бөмбөлөг хөдөлгөөнгүй <span class="math inline">\(m\)</span> бөмбөлөгтэй төвийн уян мөргөлдөхөд сүүлийнх нь <span class="math inline">\(2M V/(m+M)\)</span> хурд авна. Завсрын <span class="math inline">\(m_1,\ldots,m_n\)</span> масстай хөдөлгөөнгүй бөмбөлгүүдийг оруулбал эцсийн хурд <span class="math display">\[
 v=2^{n+1}V\frac{m_1}{m+m_1}\frac{m_2}{m_1+m_2}\cdots\frac{m_n}{m_{n-1}+m_n}\frac{M}{m_n+M}.
 \]</span> Үүнийг максимум болгох критик цэгийн тэгшитгэлүүдээс <span class="math inline">\(m,m_1,\ldots,m_n,M\)</span> нь геометр прогресс болж, <span class="math inline">\(q=(M/m)^{1/(n+1)}\)</span> үед <span class="math display">\[
