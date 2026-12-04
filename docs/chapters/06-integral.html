@@ -381,7 +381,9 @@ s(t)-s(t_0)\approx\sum_{i=1}^n v(\tau_i)\Delta t_i
 <h4 data-number="8.1.2.2" class="anchored" data-anchor-id="б.-интеграл-нийлбэр"><span class="header-section-number">8.1.2.2</span> б. Интеграл нийлбэр</h4>
 <p><span class="math inline">\(f\)</span> функцийн тэмдэглэсэн <span class="math inline">\(P\)</span> хуваалтад харгалзах интеграл нийлбэр нь <span class="math display">\[
 \sigma(f;P,\xi)=\sum_{i=1}^nf(\xi_i)\Delta x_i,\qquad \Delta x_i=x_i-x_{i-1}.
-\]</span> Хуваалтын параметр тэг рүү дөхөхөд тэмдэглэсэн цэгүүдийг хэрхэн сонгосноос үл хамааран энэ нийлбэр нэг <span class="math inline">\(I\)</span> тоо руу дөхдөг бол <span class="math inline">\(I\)</span>-г <span class="math inline">\(f\)</span> функцийн <span class="math inline">\([a,b]\)</span> дээрх Риманы интеграл гэнэ: <span class="math display">\[
+\]</span> Бүх тэмдэглэсэн хуваалтын олонлогийг <span class="math inline">\(\mathcal P\)</span> гэе. <span class="math inline">\(\delta&gt;0\)</span> бүрт <span class="math display">\[
+B_\delta=\{(P,\xi)\in\mathcal P:\lambda(P)&lt;\delta\}
+\]</span> гэж авна. <span class="math inline">\(B_\delta\)</span> хоосон биш: сегментийг хангалттай олон тэнцүү хэсэгт хуваагаад хэсэг бүрт цэг сонгож болно. Мөн <span class="math inline">\(B_{\delta_1}\cap B_{\delta_2}=B_{\min(\delta_1,\delta_2)}\)</span>. Иймээс эдгээр олонлог нь тэмдэглэсэн хуваалтуудын олонлог дээрх суурь бөгөөд <span class="math inline">\(\lambda(P)\to0\)</span> гэдэг нь энэ суурийн дагуух хязгаарыг хэлнэ. Хуваалтын параметр тэг рүү дөхөхөд тэмдэглэсэн цэгүүдийг хэрхэн сонгосноос үл хамааран энэ нийлбэр нэг <span class="math inline">\(I\)</span> тоо руу дөхдөг бол <span class="math inline">\(I\)</span>-г <span class="math inline">\(f\)</span> функцийн <span class="math inline">\([a,b]\)</span> дээрх Риманы интеграл гэнэ: <span class="math display">\[
 \forall\varepsilon&gt;0\;\exists\delta&gt;0:\quad \lambda(P)&lt;\delta\Longrightarrow\left|I-\sum_{i=1}^nf(\xi_i)\Delta x_i\right|&lt;\varepsilon.
 \]</span> Үүнийг <span class="math display">\[
 I=\int_a^bf(x)\,dx=\lim_{\lambda(P)\to0}\sum_{i=1}^nf(\xi_i)\Delta x_i
