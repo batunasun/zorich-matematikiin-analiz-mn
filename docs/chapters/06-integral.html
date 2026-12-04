@@ -553,8 +553,17 @@ F(x)=\int_a^xf(t)\,dt
 <h3 data-number="8.3.6" class="anchored" data-anchor-id="хоёрдугаар-дундаж-утгын-теорем"><span class="header-section-number">8.3.6</span> 6. Хоёрдугаар дундаж утгын теорем</h3>
 <p>Хэрэв <span class="math inline">\(f,g\in R[a,b]\)</span>, <span class="math inline">\(g\)</span> үл сөрөг, буурах функц бол зарим <span class="math inline">\(\xi\in[a,b]\)</span>-д <span class="math display">\[
 \int_a^bf(x)g(x)\,dx=g(a)\int_a^\xi f(x)\,dx.
-\]</span> Нотолгооны гол санаа нь <span class="math inline">\(F(x)=\int_a^xf(t)\,dt\)</span> гэж авч, хуваалтын нийлбэрт Абелийн хувиргалт хэрэглэх юм. Эндээс <span class="math inline">\(F\)</span>-ийн хамгийн бага ба их утгаар интегралыг хоёр талаас хавчиж, завсрын утгын теоремоор шаардлагатай <span class="math inline">\(\xi\)</span>-г олно.</p>
-<p>Ерөнхий монотон <span class="math inline">\(g\)</span>-ийн хувьд Боннегийн томьёо буюу интегралын хоёрдугаар дундаж утгын теорем: <span class="math display">\[
+\]</span> Баталгаа. <span class="math inline">\(F(x)=\int_a^xf(t)\,dt\)</span> гэж тавья. <span class="math inline">\(P:a=x_0&lt;\cdots&lt;x_n=b\)</span> хуваалт дээрх нийлбэрийг авч үзэхэд <span class="math display">\[
+\int_a^bf(x)g(x)\,dx
+\approx\sum_{i=1}^ng(x_{i-1})\bigl(F(x_i)-F(x_{i-1})\bigr).
+\]</span> Хуваалтын параметр тэг рүү дөхөхөд энэ нийлбэр интеграл руу очно. Учир нь <span class="math inline">\(|f|\leq C\)</span> бөгөөд нийлбэр ба интегралын ялгаа <span class="math display">\[
+\left|\int_a^b fg-\sum_{i=1}^ng(x_{i-1})\int_{x_{i-1}}^{x_i}f\right|\leq C\sum_i\omega(g;\Delta_i)\Delta x_i\leq C\lambda(P)(g(a)-g(b))\to0.
+\]</span> <span class="math inline">\(A_i=F(x_i)-F(x_{i-1})\)</span>, <span class="math inline">\(b_i=g(x_{i-1})\)</span> гэвэл <span class="math inline">\(b_i\)</span> үл өсөх, үл сөрөг. Абелийн хувиргалтаар <span class="math display">\[
+\sum_{i=1}^nA_ib_i=b_nF(b)+\sum_{i=1}^{n-1}F(x_i)(b_i-b_{i+1})
+\]</span> болно. Баруун тал дахь коэффициентүүд үл сөрөг бөгөөд нийлбэр нь <span class="math inline">\(b_1=g(a)\)</span>. Тэгэхээр энэ нийлбэр <span class="math inline">\(g(a)\min F\)</span> ба <span class="math inline">\(g(a)\max F\)</span>-ийн хооронд байна. Хязгаарт шилжихэд <span class="math display">\[
+g(a)\min_{[a,b]}F\le\int_a^bfg\le g(a)\max_{[a,b]}F.
+\]</span> Хэрэв <span class="math inline">\(g(a)&gt;0\)</span> бол интегралыг <span class="math inline">\(g(a)\)</span>-д хуваахад гарсан утга <span class="math inline">\(F\)</span>-ийн утгуудын завсарт орно. <span class="math inline">\(F\)</span> тасралтгүй тул завсрын утгын теоремоор энэ нь <span class="math inline">\(F(\xi)=\int_a^\xi f\)</span> байх утгатай тэнцэнэ. Хэрэв <span class="math inline">\(g(a)=0\)</span> бол <span class="math inline">\(g\)</span> бүх завсарт тэг бөгөөд томьёо илт биелнэ.</p>
+<p>Хэрэв <span class="math inline">\(g\)</span> үл өсөх бөгөөд тэмдэг нь заавал үл сөрөг биш бол <span class="math inline">\(G(x)=g(x)-g(b)\)</span> гэж авна. Тэгвэл <span class="math inline">\(G\)</span> үл сөрөг, үл өсөхгүй бөгөөд дээрх үр дүнг <span class="math inline">\(G\)</span>-д хэрэглэж, <span class="math inline">\(g(b)\int_a^bf\)</span>-ийг нэмэхэд Боннегийн томьёо гарна. <span class="math inline">\(g\)</span> үл буурах үед <span class="math inline">\(G(x)=g(b)-g(x)\)</span> гэж тавиад ижил аргыг хэрэглэнэ. Иймээс тэмдэг болон монотон чиглэлийн аль ч тохиолдолд дараах томьёо хүчинтэй. Ерөнхий монотон <span class="math inline">\(g\)</span>-ийн хувьд Боннегийн томьёо буюу интегралын хоёрдугаар дундаж утгын теорем: <span class="math display">\[
 \int_a^bf(x)g(x)\,dx=g(a)\int_a^\xi f(x)\,dx+g(b)\int_\xi^bf(x)\,dx
 \]</span> байх <span class="math inline">\(\xi\in[a,b]\)</span> олдоно.</p>
 </section>
