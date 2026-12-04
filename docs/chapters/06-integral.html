@@ -977,6 +977,12 @@ f(n+1)\leq\int_n^{n+1}f(x)\,dx\leq f(n).
 \operatorname{v.p.}\int_a^bf(x)\,dx=\lim_{\delta\to0+}\left(\int_a^{\omega-\delta}f(x)\,dx+\int_{\omega+\delta}^bf(x)\,dx\right).
 \]</span> Тэгэхэд <span class="math inline">\(\operatorname{v.p.}\int_{-1}^1dx/x=0\)</span>, гэхдээ ердийн завсарлагатай интеграл оршихгүй. Хязгааргүй хоёр талд Кошигийн гол утгыг симметр хязгаар <span class="math inline">\(\lim_{R\to\infty}\int_{-R}^Rf(x)\,dx\)</span>-аар тодорхойлно.</p>
 <p>Ийм тодорхойлолтоор логарифмын интеграл <span class="math inline">\(\operatorname{li}(x)\)</span>-ийг <span class="math inline">\(\ln t=0\)</span> байх <span class="math inline">\(t=1\)</span> онцгой цэгээр дамжуулан гол утгаар бичиж болно. §5-ын дасгалууд интеграл синус, косинус, Френелийн интегралын хязгаар, тригонометр функцийн жинтэй завсарлагатай интегралын нийлэлт, эллипсийн интегралын хувиргалтуудыг судална.</p>
+<p>Тодруулбал, <span class="math display">\[
+\operatorname{li}(x)=\begin{cases}
+\displaystyle\int_0^x\frac{dt}{\ln t},&amp;0&lt;x&lt;1,\\[4pt]
+\displaystyle\operatorname{v.p.}\int_0^x\frac{dt}{\ln t},&amp;x&gt;1.
+\end{cases}
+\]</span> <span class="math inline">\(x&gt;1\)</span> үед гол утгын тэмдэг нь <span class="math inline">\(t=1\)</span> дээрх цорын ганц дотоод онцгой цэгийг тойруулан тэгш хасалт хийж байгааг заана. Ердийн утгаар энэ интеграл нийлэхгүй. Хязгааргүй симметр жишээ болгон <span class="math inline">\(\operatorname{v.p.}\int_{-\infty}^{+\infty}x\,dx=0\)</span>.</p>
 <p>Хоёр онцгой төгсгөлтэй <span class="math inline">\(\int_{\omega_1}^{\omega_2}f\)</span>-г дурын дотоод <span class="math inline">\(c\)</span>-ээр хувааж, баруун ба зүүн талын хоёр завсарлагатай интеграл тус бүр нийлсэн үед л тэдгээрийн нийлбэрээр тодорхойлно. Аддитив чанар ба эхний төгсгөлөг хэсгийг хасах чанараас тодорхойлолт <span class="math inline">\(c\)</span>-ээс хамаарахгүй. Жишээ нь <span class="math display">\[
 \int_{-1}^{1}\frac{dx}{\sqrt{1-x^2}}=\pi
 \]</span> гэж <span class="math inline">\([-1,0]\)</span> ба <span class="math inline">\([0,1]\)</span> дээр тус тус хязгаар авч гарна. Харин <span class="math inline">\(\int_{-\infty}^{+\infty}e^{-x^2}\,dx\)</span> нийлдэг (түүний утга хожим <span class="math inline">\(\sqrt\pi\)</span> гэж тогтоогдоно). <span class="math inline">\(\int_0^\infty x^{-\alpha}dx\)</span> ямар ч <span class="math inline">\(\alpha\)</span>-д энэ утгаар сарнина: 0 орчмын интеграл нийлүүлэхэд <span class="math inline">\(\alpha&lt;1\)</span>, хязгааргүйд нийлүүлэхэд <span class="math inline">\(\alpha&gt;1\)</span> зэрэг биелэх ёстой.</p>
