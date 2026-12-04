@@ -340,6 +340,13 @@ d(g(x'),g(x''))\leq q\,d(x',x'')
 d(x,x_n)\leq\frac{q^n}{1-q}d(x_1,x_0).
 \tag{6'}
 \]</span></p>
+<p><strong>Баталгаа.</strong> Агшаалтын нөхцөлийг дараалан хэрэглэвэл <span class="math display">\[
+d(x_{n+1},x_n)\leq q^n d(x_1,x_0).
+\]</span> Тиймээс дурын <span class="math inline">\(m\geq1\)</span>-д <span class="math display">\[
+d(x_{n+m},x_n)\leq\sum_{j=n}^{n+m-1}d(x_{j+1},x_j)
+\leq(q^n+q^{n+1}+\cdots+q^{n+m-1})d(x_1,x_0)
+\leq\frac{q^n}{1-q}d(x_1,x_0).
+\]</span> Баруун тал <span class="math inline">\(n\to\infty\)</span> үед тэглэх тул <span class="math inline">\((x_n)\)</span> Коши дараалал. Бүрэн чанараар <span class="math inline">\(x_n\to x\)</span>; агшаагч тасралтгүй учир <span class="math inline">\(x_{n+1}=g(x_n)\)</span>-ийн хязгаарыг авбал <span class="math inline">\(x=g(x)\)</span> гарна. Хэрэв <span class="math inline">\(x,y\)</span> хоёр үл хөдлөх цэг байвал <span class="math inline">\(d(x,y)=d(g(x),g(y))\leq qd(x,y)\)</span> тул <span class="math inline">\(x=y\)</span>. Дээрх үнэлгээнд <span class="math inline">\(m\to\infty\)</span> гэж авахад (6’) алдааны хязгаар гарна.</p>
 <p>Энэ зарчмыг анхны утгын бодлогод хэрэглэе. <span class="math inline">\(y'=f(x,y)\)</span>, <span class="math inline">\(y(x_0)=y_0\)</span>-г Ньютон–Лейбницийн томьёогоор <span class="math display">\[
 y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt.
 \tag{7}
