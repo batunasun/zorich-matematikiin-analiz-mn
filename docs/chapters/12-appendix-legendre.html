@@ -274,8 +274,12 @@ window.Quarto = {
    
   <ul>
   <li><a href="#нэг-хувьсагчийн-эхний-ойлголт" id="toc-нэг-хувьсагчийн-эхний-ойлголт" class="nav-link active" data-scroll-target="#нэг-хувьсагчийн-эхний-ойлголт"><span class="header-section-number">14.1</span> Нэг хувьсагчийн эхний ойлголт</a></li>
-  <li><a href="#жишээ-ба-дасгал" id="toc-жишээ-ба-дасгал" class="nav-link" data-scroll-target="#жишээ-ба-дасгал"><span class="header-section-number">14.2</span> Жишээ ба дасгал</a></li>
-  <li><a href="#вектор-орон-зайд-ерөнхийлөх-нь" id="toc-вектор-орон-зайд-ерөнхийлөх-нь" class="nav-link" data-scroll-target="#вектор-орон-зайд-ерөнхийлөх-нь"><span class="header-section-number">14.3</span> Вектор орон зайд ерөнхийлөх нь</a></li>
+  <li><a href="#тодорхойлолтын-дасгал" id="toc-тодорхойлолтын-дасгал" class="nav-link" data-scroll-target="#тодорхойлолтын-дасгал"><span class="header-section-number">14.2</span> Тодорхойлолтын дасгал</a></li>
+  <li><a href="#гөлгөр-хатуу-гүдгэр-функцийн-дасгал" id="toc-гөлгөр-хатуу-гүдгэр-функцийн-дасгал" class="nav-link" data-scroll-target="#гөлгөр-хатуу-гүдгэр-функцийн-дасгал"><span class="header-section-number">14.3</span> Гөлгөр хатуу гүдгэр функцийн дасгал</a></li>
+  <li><a href="#инволютив-чанар" id="toc-инволютив-чанар" class="nav-link" data-scroll-target="#инволютив-чанар"><span class="header-section-number">14.4</span> Инволютив чанар</a></li>
+  <li><a href="#давхар-хувиргалт-ба-түүний-уламжлалын-дасгал" id="toc-давхар-хувиргалт-ба-түүний-уламжлалын-дасгал" class="nav-link" data-scroll-target="#давхар-хувиргалт-ба-түүний-уламжлалын-дасгал"><span class="header-section-number">14.5</span> Давхар хувиргалт ба түүний уламжлалын дасгал</a></li>
+  <li><a href="#вектор-орон-зайд-ерөнхийлөх-нь" id="toc-вектор-орон-зайд-ерөнхийлөх-нь" class="nav-link" data-scroll-target="#вектор-орон-зайд-ерөнхийлөх-нь"><span class="header-section-number">14.6</span> Вектор орон зайд ерөнхийлөх нь</a></li>
+  <li><a href="#вектор-орон-зайд-ерөнхийлөх-нь-1" id="toc-вектор-орон-зайд-ерөнхийлөх-нь-1" class="nav-link" data-scroll-target="#вектор-орон-зайд-ерөнхийлөх-нь-1"><span class="header-section-number">14.7</span> Вектор орон зайд ерөнхийлөх нь</a></li>
   </ul>
 </nav>
     </div>
@@ -304,39 +308,67 @@ window.Quarto = {
 <section id="нэг-хувьсагчийн-эхний-ойлголт" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="нэг-хувьсагчийн-эхний-ойлголт"><span class="header-section-number">14.1</span> Нэг хувьсагчийн эхний ойлголт</h2>
 <p><span class="math inline">\(f\)</span> функцийг <span class="math inline">\(x\)</span> хувьсагчаас хамааруулан өгсөн байг. Лежандрын хувиргалт нь <span class="math inline">\(x^*\)</span> шинэ хувьсагчтай <span class="math inline">\(f^*\)</span> функцийг <span class="math display">\[
-f^*(x^*):=\sup_x\bigl(x^*x-f(x)\bigr)
+f^*(x^*):=\sup_x\bigl(x^*x-f(x)\bigr).\tag{1}
 \]</span> гэж тодорхойлно. Энд <span class="math inline">\(x^*\)</span>-г тогтмол байлгаж, дээд хязгаарыг <span class="math inline">\(x\)</span>-ээр авна. <span class="math inline">\(x^*\)</span> тогтмол үед <span class="math inline">\(x^*x-f(x)\)</span> нь <span class="math inline">\(x\)</span>-ийн аффин функц тул дээд хязгаар нь <span class="math inline">\(x^*\)</span>-ээс хамаарах гүдгэр функцийг өгнө.</p>
 <p>Геометрийн утгыг харахын тулд <span class="math inline">\(y=f(x)\)</span> муруй болон налалт нь <span class="math inline">\(x^*\)</span> байх <span class="math inline">\(y=x^*x\)</span> шулууныг зур. <span class="math inline">\(f^*(x^*)\)</span> нь эдгээрийн босоо зөрүүний хамгийн их утга. Хэрэв дээд хязгаар дотоод цэг <span class="math inline">\(x\)</span> дээр биелж, <span class="math inline">\(f\)</span> дифференциалчлагдах бол экстремумын нөхцөлөөс <span class="math display">\[
-x^*=f'(x),\qquad f^*(x^*)=x^*x-f(x)=xf'(x)-f(x).
-\]</span> Ингэснээр эх функцийн уламжлал шинэ хувьсагчийг тодорхойлно.</p>
+x^*=f'(x).\tag{3}
+\]</span> <span class="math display">\[
+f^*(x^*)=x^*x-f(x)=xf'(x)-f(x).\tag{4}
+\]</span> Ингэснээр эх функцийн уламжлал шинэ хувьсагчийг тодорхойлно. Энэ үед хувиргалтын утгыг өгдөг <span class="math inline">\(xf'(x)-f(x)\)</span> илэрхийллийг Эйлер өмнө нь хэрэглэж байжээ. Хэрэв <span class="math inline">\(f\)</span> гүдгэр бол (3) нь зөвхөн локал экстремумын нөхцөл бус, локал, улмаар абсолют максимумын нөхцөл болно. Хатуу гүдгэр <span class="math inline">\(f\)</span>-ийн уламжлал монотон өсөх тул (3)-аас <span class="math inline">\(x\)</span>-г цор ганцаар олно. Тэгшитгэлийг <span class="math inline">\(x=x(x^*)\)</span> гэж ил тод бодож чадвал (4)-т орлуулж <span class="math inline">\(f^*(x^*)\)</span>-г олно.</p>
 <p>Тодорхойлолтоос бүх зөвшөөрөгдөх <span class="math inline">\(x,x^*\)</span>-д <span class="math display">\[
-x^*x\leq f^*(x^*)+f(x),\qquad
-f(x)\geq x^*x-f^*(x^*)
-\]</span> гарна. Үүнийг ерөнхий Юнгийн буюу Юнг–Феншелийн тэнцэтгэл биш гэнэ; <span class="math inline">\(f^*\)</span>-г заримдаа <span class="math inline">\(f\)</span>-ийн Юнгийн хос функц гэдэг. Хэрэв <span class="math inline">\(x^*=f'(x)\)</span> нөхцөл биелбэл тэнцэтгэл биш тэнцэл болж хувирна. Гөлгөр, хатуу гүдгэр функцэд <span class="math inline">\(f'\)</span> монотон өсөх тул <span class="math inline">\(x^*=f'(x)\)</span> тэгшитгэл <span class="math inline">\(x\)</span>-г цор ганцаар тодорхойлдог. Энэ тохиолдолд Лежандрын хувиргалтыг хоёр удаа хэрэглэхэд эх функц сэргэнэ: <span class="math inline">\((f^*)^*=f\)</span>.</p>
+x^*x\leq f^*(x^*)+f(x).\tag{2}
+\]</span> гарна. Энэ нь ерөнхий Юнгийн буюу Юнг–Феншелийн тэнцэтгэл биш; <span class="math inline">\(f^*\)</span>-г заримдаа <span class="math inline">\(f\)</span>-ийн Юнгийн хос функц гэдэг. Хэрэв <span class="math inline">\(x^*=f'(x)\)</span> бол тэнцэл биелнэ.</p>
 <p>Жишээлбэл, <span class="math inline">\(f(x)=|x|\)</span> үед <span class="math inline">\(f^*(x^*)\)</span> нь <span class="math inline">\(|x^*|\leq1\)</span> нөхцөлд <span class="math inline">\(0\)</span>, харин <span class="math inline">\(|x^*|&gt;1\)</span> үед хязгааргүй. <span class="math inline">\(f(x)=x^2\)</span> үед <span class="math inline">\(f^*(x^*)=(x^*)^2/4\)</span>.</p>
 </section>
-<section id="жишээ-ба-дасгал" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="жишээ-ба-дасгал"><span class="header-section-number">14.2</span> Жишээ ба дасгал</h2>
+<section id="тодорхойлолтын-дасгал" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="тодорхойлолтын-дасгал"><span class="header-section-number">14.2</span> Тодорхойлолтын дасгал</h2>
+<ol type="1">
+<li><p><span class="math inline">\(f^*\)</span> функц өөрийн тодорхойлогдох муждаа гүдгэрийг батал.</p></li>
+<li><p><span class="math inline">\(f\)</span> функцийн график болон налалт нь <span class="math inline">\(x^*\)</span> байх <span class="math inline">\(y=x^*x\)</span> шулууныг зурж, <span class="math inline">\(f^*(x^*)\)</span>-ийн геометр утгыг тайлбарла.</p></li>
+<li><p><span class="math inline">\(f(x)=|x|\)</span> болон <span class="math inline">\(f(x)=x^2\)</span> үед <span class="math inline">\(f^*(x^*)\)</span>-г ол.</p></li>
+</ol>
+</section>
+<section id="гөлгөр-хатуу-гүдгэр-функцийн-дасгал" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="гөлгөр-хатуу-гүдгэр-функцийн-дасгал"><span class="header-section-number">14.3</span> Гөлгөр хатуу гүдгэр функцийн дасгал</h2>
 <ol type="1">
 <li><p><span class="math inline">\(\alpha&gt;1\)</span> үед <span class="math inline">\(f(x)=x^\alpha/\alpha\)</span> функцийн Лежандрын хувиргалтыг олж, <span class="math inline">\(\alpha^{-1}+\beta^{-1}=1\)</span> нөхцөлтэй сонгодог Юнгийн <span class="math display">\[
-ab\leq\frac{a^\alpha}{\alpha}+\frac{b^\beta}{\beta}
+ab\leq\frac{a^\alpha}{\alpha}+\frac{b^\beta}{\beta}.\tag{5}
 \]</span> тэнцэтгэл бишийг гарга.</p></li>
 <li><p>Асимптот шулуунууд нь <span class="math inline">\(x\to-\infty\)</span> үед <span class="math inline">\(ax\)</span>, <span class="math inline">\(x\to+\infty\)</span> үед <span class="math inline">\(bx\)</span> байдаг гөлгөр хатуу гүдгэр <span class="math inline">\(f\)</span> функцийн Лежандрын хувиргалтын тодорхойлогдох мужийг ол.</p></li>
 <li><p><span class="math inline">\(f(x)=e^x\)</span>-ийн хувиргалтыг олж, <span class="math inline">\(t&gt;0\)</span> үед <span class="math display">\[
-xt\leq e^x+t\ln\frac{t}{e}
+xt\leq e^x+t\ln\frac{t}{e}.\tag{6}
 \]</span> болохыг батал.</p></li>
-<li><p>Дурын гөлгөр <span class="math inline">\(f\)</span>-д <span class="math inline">\((f^*)^*=f\)</span> заавал биелэх үү? Харин <span class="math inline">\((f^*)^{**}=f^*\)</span> байх уу? Нөхцөлүүдийг шалга.</p></li>
-<li><p><span class="math inline">\(f''(x)\ne0\)</span> үед <span class="math inline">\(x^*=f'(x)\)</span> ба <span class="math inline">\(f^*(x^*)=x^*x-f(x)\)</span> тэнцэтгэлүүдийг дифференциалчилж, <span class="math inline">\(x=(f^*)'(x^*)\)</span> болон <span class="math inline">\(f(x)=xx^*-f^*(x^*)\)</span> болохыг үзүүл. Түүнчлэн харгалзах <span class="math inline">\(x,x^*\)</span> цэгүүдэд <span class="math display">\[
+</ol>
+</section>
+<section id="инволютив-чанар" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="инволютив-чанар"><span class="header-section-number">14.4</span> Инволютив чанар</h2>
+<p>(2)-той эквивалент ерөнхий Юнгийн тэнцэтгэл бишийг <span class="math display">\[
+f(x)\geq xx^*-f^*(x^*)\tag{7}
+\]</span> гэж бичиж болно. Энэ нь бүх зөвшөөрөгдөх <span class="math inline">\(x,x^*\)</span>-д биелнэ. Харин (3), (4)-өөр <span class="math inline">\(x,x^*\)</span> холбоотой бөгөөд <span class="math inline">\(f\)</span> гөлгөр, хатуу гүдгэр бол тэнцэл болж хувирна. (1)-ийн тодорхойлолтоос <span class="math display">\[
+(f^*)^*=f.\tag{8}
+\]</span> Иймээс ийм функцийн Лежандрын хувиргалт инволютив: хоёр дахь удаа хувиргахад эх функцдээ буцна.</p>
+</section>
+<section id="давхар-хувиргалт-ба-түүний-уламжлалын-дасгал" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="давхар-хувиргалт-ба-түүний-уламжлалын-дасгал"><span class="header-section-number">14.5</span> Давхар хувиргалт ба түүний уламжлалын дасгал</h2>
+<ol type="1">
+<li><p>Дурын гөлгөр <span class="math inline">\(f\)</span>-д <span class="math inline">\((f^*)^*=f\)</span> заавал биелэх үү?</p></li>
+<li><p>Дурын гөлгөр <span class="math inline">\(f\)</span>-д <span class="math inline">\((f^*)^{**}=f^*\)</span> байх уу? Нөхцөлүүдийг шалга.</p></li>
+<li><p><span class="math inline">\(f''(x)\ne0\)</span> үед (4)-ийг дифференциалчилж, (3)-ыг ашиглан <span class="math inline">\(x=(f^*)'(x^*)\)</span> ба <span class="math inline">\(f(x)=xx^*-f^*(x^*)\)</span> болохыг үзүүл. Ингэснээр Лежандрын хувиргалт инволютив болохыг харуул.</p></li>
+<li><p>(3)-аар холбогдсон харгалзах <span class="math inline">\(x,x^*\)</span> цэгүүдэд <span class="math display">\[
 f''(x)=\frac1{(f^*)''(x^*)},\qquad
 f^{(3)}(x)=-\frac{(f^*)^{(3)}(x^*)}{((f^*)''(x^*))^3}
 \]</span> байхыг шалга.</p></li>
-<li><p><span class="math inline">\(p\)</span> параметрээс хамаарах <span class="math inline">\(y=px+p^4\)</span> шулуунуудын багцын бүрхүүл муруйн тэгшитгэлийг ол.</p></li>
+<li><p><span class="math inline">\(p\)</span> параметрээс хамаарах <span class="math inline">\(y=px+p^4\)</span> шулуунуудын багц нь нэг муруйн шүргэгчдийн багц болно. Тэр бүрхүүл муруйн тэгшитгэлийг ол.</p></li>
 </ol>
 </section>
-<section id="вектор-орон-зайд-ерөнхийлөх-нь" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="вектор-орон-зайд-ерөнхийлөх-нь"><span class="header-section-number">14.3</span> Вектор орон зайд ерөнхийлөх нь</h2>
-<p>Лежандрын хувиргалтын шинэ хувьсагч нь эх функцийн уламжлал буюу дифференциалтай холбоотой. <span class="math inline">\(X\)</span> нь скаляр үржвэртэй шугаман орон зай, <span class="math inline">\(x\)</span> ба <span class="math inline">\(x^*\)</span> нь түүнд харгалзах вектор байвал ерөнхий тодорхойлолтыг <span class="math display">\[
-f^*(x^*):=\sup_x\bigl(\langle x^*,x\rangle-f(x)\bigr)
+<section id="вектор-орон-зайд-ерөнхийлөх-нь" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="вектор-орон-зайд-ерөнхийлөх-нь"><span class="header-section-number">14.6</span> Вектор орон зайд ерөнхийлөх нь</h2>
+<p>Энд нэг хувьсагчийн гүдгэр функцийн хувиргалтын анхны ойлголтыг өглөө. Энэ нь онолын механик, термодинамик, математик физикийн тэгшитгэл, вариацын тоолол, гүдгэр анализ, контакт геометр зэрэг салбарт уг хувиргалтыг хэрэглэхэд тусална. Эдгээр өргөн хэрэглээнд хувиргалтын нарийн шинж болон өргөтгөлийг тусад нь авч үздэг. (3)-аас харахад хувиргалтын шинэ хувьсагч нь эх функцийн уламжлал, түүнтэй адил утгатай дифференциал юм.</p>
+</section>
+<section id="вектор-орон-зайд-ерөнхийлөх-нь-1" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="вектор-орон-зайд-ерөнхийлөх-нь-1"><span class="header-section-number">14.7</span> Вектор орон зайд ерөнхийлөх нь</h2>
+<p><span class="math inline">\(X\)</span> нь скаляр үржвэртэй шугаман орон зай, <span class="math inline">\(x\)</span> ба <span class="math inline">\(x^*\)</span> нь түүнд харгалзах вектор байвал ерөнхий тодорхойлолтыг <span class="math display">\[
+f^*(x^*):=\sup_x\bigl(\langle x^*,x\rangle-f(x)\bigr).\tag{9}
 \]</span> гэж бичиж болно. Бүр ерөнхийдөө <span class="math inline">\(x^*\)</span>-г <span class="math inline">\(X\)</span>-ийн шугаман функционал, өөрөөр хэлбэл хос орон зай <span class="math inline">\(X^*\)</span>-ийн элемент гэж үзэн, <span class="math inline">\(x^*(x)\)</span> үйлчлэлийг <span class="math inline">\(\langle x^*,x\rangle\)</span> гэж тэмдэглэнэ. Тэгвэл <span class="math inline">\(X\)</span> дээр тодорхойлогдсон <span class="math inline">\(f\)</span>-ийн хувиргалт <span class="math inline">\(X^*\)</span> дээр тодорхойлогдоно. Ийм хувиргалт оновчлол, механик, термодинамик, математик физикийн тэгшитгэл, вариацын тоолол, гүдгэр анализ зэрэгт хэрэглэгддэг.</p>
 
 
