@@ -284,8 +284,7 @@ window.Quarto = {
   <li><a href="#дифференциалчлах-үндсэн-дүрмүүд" id="toc-дифференциалчлах-үндсэн-дүрмүүд" class="nav-link" data-scroll-target="#дифференциалчлах-үндсэн-дүрмүүд"><span class="header-section-number">10.2</span> §3. Дифференциалчлах үндсэн дүрмүүд</a>
   <ul class="collapse">
   <li><a href="#шугаман-чанар-үржвэр-ба-ноогдвор" id="toc-шугаман-чанар-үржвэр-ба-ноогдвор" class="nav-link" data-scroll-target="#шугаман-чанар-үржвэр-ба-ноогдвор"><span class="header-section-number">10.2.1</span> 1. Шугаман чанар, үржвэр ба ноогдвор</a></li>
-  <li><a href="#нийлмэл-дүрслэлийн-дифференциал" id="toc-нийлмэл-дүрслэлийн-дифференциал" class="nav-link" data-scroll-target="#нийлмэл-дүрслэлийн-дифференциал"><span class="header-section-number">10.2.2</span> 2. Нийлмэл дүрслэлийн дифференциал</a></li>
-  <li><a href="#векторын-дагуух-уламжлал-ба-градиент" id="toc-векторын-дагуух-уламжлал-ба-градиент" class="nav-link" data-scroll-target="#векторын-дагуух-уламжлал-ба-градиент"><span class="header-section-number">10.2.3</span> 3. Векторын дагуух уламжлал ба градиент</a></li>
+  <li><a href="#векторын-дагуух-уламжлал-ба-градиент" id="toc-векторын-дагуух-уламжлал-ба-градиент" class="nav-link" data-scroll-target="#векторын-дагуух-уламжлал-ба-градиент"><span class="header-section-number">10.2.2</span> 3. Векторын дагуух уламжлал ба градиент</a></li>
   </ul></li>
   <li><a href="#эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ." id="toc-эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ." class="nav-link" data-scroll-target="#эхний-гурван-хэсэгт-дифференциалын-тодорхойлолт-хэсэгчилсэн-уламжлалуудын-холбоо-матрицан-бичлэг-үндсэн-алгебрын-дүрэм-болон-гинжин-дүрмийг-тогтоолоо.-цааш-дифференциал-тооллын-гол-теоремууд-ба-геометрийн-хэрэглээг-эхийн-дарааллаар-үргэлжлүүлнэ."><span class="header-section-number">10.3</span> Эхний гурван хэсэгт дифференциалын тодорхойлолт, хэсэгчилсэн уламжлалуудын холбоо, матрицан бичлэг, үндсэн алгебрын дүрэм болон гинжин дүрмийг тогтоолоо. Цааш дифференциал тооллын гол теоремууд ба геометрийн хэрэглээг эхийн дарааллаар үргэлжлүүлнэ.</a>
   <ul class="collapse">
@@ -526,17 +525,46 @@ f(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2},&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0)\
 <h2 data-number="10.2" class="anchored" data-anchor-id="дифференциалчлах-үндсэн-дүрмүүд"><span class="header-section-number">10.2</span> §3. Дифференциалчлах үндсэн дүрмүүд</h2>
 <section id="шугаман-чанар-үржвэр-ба-ноогдвор" class="level3" data-number="10.2.1">
 <h3 data-number="10.2.1" class="anchored" data-anchor-id="шугаман-чанар-үржвэр-ба-ноогдвор"><span class="header-section-number">10.2.1</span> 1. Шугаман чанар, үржвэр ба ноогдвор</h3>
-<p><strong>Теорем 1.</strong> <span class="math inline">\(E\subset\mathbb R^m\)</span> дээр тодорхойлогдсон <span class="math inline">\(f_1,f_2:E\to\mathbb R^n\)</span> дүрслэлүүд <span class="math inline">\(x\in E\)</span> дээр дифференциалчлагдах бол тэдгээрийн дурын <span class="math inline">\(\lambda_1,\lambda_2\in\mathbb R\)</span> шугаман хослол тухайн цэгт дифференциалчлагдаж, <span class="math display">\[
+<p><strong>Теорем 1.</strong> <span class="math inline">\(f_1,f_2:E\to\mathbb R^n\)</span> дүрслэлүүд <span class="math inline">\(x\in E\)</span> цэгт дифференциалчлагдах бол тэдгээрийн <span class="math inline">\(\lambda_1,\lambda_2\in\mathbb R\)</span> коэффициенттэй шугаман хослол мөн дифференциалчлагдаж, <span class="math display">\[
 (\lambda_1f_1+\lambda_2f_2)'(x)=(\lambda_1f_1'+\lambda_2f_2')(x).\tag{1}
-\]</span> Дифференциалчлах нь тогтмол <span class="math inline">\(x\)</span> дээр дифференциалчлагдах дүрслэлүүдийн вектор орон зайд шугаман үйлдэл юм. Зүүн тал нь тодорхойлолтоор шугаман дүрслэл; баруун тал нь §1-д үзсэнээр шугаман дүрслэлүүдийн шугаман хослол тул мөн шугаман. Теорем эдгээр хоёр дүрслэл тэнцүүг хэлнэ. Бодит утгатай <span class="math inline">\(f,g\)</span>-ийн хувьд <span class="math display">\[
-d(fg)(x)=g(x)\,df(x)+f(x)\,dg(x),
-\]</span> <span class="math inline">\(g(x)\ne0\)</span> үед <span class="math display">\[
-d\left(\frac fg\right)(x)=\frac{g(x)\,df(x)-f(x)\,dg(x)}{g(x)^2}.
-\]</span> Координатаар бичвэл хэсэгчилсэн уламжлал бүрд нэг хувьсагчийн нийлбэр, үржвэр, ноогдворын дүрэм биелнэ. Олон үржигдэхүүний хувьд дифференциал нь нэг нэгээр нь дифференциал авсан гишүүдийн нийлбэр.</p>
-</section>
-<section id="нийлмэл-дүрслэлийн-дифференциал" class="level3" data-number="10.2.2">
-<h3 data-number="10.2.2" class="anchored" data-anchor-id="нийлмэл-дүрслэлийн-дифференциал"><span class="header-section-number">10.2.2</span> 2. Нийлмэл дүрслэлийн дифференциал</h3>
-<p><span class="math inline">\(f:X\to Y\)</span>, <span class="math inline">\(g:Y\to\mathbb R^k\)</span> дифференциалчлагдах ба <span class="math inline">\(y=f(x)\)</span> байхад <span class="math display">\[
+\]</span> Үнэхээр, <span class="math inline">\(f_1'(x)\)</span>, <span class="math inline">\(f_2'(x)\)</span> нь тухайн цэг дэх дифференциал шугаман дүрслэлүүд бөгөөд <span class="math display">\[
+\begin{aligned}
+&amp;(\lambda_1f_1+\lambda_2f_2)(x+h)-(\lambda_1f_1+\lambda_2f_2)(x)\\
+&amp;=\lambda_1\bigl(f_1(x+h)-f_1(x)\bigr)+\lambda_2\bigl(f_2(x+h)-f_2(x)\bigr)\\
+&amp;=\lambda_1\bigl(f_1'(x)h+o(h)\bigr)+\lambda_2\bigl(f_2'(x)h+o(h)\bigr)\\
+&amp;=(\lambda_1f_1'(x)+\lambda_2f_2'(x))h+o(h),\qquad h\to0.
+\end{aligned}
+\]</span> Энэ нь нийлбэрийн дифференциал (1)-ээр өгөгдөхийг харуулна. Иймээс нэг цэг дээр дифференциалчлагдах дүрслэлүүдийн орон зайд дифференциалчлах үйлдэл шугаман байна.</p>
+<p>Скаляр утгатай <span class="math inline">\(f,g:E\to\mathbb R\)</span> функцүүдийн хувьд үржвэр, мөн хуваарийн функцийн утга тэг биш байх цэгт ноогдворын дүрэм үйлчилнэ.</p>
+<p><strong>Теорем 2.</strong> Хэрэв <span class="math inline">\(f,g\)</span> нь <span class="math inline">\(x\)</span> дээр дифференциалчлагдах бол <span class="math inline">\(fg\)</span> мөн дифференциалчлагдаж, <span class="math display">\[
+(fg)'(x)=g(x)f'(x)+f(x)g'(x).\tag{2}
+\]</span> Хэрэв нэмээд <span class="math inline">\(g(x)\ne0\)</span> бол <span class="math inline">\(f/g\)</span> дифференциалчлагдаж, <span class="math display">\[
+\left(\frac fg\right)'(x)=\frac{g(x)f'(x)-f(x)g'(x)}{g(x)^2}.\tag{3}
+\]</span> Эдгээр баталгаа нь нэг хувьсагчийн үржвэр, ноогдворын дүрмийн баталгаатай ижил тул эхэд энд дэлгэрүүлээгүй. Дифференциалын тэмдэглэгээгээр гурван дүрэм <span class="math display">\[
+\begin{aligned}
+d(\lambda_1f_1+\lambda_2f_2)(x)&amp;=(\lambda_1df_1+\lambda_2df_2)(x),\\
+d(fg)(x)&amp;=g(x)\,df(x)+f(x)\,dg(x),\\
+d\left(\frac fg\right)(x)&amp;=\frac{g(x)\,df(x)-f(x)\,dg(x)}{g(x)^2}
+\end{aligned}
+\]</span> гэж бичигдэнэ.</p>
+<p>Эдгээр томьёог координатаар ойлгохын тулд <span class="math inline">\(\phi=(\phi^1,\ldots,\phi^n):E\to\mathbb R^n\)</span> дүрслэлийн Якобийн матрицыг <span class="math inline">\(\phi'(x)=(\partial_i\phi^j(x))\)</span> гэж бичье. Тогтмол сууриудын хувьд дифференциал шугаман дүрслэлтэй, Якобийн матриц харилцан нэг утгатай тохирдог тул эхэд ихэвчлэн матрицын тэмдэглэгээ <span class="math inline">\(\phi'(x)\)</span>-г, харин шугаман дүрслэлийн үйлчлэлийг <span class="math inline">\(d\phi(x)\)</span>-г хэрэглэнэ.</p>
+<p>Теорем 1, 2-ын координатын хэлбэрүүд нь <span class="math display">\[
+\partial_i(\lambda_1f_1^j+\lambda_2f_2^j)(x)
+=\lambda_1\partial_i f_1^j(x)+\lambda_2\partial_i f_2^j(x),
+\quad i=1,\ldots,m,\ j=1,\ldots,n,\tag{1^\prime}
+\]</span> <span class="math display">\[
+\partial_i(fg)(x)=g(x)\partial_i f(x)+f(x)\partial_i g(x),
+\quad i=1,\ldots,m,\tag{2^\prime}
+\]</span> <span class="math display">\[
+\partial_i\!\left(\frac fg\right)(x)
+=\frac{g(x)\partial_i f(x)-f(x)\partial_i g(x)}{g(x)^2},
+\quad i=1,\ldots,m.\tag{3^\prime}
+\]</span> Тухайлбал, үржвэрийн хэсэгчилсэн уламжлал нэг хувьсагчийн үржвэрийн дүрмээр олдоно. Эдгээр координатын тэнцэтгэл хэсэгчилсэн уламжлал оршин үед биелэх боловч олон хувьсагчийн функц дифференциалчлагдана гэдгийг дангаараа тогтоохгүй. Харин Теорем 1, 2-т функцийг тухайн цэгт дифференциалчлагдана гэж тусгайлан шаардсаны учир нь энэ юм.</p>
+<p>Индукцээр <span class="math inline">\(f_1,\ldots,f_k\)</span> дифференциалчлагдах скаляр функцүүдийн үржвэрийн дифференциал <span class="math display">\[
+d(f_1\cdots f_k)(x)
+=(f_2\cdots f_k)(x)\,df_1(x)+\cdots+(f_1\cdots f_{k-1})(x)\,df_k(x)
+\]</span> болно. ### 2. Нийлмэл дүрслэлийн дифференциал</p>
+<p><strong>Теорем 3.</strong> <span class="math inline">\(X\subset\mathbb R^m\)</span>, <span class="math inline">\(Y\subset\mathbb R^n\)</span> байг. <span class="math inline">\(f:X\to Y\)</span> нь <span class="math inline">\(x\in X\)</span> дээр, <span class="math inline">\(g:Y\to\mathbb R^k\)</span> нь <span class="math inline">\(y=f(x)\in Y\)</span> дээр дифференциалчлагдах бол <span class="math inline">\(g\circ f:X\to\mathbb R^k\)</span> композици <span class="math inline">\(x\)</span> дээр дифференциалчлагдаж, <span class="math display">\[
 d(g\circ f)(x)=dg(y)\circ df(x).
 \]</span> Якобийн матрицаар энэ нь <span class="math display">\[
 J_{g\circ f}(x)=J_g(f(x))J_f(x).
@@ -551,8 +579,8 @@ g(f(x+h))-g(f(x))
 \partial_i(g^\ell\circ f)(x)=\sum_{j=1}^n\partial_jg^\ell(f(x))\,\partial_if^j(x).
 \]</span></p>
 </section>
-<section id="векторын-дагуух-уламжлал-ба-градиент" class="level3" data-number="10.2.3">
-<h3 data-number="10.2.3" class="anchored" data-anchor-id="векторын-дагуух-уламжлал-ба-градиент"><span class="header-section-number">10.2.3</span> 3. Векторын дагуух уламжлал ба градиент</h3>
+<section id="векторын-дагуух-уламжлал-ба-градиент" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="векторын-дагуух-уламжлал-ба-градиент"><span class="header-section-number">10.2.2</span> 3. Векторын дагуух уламжлал ба градиент</h3>
 <p><span class="math inline">\(f\)</span> нь цэгт дифференциалчлагдах, <span class="math inline">\(h\)</span> нэгж вектор байг. <span class="math inline">\(h\)</span> чиглэлд чиглэсэн шулууны дагуух уламжлал <span class="math display">\[
 D_hf(x)=df(x)h=\sum_i\frac{\partial f}{\partial x^i}(x)h^i.
 \]</span> Евклидийн скаляр үржвэрийн дагуу градиентыг <span class="math display">\[
