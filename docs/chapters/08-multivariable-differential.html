@@ -716,8 +716,9 @@ F(h_1,h_2)=\partial_{12}f(x_1+\widetilde\theta_1h_1,x_2+\widetilde\theta_2h_2)h_
 \varphi'(t)=(h^1\partial_1+h^2\partial_2)f(x+th),\qquad
 \varphi''(t)=(h^1\partial_1+h^2\partial_2)^2f(x+th).
 \]</span> Индукцээр, ерөнхий <span class="math inline">\(m\)</span> хувьсагчид <span class="math display">\[
-\varphi^{(k)}(t)=\sum_{i_1,\ldots,i_k=1}^m h^{i_1}\cdots h^{i_k}\,\partial_{i_1\cdots i_k}f(x+th)
-=(h^1\partial_1+\cdots+h^m\partial_m)^k f(x+th).\tag{5–6}
+\varphi^{(k)}(t)=\sum_{i_1,\ldots,i_k=1}^m h^{i_1}\cdots h^{i_k}\,\partial_{i_1\cdots i_k}f(x+th).\tag{5}
+\]</span> Үүнтэй адил <span class="math display">\[
+\varphi^{(k)}(t)=(h^1\partial_1+\cdots+h^m\partial_m)^k f(x+th).\tag{6}
 \]</span> Эхний нийлбэрт <span class="math inline">\(i_1,\ldots,i_k\)</span> индекс тус бүр <span class="math inline">\(1,\ldots,m\)</span> утга авна.</p>
 </section>
 <section id="олон-хувьсагчийн-тейлорын-томьёо" class="level3" data-number="10.3.4">
@@ -795,8 +796,10 @@ F\circ\Gamma:t\mapsto(x(t),y(t),f(x(t),y(t)))
 \]</span> зам автоматаар үүснэ. Тухайлбал <span class="math inline">\(x=x_0+t\)</span>, <span class="math inline">\(y=y_0\)</span> гэж авахад <span class="math inline">\(y\)</span> тогтмол координатын муруй, харин <span class="math inline">\(x=x_0\)</span>, <span class="math inline">\(y=y_0+t\)</span> гэж авахад <span class="math inline">\(x\)</span> тогтмол координатын муруй гарна. Эдгээр нь орон зайд ерөнхийдөө муруй байдаг. Тасралтгүй функцийн график ийм утгаар гурван хэмжээст орон дахь хоёр хэмжээст гадаргуу болно.</p>
 <p><strong>Шүргэгч хавтгай.</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\((x_0,y_0)\)</span> дээр дифференциалчлагдах, <span class="math inline">\(z_0=f(x_0,y_0)\)</span> байг. Тэгвэл <span class="math display">\[
 f(x,y)=z_0+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)+o\!\left(\sqrt{(x-x_0)^2+(y-y_0)^2}\right).\tag{20}
-\]</span> Үлдэгдэлгүй шугаман хэсэг нь гадаргууг ойролцоогоор төлөөлөх хавтгайг өгнө: <span class="math display">\[
-z=z_0+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).\tag{21}
+\]</span> Үлдэгдэлгүй шугаман хэсгийн өндрийг <span class="math display">\[
+z(x,y)=z_0+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).\tag{21}
+\]</span> гэж тэмдэглэвэл энэ нь гадаргууг ойролцоогоор төлөөлөх хавтгайг өгнө. Уг хавтгайн тэгшитгэл нь <span class="math display">\[
+z=z_0+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).\tag{22}
 \]</span> Графикийн цэг ба энэ хавтгайн ижил <span class="math inline">\((x,y)\)</span> координаттай цэгийн өндрийн зөрүү нь <span class="math inline">\((x,y)\to(x_0,y_0)\)</span> үед координатын шилжилтийн уртаас үлэмж бага. Дифференциал цор ганц учир ийм хавтгай цор ганц бөгөөд түүнийг графикийн <span class="math inline">\((x_0,y_0,z_0)\)</span> цэг дэх шүргэгч хавтгай гэнэ. Тэгэхээр функц тухайн цэгт дифференциалчлагдах нь графикт цор ганц ийм шүргэгч хавтгай байхтай эквивалент.</p>
 <p><strong>Нормаль вектор.</strong> (21)-ийг каноник хэлбэрээр бичвэл <span class="math display">\[
 f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)-(z-z_0)=0,
@@ -809,7 +812,9 @@ f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)-(z-z_0)=0,
 <p>Урвуу нь мөн үнэн. (21)-д орших дурын <span class="math inline">\((\xi,\eta,\zeta)\)</span> векторын хувьд шулуун <span class="math inline">\(x=x_0+\xi t\)</span>, <span class="math inline">\(y=y_0+\eta t\)</span>, <span class="math inline">\(z=z_0+\zeta t\)</span> шүргэгч хавтгайд орно. Гадаргуу дээр <span class="math display">\[
 x=x_0+\xi t,\qquad y=y_0+\eta t,\qquad z=f(x_0+\xi t,y_0+\eta t)
 \]</span> гэж зам авъя. Дифференциалчлагдах чанараас <span class="math inline">\(t=0\)</span> дээрх хурд нь <span class="math inline">\((\xi,\eta,f_x\xi+f_y\eta)=(\xi,\eta,\zeta)\)</span> болно. Тэгэхээр шүргэгч хавтгай бүхэлдээ тухайн цэгээр өнгөрөх гадаргуугийн муруйн шүргэгч векторуудаас бүрдэнэ.</p>
-<p>Энэ тайлбар координатын сонголтоос үл хамаарах геометр утгыг илтгэнэ: муруйн шүргэгч вектор инвариант байдлаар тодорхойлогдвол тэдгээрийн үүсгэх шүргэгч хавтгай ч инвариант байна. Ерөнхий <span class="math inline">\(m\)</span> хувьсагчийн <span class="math inline">\(y=f(x^1,\ldots,x^m)\)</span> график <span class="math inline">\(\mathbb R^{m+1}\)</span>-д <span class="math inline">\(m\)</span> хэмжээст гадаргуу бөгөөд <span class="math inline">\(x_0=(x_0^1,\ldots,x_0^m)\)</span> цэг дэх шүргэгч гиперхавтгай <span class="math display">\[
+<p>Энэ тайлбар координатын сонголтоос үл хамаарах геометр утгыг илтгэнэ: муруйн шүргэгч вектор инвариант байдлаар тодорхойлогдвол тэдгээрийн үүсгэх шүргэгч хавтгай ч инвариант байна. Ерөнхий <span class="math inline">\(m\)</span> хувьсагчийн <span class="math display">\[
+y=f(x^1,\ldots,x^m)\tag{24}
+\]</span> график <span class="math inline">\(\mathbb R^{m+1}\)</span>-д <span class="math inline">\(m\)</span> хэмжээст гадаргуу бөгөөд <span class="math inline">\(x_0=(x_0^1,\ldots,x_0^m)\)</span> цэг дэх шүргэгч гиперхавтгай <span class="math display">\[
 y=f(x_0)+\sum_{i=1}^m\partial_i f(x_0)(x^i-x_0^i)\tag{25}
 \]</span> байна. Түүний нормаль вектор <span class="math inline">\((\partial_1f(x_0),\ldots,\partial_mf(x_0),-1)\)</span>; шүргэгч гиперхавтгай нь гадаргуу дээрх муруйн шүргэгч векторуудаар үүснэ.</p>
 </section>
