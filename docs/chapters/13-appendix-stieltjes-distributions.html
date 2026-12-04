@@ -304,9 +304,10 @@ window.Quarto = {
 
 <section id="интеграл-ба-аддитив-хэмжигдэхүүн" class="level2" data-number="15.1">
 <h2 data-number="15.1" class="anchored" data-anchor-id="интеграл-ба-аддитив-хэмжигдэхүүн"><span class="header-section-number">15.1</span> Интеграл ба аддитив хэмжигдэхүүн</h2>
-<p>Талбай, эзлэхүүн, замын урт, ажил, энерги зэрэг хэмжигдэхүүнүүд хэсгүүдэд хуваахад нэмэгддэг. Чиглэлт завсрын аддитив <span class="math inline">\(I[\alpha,\beta]\)</span> функц бүр <span class="math display">\[
+<p>Бид интегралыг талбай, эргүүлэлтийн биеийн эзлэхүүн, замын урт, хүчний ажил, энерги зэрэг хэмжигдэхүүнийг тооцоход хэрэглэсэн. Мөн таталцлын орон потенциалтай болохыг олж, Дэлхийн хоёрдугаар сансрын хурдыг тооцсон. Интегралын аргаар замын урт параметрчлэлээс хамаардаггүйг харуулсан ч эллипсийн урт зэрэг тооцоонд элементар бус функц гарч ирдэг.</p>
+<p>Дээрх хэмжигдэхүүнүүд болон Риманы интеграл өөрөө хэсгүүдэд хуваахад нэмэгддэг. Чиглэлт завсарт тодорхойлогдсон аддитив <span class="math inline">\(I[\alpha,\beta]\)</span> функц бүр <span class="math display">\[
 I[\alpha,\beta]=F(\beta)-F(\alpha)
-\]</span> хэлбэртэй: <span class="math inline">\(F(x)=I[a,x]\)</span> гэж авна. Харин ямар ч <span class="math inline">\(F\)</span> функц энэ ялгавраар аддитив хэмжигдэхүүн үүсгэнэ.</p>
+\]</span> хэлбэртэй: <span class="math inline">\(F(x)=I[a,x]+C\)</span> гэж авна. Эсрэгээр, дурын <span class="math inline">\(F\)</span> функц энэ ялгавраар аддитив хэмжигдэхүүн үүсгэнэ. Жишээлбэл, <span class="math inline">\(I[a,x]=F(x)\)</span> гэж авч болно.</p>
 <p>Жишээ нь <span class="math inline">\([-1,1]\)</span> завсрын голд нэгж масстай бөмбөлөг тогтоосон утас байг. <span class="math inline">\(I[\alpha,\beta]\)</span> нь тухайн хэсэгт орсон массыг илэрхийлбэл <span class="math inline">\(F(x)=I[-1,x]\)</span> нь <span class="math inline">\(x&lt;0\)</span> үед <span class="math inline">\(0\)</span>, <span class="math inline">\(x\geq0\)</span> үед <span class="math inline">\(1\)</span>. Энэ үсрэлттэй функцийг Риманы интегралын хувьсах дээд хязгаартай интеграл хэлбэрээр бичих боломжгүй: Риманы интегралын хувьсах дээд хязгаарын функц үргэлж тасралтгүй байдаг. Массын нягт нь <span class="math inline">\(x\ne0\)</span> үед <span class="math inline">\(0\)</span>, харин <span class="math inline">\(x=0\)</span> дээр хязгааргүй байх мэт харагдана.</p>
 <p>Хязгаарлагдмал олон материал цэгийн хувьд нийт масс <span class="math inline">\(M=\sum_i m_i\)</span>, радиус-векторууд <span class="math inline">\(r_i\)</span> бол массын төв <span class="math display">\[
 r_M=\frac1M\sum_i m_i r_i
@@ -321,7 +322,7 @@ M=\int_Ddm,\qquad r_M=\frac1M\int_Dr\,dm
 \sum_{i=1}^n f(\xi_i)\,\Delta g_i,
 \qquad \Delta g_i=g(x_i)-g(x_{i-1})
 \]</span> нийлбэрийг байгуулна. Хуваалтын алхам тэг рүү дөхөхөд тэмдэглэсэн цэгийн сонголтоос үл хамааран энэ нийлбэр хязгаартай бол <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(g\)</span>-ээр авах Риман–Стилтьесийн интегралыг <span class="math display">\[
-\int_a^b f(x)\,dg(x):=\lim_{\lambda(P)\to0}\sum_{i=1}^nf(\xi_i)\Delta g_i
+\int_a^b f(x)\,dg(x):=\lim_{\lambda(P)\to0}\sum_{i=1}^nf(\xi_i)\Delta g_i.\tag{1}
 \]</span> гэж тодорхойлно. <span class="math inline">\(g(x)=x\)</span> үед энгийн Риманы интеграл буцаж гарна.</p>
 <p>Хэрэв <span class="math inline">\(g\)</span> гөлгөр, <span class="math inline">\(f\)</span> Риманаар интегралчлагдах бол <span class="math display">\[
 \int_a^bf(x)\,dg(x)=\int_a^bf(x)g'(x)\,dx.
